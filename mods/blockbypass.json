@@ -6,14 +6,14 @@
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/blockbypass",
- "author": "langpega",
+ "author": "Pegasvss",
  "description": "Fix the problem of being unable to interact with right‑click items while looking at a note block.",
  "needs": [],
  "roadmap": "",
  "evidence": "Everything its code calls is covered by Kiln 0.4.9 (10 classes, 14 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "file": "BlockBypass.jar",
   "published": "2026-11-22"

@@ -1,7 +1,7 @@
 {
  "id": "ld-debrand",
  "name": "Debrand",
- "version": "1.0.0+26.2s4..26.4s10",
+ "version": "1.0.0+26.2s4..26.4-pre-2",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -16,10 +16,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "debrand-1.0.0+26.2-snapshot-4..26.4-snapshot-10.jar",
-  "published": "2026-11-22"
+  "file": "debrand-1.0.0+26.2-snapshot-4..26.4-pre-2.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,

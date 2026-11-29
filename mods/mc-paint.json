@@ -1,7 +1,7 @@
 {
  "id": "mc-paint",
  "name": "MC Paint",
- "version": "1.10.0+mod",
+ "version": "1.10.1+mod",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -13,10 +13,10 @@
  "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "mc-paint-1.10.0.jar",
-  "published": "2026-11-03"
+  "file": "mc-paint-1.10.1.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,

@@ -1,7 +1,7 @@
 {
  "id": "moreenchantments",
  "name": "More Enchants",
- "version": "1.6+mod",
+ "version": "1.7+mod",
  "status": "may-work",
  "statusLabel": "Should work",
  "statusMeaning": "Its content is data; Kiln 0.2.0 generates its structures in Horizon's worlds. Not tried in the game.",
@@ -10,13 +10,13 @@
  "description": "Upgrade your Minecraft experience with MORE ENCHANTMENTS! - Armor, Weapons, Tools",
  "needs": [],
  "roadmap": "",
- "evidence": "Data only, with 4 structure files: Kiln 0.2.0 generates structures from data in Horizon's worlds. Not tried in the game.",
+ "evidence": "Data only, with 6 structure files: Kiln 0.2.0 generates structures from data in Horizon's worlds. Not tried in the game.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "moreenchantments-1.6.jar",
-  "published": "2026-10-03"
+  "file": "moreenchantments-1.7.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,

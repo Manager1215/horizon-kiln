@@ -1,7 +1,7 @@
 {
  "id": "velorise-simple-map",
  "name": "Velorise Simple Map",
- "version": "2.1.0",
+ "version": "2.2.0",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -38,6 +38,7 @@
   "GlStateManager._deleteTexture()",
   "Hud.getDebugOverlay()",
   "LocalPlayer.getSkin()",
+  "GameRenderer.mainCamera()",
   "BlockAndTintGetter.EMPTY",
   "AbstractTexture.getSampler()",
   "AbstractTexture.getTextureView()",
@@ -49,10 +50,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "simplemap-26.3-fabric-2.1.0.jar",
-  "published": "2026-11-24"
+  "file": "simplemap-26.3-fabric-2.2.0.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -62,7 +63,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-24",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -83,5 +84,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 34
+ "lacks": 35
 }

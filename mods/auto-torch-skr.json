@@ -1,7 +1,7 @@
 {
  "id": "auto-torch-skr",
  "name": "Auto Torch",
- "version": "1.10.0+mc26.3.fabric",
+ "version": "1.11.0+mc26.3.fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -20,16 +20,18 @@
   "ServerPlayer.mayInteract()",
   "BiomeTags.MORE_FREQUENT_DROWNED_SPAWNS",
   "InteractionResult.SwingSource.PREDICTED",
-  "Inventory.contains()"
+  "EntityType.getSpawnAABB()",
+  "Inventory.contains()",
+  "LevelReader.noBlockCollision()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "autotorch-v1.10.0-mc26.3-fabric.jar",
-  "published": "2026-10-20"
+  "file": "autotorch-v1.11.0-mc26.3-fabric.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,
@@ -39,8 +41,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -60,5 +62,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 12
+ "lacks": 14
 }

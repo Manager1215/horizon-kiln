@@ -1,7 +1,7 @@
 {
  "id": "antideath-carpet-addition",
  "name": "Antideath-Carpet-addition",
- "version": "v1.8.0-mc26.3",
+ "version": "v1.8.2-mc26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,7 +9,7 @@
  "author": "MineAHD",
  "description": "Antideath-Carpet-addition is a Carpet Mod extension for Fabric Minecraft servers (versions 1.21.x - 26.2) designed to enhance and optimize the game experience.\n\nIt adds a suite of new loggers for server monitoring and game rules for survival, optimizatio",
  "needs": [
-  "Mixin: 13 points inside the game's methods",
+  "Mixin: 14 points inside the game's methods",
   "net.minecraft.world.entity.ai.behavior.AssignProfessionFromJobSite",
   "net.minecraft.world.entity.ai.behavior.GoToPotentialJobSite",
   "net.minecraft.world.entity.ai.behavior.InteractWithDoor",
@@ -37,10 +37,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "antideath-carpet-addition-v1.8.0-mc26.3.jar",
-  "published": "2026-11-20"
+  "file": "antideath-carpet-addition-v1.8.2-mc26.3.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -50,8 +50,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-21",
-  "kiln": "0.4.8",
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

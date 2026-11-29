@@ -1,7 +1,7 @@
 {
  "id": "lib99j",
  "name": "Lib99j",
- "version": "1.4.4-patch10",
+ "version": "1.4.6",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -17,12 +17,13 @@
   "net.fabricmc.fabric.impl.networking.server.ServerPlayNetworkAddon",
   "net.fabricmc.fabric.impl.registry.sync.RegistrySyncManager",
   "net.fabricmc.fabric.impl.registry.sync.trackers.StateIdTracker",
+  "net.minecraft.client.gui.components.debug.DebugEntryCategory",
   "net.minecraft.client.gui.components.debug.DebugEntryNoop",
   "net.minecraft.client.gui.screens.BackupConfirmScreen",
   "net.minecraft.client.gui.screens.BackupConfirmScreen.Listener",
-  "net.minecraft.client.gui.screens.debug.DebugOptionsScreen.OptionList",
   "net.minecraft.client.gui.screens.dialog.DialogScreen",
   "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.CustomCreativeSlot",
+  "net.minecraft.client.renderer.debug.StructureRenderer",
   "net.minecraft.client.renderer.entity.EntityRenderers",
   "net.minecraft.core.Registry.1",
   "net.minecraft.core.registries.codec.RegistryFileCodec",
@@ -50,17 +51,16 @@
   "net.minecraft.server.dialog.NoticeDialog",
   "net.minecraft.server.dialog.action.CustomAll",
   "net.minecraft.server.dialog.action.StaticAction",
-  "net.minecraft.server.dialog.body.ItemBody",
-  "and 72 more"
+  "and 74 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": true,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "lib99j-1.4.4-patch10.jar",
-  "published": "2026-11-05"
+  "file": "lib99j-1.4.6.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -70,8 +70,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-06",
-  "kiln": "0.3.0",
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -92,5 +92,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 122
+ "lacks": 128
 }

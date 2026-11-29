@@ -1,0 +1,82 @@
+{
+ "id": "control-plus",
+ "name": "Control Plus",
+ "version": "1.0.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/control-plus",
+ "author": "frkx",
+ "description": "With name and key recognition modes, it adds a powerful search bar to the control menu and a keyboard indicator panel showing which assignment is assigned to which key.",
+ "needs": [
+  "net.minecraft.class_1041",
+  "net.minecraft.class_1074",
+  "net.minecraft.class_1077",
+  "net.minecraft.class_1109",
+  "net.minecraft.class_1140",
+  "net.minecraft.class_1140.class_11518",
+  "net.minecraft.class_1144",
+  "net.minecraft.class_11908",
+  "net.minecraft.class_11909",
+  "net.minecraft.class_124",
+  "net.minecraft.class_156",
+  "net.minecraft.class_156.class_158",
+  "net.minecraft.class_2477",
+  "net.minecraft.class_2561",
+  "net.minecraft.class_2585",
+  "net.minecraft.class_2588",
+  "net.minecraft.class_2960",
+  "net.minecraft.class_304",
+  "net.minecraft.class_304.class_11900",
+  "net.minecraft.class_309",
+  "net.minecraft.class_310",
+  "net.minecraft.class_315",
+  "net.minecraft.class_316",
+  "net.minecraft.class_327",
+  "net.minecraft.class_332",
+  "net.minecraft.class_339",
+  "net.minecraft.class_3417",
+  "net.minecraft.class_342",
+  "net.minecraft.class_364",
+  "net.minecraft.class_3675",
+  "net.minecraft.class_3675.class_306",
+  "net.minecraft.class_3675.class_307",
+  "net.minecraft.class_4062",
+  "net.minecraft.class_4064",
+  "net.minecraft.class_4068",
+  "net.minecraft.class_410",
+  "net.minecraft.class_4185",
+  "net.minecraft.class_4185.class_4241",
+  "net.minecraft.class_4185.class_5316",
+  "net.minecraft.class_4185.class_7840",
+  "and 28 more"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "evidence": "",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
+  "file": "controlsplus-1.0.3-fabric-1.16.5-26.3.jar",
+  "published": "2026-11-28"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {
+  "preLaunch": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 68
+}

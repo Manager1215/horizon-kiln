@@ -1,7 +1,7 @@
 {
  "id": "flashback",
  "name": "Flashback",
- "version": "0.43.6",
+ "version": "0.50.0",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Record your Minecraft gameplay, play it back and create stunning cinematic shots",
  "needs": [],
  "roadmap": "",
- "evidence": "file too big to scan (201008177 bytes)",
+ "evidence": "file too big to scan (201058728 bytes)",
  "library": false,
  "scanned": {
   "date": "",
   "kiln": "0.4.9",
-  "file": "Flashback-0.43.6-for-MC26.3.jar",
-  "published": "2026-09-21"
+  "file": "Flashback-0.50.0-for-MC26.3.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,

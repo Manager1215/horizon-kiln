@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/pipster",
  "author": "CptGummiball",
- "description": "Readable item, fluid, gas and energy pipes for Minecraft, with filters right at the port and channel-based tesseracts. For Fabric and NeoForge.",
+ "description": "Smart item, fluid, gas and energy pipes for Minecraft: advanced filters, wireless tesseracts and a Network Analyzer that finds your bottlenecks.",
  "needs": [
   "net.fabricmc.fabric.api.transfer.v1.storage.base.InsertionOnlyStorage",
   "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
@@ -34,7 +34,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "file": "pipster-1.5.1+mc26.3-fabric.jar",
   "published": "2026-11-25"

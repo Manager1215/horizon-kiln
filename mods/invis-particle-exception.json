@@ -1,0 +1,42 @@
+{
+ "id": "invis-particle-exception",
+ "name": "Invisible Particles",
+ "version": "1.1.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/invis-particle-exception",
+ "author": "sedq",
+ "description": "Shows potion-effect particles from invisible entities even when particles are set to Minimal.",
+ "needs": [
+  "Mixin: 2 points inside the game's methods"
+ ],
+ "roadmap": "Mixin (0.5)",
+ "evidence": "",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
+  "file": "invisibility-particles-26.3-1.1.0.jar",
+  "published": "2026-11-28"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@redirect into the game's classes"
+ },
+ "lacks": 0
+}

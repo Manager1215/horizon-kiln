@@ -1,7 +1,7 @@
 {
  "id": "pause-music-on-pause",
  "name": "Pause Music on Pause",
- "version": "3.0.0",
+ "version": "3.0.1",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -20,10 +20,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "pause_music_on_pause-3.0.0.jar",
-  "published": "2026-09-16"
+  "file": "pause_music_on_pause-3.0.1.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,

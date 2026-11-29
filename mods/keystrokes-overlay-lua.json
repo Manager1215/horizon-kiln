@@ -1,0 +1,59 @@
+{
+ "id": "keystrokes-overlay-lua",
+ "name": "KeyStrokes Overlay With Lua",
+ "version": "v2026.11.29.26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/keystrokes-overlay-lua",
+ "author": "AltRossell",
+ "description": "High-FPS native Dear ImGui keystrokes & mouse overlay for Fabric (1.19.4-26.3) with limitless Lua themes and live hot-reloading.",
+ "needs": [
+  "org.lwjgl.sdl.SDLScancode",
+  "VertexConsumer.addVertexWith2DPose()",
+  "Screenshot.grab()",
+  "GuiRenderState.addGuiElement()",
+  "DynamicTexture.getSampler()",
+  "DynamicTexture.getTextureView()",
+  "SDLMouse.SDL_BUTTON_X1MASK",
+  "SDLMouse.SDL_BUTTON_X2MASK"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
+  "file": "keystrokes-overlay-lua-v2026.11.29.26.3.jar",
+  "published": "2026-11-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 8
+}

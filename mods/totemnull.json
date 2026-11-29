@@ -1,0 +1,41 @@
+{
+ "id": "totemnull",
+ "name": "Totem of Null",
+ "version": "1.0.1",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/totemnull",
+ "author": "Zack858",
+ "description": "The Totem of Null, From Unstable SMP which when popped, Tagged players die.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "No classes at the top level of the file (only nested jars); not scanned.",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
+  "file": "totemnull-1.0.0-fabric-universal.jar",
+  "published": "2026-11-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft",
+  "totemnull"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "no code"
+ },
+ "lacks": 0
+}

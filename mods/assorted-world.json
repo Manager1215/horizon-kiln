@@ -1,7 +1,7 @@
 {
  "id": "assorted-world",
  "name": "Assorted World",
- "version": "11.0.2+fabric",
+ "version": "11.1.0+fabric",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -13,10 +13,10 @@
  "evidence": "No classes at the top level of the file (only nested jars); not scanned.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "assortedworld-fabric-26.3-11.0.2.jar",
-  "published": "2026-11-26"
+  "file": "assortedworld-fabric-26.3-11.1.0.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,

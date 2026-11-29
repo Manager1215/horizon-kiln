@@ -1,7 +1,7 @@
 {
  "id": "meowanti-xray",
  "name": "Meow Anti-Xray",
- "version": "1.7.0+mc26.3.fabric",
+ "version": "1.7.1+mc26.3.fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,7 +9,7 @@
  "author": "Meowmiao",
  "description": "🛡️ Server-side AntiXray & ore obfuscation for Fabric/NeoForge. 💎 Hides unexposed ores from X-ray clients. 🚀 No client install. Minecraft 26.1–26.3.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
+  "Mixin: 3 points inside the game's methods",
   "net.minecraft.server.dedicated.DedicatedPlayerList",
   "SectionPos.relativeToBlockX()",
   "SectionPos.relativeToBlockY()",
@@ -29,10 +29,10 @@
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "meowantixray-fabric-1.7.0.jar",
-  "published": "2026-09-24"
+  "file": "meowantixray-fabric-1.7.1.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -42,8 +42,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -60,7 +60,7 @@
  ],
  "softOff": {
   "class": "restart",
-  "why": "@redirect into the game's classes; runs threads of its own"
+  "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
  "lacks": 14
 }

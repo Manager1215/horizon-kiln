@@ -1,7 +1,7 @@
 {
  "id": "entity-model-features",
  "name": "[EMF] Entity Model Features",
- "version": "3.3.12-fabric-26.3",
+ "version": "3.3.13-fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -19,12 +19,15 @@
   "net.minecraft.client.model.animal.wolf.BabyWolfModel",
   "net.minecraft.client.model.animal.wolf.WolfModel",
   "net.minecraft.client.model.monster.slime.SulfurCubeModel",
+  "net.minecraft.client.model.object.chest.ChestModel",
   "net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer",
   "net.minecraft.client.renderer.entity.layers.StuckInBodyLayer",
   "net.minecraft.client.renderer.entity.layers.StuckInBodyLayer.PlacementStyle",
   "net.minecraft.client.renderer.entity.state.ItemFrameRenderState",
   "net.minecraft.client.renderer.entity.state.SulfurCubeRenderState",
   "net.minecraft.client.renderer.item.SpecialModelWrapper",
+  "net.minecraft.client.renderer.special.ChestSpecialRenderer",
+  "net.minecraft.client.renderer.special.ChestSpecialRenderer.Unbaked",
   "net.minecraft.client.renderer.special.SkullSpecialRenderer",
   "PoseStack.last()",
   "PoseStack.Pose.pose()",
@@ -42,23 +45,20 @@
   "HumanoidModel.rightLeg",
   "HumanoidModel.root()",
   "Model.root()",
+  "EntityModelSet.bakeLayer()",
   "LayerDefinitions.createRoots()",
   "ModelLayers.WOLF",
   "ModelPart.getChild()",
-  "ModelPart.getInitialPose()",
-  "ModelPart.getRandomCube()",
-  "ModelPart.hasChild()",
-  "ModelPart.render()",
-  "and 28 more"
+  "and 32 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "entity_model_features-3.3.12-26.3-fabric.jar",
-  "published": "2026-10-15"
+  "file": "entity_model_features-3.3.13-26.3-fabric.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -73,5 +73,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 68
+ "lacks": 72
 }

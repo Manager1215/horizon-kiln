@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/cyanlib",
  "author": "Aeldit",
- "description": "Library for anyone to use, with small utilities that I use in my mods",
+ "description": "Library that I use in my mods",
  "needs": [
   "OptionInstance.<init>()"
  ],
@@ -15,7 +15,7 @@
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "file": "cyanlib-2.1.0-beta.5+26.3.x.jar",
   "published": "2026-09-23"

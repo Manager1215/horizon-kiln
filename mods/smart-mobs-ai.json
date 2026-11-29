@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/smart-mobs-ai",
  "author": "AMWorld",
- "description": "This mod makes vanilla mobs smarter",
+ "description": "You may not notice it, but this mod will change the world of Minecraft in ways you never expected. The familiar world will become more alive, dynamic, and unpredictable. Even familiar adventures may feel completely different!",
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.client.renderer.entity.BreezeRenderer",
@@ -55,7 +55,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "file": "Smart_Mobs_Ai-0.8.jar",
   "published": "2026-11-19"

@@ -1,7 +1,7 @@
 {
  "id": "ghostmod",
  "name": "GhostMod",
- "version": "1.7.0",
+ "version": "1.7.1-beta2",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,6 +10,7 @@
  "description": "pseudo-multiplayer for singleplayer maps",
  "needs": [
   "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
+  "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer",
   "AvatarRenderer.<init>()",
   "LinearInterpolationHandler.create()",
   "PlayerModelPart.getMask()"
@@ -18,10 +19,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "ghostmod-1.7.0+26.3.jar",
-  "published": "2026-11-23"
+  "file": "ghostmod-1.7.1-beta2+26.3.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -31,7 +32,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-23",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -41,7 +42,7 @@
   "client": 1,
   "modmenu": 1
  },
- "mixins": false,
+ "mixins": true,
  "depends": [
   "cloth-config",
   "fabric-api",
@@ -52,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own"
  },
- "lacks": 4
+ "lacks": 5
 }

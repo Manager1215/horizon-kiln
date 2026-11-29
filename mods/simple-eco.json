@@ -1,13 +1,13 @@
 {
  "id": "simple-eco",
- "name": "simple eco",
- "version": "3.2+26.3-fabric",
+ "name": "Lightweight Simple Eco",
+ "version": "3.2-enhanced+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/simple-eco",
  "author": "TAMIR-STUDIO",
- "description": "💰 SimpleEco - The Ultimate SMP Economy Mod\n\nTransform your Minecraft server into a fully featured economy experience with custom shops, player trading, auctions, orders, homes, teleport menus, and much more!",
+ "description": "💰 Simple Eco - The Ultimate Lightweight SMP Economy Mod\n\nTransform your Minecraft server into a fully featured economy experience with custom shops, player trading, auctions, orders, homes, teleport menus, and much more!",
  "needs": [
   "an access widener",
   "ServerPlayer.getIpAddress()",
@@ -17,10 +17,10 @@
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "SimpleEco-Fabric-3.2+26.3.jar",
-  "published": "2026-11-27"
+  "file": "SimpleEco-Fabric-3.2-Enhanced+26.3.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,
@@ -30,7 +30,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -48,7 +48,7 @@
  ],
  "softOff": {
   "class": "partial",
-  "why": "has network channels"
+  "why": "runs threads of its own; has network channels"
  },
  "lacks": 2
 }

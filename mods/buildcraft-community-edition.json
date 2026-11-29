@@ -1,7 +1,7 @@
 {
  "id": "buildcraft-community-edition",
  "name": "BuildCraft Community Edition",
- "version": "8.0.30+26.3+fabric",
+ "version": "8.0.31+26.3+fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -47,19 +47,19 @@
   "RenderStateDataKey.create()",
   "FakePlayer.get()",
   "EntityApiLookup.registerForType()",
+  "FluidVariantAttributeHandler.getName()",
   "ClientRecipeBook.isFiltering()",
   "Minecraft.getBlockEntityRenderDispatcher()",
-  "Minecraft.getEntityRenderDispatcher()",
   "and 42 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "BuildCraft-Community-Edition-8.0.30+26.3+fabric.jar",
-  "published": "2026-11-15"
+  "file": "BuildCraft-Community-Edition-8.0.31+26.3+fabric.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,
@@ -69,8 +69,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-16",
-  "kiln": "0.4.1",
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -78,8 +78,12 @@
  "entrypoints": {
   "main": 2,
   "client": 1,
+  "modmenu": 1,
   "jei_mod_plugin": 1,
-  "jade": 1
+  "rei_common": 1,
+  "rei_client": 1,
+  "jade": 1,
+  "emi": 1
  },
  "mixins": true,
  "depends": [
@@ -93,5 +97,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 118
+ "lacks": 119
 }

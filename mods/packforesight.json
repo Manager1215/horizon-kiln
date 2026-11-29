@@ -1,7 +1,7 @@
 {
  "id": "packforesight",
  "name": "PackForesight",
- "version": "1.0.0+fabric.mc26.3",
+ "version": "1.1.0+fabric.mc26.3",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Check your inventory and nearby storage against a modpack author's migration rules before installing an update.",
  "needs": [],
  "roadmap": "",
- "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.4.9 (37 classes, 69 members). Not run yet.",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.4.9 (40 classes, 77 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "packforesight-fabric-26.3-1.0.0.jar",
-  "published": "2026-11-21"
+  "file": "packforesight-fabric-26.3-1.1.0.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -26,7 +26,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-27",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,

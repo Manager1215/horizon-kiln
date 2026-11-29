@@ -1,7 +1,7 @@
 {
  "id": "cozys-improved-wolves",
  "name": "Cozy's Improved Wolves",
- "version": "2.2.0-Fabric-26.3",
+ "version": "2.3.0-Fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,7 +9,7 @@
  "author": "cozycharm",
  "description": "A complete upgrade of pet wolves ✰ Pet wolves have personality, helpful abilities, and can be respawned!",
  "needs": [
-  "Mixin: 4 points inside the game's methods",
+  "Mixin: 5 points inside the game's methods",
   "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents",
   "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents.AfterKilledOtherEntity",
   "net.minecraft.client.model.animal.wolf.WolfModel",
@@ -40,6 +40,7 @@
   "DirectoryLock.create()",
   "ProblemReporter.Collector.getReport()",
   "WeightedList.Builder.addAll()",
+  "Entity.getRemovalReason()",
   "LivingEntity.getExperienceReward()",
   "AttributeInstance.getModifiers()",
   "AttributeInstance.getPermanentModifiers()",
@@ -49,17 +50,16 @@
   "LeapAtTargetGoal.canUse()",
   "LeapAtTargetGoal.isInterruptable()",
   "LeapAtTargetGoal.requiresUpdateEveryTick()",
-  "MeleeAttackGoal.isTimeToAttack()",
-  "and 20 more"
+  "and 26 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "cozys-improved-wolves-2.2.0-fabric-26.3.jar",
-  "published": "2026-11-21"
+  "file": "cozys-improved-wolves-2.3-fabric-26.3.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,
@@ -69,8 +69,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-22",
-  "kiln": "0.4.8",
+  "date": "2026-11-29",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -95,5 +95,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 60
+ "lacks": 66
 }

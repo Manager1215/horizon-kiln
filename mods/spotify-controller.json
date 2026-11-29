@@ -1,13 +1,13 @@
 {
  "id": "spotify-controller",
  "name": "Spotify Controller",
- "version": "4.5.1",
+ "version": "4.6",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/spotify-controller",
  "author": "tiji",
- "description": "Control what you are listening to in-game without alt-tabbing in Minecraft",
+ "description": "Control your Spotify music in-game without alt-tabbing in Minecraft",
  "needs": [
   "org.lwjgl.sdl.SDLScancode",
   "FontDescription.DEFAULT"
@@ -16,10 +16,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "spotify_controller-4.5.1+mc26.3.jar",
-  "published": "2026-10-11"
+  "file": "spotify_controller-4.6+mc26.3.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,

@@ -1,7 +1,7 @@
 {
  "id": "entitytexturefeatures",
  "name": "[ETF] Entity Texture Features",
- "version": "7.2.7-fabric-26.3",
+ "version": "7.2.8-fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -55,10 +55,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "entity_texture_features-7.2.7-26.3-fabric.jar",
-  "published": "2026-11-03"
+  "file": "entity_texture_features-7.2.8-26.3-fabric.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -71,7 +71,7 @@
  "depends": [],
  "softOff": {
   "class": "restart",
-  "why": "@wrap-operation into the game's classes"
+  "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
  "lacks": 41
 }

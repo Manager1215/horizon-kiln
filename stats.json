@@ -1,39 +1,39 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "kiln": "0.4.9",
  "game": "26.3",
  "channel": "release",
- "projects": 11096,
+ "projects": 11139,
  "counts": {
-  "planned": 6730,
-  "not-checked": 3942,
+  "planned": 6756,
+  "not-checked": 3956,
   "works": 238,
   "no-plans": 53,
   "in-development": 2,
-  "may-work": 139,
+  "may-work": 142,
   "doesnt-work": 1
  },
- "errors": 63,
+ "errors": 62,
  "top_missing": [
   {
    "symbol": "net/minecraft/client/renderer/GameRenderer#mainCamera",
-   "mods": 533
+   "mods": 537
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/PoseStack$Pose#pose",
-   "mods": 523
+   "mods": 526
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#addVertex",
-   "mods": 465
+   "mods": 466
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/PoseStack#last",
-   "mods": 435
+   "mods": 436
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#setLight",
-   "mods": 407
+   "mods": 411
   },
   {
    "symbol": "net/minecraft/client/model/geom/builders/CubeListBuilder",
@@ -41,7 +41,7 @@
   },
   {
    "symbol": "net/minecraft/client/model/geom/builders/LayerDefinition#create",
-   "mods": 389
+   "mods": 390
   },
   {
    "symbol": "net/minecraft/client/model/geom/builders/PartDefinition#addOrReplaceChild",
@@ -57,11 +57,11 @@
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#setNormal",
-   "mods": 351
+   "mods": 353
   },
   {
    "symbol": "net/minecraft/client/renderer/entity/EntityRendererProvider$Context#bakeLayer",
-   "mods": 334
+   "mods": 335
   },
   {
    "symbol": "net/minecraft/client/model/geom/PartPose#offset",
@@ -69,19 +69,19 @@
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#setOverlay",
-   "mods": 317
+   "mods": 320
   },
   {
    "symbol": "net/minecraft/client/Minecraft#getEntityRenderDispatcher",
-   "mods": 314
+   "mods": 315
+  },
+  {
+   "symbol": "net/minecraft/client/renderer/blockentity/BlockEntityRenderer#extractRenderState",
+   "mods": 271
   },
   {
    "symbol": "net/minecraft/client/model/geom/PartPose#offsetAndRotation",
    "mods": 270
-  },
-  {
-   "symbol": "net/minecraft/client/renderer/blockentity/BlockEntityRenderer#extractRenderState",
-   "mods": 269
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/PoseStack#mulPose",
@@ -93,55 +93,55 @@
   },
   {
    "symbol": "com/mojang/renderpearl/api/buffers/GpuBuffer#slice",
-   "mods": 257
+   "mods": 258
   },
   {
    "symbol": "org/lwjgl/system/MemoryUtil",
-   "mods": 234
+   "mods": 237
   },
   {
    "symbol": "net/minecraft/client/renderer/rendertype/RenderTypes#entityTranslucent",
-   "mods": 232
+   "mods": 233
   },
   {
    "symbol": "net/minecraft/server/level/ServerPlayer#gameMode",
-   "mods": 220
+   "mods": 221
   },
   {
    "symbol": "net/minecraft/client/model/geom/ModelPart#visible",
-   "mods": 218
+   "mods": 219
   },
   {
    "symbol": "com/mojang/renderpearl/api/pipeline/BlendFunction#TRANSLUCENT",
-   "mods": 209
+   "mods": 210
   },
   {
    "symbol": "com/mojang/blaze3d/systems/SamplerCache#getClampToEdge",
-   "mods": 203
+   "mods": 207
   },
   {
    "symbol": "org/lwjgl/system/MemoryStack",
-   "mods": 200
+   "mods": 202
   },
   {
    "symbol": "net/minecraft/client/model/geom/EntityModelSet#bakeLayer",
-   "mods": 195
+   "mods": 196
   },
   {
    "symbol": "net/minecraft/client/renderer/BindGroupLayouts",
-   "mods": 186
+   "mods": 187
   },
   {
    "symbol": "net/minecraft/client/renderer/entity/EntityRenderDispatcher#getRenderer",
-   "mods": 186
+   "mods": 185
   },
   {
    "symbol": "net/minecraft/client/gui/GuiGraphicsExtractor#setTooltipForNextFrame",
-   "mods": 179
+   "mods": 180
   },
   {
    "symbol": "net/minecraft/world/entity/ai/goal/target/NearestAttackableTargetGoal",
-   "mods": 179
+   "mods": 180
   },
   {
    "symbol": "net/minecraft/client/model/geom/PartPose#ZERO",
@@ -177,7 +177,7 @@
   },
   {
    "symbol": "net/minecraft/client/Minecraft#levelExtractor",
-   "mods": 153
+   "mods": 155
   },
   {
    "symbol": "net/minecraft/client/renderer/RenderPipelines#GUI",
@@ -185,7 +185,7 @@
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/PoseStack$Pose#normal",
-   "mods": 142
+   "mods": 143
   },
   {
    "symbol": "net/minecraft/client/renderer/DynamicGpuData",
@@ -193,34 +193,38 @@
   },
   {
    "symbol": "net/minecraft/world/entity/ai/goal/target/HurtByTargetGoal",
-   "mods": 139
+   "mods": 140
   },
   {
    "symbol": "net/minecraft/client/Minecraft#levelRenderer",
-   "mods": 135
+   "mods": 136
   },
   {
    "symbol": "net/minecraft/client/OptionInstance#<init>",
    "mods": 135
   },
   {
+   "symbol": "net/minecraft/client/gui/GuiGraphicsExtractor#entity",
+   "mods": 134
+  },
+  {
    "symbol": "com/mojang/blaze3d/systems/RenderSystem#getDynamicUniforms",
    "mods": 132
   },
   {
-   "symbol": "net/minecraft/client/gui/GuiGraphicsExtractor#entity",
-   "mods": 132
+   "symbol": "net/minecraft/client/gui/components/PlayerFaceExtractor",
+   "mods": 130
   },
   {
    "symbol": "net/minecraft/client/resources/model/EquipmentClientInfo",
    "mods": 130
   },
   {
-   "symbol": "net/minecraft/client/gui/components/PlayerFaceExtractor",
-   "mods": 129
+   "symbol": "net/minecraft/client/renderer/state/gui/GuiRenderState#addGuiElement",
+   "mods": 126
   },
   {
-   "symbol": "net/minecraft/client/renderer/state/gui/GuiRenderState#addGuiElement",
+   "symbol": "net/minecraft/client/gui/components/OptionsList#addSmall",
    "mods": 125
   },
   {
@@ -228,43 +232,39 @@
    "mods": 124
   },
   {
-   "symbol": "net/minecraft/client/gui/components/OptionsList#addSmall",
+   "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#addVertexWith2DPose",
    "mods": 124
   },
   {
-   "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#addVertexWith2DPose",
-   "mods": 122
-  },
-  {
    "symbol": "net/minecraft/client/gui/components/SpriteIconButton",
-   "mods": 121
+   "mods": 123
   },
   {
    "symbol": "net/minecraft/client/gui/render/TextureSetup#noTexture",
-   "mods": 120
+   "mods": 121
+  },
+  {
+   "symbol": "net/minecraft/client/renderer/texture/AbstractTexture#getTextureView",
+   "mods": 119
   },
   {
    "symbol": "net/minecraft/client/resources/model/EquipmentClientInfo$LayerType",
    "mods": 119
   },
   {
-   "symbol": "net/minecraft/client/renderer/texture/AbstractTexture#getTextureView",
+   "symbol": "net/minecraft/client/renderer/entity/ThrownItemRenderer",
    "mods": 118
   },
   {
-   "symbol": "net/minecraft/client/renderer/entity/ThrownItemRenderer",
+   "symbol": "net/minecraft/client/renderer/ScreenEffectRenderer",
    "mods": 117
   },
   {
-   "symbol": "net/minecraft/client/renderer/ScreenEffectRenderer",
-   "mods": 116
+   "symbol": "com/mojang/renderpearl/api/pipeline/ColorTargetState#DEFAULT",
+   "mods": 113
   },
   {
    "symbol": "com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer",
-   "mods": 112
-  },
-  {
-   "symbol": "com/mojang/renderpearl/api/pipeline/ColorTargetState#DEFAULT",
    "mods": 112
   },
   {
@@ -284,12 +284,12 @@
    "mods": 108
   },
   {
-   "symbol": "net/minecraft/client/renderer/entity/EntityRendererProvider$Context#getModelSet",
+   "symbol": "com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder",
    "mods": 108
   },
   {
-   "symbol": "com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder",
-   "mods": 107
+   "symbol": "net/minecraft/client/renderer/entity/EntityRendererProvider$Context#getModelSet",
+   "mods": 108
   },
   {
    "symbol": "net/minecraft/client/renderer/culling/Frustum#isVisible",
@@ -301,11 +301,11 @@
   },
   {
    "symbol": "net/minecraft/client/gui/screens/worldselection/WorldOpenFlows",
-   "mods": 105
+   "mods": 106
   },
   {
    "symbol": "net/minecraft/client/renderer/entity/state/EntityRenderState#nameTag",
-   "mods": 105
+   "mods": 106
   },
   {
    "symbol": "com/mojang/blaze3d/pipeline/TextureTarget",
@@ -313,7 +313,7 @@
   },
   {
    "symbol": "com/mojang/renderpearl/api/pipeline/BindGroupLayout#builder",
-   "mods": 103
+   "mods": 104
   },
   {
    "symbol": "net/minecraft/client/renderer/SkyRenderer",
@@ -324,27 +324,27 @@
    "mods": 103
   },
   {
+   "symbol": "net/minecraft/client/gui/components/SpriteIconButton$Builder",
+   "mods": 102
+  },
+  {
    "symbol": "net/minecraft/network/syncher/EntityDataSerializers#FLOAT",
    "mods": 102
   },
   {
-   "symbol": "net/minecraft/client/gui/components/SpriteIconButton$Builder",
-   "mods": 100
-  },
-  {
    "symbol": "net/minecraft/client/model/geom/builders/UVPair",
-   "mods": 99
+   "mods": 100
   },
   {
    "symbol": "com/mojang/blaze3d/systems/RenderSystem#getModelViewMatrixCopy",
    "mods": 97
   },
   {
-   "symbol": "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen#containerTick",
-   "mods": 96
+   "symbol": "net/minecraft/client/renderer/entity/state/EntityRenderState#shadowPieces",
+   "mods": 97
   },
   {
-   "symbol": "net/minecraft/client/renderer/entity/state/EntityRenderState#shadowPieces",
+   "symbol": "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen#containerTick",
    "mods": 96
   },
   {
@@ -353,14 +353,18 @@
   },
   {
    "symbol": "net/minecraft/client/gui/components/CycleButton$Builder#withTooltip",
-   "mods": 95
+   "mods": 94
   },
   {
    "symbol": "net/minecraft/client/model/geom/builders/CubeDeformation#NONE",
-   "mods": 92
+   "mods": 93
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/QuadInstance#setColor",
+   "mods": 91
+  },
+  {
+   "symbol": "io/netty/channel/Channel",
    "mods": 90
   },
   {
@@ -372,20 +376,20 @@
    "mods": 89
   },
   {
+   "symbol": "net/minecraft/client/renderer/special/SpecialModelRenderers",
+   "mods": 89
+  },
+  {
    "symbol": "com/mojang/blaze3d/vertex/MeshData#drawState",
    "mods": 88
   },
   {
-   "symbol": "net/minecraft/client/renderer/special/SpecialModelRenderers",
-   "mods": 88
-  },
-  {
-   "symbol": "io/netty/channel/Channel",
-   "mods": 87
-  },
-  {
    "symbol": "net/minecraft/client/renderer/entity/EntityRendererProvider$Context#getItemModelResolver",
    "mods": 86
+  },
+  {
+   "symbol": "com/mojang/blaze3d/vertex/QuadInstance#setLightCoords",
+   "mods": 84
   },
   {
    "symbol": "net/minecraft/client/model/HumanoidModel#leftArm",
@@ -396,15 +400,11 @@
    "mods": 84
   },
   {
-   "symbol": "com/mojang/blaze3d/vertex/QuadInstance#setLightCoords",
+   "symbol": "net/minecraft/client/renderer/entity/EntityRenderDispatcher#extractEntity",
    "mods": 83
   },
   {
    "symbol": "com/mojang/blaze3d/vertex/VertexConsumer#putBakedQuad",
-   "mods": 82
-  },
-  {
-   "symbol": "net/minecraft/client/renderer/entity/EntityRenderDispatcher#extractEntity",
    "mods": 82
   },
   {
@@ -421,7 +421,7 @@
   },
   {
    "symbol": "net/minecraft/client/gui/screens/LevelLoadingScreen",
-   "mods": 80
+   "mods": 81
   },
   {
    "symbol": "net/minecraft/client/model/HumanoidModel#head",
@@ -432,11 +432,23 @@
    "mods": 78
   },
   {
-   "symbol": "net/minecraft/client/model/HumanoidModel#body",
+   "symbol": "net/minecraft/client/gui/screens/ConnectScreen#startConnecting",
    "mods": 78
   },
   {
+   "symbol": "net/minecraft/client/renderer/extract/LevelExtractor#allChanged",
+   "mods": 78
+  },
+  {
+   "symbol": "com/mojang/blaze3d/vertex/PoseStack$Pose#copy",
+   "mods": 77
+  },
+  {
    "symbol": "net/minecraft/client/gui/GuiGraphicsExtractor#fill",
+   "mods": 77
+  },
+  {
+   "symbol": "net/minecraft/client/model/HumanoidModel#body",
    "mods": 77
   },
   {
@@ -452,15 +464,11 @@
    "mods": 77
   },
   {
-   "symbol": "net/minecraft/client/renderer/extract/LevelExtractor#allChanged",
-   "mods": 77
-  },
-  {
    "symbol": "net/minecraft/client/renderer/rendertype/RenderTypes#eyes",
    "mods": 77
   },
   {
-   "symbol": "com/mojang/blaze3d/vertex/PoseStack$Pose#copy",
+   "symbol": "com/mojang/renderpearl/api/pipeline/DepthStencilState#DEFAULT",
    "mods": 76
   },
   {
@@ -468,15 +476,23 @@
    "mods": 76
   },
   {
-   "symbol": "net/minecraft/client/gui/screens/ConnectScreen#startConnecting",
-   "mods": 76
-  },
-  {
    "symbol": "net/minecraft/client/player/LocalPlayer#getSkin",
    "mods": 76
   },
   {
-   "symbol": "com/mojang/renderpearl/api/pipeline/DepthStencilState#DEFAULT",
+   "symbol": "org/lwjgl/sdl/SDLDialog",
+   "mods": 76
+  },
+  {
+   "symbol": "org/lwjgl/sdl/SDLScancode",
+   "mods": 76
+  },
+  {
+   "symbol": "io/netty/channel/ChannelHandlerContext",
+   "mods": 75
+  },
+  {
+   "symbol": "net/minecraft/client/model/player/PlayerModel#leftArm",
    "mods": 75
   },
   {
@@ -484,11 +500,7 @@
    "mods": 75
   },
   {
-   "symbol": "org/lwjgl/sdl/SDLDialog",
-   "mods": 75
-  },
-  {
-   "symbol": "org/lwjgl/sdl/SDLScancode",
+   "symbol": "org/lwjgl/sdl/SDLVideo",
    "mods": 75
   },
   {
@@ -496,7 +508,7 @@
    "mods": 74
   },
   {
-   "symbol": "net/minecraft/client/model/player/PlayerModel#leftArm",
+   "symbol": "net/minecraft/client/renderer/SubmitNodeCollector#submitModelPart",
    "mods": 74
   },
   {
@@ -508,11 +520,11 @@
    "mods": 74
   },
   {
-   "symbol": "org/lwjgl/sdl/SDLVideo",
-   "mods": 74
+   "symbol": "net/minecraft/client/model/player/PlayerModel#rightArm",
+   "mods": 73
   },
   {
-   "symbol": "net/minecraft/client/renderer/SubmitNodeCollector#submitModelPart",
+   "symbol": "net/minecraft/client/renderer/entity/EntityRenderDispatcher#submit",
    "mods": 73
   },
   {
@@ -528,7 +540,7 @@
    "mods": 72
   },
   {
-   "symbol": "io/netty/channel/ChannelHandlerContext",
+   "symbol": "io/netty/channel/ChannelPipeline",
    "mods": 72
   },
   {
@@ -536,11 +548,11 @@
    "mods": 72
   },
   {
-   "symbol": "net/minecraft/client/model/player/PlayerModel#rightArm",
+   "symbol": "net/minecraft/client/gui/screens/Screen#getTooltipFromItem",
    "mods": 72
   },
   {
-   "symbol": "net/minecraft/client/renderer/entity/EntityRenderDispatcher#submit",
+   "symbol": "net/minecraft/client/renderer/state/GameRenderState#levelRenderState",
    "mods": 72
   },
   {
@@ -560,10 +572,6 @@
    "mods": 71
   },
   {
-   "symbol": "net/minecraft/client/gui/screens/Screen#getTooltipFromItem",
-   "mods": 71
-  },
-  {
    "symbol": "net/minecraft/client/renderer/entity/layers/WingsLayer",
    "mods": 71
   },
@@ -572,7 +580,7 @@
    "mods": 71
   },
   {
-   "symbol": "net/minecraft/client/renderer/state/GameRenderState#levelRenderState",
+   "symbol": "org/lwjgl/PointerBuffer",
    "mods": 71
   },
   {
@@ -580,11 +588,11 @@
    "mods": 70
   },
   {
-   "symbol": "org/lwjgl/PointerBuffer",
-   "mods": 70
+   "symbol": "com/mojang/blaze3d/buffers/Std140Builder#putVec4",
+   "mods": 69
   },
   {
-   "symbol": "io/netty/channel/ChannelPipeline",
+   "symbol": "com/mojang/blaze3d/platform/NativeImage#copyFrom",
    "mods": 69
   },
   {
@@ -592,12 +600,8 @@
    "mods": 69
   },
   {
-   "symbol": "com/mojang/blaze3d/buffers/Std140Builder#putVec4",
-   "mods": 68
-  },
-  {
-   "symbol": "com/mojang/blaze3d/platform/NativeImage#copyFrom",
-   "mods": 68
+   "symbol": "org/lwjgl/opengl/GL11",
+   "mods": 69
   },
   {
    "symbol": "net/minecraft/client/gui/components/MultiLineEditBox#builder",
@@ -608,15 +612,27 @@
    "mods": 68
   },
   {
+   "symbol": "net/minecraft/client/model/geom/ModelPart#hasChild",
+   "mods": 68
+  },
+  {
    "symbol": "net/minecraft/client/renderer/item/ItemModelResolver#updateForLiving",
    "mods": 68
   },
   {
-   "symbol": "net/minecraft/client/gui/screens/worldselection/SelectWorldScreen",
+   "symbol": "com/mojang/blaze3d/vertex/PoseStack#rotate",
    "mods": 67
   },
   {
-   "symbol": "net/minecraft/client/model/geom/ModelPart#hasChild",
+   "symbol": "com/mojang/blaze3d/vertex/QuadInstance#setOverlayCoords",
+   "mods": 67
+  },
+  {
+   "symbol": "net/minecraft/client/gui/screens/options/VideoSettingsScreen",
+   "mods": 67
+  },
+  {
+   "symbol": "net/minecraft/client/gui/screens/worldselection/SelectWorldScreen",
    "mods": 67
   },
   {
@@ -628,11 +644,7 @@
    "mods": 66
   },
   {
-   "symbol": "com/mojang/blaze3d/vertex/PoseStack#rotate",
-   "mods": 66
-  },
-  {
-   "symbol": "com/mojang/blaze3d/vertex/QuadInstance#setOverlayCoords",
+   "symbol": "net/minecraft/client/model/player/PlayerModel#body",
    "mods": 66
   },
   {
@@ -644,18 +656,6 @@
    "mods": 66
   },
   {
-   "symbol": "org/lwjgl/opengl/GL11",
-   "mods": 66
-  },
-  {
-   "symbol": "net/minecraft/client/gui/screens/options/VideoSettingsScreen",
-   "mods": 65
-  },
-  {
-   "symbol": "net/minecraft/client/model/player/PlayerModel#body",
-   "mods": 65
-  },
-  {
    "symbol": "net/minecraft/client/renderer/LevelTargetBundle",
    "mods": 65
   },
@@ -664,7 +664,15 @@
    "mods": 65
   },
   {
+   "symbol": "com/mojang/blaze3d/buffers/Std140Builder#get",
+   "mods": 64
+  },
+  {
    "symbol": "com/mojang/blaze3d/buffers/Std140Builder#intoBuffer",
+   "mods": 64
+  },
+  {
+   "symbol": "com/mojang/blaze3d/systems/RenderSystem#assertOnRenderThread",
    "mods": 64
   },
   {
@@ -684,11 +692,7 @@
    "mods": 64
   },
   {
-   "symbol": "com/mojang/blaze3d/buffers/Std140Builder#get",
-   "mods": 63
-  },
-  {
-   "symbol": "com/mojang/blaze3d/systems/RenderSystem#assertOnRenderThread",
+   "symbol": "net/minecraft/client/gui/screens/DisconnectedScreen",
    "mods": 63
   },
   {
@@ -698,10 +702,6 @@
   {
    "symbol": "net/minecraft/client/renderer/state/level/SkyRenderState",
    "mods": 63
-  },
-  {
-   "symbol": "net/minecraft/client/gui/screens/DisconnectedScreen",
-   "mods": 62
   },
   {
    "symbol": "net/minecraft/client/model/Model#root",
@@ -720,6 +720,14 @@
    "mods": 61
   },
   {
+   "symbol": "com/mojang/blaze3d/buffers/Std140Builder#onStack",
+   "mods": 60
+  },
+  {
+   "symbol": "com/mojang/blaze3d/vertex/PoseStack#rotateAround",
+   "mods": 60
+  },
+  {
    "symbol": "net/minecraft/client/renderer/blockentity/BeaconRenderer",
    "mods": 60
   },
@@ -728,15 +736,11 @@
    "mods": 60
   },
   {
-   "symbol": "com/mojang/blaze3d/buffers/Std140Builder#onStack",
-   "mods": 59
-  },
-  {
-   "symbol": "com/mojang/blaze3d/vertex/PoseStack#rotateAround",
-   "mods": 59
-  },
-  {
    "symbol": "net/minecraft/client/Minecraft#getShaderManager",
+   "mods": 59
+  },
+  {
+   "symbol": "net/minecraft/client/gui/Hud#getBossOverlay",
    "mods": 59
   },
   {
@@ -752,7 +756,7 @@
    "mods": 59
   },
   {
-   "symbol": "net/minecraft/client/gui/Hud#getBossOverlay",
+   "symbol": "net/minecraft/client/renderer/blockentity/BlockEntityRendererProvider$Context#bakeLayer",
    "mods": 58
   },
   {
@@ -760,7 +764,15 @@
    "mods": 58
   },
   {
+   "symbol": "org/lwjgl/sdl/SDL_DialogFileCallback",
+   "mods": 58
+  },
+  {
    "symbol": "com/mojang/blaze3d/platform/NativeImage#copyRect",
+   "mods": 57
+  },
+  {
+   "symbol": "net/minecraft/client/Minecraft#createWorldOpenFlows",
    "mods": 57
   },
   {
@@ -768,20 +780,12 @@
    "mods": 57
   },
   {
-   "symbol": "net/minecraft/client/renderer/blockentity/BlockEntityRendererProvider$Context#bakeLayer",
-   "mods": 57
-  },
-  {
    "symbol": "net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties",
    "mods": 57
   },
   {
-   "symbol": "org/lwjgl/sdl/SDL_DialogFileCallback",
+   "symbol": "net/minecraft/client/renderer/rendertype/RenderTypes#entityTranslucentEmissive",
    "mods": 57
-  },
-  {
-   "symbol": "net/minecraft/client/Minecraft#createWorldOpenFlows",
-   "mods": 56
   },
   {
    "symbol": "net/minecraft/client/gui/screens/worldselection/WorldCreationUiState",
@@ -789,10 +793,6 @@
   },
   {
    "symbol": "net/minecraft/client/renderer/item/properties/numeric/RangeSelectItemModelProperty",
-   "mods": 56
-  },
-  {
-   "symbol": "net/minecraft/client/renderer/rendertype/RenderTypes#entityTranslucentEmissive",
    "mods": 56
   },
   {
@@ -804,15 +804,15 @@
    "mods": 56
   },
   {
+   "symbol": "org/lwjgl/BufferUtils",
+   "mods": 56
+  },
+  {
    "symbol": "net/minecraft/client/gui/screens/inventory/ShulkerBoxScreen",
    "mods": 55
   },
   {
    "symbol": "net/minecraft/client/model/geom/ModelPart#skipDraw",
-   "mods": 55
-  },
-  {
-   "symbol": "net/minecraft/client/renderer/item/properties/numeric/RangeSelectItemModelProperties",
    "mods": 55
   }
  ]

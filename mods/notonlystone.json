@@ -1,22 +1,22 @@
 {
  "id": "notonlystone",
  "name": "Not Only Stone",
- "version": "UNI-5.5",
+ "version": "UNI-5.6",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/notonlystone",
  "author": "ty6rugt",
- "description": "A mod that allows you to process glass and wood on a stonecutter!",
+ "description": "A mod/datapack that allows you to process glass and wood on a stonecutter!",
  "needs": [],
  "roadmap": "",
  "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
-  "file": "not-only-stone-uni-5.5.jar",
-  "published": "2026-11-27"
+  "file": "not-only-stone-uni-5.6.jar",
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,

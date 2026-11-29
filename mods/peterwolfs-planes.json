@@ -56,10 +56,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "kiln": "0.4.9",
   "file": "peterwolfs-planes-1.6.1.jar",
-  "published": "2026-11-15"
+  "published": "2026-11-28"
  },
  "reports": {
   "works": 0,
