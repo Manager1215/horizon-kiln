@@ -1,7 +1,7 @@
 {
  "id": "packs",
  "name": "Packs",
- "version": "0.1.0+fabric-26.3",
+ "version": "1.0.0+fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -35,9 +35,9 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "packs-0.1.0+fabric-26.3.jar",
+  "file": "packs-1.0.0+fabric-26.3.jar",
   "published": "2026-11-29"
  },
  "reports": {
@@ -48,7 +48,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,

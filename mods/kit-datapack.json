@@ -1,7 +1,7 @@
 {
  "id": "kit-datapack",
  "name": "PVP Kit",
- "version": "r1.3.0",
+ "version": "b2.0.0",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -13,10 +13,10 @@
  "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "kit-datapack-r1.3.0.jar",
-  "published": "2026-10-21"
+  "file": "kit-datapack-b2.0.0.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,

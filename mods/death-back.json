@@ -17,10 +17,10 @@
   "LivingEntity.wasExperienceConsumed()"
  ],
  "roadmap": "Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "file": "death_back-0.1-Beta-fabric-26.3.jar",
   "published": "2026-11-27"

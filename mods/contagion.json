@@ -1,7 +1,7 @@
 {
  "id": "contagion",
  "name": "Contagion - A Zombie Infection / Infectious Mod",
- "version": "2.1.2-Fabric-mc26.3",
+ "version": "2.3.0-Fabric-mc26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,20 +9,30 @@
  "author": "PeteMC",
  "description": "Zombie Infection Mod - This Mod adds the functionality that Zombies are able to give you a deadly infection.",
  "needs": [
-  "Mixin: 4 points inside the game's methods",
+  "Mixin: 6 points inside the game's methods",
+  "net.minecraft.world.entity.ConversionParams.AfterConversion",
   "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
+  "net.minecraft.world.entity.ai.gossip.GossipContainer",
+  "net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor",
+  "net.minecraft.world.entity.monster.zombie.Zombie.ZombieGroupData",
   "MobEffect.applyEffectTick()",
-  "MemoryModuleType.NEAREST_HOSTILE",
-  "HoglinBase.hurtAndThrowTarget()"
+  "ConversionParams.single()",
+  "HoglinBase.hurtAndThrowTarget()",
+  "ZombieVillager.setGossips()",
+  "ZombieVillager.setTradeOffers()",
+  "ZombieVillager.setVillagerXp()",
+  "Villager.convertTo()",
+  "Villager.getGossips()",
+  "MerchantOffers.copy()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "Contagion-2.1.2-Fabric-mc26.3.jar",
-  "published": "2026-09-18"
+  "file": "Contagion-2.3.0-Fabric-mc26.3.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -32,8 +42,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -56,5 +66,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 4
+ "lacks": 14
 }

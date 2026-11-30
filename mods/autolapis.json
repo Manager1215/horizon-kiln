@@ -1,22 +1,24 @@
 {
  "id": "autolapis",
  "name": "AutoLapis",
- "version": "1.0.0",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "version": "1.1.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/autolapis",
  "author": "Nikrecs",
  "description": "Automatically moves lapis lazuli from your inventory into the enchanting table slot when you open it",
- "needs": [],
- "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (10 classes, 17 members). Not run yet.",
+ "needs": [
+  "Player.getEnchantmentSeed()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "autolapis-fabric-client-26.3.jar",
-  "published": "2026-09-17"
+  "file": "autolapis-fabric-26.3-1.1.0.jar",
+  "published": "2026-11-30"
  },
  "reports": {
   "works": 0,
@@ -26,23 +28,27 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
  },
  "entrypoints": {
+  "main": 2,
   "client": 1
  },
  "mixins": true,
  "depends": [
+  "architectury",
+  "fabric-api",
   "fabricloader",
+  "java",
   "minecraft"
  ],
  "softOff": {
-  "class": "safe",
-  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+  "class": "partial",
+  "why": "has network channels"
  },
- "lacks": 0
+ "lacks": 1
 }

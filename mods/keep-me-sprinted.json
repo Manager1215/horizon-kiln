@@ -1,7 +1,7 @@
 {
  "id": "keep-me-sprinted",
  "name": "Keep Me Sprinted!",
- "version": "1.0.0",
+ "version": "1.0.1",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,18 +9,16 @@
  "author": "SworderExert",
  "description": "The mod that fixes double-tap sprinting (as well as Ctrl-tap sprinting).",
  "needs": [
-  "an access widener",
-  "LocalPlayer.canStartSprinting()",
-  "LocalPlayer.sprintTriggerTime"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "keep-me-sprinted-1.0.0+mc26.2-26.3.jar",
-  "published": "2026-10-25"
+  "file": "keep-me-sprinted-1.0.1+mc26.2-26.3.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -30,8 +28,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-10",
-  "kiln": "0.4.1",
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -51,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 0
 }

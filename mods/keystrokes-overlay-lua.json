@@ -1,7 +1,7 @@
 {
  "id": "keystrokes-overlay-lua",
  "name": "KeyStrokes Overlay With Lua",
- "version": "v2026.11.29.26.3",
+ "version": "2026.11.29.4+mc26.3.86a5bfd1",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -22,10 +22,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "keystrokes-overlay-lua-v2026.11.29.26.3.jar",
-  "published": "2026-11-29"
+  "file": "keystrokes-overlay-lua-2026.11.29.4+mc26.3.86a5bfd1.jar",
+  "published": "2026-11-30"
  },
  "reports": {
   "works": 0,
@@ -35,7 +35,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,

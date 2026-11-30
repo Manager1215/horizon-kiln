@@ -1,7 +1,7 @@
 {
  "id": "entity-model-features",
  "name": "[EMF] Entity Model Features",
- "version": "3.3.13-fabric-26.3",
+ "version": "3.3.15-fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -55,9 +55,9 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "entity_model_features-3.3.13-26.3-fabric.jar",
+  "file": "entity_model_features-3.3.15-26.3-fabric.jar",
   "published": "2026-11-29"
  },
  "reports": {

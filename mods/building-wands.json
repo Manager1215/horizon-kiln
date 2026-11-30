@@ -1,0 +1,76 @@
+{
+ "id": "building-wands",
+ "name": "Building Wands",
+ "version": "3.3_release_fabric_26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/building-wands",
+ "author": "nicguzzo",
+ "description": "Building wands with different modes",
+ "needs": [
+  "net.minecraft.world.level.EntityBasedExplosionDamageCalculator",
+  "CursorType.select()",
+  "PoseStack.last()",
+  "PoseStack.setIdentity()",
+  "PoseStack.Pose.normal()",
+  "PoseStack.Pose.pose()",
+  "QuadInstance.setColor()",
+  "QuadInstance.setLightCoords()",
+  "QuadInstance.setOverlayCoords()",
+  "VertexConsumer.putBakedQuad()",
+  "VertexConsumer.setLight()",
+  "VertexConsumer.setOverlay()",
+  "BiomeColors.getAverageWaterColor()",
+  "GameRenderer.mainCamera()",
+  "SubmitNodeStorage.submitCustomGeometry()",
+  "RenderTypes.debugQuads()",
+  "RenderTypes.entityTranslucent()",
+  "RenderTypes.translucentMovingBlock()",
+  "AbstractTexture.getTexture()",
+  "AbstractTexture.getTextureView()",
+  "BakedQuad.MaterialInfo.isTinted()",
+  "IntArrayTag.addTag()",
+  "IntArrayTag.remove()",
+  "CustomData.set()",
+  "BedBlock.getConnectedDirection()",
+  "WeatheringCopper.getPrevious()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
+  "file": "BuildingWands_3.3_release_fabric_26.3.jar",
+  "published": "2026-11-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "cloth-config"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 26
+}

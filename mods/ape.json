@@ -6,7 +6,7 @@
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/ape",
- "author": "ManWork",
+ "author": "AwerialYT",
  "description": "An all-in-one Minecraft customization editor. Mix resource pack textures, draw your own designs, customize PvP visuals, recolour your GUI, equip 3D cosmetics and create your own style!",
  "needs": [
   "Mixin: 10 points inside the game's methods",
@@ -53,10 +53,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "file": "awerials-pack-editor-mc26.3-1.45.7.jar",
-  "published": "2026-11-14"
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,

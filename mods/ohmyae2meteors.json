@@ -1,0 +1,38 @@
+{
+ "id": "ohmyae2meteors",
+ "name": "Oh, My AE2 Meteors!",
+ "version": "0.1.0+mod",
+ "status": "may-work",
+ "statusLabel": "Should work",
+ "statusMeaning": "Its content is data; Kiln 0.2.0 generates its structures in Horizon's worlds. Not tried in the game.",
+ "url": "https://modrinth.com/mod/ohmyae2meteors",
+ "author": "Emafire003",
+ "description": "Adds actual falling meteors from Applied Energistics 2 mod!",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Data only, with 22 structure files: Kiln 0.2.0 generates structures from data in Horizon's worlds. Not tried in the game.",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
+  "file": "OhMyAE2Meteors 0.1.0.jar",
+  "published": "2026-11-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "ae2",
+  "ohmymeteors"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "generates in the world"
+ },
+ "lacks": 0
+}

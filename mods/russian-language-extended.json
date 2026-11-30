@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/russian-language-extended",
  "author": "lockpick36",
- "description": "Русификатор Шахта и Ремесла(Майнкрафта) с сильным внимании на культурную адаптацию достижений и сплешей и дебагг оверлей на кнопку F3.",
+ "description": "Ru:Русификатор Шахта и Ремесла(Майнкрафта) с сильным внимании на культурную адаптацию достижений и сплешей и переводом дебагг оверлей на кнопку F3.\nEng:Rusificator for Minecraft focusing on culturally adapted advancements and splashes, plus the F3 screen.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
   "net.minecraft.client.gui.components.SplashRenderer",
@@ -23,7 +23,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "file": "Russian_Language_Extended-2.6.0.jar",
   "published": "2026-11-28"

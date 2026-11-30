@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/custom-recipes-mod",
  "author": "ZazacTTV",
- "description": "Create custom crafting recipes and custom crafts in-game with a Fabric recipe editor. Manage vanilla/modded recipes, worlds, recipe books, and servers. Now supports custom items (NBTs).",
+ "description": "Create and manage crafting recipes in-game on Fabric, Forge and NeoForge. Use custom items, ingredient alternatives and world libraries, or export compatible recipes as datapacks. Server-side gameplay works without the mod on player clients.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
   "net.fabricmc.fabric.impl.recipe.sync.ClientboundRecipeSyncPayload.Entry",
@@ -28,7 +28,7 @@
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "file": "customrecipe-1.5.3+26.3.jar",
   "published": "2026-11-28"

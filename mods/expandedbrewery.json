@@ -1,0 +1,55 @@
+{
+ "id": "expandedbrewery",
+ "name": "Expanded Brewery",
+ "version": "3.0.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/expandedbrewery",
+ "author": "lukazilla",
+ "description": "Adds recipes for all existing potion effects",
+ "needs": [
+  "BrewingRecipe.MAP_CODEC",
+  "BrewingRecipe.STREAM_CODEC",
+  "BrewingRecipe.matches()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
+  "file": "Expanded-Brewery-fabric.jar",
+  "published": "2026-11-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 3
+}

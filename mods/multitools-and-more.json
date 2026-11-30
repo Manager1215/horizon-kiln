@@ -1,0 +1,28 @@
+{
+ "id": "multitools-and-more",
+ "name": "Multitools and more",
+ "version": "1.2.2",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/multitools-and-more",
+ "author": "sam25uel",
+ "description": "It's a mod with multitools, new dimensions, and a bit more. It's my first mod.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "file too big to scan (62857439 bytes)",
+ "library": false,
+ "scanned": {
+  "date": "",
+  "kiln": "0.4.9",
+  "file": "multitools-1.2.2-fabric-26.3.jar",
+  "published": "2026-11-30"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "lacks": 0
+}

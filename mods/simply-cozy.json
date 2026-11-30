@@ -1,7 +1,7 @@
 {
  "id": "simply-cozy",
  "name": "Simply Cozy",
- "version": "1.9.65",
+ "version": "1.9.66",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -24,6 +24,8 @@
   "Sheets.getShulkerBoxSprite()",
   "BlockEntityRenderer.extractRenderState()",
   "ItemStackRenderState.isEmpty()",
+  "DefaultedRegistry.addAlias()",
+  "Registry.addAlias()",
   "BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE",
   "BuiltInRegistries.ENCHANTMENT_LOCATION_BASED_EFFECT_TYPE",
   "ServerPlayer.resetRecipes()",
@@ -48,18 +50,16 @@
   "Mirror.mirror()",
   "BlockEntityType.addValidBlock()",
   "BlockEntityTypes.SHULKER_BOX",
-  "GameEvent.BLOCK_ACTIVATE",
-  "FluidState.isFull()",
-  "and 1 more"
+  "and 3 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "B - Simply Cozy 1.9.65.jar",
-  "published": "2026-11-26"
+  "file": "B - Simply Cozy 1.9.66.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -69,7 +69,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -92,5 +92,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 41
+ "lacks": 43
 }

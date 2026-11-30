@@ -1,7 +1,7 @@
 {
  "id": "carpet-pry-addition",
  "name": "Carpet PRY Addition",
- "version": "v1.3.1-mc26.3",
+ "version": "v1.3.4-mc26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,20 +10,41 @@
  "description": "A Carpet Mod (fabric-carpet) extension that contains some useful functions for Improve the experience",
  "needs": [
   "an access widener",
-  "Mixin: 11 points inside the game's methods",
+  "Mixin: 14 points inside the game's methods",
   "net.minecraft.world.item.EndCrystalItem",
   "net.minecraft.world.item.ItemCooldowns.CooldownInstance",
-  "ChatDecorator.PLAIN",
+  "net.minecraft.world.item.LingeringPotionItem",
+  "net.minecraft.world.item.SplashPotionItem",
+  "ServerMessageDecoratorEvent.STYLING_PHASE",
   "PlayerChatMessage.unsignedContent()",
+  "SynchedEntityData.DataValue.create()",
   "ServerEntity.sendPairingData()",
+  "ServerPlayer.canUseSlot()",
   "ServerPlayer.createCommonSpawnInfo()",
+  "ServerPlayer.gameMode",
+  "ServerPlayer.getLastClientInput()",
   "ServerPlayer.getSleepTimer()",
+  "ServerPlayer.isWithinAttackRange()",
+  "ServerPlayer.stopSleepInBed()",
   "PlayerList.sendActivePlayerEffects()",
+  "DamageTypeTags.PANIC_CAUSES",
+  "CompoundContainer.contains()",
   "BedRule.canSleep()",
+  "EntityType.trackDeltas()",
+  "AttributeInstance.getModifiers()",
+  "AttributeInstance.removeModifier()",
   "PiglinAi.isWearingSafeArmor()",
   "Player.getSleepTimer()",
+  "Player.getSleepingPos()",
+  "Player.startSleeping()",
+  "Player.stopSleepInBed()",
   "KineticWeapon.computeDamageUseDuration()",
+  "AbstractBedBlock.getConnectedDirection()",
   "ShulkerBoxBlockEntity.getAnimationStatus()",
+  "DynamicGameEventListener.add()",
+  "DynamicGameEventListener.move()",
+  "DynamicGameEventListener.remove()",
+  "GameEvent.NOTE_BLOCK_PLAY",
   "GameRules.PLAYERS_SLEEPING_PERCENTAGE",
   "TeleportTransition.transitionAsPassenger()",
   "TeleportTransition.withPosition()",
@@ -35,10 +56,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "kiln": "0.4.9",
-  "file": "carpet-pry-addition-v1.3.1-mc26.3.jar",
-  "published": "2026-10-21"
+  "file": "carpet-pry-addition-v1.3.4-mc26.3.jar",
+  "published": "2026-11-29"
  },
  "reports": {
   "works": 0,
@@ -48,8 +69,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-11-30",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -67,7 +88,7 @@
  ],
  "softOff": {
   "class": "restart",
-  "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own"
+  "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 40
 }
