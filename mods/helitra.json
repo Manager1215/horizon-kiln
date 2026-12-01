@@ -1,30 +1,25 @@
 {
- "id": "camerao",
- "name": "Camerao",
- "version": "1.0.0",
+ "id": "helitra",
+ "name": "Helitra",
+ "version": "1.7.0",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
- "url": "https://modrinth.com/mod/camerao",
- "author": "jetdafih",
- "description": "Most feature packed camera utility while still being minimal.",
+ "url": "https://modrinth.com/mod/helitra",
+ "author": "LordEnder_Kitty",
+ "description": "Have you ever wanted the elytra to be a helicopter? No? Well, too bad.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "GameRenderer.checkEntityPostEffect()",
-  "FirstPersonHandsAndItemsRenderState.viewXRot",
-  "FirstPersonHandsAndItemsRenderState.viewYRot",
-  "FirstPersonHandsAndItemsRenderState.xBob",
-  "FirstPersonHandsAndItemsRenderState.yBob",
-  "LevelRenderState.entityRenderStates"
+  "net.minecraft.client.model.object.equipment.ElytraModel"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "camerao-1.0.0+26.3.jar",
-  "published": "2026-09-30"
+  "file": "helitra-1.7.0.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -34,8 +29,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -46,7 +41,6 @@
  },
  "mixins": true,
  "depends": [
-  "cloth-config",
   "fabric-api",
   "fabricloader",
   "java",
@@ -54,7 +48,7 @@
  ],
  "softOff": {
   "class": "restart",
-  "why": "@redirect into the game's classes"
+  "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 6
+ "lacks": 1
 }

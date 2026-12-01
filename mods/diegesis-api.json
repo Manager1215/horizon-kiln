@@ -1,7 +1,7 @@
 {
  "id": "diegesis-api",
  "name": "Diegesis",
- "version": "1.0.0-beta.19.5+26.3-fabric",
+ "version": "1.0.0-beta.21+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -11,11 +11,13 @@
  "needs": [
   "an access widener",
   "Mixin: 5 points inside the game's methods",
+  "net.minecraft.client.model.geom.builders.CubeListBuilder",
   "net.minecraft.client.model.geom.builders.UVPair",
   "net.minecraft.client.renderer.BindGroupLayouts",
   "net.minecraft.client.renderer.chunk.SectionCompiler.Results",
   "net.minecraft.client.renderer.item.SpecialModelWrapper",
   "net.minecraft.client.renderer.item.TrackingItemStackRenderState",
+  "org.lwjgl.system.MemoryStack",
   "PoseStack.last()",
   "PoseStack.Pose.copy()",
   "PoseStack.Pose.mulPose()",
@@ -23,15 +25,20 @@
   "PoseStack.Pose.pose()",
   "PoseStack.Pose.transformNormal()",
   "QuadInstance.getColor()",
+  "QuadInstance.getLightCoords()",
   "QuadInstance.getLightCoordsWithEmission()",
   "QuadInstance.overlayCoords()",
   "QuadInstance.setColor()",
+  "QuadInstance.setColor()",
+  "QuadInstance.setLightCoords()",
   "QuadInstance.setLightCoords()",
   "QuadInstance.setOverlayCoords()",
   "VertexConsumer.addVertex()",
   "VertexConsumer.addVertex()",
   "VertexConsumer.putBakedQuad()",
+  "VertexConsumer.setLight()",
   "VertexConsumer.setNormal()",
+  "VertexConsumer.setOverlay()",
   "BlendFunction.TRANSLUCENT",
   "Camera.getCullFrustum()",
   "Font.prepare8xTextOutline()",
@@ -42,25 +49,18 @@
   "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "Hud.toggle()",
   "Model.setupAnim()",
-  "GameRenderer.mainCamera()",
-  "RenderPipelines.ENTITY_TRANSLUCENT_CULL",
-  "RenderPipelines.OIT_ENTITY",
-  "RenderPipelines.OIT_ENTITY_CULL",
-  "RenderPipelines.OIT_ENTITY_EMISSIVE",
-  "Sheets.cutoutBlockItemGlintSheet()",
-  "Sheets.cutoutBlockItemGlintSpecialSheet()",
-  "Sheets.cutoutItemGlintSheet()",
-  "Sheets.cutoutItemGlintSpecialSheet()",
-  "and 25 more"
+  "ModelPart.getChild()",
+  "PartPose.offset()",
+  "and 27 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "diegesis-fabric-26.3-1.0.0-beta.19.5.jar",
-  "published": "2026-11-30"
+  "file": "diegesis-fabric-26.3-1.0.0-beta.21.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -70,7 +70,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -91,5 +91,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 68
+ "lacks": 84
 }

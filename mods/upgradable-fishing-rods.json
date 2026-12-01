@@ -1,0 +1,60 @@
+{
+ "id": "upgradable-fishing-rods",
+ "name": "Upgradable Fishing Rods+",
+ "version": "1.0.0+26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/upgradable-fishing-rods",
+ "author": "baldscreech",
+ "description": "Adds upgradeable fishing rods with buffs, like luck, and lure speed! Up to netherite!",
+ "needs": [
+  "Player.canInteractWithLevel()",
+  "FishingHook.<init>()",
+  "FishingHook.retrieve()",
+  "Projectile.spawnProjectile()",
+  "ItemStack.causeUseVibration()",
+  "EnchantmentHelper.getFishingLuckBonus()",
+  "EnchantmentHelper.getFishingTimeReduction()",
+  "GameEvent.ITEM_INTERACT_FINISH",
+  "GameEvent.ITEM_INTERACT_START"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "fishingrods-1.0.0+26.3.jar",
+  "published": "2026-12-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 9
+}

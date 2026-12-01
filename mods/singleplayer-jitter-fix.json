@@ -1,7 +1,7 @@
 {
  "id": "singleplayer-jitter-fix",
  "name": "Singleplayer Jitter Fix",
- "version": "26.3-1.8.0",
+ "version": "26.3-1.8.1",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -33,7 +33,6 @@
   "ViewArea.getRenderSectionAt()",
   "SectionRenderDispatcher.RenderSection.sectionMesh",
   "LevelExtractor.setBlocksDirty()",
-  "TimeUtil.NANOSECONDS_PER_SECOND",
   "Entity.onClientRemoval()",
   "UpdateInterval.NEVER",
   "Control.rotateTowards()",
@@ -46,10 +45,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "smooth_animations-26.3-1.8.0-fabric.jar",
-  "published": "2026-11-27"
+  "file": "smooth_animations-26.3-1.8.1-fabric.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -59,7 +58,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-27",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -78,5 +77,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 30
+ "lacks": 29
 }

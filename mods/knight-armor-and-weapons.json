@@ -1,7 +1,7 @@
 {
  "id": "knight-armor-and-weapons",
  "name": "Knight Armor and Weapons",
- "version": "1.1.1-Fabric-mc26.3",
+ "version": "1.1.2-Fabric-mc26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -24,7 +24,10 @@
   "HumanoidModel.setupAnim()",
   "ModelPart.getChild()",
   "ModelPart.hasChild()",
+  "ModelPart.resetPose()",
+  "ModelPart.setInitialPose()",
   "ModelPart.visible",
+  "PartPose.ZERO",
   "PartPose.offset()",
   "PartPose.offsetAndRotation()",
   "LayerDefinition.create()",
@@ -48,10 +51,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "KnightArmorWeapons-1.1.1-Fabric-mc26.3.jar",
-  "published": "2026-11-14"
+  "file": "KnightArmorWeapons-1.1.2-Fabric-mc26.3.jar",
+  "published": "2026-11-30"
  },
  "reports": {
   "works": 0,
@@ -61,8 +64,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-15",
-  "kiln": "0.4.1",
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -82,5 +85,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 33
+ "lacks": 36
 }

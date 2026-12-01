@@ -1,7 +1,7 @@
 {
  "id": "viking-armor-and-weapons",
  "name": "Viking Armor and Weapons",
- "version": "1.1.0-Fabric-mc26.3",
+ "version": "1.1.1-Fabric-mc26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -23,7 +23,10 @@
   "HumanoidModel.setupAnim()",
   "ModelPart.getChild()",
   "ModelPart.hasChild()",
+  "ModelPart.resetPose()",
+  "ModelPart.setInitialPose()",
   "ModelPart.visible",
+  "PartPose.ZERO",
   "PartPose.offset()",
   "PartPose.offsetAndRotation()",
   "LayerDefinition.create()",
@@ -49,10 +52,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "VikingArmorWeapons-1.1.0-Fabric-mc26.3.jar",
-  "published": "2026-11-06"
+  "file": "VikingArmorWeapons-1.1.1-Fabric-mc26.3.jar",
+  "published": "2026-11-30"
  },
  "reports": {
   "works": 0,
@@ -62,8 +65,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-06",
-  "kiln": "0.3.0",
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -83,5 +86,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 35
+ "lacks": 38
 }

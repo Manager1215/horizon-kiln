@@ -1,13 +1,13 @@
 {
  "id": "outflow",
  "name": "Outflow",
- "version": "0.0.1-Beta.9",
+ "version": "0.0.1-Beta.9.1",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/outflow",
  "author": "k8bus",
- "description": "Physics-driven worldgen hydrology & glaciology for Fabric. Solves Priority-Flood lakes at any altitude, Shallow Ice Approximation (SIA) alpine glaciers, ice-dammed basins, calving cliffs, Voronoi floes, and bare rock cliffs.",
+ "description": "Physics-driven hydrology and glaciology for Fabric. Forms true mountain lakes at any altitude, flowing alpine glaciers, high-altitude icefields, ice-dammed basins, calving cliffs, drifting floes, and bare rock cliffs.",
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
@@ -27,6 +27,7 @@
   "net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionStructure",
   "BiomeTags.HAS_SWAMP_HUT",
   "BiomeTags.IS_SAVANNA",
+  "BlockTags.CANNOT_SUPPORT_SNOW_LAYER",
   "NoiseGeneratorSettings.END",
   "NoiseGeneratorSettings.NETHER"
  ],
@@ -34,10 +35,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "outflow-0.0.1-Beta.9.jar",
-  "published": "2026-11-25"
+  "file": "outflow-0.0.1-Beta.9.1.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -47,7 +48,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-26",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -67,7 +68,7 @@
  ],
  "softOff": {
   "class": "restart",
-  "why": "@overwrite and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
+  "why": "@overwrite and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; generates in the world"
  },
- "lacks": 18
+ "lacks": 19
 }

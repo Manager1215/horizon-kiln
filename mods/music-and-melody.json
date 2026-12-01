@@ -1,7 +1,7 @@
 {
  "id": "music-and-melody",
  "name": "Music and Melody",
- "version": "26.3-r1.0.1-fabric",
+ "version": "26.3-r1.1-fabric",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "An advanced music player, fitting soundtrack expansion, powerful playback system and various vanilla fixes as one comprehensive music solution",
  "needs": [],
  "roadmap": "",
- "evidence": "file too big to scan (243799767 bytes)",
+ "evidence": "file too big to scan (245492923 bytes)",
  "library": true,
  "scanned": {
   "date": "",
   "kiln": "0.4.9",
-  "file": "music-and-melody-26.3-r1.0.1-fabric.jar",
-  "published": "2026-10-20"
+  "file": "music-and-melody-26.3-r1.1-fabric.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,

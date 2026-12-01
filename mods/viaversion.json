@@ -1,7 +1,7 @@
 {
  "id": "viaversion",
  "name": "ViaVersion",
- "version": "5.12.4-SNAPSHOT+1139",
+ "version": "5.12.4-SNAPSHOT+1140",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -26,10 +26,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "file": "ViaVersion-5.12.4-SNAPSHOT.jar",
-  "published": "2026-11-26"
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,

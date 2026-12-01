@@ -1,0 +1,39 @@
+{
+ "id": "mc-305535",
+ "name": "MC 305535",
+ "version": "1.0.1",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/mc-305535",
+ "author": "hanhy06",
+ "description": "Restores elytra activation in lava.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.4.9 (3 classes, 2 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "mc-305535-1.0.1.jar",
+  "published": "2026-11-14"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

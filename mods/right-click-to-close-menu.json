@@ -1,0 +1,39 @@
+{
+ "id": "right-click-to-close-menu",
+ "name": "Right click to close menu",
+ "version": "1.0.7",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/right-click-to-close-menu",
+ "author": "theoneand332",
+ "description": "Closes the current menu on right-click. Doesn't when you are carrying or pointing at an item.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.4.9 (7 classes, 7 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "right-click-close-mod-26-1.0.7.jar",
+  "published": "2026-09-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

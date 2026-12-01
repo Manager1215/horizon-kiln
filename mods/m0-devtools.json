@@ -1,22 +1,66 @@
 {
  "id": "m0-devtools",
  "name": "M0-DevTools",
- "version": "j25-mc26.3-2.1.0-BETA",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "version": "j25-mc26.3-2.2.0-BETA",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/m0-devtools",
  "author": "M0diis",
  "description": "M0-Dev Tools is a client-side Fabric toolbox for Minecraft modders, builders, and technical players.",
- "needs": [],
- "roadmap": "",
- "evidence": "file too big to scan (64394629 bytes)",
+ "needs": [
+  "an access widener",
+  "Mixin: 12 points inside the game's methods",
+  "io.netty.channel.ChannelHandlerContext",
+  "net.minecraft.client.gui.components.SubtitleOverlay",
+  "net.minecraft.client.gui.contextualbar.ContextualBar",
+  "net.minecraft.client.gui.render.pip.OversizedItemRenderer",
+  "net.minecraft.client.gui.screens.InBedChatScreen",
+  "net.minecraft.client.gui.screens.inventory.AbstractCommandBlockEditScreen",
+  "net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner",
+  "net.minecraft.client.multiplayer.ClientDebugSubscriber",
+  "net.minecraft.client.renderer.WeatherEffectRenderer",
+  "net.minecraft.client.renderer.fog.FogData",
+  "net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment",
+  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
+  "net.minecraft.client.renderer.state.level.WeatherRenderState",
+  "net.minecraft.network.PacketEncoder",
+  "net.minecraft.network.chat.numbers.StyledFormat",
+  "net.minecraft.util.debug.DebugBrainDump",
+  "net.minecraft.util.debug.DebugPathInfo",
+  "net.minecraft.util.debug.DebugSubscriptions",
+  "net.minecraft.world.level.block.BeaconBlock",
+  "net.minecraft.world.level.block.DropperBlock",
+  "net.minecraft.world.level.pathfinder.Path.DebugData",
+  "org.lwjgl.sdl.SDLScancode",
+  "TextInputManager.setTextInputArea()",
+  "PoseStack.last()",
+  "PoseStack.mulPose()",
+  "PoseStack.Pose.pose()",
+  "ColorTargetState.DEFAULT",
+  "Minecraft.levelExtractor",
+  "Minecraft.levelRenderer",
+  "GuiGraphicsExtractor.textHighlight()",
+  "GuiGraphicsExtractor.textWithBackdrop()",
+  "Hud.getTabList()",
+  "CommandSuggestions.getNarrationMessage()",
+  "CommandSuggestions.isVisible()",
+  "CommandSuggestions.keyPressed()",
+  "CommandSuggestions.mouseClicked()",
+  "CommandSuggestions.mouseScrolled()",
+  "CommandSuggestions.setAllowSuggestions()",
+  "CommandSuggestions.updateCommandInfo()",
+  "CommandSuggestions.SuggestionsList.extractRenderState()",
+  "and 42 more"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "M0-DevTools-j25-mc26.3-2.1.0-BETA.jar",
-  "published": "2026-10-19"
+  "file": "M0-DevTools-fabric-j25-mc26.3-2.2.0-BETA.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -24,5 +68,29 @@
   "broken": 0,
   "latest": []
  },
- "lacks": 0
+ "run": {
+  "passed": false,
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "midnightlib",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
+ },
+ "lacks": 85
 }

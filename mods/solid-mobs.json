@@ -1,0 +1,38 @@
+{
+ "id": "solid-mobs",
+ "name": "Solid Mobs",
+ "version": "1.9",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/solid_mobs",
+ "author": "Traben",
+ "description": "Gives mobs collisions & interactions like blocks.",
+ "needs": [
+  "LivingEntity.dismountTo()",
+  "PathfinderMob.swingForAttack()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "solid_mobs_fabric.26.3-1.9.jar",
+  "published": "2026-11-30"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [],
+ "softOff": {
+  "class": "partial",
+  "why": "has network channels"
+ },
+ "lacks": 2
+}

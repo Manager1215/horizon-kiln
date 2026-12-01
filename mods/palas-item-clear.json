@@ -1,0 +1,43 @@
+{
+ "id": "palas-item-clear",
+ "name": "Pala's Item Clear",
+ "version": "0.1.3+26.3-fabric",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/palas-item-clear",
+ "author": "Palawi",
+ "description": "Server-side item cleaner that removes dropped items on a timer with colored warnings, powerful filters, and a recovery bin to undo mistakes. A modern, configurable ClearLag alternative for Forge, Fabric, and NeoForge from Minecraft 1.20.1 to 26.3.",
+ "needs": [
+  "ItemEntity.getAge()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "palas-item-clear-26.3-fabric-0.1.3.jar",
+  "published": "2026-11-30"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {
+  "server": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 1
+}

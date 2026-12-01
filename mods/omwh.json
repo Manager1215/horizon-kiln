@@ -1,6 +1,6 @@
 {
  "id": "omwh",
- "name": "OMWH",
+ "name": "OMWH (On My Way Home)",
  "version": "1.2.1.1",
  "status": "planned",
  "statusLabel": "Planned",
@@ -18,7 +18,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "file": "omwh-1.2.1.1.jar",
   "published": "2026-11-25"

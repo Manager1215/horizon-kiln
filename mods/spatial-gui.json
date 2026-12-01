@@ -1,7 +1,7 @@
 {
  "id": "spatial-gui",
  "name": "Spatial GUI",
- "version": "1.12.0-hotfix-fabric+26.3",
+ "version": "1.13.0-fabric+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,7 +9,9 @@
  "author": "tastytrash",
  "description": "A client-side mod that renders inventory & container screens as a 3D plane.",
  "needs": [
+  "Mixin: 9 points inside the game's methods",
   "com.mojang.blaze3d.pipeline.TextureTarget",
+  "net.minecraft.client.gui.components.SubtitleOverlay",
   "net.minecraft.client.renderer.DynamicGpuData",
   "net.minecraft.client.renderer.LevelTargetBundle",
   "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
@@ -48,17 +50,16 @@
   "GlobalSettingsUniform.update()",
   "PostChain.process()",
   "Projection.setupPerspective()",
-  "RenderPipelines.GUI",
-  "and 25 more"
+  "and 26 more"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "spatial-gui-1.12.0-hotfix+26.3-fabric.jar",
-  "published": "2026-11-22"
+  "file": "spatial-gui-1.13.0+26.3-fabric.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -66,12 +67,28 @@
   "broken": 0,
   "latest": []
  },
- "entrypoints": {},
+ "run": {
+  "passed": false,
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "modmenu": 1
+ },
  "mixins": true,
- "depends": [],
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "minecraft",
+  "yet_another_config_lib_v3"
+ ],
  "softOff": {
   "class": "restart",
   "why": "@modify-args and @wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 74
+ "lacks": 75
 }

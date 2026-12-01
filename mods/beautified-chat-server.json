@@ -1,7 +1,7 @@
 {
  "id": "beautified-chat-server",
  "name": "Beautified Chat [Server]",
- "version": "26.3.0-4.0-fabric+forge+neo",
+ "version": "26.3.0-4.1-fabric+forge+neo",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -11,6 +11,7 @@
  "needs": [
   "ChatType.CHAT",
   "ChatType.bind()",
+  "FilterMask.isEmpty()",
   "OutgoingChatMessage.create()",
   "PlayerChatMessage.withUnsignedContent()",
   "ServerPlayer.getChatVisibility()"
@@ -19,10 +20,10 @@
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "beautifiedchatserver-26.3.0-4.0.jar",
-  "published": "2026-11-03"
+  "file": "beautifiedchatserver-26.3.0-4.1.jar",
+  "published": "2026-11-30"
  },
  "reports": {
   "works": 0,
@@ -32,8 +33,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -54,5 +55,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 6
 }

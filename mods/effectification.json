@@ -1,0 +1,57 @@
+{
+ "id": "effectification",
+ "name": "Effectification [Effect Unification]",
+ "version": "2.2.0+26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/effectification",
+ "author": "UtherHel",
+ "description": "A compatibility mod that unifies similar status effects from different mods to prevent duplication and improve cross-mod compatibility.",
+ "needs": [
+  "Mixin: 2 points inside the game's methods",
+  "net.minecraft.client.gui.screens.DisconnectedScreen",
+  "CycleButton.Builder.withTooltip()",
+  "MobEffect.applyEffectTick()",
+  "MobEffect.shouldApplyEffectTickThisTick()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "effectification-fabric-2.2.0+26.3.jar",
+  "published": "2026-12-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "main": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@wrap-operation into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 4
+}

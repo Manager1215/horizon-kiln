@@ -1,7 +1,7 @@
 {
  "id": "tweelix",
  "name": "Tweelix",
- "version": "0.4.1",
+ "version": "0.4.2",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -23,6 +23,7 @@
   "TextFieldHelper.setCursorPos()",
   "TextFieldHelper.setSelectionPos()",
   "ClientPacketListener.getWaypointManager()",
+  "MultiPlayerGameMode.releaseUsingItem()",
   "GameRenderer.mainCamera()",
   "CameraRenderState.smartCull",
   "TrackedWaypoint.distanceSquared()",
@@ -36,10 +37,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "tweelix-0.4.1-mc26.3-fabric.jar",
-  "published": "2026-10-22"
+  "file": "tweelix-0.4.2-mc26.3-fabric.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -54,5 +55,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 22
+ "lacks": 23
 }

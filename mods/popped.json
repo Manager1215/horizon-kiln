@@ -1,7 +1,7 @@
 {
  "id": "popped",
  "name": "Popped!",
- "version": "1.5+26.3-fabric",
+ "version": "1.5.1+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -30,10 +30,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "popped-fabric-26.3-1.5.jar",
-  "published": "2026-11-22"
+  "file": "popped-fabric-26.3-1.5.1.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -43,7 +43,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-23",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,

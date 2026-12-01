@@ -6,7 +6,7 @@
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/noxesium",
- "author": "Aeltumn",
+ "author": "Noxcrew",
  "description": "Improves play experience on multiplayer servers.",
  "needs": [
   "an access widener",
@@ -57,7 +57,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "file": "noxesium-fabric-3.3.0.jar",
   "published": "2026-10-01"

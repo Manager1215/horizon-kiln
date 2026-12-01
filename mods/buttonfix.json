@@ -6,7 +6,7 @@
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/buttonfix",
- "author": "BeagleNF404",
+ "author": "loonz8",
  "description": "A small client-side mod that fixes widget focus issues in any in-game GUI.",
  "needs": [
   "net.minecraft.client.gui.ComponentPath.Path",
@@ -16,7 +16,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "file": "buttonfix-1.1.0-fabric+26.1-26.3.jar",
   "published": "2026-09-20"

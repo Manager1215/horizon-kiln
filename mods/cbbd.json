@@ -1,0 +1,55 @@
+{
+ "id": "cbbd",
+ "name": "Cassetu's Better Blindness & Darkness - CBBD",
+ "version": "1.2.1+26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/cbbd",
+ "author": "CassetuYT",
+ "description": "A client-side mod for accessibility, helping players who find Blindness and Darkness effects harmful due to photosensitivity or motion sickness reduce them or lock them to their mildest setting.",
+ "needs": [
+  "net.minecraft.client.renderer.fog.FogData",
+  "net.minecraft.client.renderer.fog.environment.BlindnessFogEnvironment",
+  "net.minecraft.client.renderer.fog.environment.DarknessFogEnvironment"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "cbbd-1.2.1+26.3.jar",
+  "published": "2026-12-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "cbcommon",
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 3
+}

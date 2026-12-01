@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/wildbound",
  "author": "atperry7",
- "description": "Tame the untameable — bond vanilla mobs with an amethyst shard. Each companion follows you, wanders on command, parks where you ask, and grants a gentle gift.",
+ "description": "Wildbound lets you tame vanilla animals that were never tameable before. Each companion follows you and gives you a small passive bonus while it's nearby.",
  "needs": [
   "EntityTypes.BAT",
   "PathfinderMob.clearHome()",
@@ -20,7 +20,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "file": "wildbound-1.4.0.jar",
   "published": "2026-09-16"

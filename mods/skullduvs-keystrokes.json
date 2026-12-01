@@ -1,7 +1,7 @@
 {
  "id": "skullduvs-keystrokes",
  "name": "Skullduv's Keystrokes",
- "version": "1.3.1",
+ "version": "1.4.0",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,17 +9,27 @@
  "author": "Skullduv",
  "description": "A fully customizable keystroke mod with FPS, CPS, and Custom Crosshair for PVP. I hope this blows up lol!",
  "needs": [
+  "Mixin: 10 points inside the game's methods",
+  "net.minecraft.client.gui.components.ChatComponent.DrawingBackgroundGraphicsAccess",
+  "net.minecraft.client.gui.components.ChatComponent.DrawingFocusedGraphicsAccess",
+  "org.lwjgl.stb.STBTTFontinfo",
+  "org.lwjgl.stb.STBTruetype",
+  "org.lwjgl.system.MemoryUtil",
+  "SamplerCache.getClampToEdge()",
+  "ChatComponent.rescaleChat()",
   "ConfirmLinkScreen.confirmLinkNow()",
-  "Style.withoutShadow()"
+  "Style.withoutShadow()",
+  "ClientboundDamageEventPacket.getSource()",
+  "ItemCooldowns.getCooldownGroup()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "Skullduv's Keystrokes 1.3.0 - Minecraft 26.3.jar",
-  "published": "2026-10-11"
+  "file": "skullduv-keystroke-mc26.3-1.4.0.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -29,8 +39,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -47,8 +57,8 @@
   "minecraft"
  ],
  "softOff": {
-  "class": "safe",
-  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+  "class": "restart",
+  "why": "@wrap-operation into the game's classes"
  },
- "lacks": 2
+ "lacks": 11
 }

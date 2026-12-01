@@ -1,6 +1,6 @@
 {
  "id": "zombie-doors",
- "name": "Zombie Doors",
+ "name": "Zombie Doors Shields",
  "version": "0.3.1+mc26.3",
  "status": "planned",
  "statusLabel": "Planned",
@@ -56,7 +56,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
   "file": "zombie-doors-0.3.1+mc26.3.jar",
   "published": "2026-09-19"

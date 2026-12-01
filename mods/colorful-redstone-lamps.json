@@ -1,0 +1,35 @@
+{
+ "id": "colorful-redstone-lamps",
+ "name": "Colorful Redstone Lamps",
+ "version": "1.0.8",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/colorful-redstone-lamps",
+ "author": "Pasuki",
+ "description": "32 colored and inverted redstone lamps plus 96 panels, slabs and stairs. Every vanilla dye color, 100% redstone compatible. NeoForge & Fabric.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.4.9 (81 classes, 139 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-01",
+  "kiln": "0.4.9",
+  "file": "colorful_redstone_lamps-1.0.8-mc26.3-fabric.jar",
+  "published": "2026-12-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [],
+ "softOff": {
+  "class": "partial",
+  "why": "data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 0
+}

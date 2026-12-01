@@ -1,7 +1,7 @@
 {
  "id": "better-end-sky",
  "name": "Better End Sky",
- "version": "0.3.1+26.3",
+ "version": "0.3.2+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -19,6 +19,7 @@
   "RenderSystem.getDynamicUniforms()",
   "RenderSystem.getSequentialBuffer()",
   "BufferBuilder.buildOrThrow()",
+  "MeshData.drawState()",
   "MeshData.vertexBuffer()",
   "PoseStack.last()",
   "PoseStack.mulPose()",
@@ -35,10 +36,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "kiln": "0.4.9",
-  "file": "better_end_sky-0.3.1+26.3.jar",
-  "published": "2026-09-20"
+  "file": "better_end_sky-0.3.2+26.3.jar",
+  "published": "2026-11-30"
  },
  "reports": {
   "works": 0,
@@ -57,5 +58,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 20
+ "lacks": 21
 }
