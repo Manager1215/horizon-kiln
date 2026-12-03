@@ -23794,9 +23794,9 @@
   {
    "id": "e4all",
    "name": "e4all",
-   "version": "2.3.0-fabric-modern",
+   "version": "2.5.5-fabric-modern",
    "status": "planned",
-   "lacks": 17,
+   "lacks": 25,
    "stage": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)"
   },
   {
@@ -82273,7 +82273,7 @@
   {
    "id": "webgui",
    "name": "WebGUI",
-   "version": "2.6.0+mc26.3-fabric",
+   "version": "2.7.0+mc26.3-fabric",
    "status": "planned",
    "lacks": 4,
    "stage": "Minecraft's libraries and client API (0.2), Code next to data (0.3)"
