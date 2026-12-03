@@ -4,6 +4,7 @@
 package net.minecraft.network.protocol.configuration;
 
 public interface ClientConfigurationPacketListener extends net.minecraft.network.protocol.common.ClientCommonPacketListener {
+    default net.minecraft.network.ConnectionProtocol protocol() { kiln.Missing.called("net.minecraft.network.protocol.configuration.ClientConfigurationPacketListener.protocol"); return null; }
     void handleCodeOfConduct(net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket p0);
     void handleConfigurationFinished(net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket p0);
     void handleRegistryData(net.minecraft.network.protocol.configuration.ClientboundRegistryDataPacket p0);

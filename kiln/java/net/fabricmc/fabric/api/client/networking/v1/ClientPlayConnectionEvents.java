@@ -16,7 +16,7 @@ public final class ClientPlayConnectionEvents {
             try {
                 l.onPlayInit(handler, client);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("an INIT listener threw " + e);
+                Native.log("an INIT listener threw " + kiln.Loader.describe(e));
             }
         }
     });
@@ -26,7 +26,7 @@ public final class ClientPlayConnectionEvents {
             try {
                 l.onPlayReady(handler, sender, client);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("a JOIN listener threw " + e);
+                Native.log("a JOIN listener threw " + kiln.Loader.describe(e));
             }
         }
     });
@@ -36,7 +36,7 @@ public final class ClientPlayConnectionEvents {
             try {
                 l.onPlayDisconnect(handler, client);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("a DISCONNECT listener threw " + e);
+                Native.log("a DISCONNECT listener threw " + kiln.Loader.describe(e));
             }
         }
     });

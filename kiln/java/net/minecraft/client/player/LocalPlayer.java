@@ -12,11 +12,33 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /** Kiln's stand-in for {@code LocalPlayer}: the player in Horizon's window. */
-public class LocalPlayer extends Player {
+public class LocalPlayer extends AbstractClientPlayer {
     /** The connection to the world the player is in. */
     public net.minecraft.client.multiplayer.ClientPacketListener connection;
+
+    /** The game's (Replay Mod's camera, Tweakeroo's free camera: a player of their own, D-346): its connection kept. */
+    public LocalPlayer(net.minecraft.client.Minecraft minecraft, net.minecraft.client.multiplayer.ClientLevel level,
+            net.minecraft.client.multiplayer.ClientPacketListener connection, net.minecraft.stats.StatsCounter stats,
+            net.minecraft.client.ClientRecipeBook recipeBook, net.minecraft.world.entity.player.Input input,
+            boolean wasShiftKeyDown, net.minecraft.client.multiplayer.chat.ChatAbilities chatAbilities,
+            net.minecraft.client.player.ItemActivation itemActivation) {
+        super(level, null);
+        this.minecraft = minecraft;
+        this.connection = connection;
+    }
+
     /** The player's fishing hook while one is out, as the game had it with the tick; null otherwise. */
     public net.minecraft.world.entity.projectile.FishingHook fishing;
+
+    /**
+     * The window's player is in the client's level: the game's {@code level} field is set, as mods' mixins read it
+     * (D-344). It is made through the game's constructor of {@link AbstractClientPlayer} (level, profile), where the
+     * mods' mixins put their own state (Better Combat's attack animation, D-354).
+     */
+    public LocalPlayer() {
+        super(Minecraft.getInstance().level, null);
+        this.minecraft = Minecraft.getInstance(); // the game's field a mod's accessor reads (D-344: TCDCommons' join listener)
+    }
 
     /**
      * The sprint started or stopped, as the game's own sprint key would: Horizon's player sprints from the next tick
@@ -80,10 +102,17 @@ public class LocalPlayer extends Player {
         name = f[at + 1];
         uuid = id.getMostSignificantBits() == 0 && id.getLeastSignificantBits() == 0
                 ? UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8)) : id;
+        double wasX = x, wasZ = z;
         x = Double.parseDouble(f[at + 3]);
         y = Double.parseDouble(f[at + 4]);
         z = Double.parseDouble(f[at + 5]);
-        gameMode = Integer.parseInt(f[at + 6]);
+        // The way walked, as vanilla's Entity.move adds it (0.6 of the horizontal step; Presence Footsteps paces its
+        // steps by it in single player, D-334). A teleport (more than 8 blocks in a tick) isn't walked.
+        double step = Math.sqrt((x - wasX) * (x - wasX) + (z - wasZ) * (z - wasZ));
+        if (step < 8.0 && !isPassenger()) {
+            moveDist += (float) step * 0.6F;
+        }
+        kiln$gameMode = Integer.parseInt(f[at + 6]);
         health = Float.parseFloat(f[at + 7]);
         mainHand = f.length > at + 17 && !f[at + 17].isEmpty() ? ItemStack.kiln$fromSnbt(f[at + 17]) : stack(f[at + 8], f[at + 9]);
         offHand = f.length > at + 18 && !f[at + 18].isEmpty() ? ItemStack.kiln$fromSnbt(f[at + 18]) : stack(f[at + 10], f[at + 11]);
@@ -122,7 +151,8 @@ public class LocalPlayer extends Player {
     /**
      * Kiln's own: the rest of what the game said of the player with the tick: {@code key=value} pairs joined by
      * {@code ;} (food, abilities, motion, rotation, the slot in hand), and the 36 slots that hold something
-     * ({@code <slot> <item> <count> <damage> <max damage>}, joined by {@code ;}).
+     * ({@code <slot> <item> <count> <damage> <max damage>}, joined by {@code ;}): the crafting grid's or a station's
+     * cells from 100, the cursor's stack as 99 (D-306).
      */
     public void kiln$state(java.util.Map<String, String> state, String slots) {
         getFoodData().kiln$set(number(state, "food", 20), (float) decimal(state, "saturation", 5.0));
@@ -131,7 +161,7 @@ public class LocalPlayer extends Player {
         getAbilities().kiln$gameFlyingSpeed((float) decimal(state, "flying_speed", 0.05));
         getAbilities().invulnerable = flag(state, "invulnerable");
         getAbilities().instabuild = isCreative();
-        getAbilities().mayBuild = gameMode != 2 && gameMode != 3;
+        getAbilities().mayBuild = kiln$gameMode != 2 && kiln$gameMode != 3;
         onGround = flag(state, "on_ground");
         wasTouchingWater = flag(state, "in_water");
         sprinting = flag(state, "sprinting");
@@ -153,12 +183,19 @@ public class LocalPlayer extends Player {
                 net.minecraft.core.NonNullList.withSize(net.minecraft.world.entity.player.Inventory.INVENTORY_SIZE, ItemStack.EMPTY);
         net.minecraft.world.SimpleContainer grid = getInventory().kiln$grid();
         grid.clearContent();
+        ItemStack carried = ItemStack.EMPTY;
         for (String entry : slots.split(";")) {
             String[] w = entry.split(" ");
             if (w.length != 5) {
                 continue;
             }
             int slot = Integer.parseInt(w[0]);
+            if (slot == 99) {
+                // The stack on the cursor (D-306).
+                carried = stack(w[1], w[2]);
+                carried.setDamageValue(Integer.parseInt(w[3]));
+                continue;
+            }
             if (slot >= 100 && slot < 109) {
                 // The crafting grid's cell (the game's slot 100 and up, D-166).
                 ItemStack cell = stack(w[1], w[2]);
@@ -179,7 +216,49 @@ public class LocalPlayer extends Player {
             items.set(slot, stack);
         }
         getInventory().kiln$set(items, number(state, "selected", 0));
+        // The cursor's stack is the open menu's, as the game said: what Java's own clicks predicted is replaced.
+        inventoryMenu.setCarried(carried);
+        if (containerMenu != null && containerMenu != inventoryMenu) {
+            containerMenu.setCarried(carried.copy());
+        }
         kiln$effects(state.getOrDefault("effects", ""));
+        mount = kiln.Mount.of(state.get("mount"));
+        rowing = "1".equals(state.get("rowing"));
+    }
+
+    /** Whether the player paddles a boat, as the game said with the tick (D-304: its hands are busy). */
+    private boolean rowing;
+
+    /** The hands and the items they show in first person, as the game ticks them (D-304). */
+    private final FirstPersonHandsAndItems firstPersonHandsAndItems = new FirstPersonHandsAndItems();
+
+    /** The living mount the player rides, as the game said with the tick (D-304); null when on foot or in a boat. */
+    private kiln.Mount mount;
+
+    /** The vehicle: the living mount the game said, else none (Kiln's Java knows no boat or minecart). */
+    @Override
+    public net.minecraft.world.entity.Entity getVehicle() {
+        return mount;
+    }
+
+    @Override
+    public boolean isPassenger() {
+        return mount != null;
+    }
+
+    /** The mount, when it jumps with the jump key (a saddled horse, a camel): the game's {@code jumpableVehicle}. */
+    public net.minecraft.world.entity.PlayerRideableJumping jumpableVehicle() {
+        return mount != null && mount.jumps() ? mount : null;
+    }
+
+    /** How far the mount's jump is charged, 0 to 1. */
+    public float getJumpRidingScale() {
+        return mount == null ? 0.0F : mount.jumpScale();
+    }
+
+    /** Kiln's own: the game mode the game said (survival 0, creative 1, adventure 2, spectator 3). */
+    public int kiln$gameMode() {
+        return kiln$gameMode;
     }
 
     /**
@@ -200,11 +279,21 @@ public class LocalPlayer extends Player {
                     name.contains(":") ? name : "minecraft:" + name);
             net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect =
                     net.minecraft.world.effect.MobEffect.kiln$entry(id);
+            int ticks = Integer.parseInt(e[1]);
+            int amplifier = Integer.parseInt(e[2]);
+            boolean ambient = e[3].equals("1");
+            boolean visible = e[4].equals("1");
             net.minecraft.world.effect.MobEffectInstance instance = activeEffects.get(effect);
-            if (instance == null) {
-                instance = new net.minecraft.world.effect.MobEffectInstance(effect);
+            // A new effect, or one given again (stronger, or longer than it had left), is a new instance made with its
+            // duration, as the game's client makes one from the server's packet: mods keep its first duration
+            // (Status Effect Bars' bar, D-304). Otherwise the one the client has counts down.
+            if (instance == null || amplifier != instance.getAmplifier()
+                    || (ticks > instance.getDuration() && !instance.isInfiniteDuration())
+                    || (ticks == net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION) != instance.isInfiniteDuration()) {
+                instance = new net.minecraft.world.effect.MobEffectInstance(effect, ticks, amplifier, ambient, visible,
+                        visible, null);
             }
-            instance.kiln$set(Integer.parseInt(e[1]), Integer.parseInt(e[2]), e[3].equals("1"), e[4].equals("1"));
+            instance.kiln$set(ticks, amplifier, ambient, visible);
             now.put(effect, instance);
         }
         activeEffects.clear();
@@ -300,8 +389,34 @@ public class LocalPlayer extends Player {
         }
         return new ItemStack(Item.kiln$byId(item), n);
     }
+    /**
+     * The window's player's permissions as the client knows them: a player's, chat and no operator level (the server
+     * decides what an operator may do; Fzzy Config's screen asks this to choose which configs it shows).
+     */
+    public net.minecraft.server.permissions.PermissionSet permissions() {
+        return net.minecraft.server.permissions.LevelBasedPermissionSet.ALL;
+    }
+    /**
+     * The player put back at its place in the level as a world is joined: Horizon places the player, so nothing here;
+     * the login's handler calls it where the game's does, so a mod's mixin at that call applies (D-339).
+     */
+    public void resetPos() {
+    }
+
+    /** The player's input, as vanilla's: the movement keys' (D-351). */
+    public net.minecraft.client.player.ClientInput input = new net.minecraft.client.player.KeyboardInput(null);
+
+    /**
+     * As vanilla's, the input's part: the input ticks here, where a mod's mixin wraps the call (InvMove presses the
+     * movement mappings while a screen is open). Horizon moves the player; the walk the input makes while a screen is
+     * open goes back to it ({@code screen_move}, D-351).
+     */
+    @Override
+    public void aiStep() {
+        this.input.tick();
+        super.aiStep();
+    }
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public net.minecraft.client.player.ClientInput input;
     protected net.minecraft.client.Minecraft minecraft;
     public float yBob;
     public float xBob;
@@ -310,7 +425,7 @@ public class LocalPlayer extends Player {
     private int waterVisionTime;
     public void displayItemActivation(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.displayItemActivation"); }
     public void itemUsed(net.minecraft.world.InteractionHand p0) { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.itemUsed"); }
-    public net.minecraft.client.player.FirstPersonHandsAndItems firstPersonHandsAndItems() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.firstPersonHandsAndItems"); return null; }
+    public net.minecraft.client.player.FirstPersonHandsAndItems firstPersonHandsAndItems() { return firstPersonHandsAndItems; }
     public float getCurrentMood() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getCurrentMood"); return 0.0F; }
     public void closeContainer() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.closeContainer"); }
     public void clientSideCloseContainer() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.clientSideCloseContainer"); }
@@ -319,19 +434,19 @@ public class LocalPlayer extends Player {
     public void sendOpenInventory() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.sendOpenInventory"); }
     public net.minecraft.stats.StatsCounter getStats() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getStats"); return null; }
     public net.minecraft.client.ClientRecipeBook getRecipeBook() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getRecipeBook"); return null; }
-    public net.minecraft.server.permissions.PermissionSet permissions() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.permissions"); return null; }
     public net.minecraft.client.multiplayer.chat.ChatAbilities chatAbilities() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.chatAbilities"); return null; }
     public boolean shouldShowDeathScreen() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.shouldShowDeathScreen"); return false; }
     public boolean getDoLimitedCrafting() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getDoLimitedCrafting"); return false; }
-    public boolean isUsingItem() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.isUsingItem"); return false; }
+    @Override
+    public boolean isUsingItem() {
+        return super.isUsingItem();
+    }
     public net.minecraft.world.InteractionHand getUsedItemHand() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getUsedItemHand"); return null; }
-    public net.minecraft.world.entity.PlayerRideableJumping jumpableVehicle() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.jumpableVehicle"); return null; }
-    public float getJumpRidingScale() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getJumpRidingScale"); return 0.0F; }
     public void openTextEdit(net.minecraft.world.level.block.entity.SignBlockEntity p0, net.minecraft.world.level.block.entity.SignTextSlot p1) { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.openTextEdit"); }
     public boolean isCrouching() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.isCrouching"); return false; }
     public boolean isMovingSlowly() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.isMovingSlowly"); return false; }
-    public void resetPos() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.resetPos"); }
-    public boolean isHandsBusy() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.isHandsBusy"); return false; }
+    /** Whether the hands are busy: paddling a boat, as the game said (D-304). */
+    public boolean isHandsBusy() { return rowing; }
     public void move(net.minecraft.world.entity.MoverType p0, net.minecraft.world.phys.Vec3 p1) { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.move"); }
     public float getWaterVision() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.getWaterVision"); return 0.0F; }
     public void onGameModeChanged(net.minecraft.world.level.GameType p0) { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.onGameModeChanged"); }
@@ -346,6 +461,43 @@ public class LocalPlayer extends Player {
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public float portalEffectIntensity;
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public int autoJumpTime;
+    public void respawn() { kiln.Missing.called("net.minecraft.client.player.LocalPlayer.respawn"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+
+    /** The window's own player. */
+    @Override
+    public boolean isLocalPlayer() {
+        return true;
+    }
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.

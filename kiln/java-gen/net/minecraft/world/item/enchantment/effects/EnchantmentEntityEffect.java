@@ -4,6 +4,7 @@
 package net.minecraft.world.item.enchantment.effects;
 
 public interface EnchantmentEntityEffect extends net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffect {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect> CODEC = kiln.Constants.codec("net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect.CODEC");
     void apply(net.minecraft.server.level.ServerLevel p0, int p1, net.minecraft.world.item.enchantment.EnchantedItemInUse p2, net.minecraft.world.entity.Entity p3, net.minecraft.world.phys.Vec3 p4);
     default void onChangedBlock(net.minecraft.server.level.ServerLevel p0, int p1, net.minecraft.world.item.enchantment.EnchantedItemInUse p2, net.minecraft.world.entity.Entity p3, net.minecraft.world.phys.Vec3 p4, boolean p5) { kiln.Missing.called("net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect.onChangedBlock"); }
     com.mojang.serialization.MapCodec<? extends net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect> codec();

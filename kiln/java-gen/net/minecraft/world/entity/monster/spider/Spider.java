@@ -5,5 +5,12 @@ package net.minecraft.world.entity.monster.spider;
 
 public class Spider extends net.minecraft.world.entity.monster.Monster {
     public Spider(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.spider.Spider> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.world.entity.monster.spider.Spider.createNavigation"); return null; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.spider.Spider.defineSynchedData"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.spider.Spider.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.spider.Spider.finalizeSpawn"); return null; }
     protected Spider() { super(); }
+    public static class SpiderEffectsGroupData implements net.minecraft.world.entity.SpawnGroupData {
+        public SpiderEffectsGroupData() {  }
+    }
 }

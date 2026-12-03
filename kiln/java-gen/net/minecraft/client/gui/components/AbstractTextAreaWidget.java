@@ -6,7 +6,17 @@ package net.minecraft.client.gui.components;
 public abstract class AbstractTextAreaWidget extends net.minecraft.client.gui.components.AbstractScrollArea {
     public AbstractTextAreaWidget(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, net.minecraft.client.gui.components.AbstractScrollArea.ScrollbarSettings p5) { super(p0, p1, p2, p3, p4, p5); }
     public AbstractTextAreaWidget(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, net.minecraft.client.gui.components.AbstractScrollArea.ScrollbarSettings p5, boolean p6, boolean p7) { super(p0, p1, p2, p3, p4, p5); }
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent p0, boolean p1) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.mouseClicked"); return false; }
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.keyPressed"); return false; }
     public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, float p3) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.extractWidgetRenderState"); }
+    protected void extractDecorations(net.minecraft.client.gui.GuiGraphicsExtractor p0) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.extractDecorations"); }
+    protected int innerPadding() { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.innerPadding"); return 0; }
+    protected int totalInnerPadding() { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.totalInnerPadding"); return 0; }
+    public boolean isMouseOver(double p0, double p1) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.isMouseOver"); return false; }
     protected int contentHeight() { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.contentHeight"); return 0; }
+    protected void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor p0) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.extractBackground"); }
+    protected boolean withinContentAreaTopBottom(int p0, int p1) { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.withinContentAreaTopBottom"); return false; }
+    protected int getInnerLeft() { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.getInnerLeft"); return 0; }
+    protected int getInnerTop() { kiln.Missing.called("net.minecraft.client.gui.components.AbstractTextAreaWidget.getInnerTop"); return 0; }
     protected AbstractTextAreaWidget() { super(); }
 }

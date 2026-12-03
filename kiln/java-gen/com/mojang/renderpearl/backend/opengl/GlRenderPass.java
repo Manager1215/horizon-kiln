@@ -3,22 +3,15 @@
 
 package com.mojang.renderpearl.backend.opengl;
 
-public class GlRenderPass implements com.mojang.renderpearl.backend.api.RenderPassBackend {
+public class GlRenderPass {
     public com.mojang.renderpearl.backend.opengl.GlCommandEncoder encoder;
     public com.mojang.renderpearl.backend.opengl.GlRenderPipeline pipeline;
     public GlRenderPass(com.mojang.renderpearl.backend.opengl.GlCommandEncoder p0, com.mojang.renderpearl.backend.opengl.GlDevice p1, int p2, com.mojang.blaze3d.systems.ScissorState p3) {  }
-    public void pushDebugGroup(java.util.function.Supplier<java.lang.String> p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.pushDebugGroup"); }
-    public void popDebugGroup() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.popDebugGroup"); }
-    public void setPipeline(com.mojang.renderpearl.backend.api.BackendRenderPipeline p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.setPipeline"); }
-    public void setUniform(int p0, java.lang.Object p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.setUniform"); }
-    public void pushConstants(java.nio.ByteBuffer p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.pushConstants"); }
-    public void enableScissor(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.enableScissor"); }
-    public void disableScissor() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.disableScissor"); }
-    public void setVertexBuffer(int p0, com.mojang.renderpearl.api.buffers.GpuBufferSlice p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.setVertexBuffer"); }
-    public void setIndexBuffer(com.mojang.renderpearl.api.buffers.GpuBuffer p0, com.mojang.renderpearl.api.pipeline.IndexType p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.setIndexBuffer"); }
-    public void drawIndexed(int p0, int p1, int p2, int p3, int p4) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.drawIndexed"); }
-    public void multiDrawIndexed(java.nio.IntBuffer p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.multiDrawIndexed"); }
-    public void multiDrawIndexed(java.lang.Object p0, java.nio.IntBuffer p1, java.nio.IntBuffer p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.multiDrawIndexed"); }
+    public boolean isScissorEnabled() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.isScissorEnabled"); return false; }
+    public int getScissorX() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.getScissorX"); return 0; }
+    public int getScissorY() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.getScissorY"); return 0; }
+    public int getScissorWidth() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.getScissorWidth"); return 0; }
+    public int getScissorHeight() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.getScissorHeight"); return 0; }
     public void drawIndexedIndirect(com.mojang.renderpearl.api.buffers.GpuBufferSlice p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.drawIndexedIndirect"); }
     public void draw(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.draw"); }
     public void multiDraw(java.nio.IntBuffer p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPass.multiDraw"); }

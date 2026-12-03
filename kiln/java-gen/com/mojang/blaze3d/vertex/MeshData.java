@@ -7,8 +7,15 @@ public class MeshData implements java.lang.AutoCloseable {
     public com.mojang.blaze3d.vertex.ByteBufferBuilder.Result vertexBuffer;
     public com.mojang.blaze3d.vertex.ByteBufferBuilder.Result indexBuffer;
     public MeshData(com.mojang.blaze3d.vertex.ByteBufferBuilder.Result p0, com.mojang.blaze3d.vertex.MeshData.DrawState p1) {  }
+    public java.nio.ByteBuffer vertexBuffer() { kiln.Missing.called("com.mojang.blaze3d.vertex.MeshData.vertexBuffer"); return null; }
+    public java.nio.ByteBuffer indexBuffer() { kiln.Missing.called("com.mojang.blaze3d.vertex.MeshData.indexBuffer"); return null; }
+    public com.mojang.blaze3d.vertex.MeshData.DrawState drawState() { kiln.Missing.called("com.mojang.blaze3d.vertex.MeshData.drawState"); return new com.mojang.blaze3d.vertex.MeshData.DrawState((com.mojang.renderpearl.api.vertex.VertexFormat) null, (int) 0, (int) 0, (com.mojang.renderpearl.api.pipeline.PrimitiveTopology) null, (com.mojang.renderpearl.api.pipeline.IndexType) null); }
+    public com.mojang.blaze3d.vertex.MeshData.SortState sortQuads(com.mojang.blaze3d.vertex.ByteBufferBuilder p0, com.mojang.blaze3d.vertex.VertexSorting p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.MeshData.sortQuads"); return new com.mojang.blaze3d.vertex.MeshData.SortState((com.mojang.blaze3d.vertex.CompactVectorArray) null, (com.mojang.renderpearl.api.pipeline.IndexType) null); }
     public void close() { kiln.Missing.called("com.mojang.blaze3d.vertex.MeshData.close"); }
     protected MeshData() {  }
     public static record DrawState(com.mojang.renderpearl.api.vertex.VertexFormat format, int vertexCount, int indexCount, com.mojang.renderpearl.api.pipeline.PrimitiveTopology primitiveTopology, com.mojang.renderpearl.api.pipeline.IndexType indexType) {
+    }
+    public static record SortState(com.mojang.blaze3d.vertex.CompactVectorArray centroids, com.mojang.renderpearl.api.pipeline.IndexType indexType) {
+        public com.mojang.blaze3d.vertex.ByteBufferBuilder.Result buildSortedIndexBuffer(com.mojang.blaze3d.vertex.ByteBufferBuilder p0, com.mojang.blaze3d.vertex.VertexSorting p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.MeshData.SortState.buildSortedIndexBuffer"); return null; }
     }
 }

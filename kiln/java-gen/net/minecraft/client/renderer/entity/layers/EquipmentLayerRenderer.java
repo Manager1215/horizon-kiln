@@ -4,6 +4,13 @@
 package net.minecraft.client.renderer.entity.layers;
 
 public class EquipmentLayerRenderer {
+    public net.minecraft.client.resources.model.EquipmentAssetManager equipmentAssets;
+    public java.util.function.Function<net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.TrimTextureKey, net.minecraft.client.resources.palette.PalettedTextureManager.Handle> trimTextureLookup;
     public EquipmentLayerRenderer(net.minecraft.client.resources.model.EquipmentAssetManager p0, net.minecraft.client.resources.palette.PalettedTextureManager p1) {  }
+    public <S> void renderLayers(net.minecraft.client.resources.model.EquipmentClientInfo.LayerType p0, net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> p1, net.minecraft.client.model.Model<? super S> p2, S p3, net.minecraft.world.item.ItemStack p4, com.mojang.blaze3d.vertex.PoseStack p5, net.minecraft.client.renderer.SubmitNodeCollector p6, int p7, int p8) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.renderLayers"); }
+    public <S> void renderLayers(net.minecraft.client.resources.model.EquipmentClientInfo.LayerType p0, net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> p1, net.minecraft.client.model.Model<? super S> p2, S p3, net.minecraft.world.item.ItemStack p4, com.mojang.blaze3d.vertex.PoseStack p5, net.minecraft.client.renderer.SubmitNodeCollector p6, int p7, net.minecraft.resources.Identifier p8, int p9, int p10) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.renderLayers"); }
+    public static int getColorForLayer(net.minecraft.client.resources.model.EquipmentClientInfo.Layer p0, int p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.getColorForLayer"); return 0; }
     protected EquipmentLayerRenderer() {  }
+    public static record TrimTextureKey(net.minecraft.world.item.equipment.trim.ArmorTrim trim, net.minecraft.client.resources.model.EquipmentClientInfo.LayerType layerType, net.minecraft.client.resources.model.EquipmentClientInfo equipmentInfo) {
+    }
 }

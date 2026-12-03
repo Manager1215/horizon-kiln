@@ -7,5 +7,6 @@ public class CandleCakeBlock extends net.minecraft.world.level.block.AbstractCan
     public CandleCakeBlock(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     protected java.lang.Iterable<net.minecraft.world.phys.Vec3> getParticleOffsets(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CandleCakeBlock.getParticleOffsets"); return null; }
     public static boolean canLight(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CandleCakeBlock.canLight"); return false; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.AbstractCandleBlock.LIT); }
     protected CandleCakeBlock() { super(); }
 }

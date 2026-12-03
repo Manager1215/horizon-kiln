@@ -4,6 +4,7 @@
 package net.minecraft.world.entity.ai.attributes;
 
 public class AttributeSupplier {
+    public java.util.Map<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, net.minecraft.world.entity.ai.attributes.AttributeInstance> instances;
     public double getBaseValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.getBaseValue"); return 0.0; }
     public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder builder() { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.builder"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
     public boolean hasAttribute(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.hasAttribute"); return false; }
@@ -12,6 +13,6 @@ public class AttributeSupplier {
         public Builder() {  }
         public net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder add(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder.add"); return this; }
         public net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder add(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder.add"); return this; }
-        public net.minecraft.world.entity.ai.attributes.AttributeSupplier build() { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder.build"); return null; }
+        public net.minecraft.world.entity.ai.attributes.AttributeSupplier build() { kiln.Missing.called("net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder.build"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier(); }
     }
 }

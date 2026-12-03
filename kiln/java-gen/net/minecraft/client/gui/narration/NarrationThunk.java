@@ -4,5 +4,9 @@
 package net.minecraft.client.gui.narration;
 
 public class NarrationThunk<T> {
+    public static final net.minecraft.client.gui.narration.NarrationThunk<?> EMPTY = new net.minecraft.client.gui.narration.NarrationThunk<>();
+    public static net.minecraft.client.gui.narration.NarrationThunk<?> from(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.gui.narration.NarrationThunk.from"); return new net.minecraft.client.gui.narration.NarrationThunk<>(); }
+    public static net.minecraft.client.gui.narration.NarrationThunk<?> from(java.util.List<net.minecraft.network.chat.Component> p0) { kiln.Missing.called("net.minecraft.client.gui.narration.NarrationThunk.from"); return new net.minecraft.client.gui.narration.NarrationThunk<>(); }
+    public void getText(java.util.function.Consumer<java.lang.String> p0) { kiln.Missing.called("net.minecraft.client.gui.narration.NarrationThunk.getText"); }
     protected NarrationThunk() {  }
 }

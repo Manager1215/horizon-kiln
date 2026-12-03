@@ -3,6 +3,17 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class ChestBlockEntity {
-    protected ChestBlockEntity() {}
+public class ChestBlockEntity extends net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity implements net.minecraft.world.level.block.entity.LidBlockEntity {
+    private net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items;
+    public net.minecraft.world.level.block.entity.ChestLidController chestLidController;
+    protected ChestBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) { super(p0, p1, p2); }
+    public ChestBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public int getContainerSize() { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.getContainerSize"); return 0; }
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.loadAdditional"); }
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.saveAdditional"); }
+    public boolean triggerEvent(int p0, int p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.triggerEvent"); return false; }
+    protected net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.getItems"); return null; }
+    public float getOpenNess(float p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.getOpenNess"); return 0.0F; }
+    protected void signalOpenCount(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2, int p3, int p4) { kiln.Missing.called("net.minecraft.world.level.block.entity.ChestBlockEntity.signalOpenCount"); }
+    protected ChestBlockEntity() { super(); }
 }

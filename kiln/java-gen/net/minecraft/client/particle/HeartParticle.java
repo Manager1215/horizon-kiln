@@ -7,4 +7,9 @@ public class HeartParticle extends net.minecraft.client.particle.SingleQuadParti
     public HeartParticle(net.minecraft.client.multiplayer.ClientLevel p0, double p1, double p2, double p3, net.minecraft.client.renderer.texture.TextureAtlasSprite p4) { super(p0, p1, p2, p3, (double) 0.0, (double) 0.0, (double) 0.0, p4); }
     public net.minecraft.client.particle.SingleQuadParticle.Layer getLayer() { kiln.Missing.called("net.minecraft.client.particle.HeartParticle.getLayer"); return new net.minecraft.client.particle.SingleQuadParticle.Layer((boolean) false, (net.minecraft.resources.Identifier) null, (com.mojang.renderpearl.api.pipeline.RenderPipeline) null, (net.minecraft.client.renderer.oit.OitPipelineSet) null); }
     protected HeartParticle() { super(); }
+    public static class Provider implements net.minecraft.client.particle.ParticleProvider<net.minecraft.core.particles.SimpleParticleType> {
+        public Provider(net.minecraft.client.particle.SpriteSet p0) {  }
+        public net.minecraft.client.particle.Particle createParticle(net.minecraft.core.particles.SimpleParticleType p0, net.minecraft.client.multiplayer.ClientLevel p1, double p2, double p3, double p4, double p5, double p6, double p7, net.minecraft.util.RandomSource p8) { kiln.Missing.called("net.minecraft.client.particle.HeartParticle.Provider.createParticle"); return null; }
+        protected Provider() {  }
+    }
 }

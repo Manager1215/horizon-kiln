@@ -8,6 +8,7 @@ public abstract class Team {
     public boolean isAlliedTo(net.minecraft.world.scores.Team p0) { kiln.Missing.called("net.minecraft.world.scores.Team.isAlliedTo"); return false; }
     public abstract java.lang.String getName();
     public abstract boolean canSeeFriendlyInvisibles();
+    public abstract boolean isAllowFriendlyFire();
     public abstract net.minecraft.world.scores.Team.Visibility getNameTagVisibility();
     public abstract java.util.Optional<net.minecraft.world.scores.TeamColor> getColor();
     public static enum CollisionRule implements net.minecraft.util.StringRepresentable {

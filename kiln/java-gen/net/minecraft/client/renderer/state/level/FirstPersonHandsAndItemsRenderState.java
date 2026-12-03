@@ -3,6 +3,36 @@
 
 package net.minecraft.client.renderer.state.level;
 
-public class FirstPersonHandsAndItemsRenderState {
+public class FirstPersonHandsAndItemsRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public net.minecraft.world.InteractionHand attackHand;
+    public float viewXRot;
+    public float viewYRot;
+    public float xBob;
+    public float yBob;
+    public boolean isScoping;
+    public int useItemRemainingTicks;
+    public int mainHandUseDuration;
+    public int offHandUseDuration;
+    public int mainHandChargeDuration;
+    public int offHandChargeDuration;
+    public float mainHandSwapScale;
+    public float offHandSwapScale;
+    public net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState.HandRenderSelection handRenderSelection;
+    public net.minecraft.world.item.ItemStack mainHandItem;
+    public net.minecraft.world.item.ItemStack offHandItem;
+    public float mainHandHeight;
+    public float oldMainHandHeight;
+    public float offHandHeight;
+    public float oldOffHandHeight;
+    public net.minecraft.client.renderer.item.ItemStackRenderState mainHandRenderState;
+    public net.minecraft.client.renderer.item.ItemStackRenderState offHandRenderState;
+    public net.minecraft.client.renderer.state.MapRenderState mainHandMapRenderState;
+    public net.minecraft.client.renderer.state.MapRenderState offHandMapRenderState;
+    public boolean hasMainHandMapData;
+    public boolean hasOffHandMapData;
     public FirstPersonHandsAndItemsRenderState() {  }
+    public static enum HandRenderSelection {
+        RENDER_BOTH_HANDS, RENDER_MAIN_HAND_ONLY, RENDER_OFF_HAND_ONLY;
+        public static net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState.HandRenderSelection onlyForHand(net.minecraft.world.InteractionHand p0) { kiln.Missing.called("net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState.HandRenderSelection.onlyForHand"); return null; }
+    }
 }

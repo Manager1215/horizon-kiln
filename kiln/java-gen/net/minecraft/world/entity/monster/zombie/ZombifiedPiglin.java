@@ -5,8 +5,16 @@ package net.minecraft.world.entity.monster.zombie;
 
 public class ZombifiedPiglin extends net.minecraft.world.entity.monster.zombie.Zombie implements net.minecraft.world.entity.NeutralMob {
     public ZombifiedPiglin(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.ZombifiedPiglin> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
     public void startPersistentAngerTimer() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.startPersistentAngerTimer"); }
+    public static boolean checkZombifiedPiglinSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.zombie.ZombifiedPiglin> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.checkZombifiedPiglinSpawnRules"); return false; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.readAdditionalSaveData"); }
     public void setPersistentAngerEndTime(long p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.setPersistentAngerEndTime"); }
     public long getPersistentAngerEndTime() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.getPersistentAngerEndTime"); return 0L; }
+    public void setPersistentAngerTarget(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.setPersistentAngerTarget"); }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getPersistentAngerTarget() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.getPersistentAngerTarget"); return null; }
+    public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.wantsToPickUp"); return false; }
     protected ZombifiedPiglin() { super(); }
 }

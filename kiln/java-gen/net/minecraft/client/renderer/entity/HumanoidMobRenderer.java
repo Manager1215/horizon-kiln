@@ -4,6 +4,8 @@
 package net.minecraft.client.renderer.entity;
 
 public abstract class HumanoidMobRenderer<T extends net.minecraft.world.entity.Mob, S extends net.minecraft.client.renderer.entity.state.HumanoidRenderState, M extends net.minecraft.client.model.HumanoidModel<S>> extends net.minecraft.client.renderer.entity.AgeableMobRenderer<T, S, M> {
+    public void extractRenderState(T p0, S p1, float p2) { kiln.Missing.called("net.minecraft.client.renderer.entity.HumanoidMobRenderer.extractRenderState"); }
+    public static void extractHumanoidRenderState(net.minecraft.world.entity.LivingEntity p0, net.minecraft.client.renderer.entity.state.HumanoidRenderState p1, float p2, net.minecraft.client.renderer.item.ItemModelResolver p3) { kiln.Missing.called("net.minecraft.client.renderer.entity.HumanoidMobRenderer.extractHumanoidRenderState"); }
     public static net.minecraft.world.item.ItemStack getEquipmentIfRenderable(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.entity.EquipmentSlot p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.HumanoidMobRenderer.getEquipmentIfRenderable"); return null; }
     protected HumanoidMobRenderer() { super(); }
 }

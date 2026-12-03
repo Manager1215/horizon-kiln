@@ -15,6 +15,7 @@ public abstract class TreeDecorator {
         public net.minecraft.util.RandomSource random() { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context.random"); return null; }
         public it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.core.BlockPos> logs() { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context.logs"); return null; }
         public it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.core.BlockPos> leaves() { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context.leaves"); return null; }
+        public it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.core.BlockPos> roots() { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context.roots"); return null; }
         protected Context() {  }
     }
 }

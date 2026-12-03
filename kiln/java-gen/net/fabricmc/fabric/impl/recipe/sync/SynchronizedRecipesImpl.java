@@ -7,5 +7,5 @@ public record SynchronizedRecipesImpl(com.google.common.collect.Multimap<net.min
     public static final net.fabricmc.fabric.impl.recipe.sync.SynchronizedRecipesImpl EMPTY = null;
     public SynchronizedRecipesImpl(net.minecraft.world.item.crafting.RecipeMap p0) { this((com.google.common.collect.Multimap) null, (java.util.Map) null); }
     public net.minecraft.world.item.crafting.RecipeHolder<?> get(net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> p0) { kiln.Missing.called("net.fabricmc.fabric.impl.recipe.sync.SynchronizedRecipesImpl.get"); return new net.minecraft.world.item.crafting.RecipeHolder<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.world.item.crafting.Recipe) null); }
-    public java.util.Collection<net.minecraft.world.item.crafting.RecipeHolder<?>> recipes() { kiln.Missing.called("net.fabricmc.fabric.impl.recipe.sync.SynchronizedRecipesImpl.recipes"); return null; }
+    public java.util.Collection<net.minecraft.world.item.crafting.RecipeHolder<?>> recipes() { kiln.Missing.called("net.fabricmc.fabric.impl.recipe.sync.SynchronizedRecipesImpl.recipes"); return new java.util.ArrayList<>(); }
 }

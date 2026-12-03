@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
  * Kiln's stand-in for {@code Item}. A mod's item is the mod's own subclass: Kiln calls its {@code use} when a
  * player uses Horizon's item of the same id (Horizon's import of the mod's data has it).
  */
-public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
+public class Item implements net.fabricmc.fabric.api.item.v1.FabricItem, ItemLike, net.minecraft.world.flag.FeatureElement {
     /** The id of a weapon's attack damage and speed modifiers, which a tooltip adds the player's own to (D-177). */
     public static final Identifier BASE_ATTACK_DAMAGE_ID = Identifier.withDefaultNamespace("base_attack_damage");
     public static final Identifier BASE_ATTACK_SPEED_ID = Identifier.withDefaultNamespace("base_attack_speed");
@@ -82,6 +82,11 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
         return maxStackSize;
     }
 
+    /** Fabric's: the mod that made {@code stack}: its item's namespace (Jade names it under the item, D-324). */
+    public String getCreatorNamespace(ItemStack stack) {
+        return kiln$id().getNamespace();
+    }
+
     public final String getDescriptionId() {
         return "item." + id.identifier().getNamespace() + "." + id.identifier().getPath().replace('/', '.');
     }
@@ -133,8 +138,9 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
 
     /**
      * The game's item {@code name} as the class the game makes it, where a mod checks it by class (D-159): a banner
-     * is a {@link BannerItem} of its color, a spawn egg a {@link SpawnEggItem}, an item named after the game's block of its id (as {@code items.json}
-     * says) is a {@link BlockItem}, the rest plain items.
+     * is a {@link BannerItem} of its color, a spawn egg a {@link SpawnEggItem}, the shears a {@link ShearsItem}, an item named after the game's block of its id (as {@code items.json}
+     * says) is a {@link BlockItem}, the bow a {@link BowItem} and the crossbow a
+     * {@link CrossbowItem}, the rest plain items.
      */
     static Item kiln$game(Identifier name, Properties properties) {
         if (name.getNamespace().equals("minecraft")) {
@@ -150,6 +156,17 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
             }
             if (path.equals("written_book")) {
                 return new WrittenBookItem(properties);
+            }
+            // easeon-ss-pumpkincarver asks whether the hand's item is a ShearsItem (D-243).
+            if (path.equals("shears")) {
+                return new ShearsItem(properties);
+            }
+            // The Advanced Sword Bow Swapper finds the bow by class (D-251).
+            if (path.equals("bow")) {
+                return new BowItem(properties);
+            }
+            if (path.equals("crossbow")) {
+                return new CrossbowItem(properties);
             }
             if (kiln.GameItems.itemComponent(name.toString(), "minecraft:item_name")
                     instanceof com.google.gson.JsonObject itemName
@@ -207,6 +224,15 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
             return this;
         }
 
+        /**
+         * The pottery pattern the item gives a decorated pot (its {@code provides_pottery_pattern} component). Kiln keeps
+         * no pots' patterns: the game's own pots are Horizon's (D-255).
+         */
+        public Properties potPattern(
+                ResourceKey<net.minecraft.world.level.block.entity.DecoratedPotPattern> pattern) {
+            return this;
+        }
+
         /** A component the item's stacks have unless they change it (the game's item components). */
         public <T> Properties component(net.minecraft.core.component.DataComponentType<T> type, T value) {
             if (value == null) {
@@ -248,6 +274,23 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
                     new net.minecraft.world.item.equipment.Equippable(type.getSlot(), material.equipSound(),
                             java.util.Optional.ofNullable(material.assetId()), java.util.Optional.empty(),
                             java.util.Optional.empty(), true, true, true, false, false, null));
+        }
+
+        /** Worn in {@code slot} (a hat, a mask), as the game's: the generic equip sound, swappable. */
+        public Properties equippable(net.minecraft.world.entity.EquipmentSlot slot) {
+            return equippable(slot, true);
+        }
+
+        public Properties equippableUnswappable(net.minecraft.world.entity.EquipmentSlot slot) {
+            return equippable(slot, false);
+        }
+
+        private Properties equippable(net.minecraft.world.entity.EquipmentSlot slot, boolean swappable) {
+            return component(net.minecraft.core.component.DataComponents.EQUIPPABLE,
+                    new net.minecraft.world.item.equipment.Equippable(slot,
+                            net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC, java.util.Optional.empty(),
+                            java.util.Optional.empty(), java.util.Optional.empty(), true, swappable, true, false, false,
+                            null));
         }
 
         /** A tool of {@code material} that mines {@code mineable} (D-177): its durability, repairs and attack. */
@@ -314,7 +357,6 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
         // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
         public net.minecraft.core.component.DataComponentInitializers.Initializer<net.minecraft.world.item.Item> componentInitializer;
         public net.minecraft.world.item.Item.Properties jukeboxPlayable(net.minecraft.resources.ResourceKey<net.minecraft.world.item.JukeboxSong> p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.jukeboxPlayable"); return this; }
-        public net.minecraft.world.item.Item.Properties repairable(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.repairable"); return this; }
         public net.minecraft.world.item.Item.Properties spear(net.minecraft.world.item.ToolMaterial p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.spear"); return this; }
         public net.minecraft.world.item.Item.Properties spawnEgg(net.minecraft.world.entity.EntityType<?> p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.spawnEgg"); return this; }
         public net.minecraft.world.item.Item.Properties trimMaterial(net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.trim.TrimMaterial> p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.trimMaterial"); return this; }
@@ -323,6 +365,19 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
         public net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> itemIdOrThrow() { kiln.Missing.called("net.minecraft.world.item.Item.Properties.itemIdOrThrow"); return null; }
         public <T> net.minecraft.world.item.Item.Properties delayedComponent(net.minecraft.core.component.DataComponentType<T> p0, net.minecraft.core.component.DataComponentInitializers.SingleComponentInitializer<T> p1) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.delayedComponent"); return this; }
         public net.minecraft.core.component.DataComponentInitializers.Initializer<net.minecraft.world.item.Item> finalizeInitializer(net.minecraft.network.chat.Component p0, net.minecraft.resources.Identifier p1) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.finalizeInitializer"); return null; }
+        // End of what tools/kiln-stubs.py generated.
+        // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+        // End of what tools/kiln-stubs.py generated.
+        // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+        public net.minecraft.world.item.Item.Properties useCooldown(float p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.useCooldown"); return this; }
+        public net.minecraft.world.item.Item.Properties repairable(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.repairable"); return this; }
+        public net.minecraft.world.item.Item.Properties wolfArmor(net.minecraft.world.item.equipment.ArmorMaterial p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.wolfArmor"); return this; }
+        public net.minecraft.world.item.Item.Properties horseArmor(net.minecraft.world.item.equipment.ArmorMaterial p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.horseArmor"); return this; }
+        public net.minecraft.world.item.Item.Properties requiredFeatures(net.minecraft.world.flag.FeatureFlag... p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.requiredFeatures"); return this; }
+        // End of what tools/kiln-stubs.py generated.
+        // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+        public net.minecraft.world.item.Item.Properties nautilusArmor(net.minecraft.world.item.equipment.ArmorMaterial p0) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.nautilusArmor"); return this; }
+        public <T> net.minecraft.world.item.Item.Properties delayedHolderComponent(net.minecraft.core.component.DataComponentType<net.minecraft.core.Holder<T>> p0, net.minecraft.resources.ResourceKey<T> p1) { kiln.Missing.called("net.minecraft.world.item.Item.Properties.delayedHolderComponent"); return this; }
         // End of what tools/kiln-stubs.py generated.
     }
     /**
@@ -426,15 +481,22 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
         return named.getHoverName();
     }
 
+    /**
+     * The item used on a block, after the block's own use passed (vanilla's: nothing, PASS). Kiln's server calls a
+     * mod's override of it ({@code use_block}, D-255); the game's own items' uses on blocks are Horizon's.
+     */
+    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+        return net.minecraft.world.InteractionResult.PASS;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext p0) { kiln.Missing.called("net.minecraft.world.item.Item.useOn"); return null; }
     public float getDestroySpeed(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.item.Item.getDestroySpeed"); return 0.0F; }
     public boolean isCorrectToolForDrops(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.item.Item.isCorrectToolForDrops"); return false; }
     public net.minecraft.world.item.ItemStackTemplate getCraftingRemainder() { kiln.Missing.called("net.minecraft.world.item.Item.getCraftingRemainder"); return null; }
     public void onCraftedPostProcess(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.Level p1) { kiln.Missing.called("net.minecraft.world.item.Item.onCraftedPostProcess"); }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.world.item.Item> BY_BLOCK = null;
+    public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.world.item.Item> BY_BLOCK = new java.util.HashMap<>();
     private net.minecraft.core.Holder.Reference<net.minecraft.world.item.Item> builtInRegistryHolder;
     private net.minecraft.world.item.ItemStackTemplate craftingRemainingItem;
     public java.lang.String descriptionId;
@@ -450,10 +512,10 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
     public boolean overrideOtherStackedOnMe(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.inventory.Slot p2, net.minecraft.world.inventory.ClickAction p3, net.minecraft.world.entity.player.Player p4, net.minecraft.world.entity.SlotAccess p5) { kiln.Missing.called("net.minecraft.world.item.Item.overrideOtherStackedOnMe"); return false; }
     public net.minecraft.world.InteractionResult interactLivingEntity(net.minecraft.world.item.ItemStack p0, net.minecraft.world.entity.player.Player p1, net.minecraft.world.entity.LivingEntity p2, net.minecraft.world.InteractionHand p3) { kiln.Missing.called("net.minecraft.world.item.Item.interactLivingEntity"); return null; }
     public void onCraftedBy(net.minecraft.world.item.ItemStack p0, net.minecraft.world.entity.player.Player p1) { kiln.Missing.called("net.minecraft.world.item.Item.onCraftedBy"); }
-    public net.minecraft.world.item.ItemUseAnimation getUseAnimation(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.Item.getUseAnimation"); return null; }
+    /** None, as the game's Item answers for an item that isn't eaten, drunk or a shield (D-282). */
+    public net.minecraft.world.item.ItemUseAnimation getUseAnimation(net.minecraft.world.item.ItemStack p0) { return net.minecraft.world.item.ItemUseAnimation.NONE; }
     public boolean releaseUsing(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.Level p1, net.minecraft.world.entity.LivingEntity p2, int p3) { kiln.Missing.called("net.minecraft.world.item.Item.releaseUsing"); return false; }
     public boolean isFoil(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.Item.isFoil"); return false; }
-    protected static net.minecraft.world.phys.BlockHitResult getPlayerPOVHitResult(net.minecraft.world.level.Level p0, net.minecraft.world.entity.player.Player p1, net.minecraft.world.level.ClipContext.Fluid p2) { kiln.Missing.called("net.minecraft.world.item.Item.getPlayerPOVHitResult"); return null; }
     public boolean canFitInsideContainerItems() { kiln.Missing.called("net.minecraft.world.item.Item.canFitInsideContainerItems"); return false; }
     public net.minecraft.world.flag.FeatureFlagSet requiredFeatures() { kiln.Missing.called("net.minecraft.world.item.Item.requiredFeatures"); return null; }
     // End of what tools/kiln-stubs.py generated.
@@ -473,4 +535,47 @@ public class Item implements ItemLike, net.minecraft.world.flag.FeatureElement {
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public int getUseDuration(net.minecraft.world.item.ItemStack p0, net.minecraft.world.entity.LivingEntity p1) { kiln.Missing.called("net.minecraft.world.item.Item.getUseDuration"); return 0; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void onUseTick(net.minecraft.world.level.Level p0, net.minecraft.world.entity.LivingEntity p1, net.minecraft.world.item.ItemStack p2, int p3) { kiln.Missing.called("net.minecraft.world.item.Item.onUseTick"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+
+    /**
+     * What the player's look meets within its block reach, as vanilla's: a ray from its eyes along its pitch and yaw,
+     * blocks by their outline, fluids as {@code fluid} says (D-358: Dynamic Crosshair asks it each tick, with fluids).
+     */
+    protected static net.minecraft.world.phys.BlockHitResult getPlayerPOVHitResult(net.minecraft.world.level.Level level,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.level.ClipContext.Fluid fluid) {
+        net.minecraft.world.phys.Vec3 eyes = player.getEyePosition();
+        net.minecraft.world.phys.Vec3 to = eyes.add(net.minecraft.world.entity.Entity
+                .calculateViewVector(player.getXRot(), player.getYRot()).scale(player.blockInteractionRange()));
+        return level.clip(new net.minecraft.world.level.ClipContext(eyes, to,
+                net.minecraft.world.level.ClipContext.Block.OUTLINE, fluid, player));
+    }
 }

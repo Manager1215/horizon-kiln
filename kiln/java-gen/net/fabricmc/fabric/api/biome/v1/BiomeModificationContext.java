@@ -43,8 +43,10 @@ public interface BiomeModificationContext {
         void setWaterFogColor(int p0);
         void setSkyColor(int p0);
         void setFoliageColorOverride(java.util.Optional<java.lang.Integer> p0);
+        default void setFoliageColorOverride(int p0) { kiln.Missing.called("net.fabricmc.fabric.api.biome.v1.BiomeModificationContext.EffectsContext.setFoliageColorOverride"); }
         void setDryFoliageColorOverride(java.util.Optional<java.lang.Integer> p0);
         void setGrassColorOverride(java.util.Optional<java.lang.Integer> p0);
+        default void setGrassColorOverride(int p0) { kiln.Missing.called("net.fabricmc.fabric.api.biome.v1.BiomeModificationContext.EffectsContext.setGrassColorOverride"); }
         void setGrassColorModifier(net.minecraft.world.level.biome.BiomeSpecialEffects.GrassColorModifier p0);
         void setMusicVolume(float p0);
         int getWaterColor();

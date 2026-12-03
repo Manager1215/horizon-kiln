@@ -18,7 +18,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -42,8 +41,13 @@ import net.minecraft.network.chat.Component;
  *   <li>{@code key <name>}: a key went down while playing ({@code key.keyboard.j});
  *   <li>{@code command <command>}: the player typed one of the mods' client commands (without its slash);
  *   <li>{@code adv <id>}: the player has made an advancement (all of them again after entering a world);
+ *   <li>{@code advt (<count> <id> <parent> <requirements> <granted> [<display>...])...}: the world's advancement tree,
+ *       each row its field count and then its fields, all of them again whenever they may have changed (D-333:
+ *       horizon.rs {@code advancement_row}); one line, as a mod's tree can have thousands;
  *   <li>{@code chunks <loaded> <unloaded>}: chunks of the player's level came to the game and went since the last
  *       tick, each {@code x,z} joined by {@code ;} (all of the level's after a change of dimension);
+ *   <li>{@code drip <fluid> <x y z>}: one of Horizon's falling drips landed there, of no fluid (0), water (1) or lava
+ *       (2), with no sound of Horizon's ({@link Drips});
  *   <li>{@code message <game|chat> <text>}: a message came to the window's chat (the game's, or a player's);
  *   <li>{@code tick <n> <connected 0|1> <in world 0|1> <paused 0|1> <game time> <dimension> <gui width> <gui
  *       height> <fps>}: a client tick, 20 a second, in a world or not. Connected means not on the title screen; a
@@ -93,6 +97,14 @@ public final class Host {
     /** Commands that came while a server call waited for the game's answer: run after it. */
     private static final Deque<String> pending = new ArrayDeque<>();
     private static List<String> drawn = List.of();
+    /** What the HUD drew over Horizon's own layers, as last sent ({@code ldraw}, D-267). */
+    private static List<String> drawnLayered = List.of();
+    /** KILN_HUD_TRACE=1: the HUD's methods that ran and what it drew, in the game's log every 100 ticks. */
+    private static final boolean HUD_TRACE = "1".equals(System.getenv("KILN_HUD_TRACE"))
+            || "2".equals(System.getenv("KILN_HUD_TRACE"));
+    /** KILN_HUD_TRACE=2: also each tick the HUD's ops changed (a try that looks at a moment, D-358). */
+    private static final boolean HUD_TRACE_CHANGES = "2".equals(System.getenv("KILN_HUD_TRACE"));
+    private static int traced;
     /** Whether the client's start was told ({@code CLIENT_STARTED}), and the connection whose readiness was. */
     private static boolean started;
     private static ClientPacketListener joined;
@@ -174,6 +186,17 @@ public final class Host {
         send("done", fields[0]);
     }
 
+    /**
+     * Whether this Java runs the mods' main entrypoints alone ({@code server}, sent first by Kiln's loot run, D-361):
+     * then no client is made, as on a dedicated server ({@code Minecraft.getInstance()} is null).
+     */
+    private static volatile boolean server;
+
+    /** Kiln's own: whether this Java runs without a client ({@link #server}). */
+    public static boolean kiln$server() {
+        return server;
+    }
+
     /** The first {@code load}, which made the client: its constructor runs it ({@link #kiln$entrypoints}). */
     private static String[] firstLoad;
 
@@ -218,11 +241,21 @@ public final class Host {
 
     private static void command(String[] f) {
         switch (f[0]) {
+            case "server" -> server = true;
             case "load" -> {
-                if (Minecraft.kiln$made()) {
+                if (server) {
+                    // A run of the mods' main entrypoints alone (the loot run, D-361): no client, as on a dedicated
+                    // server, so the mods' client mixins in Minecraft's and the Gui's constructors don't run there.
+                    PreLaunch.run();
+                    load(f);
+                } else if (Minecraft.kiln$made()) {
                     load(f);
                 } else {
                     // The client is made as the game makes it, its constructor running the mods' entrypoints (D-200).
+                    // Fabric runs the mods' preLaunch entrypoints before that (D-270).
+                    PreLaunch.run();
+                    // Then the game's Main (D-282): mods' mixins at its head run before the client is made.
+                    PreLaunch.gameMain();
                     firstLoad = f;
                     Minecraft.kiln$make();
                 }
@@ -237,29 +270,48 @@ public final class Host {
                 net.minecraft.client.gui.Font.kiln$table(widths);
             }
             case "babies" -> net.minecraft.world.entity.EntityType.kiln$babies(f.length > 1 ? f[1] : "");
+            case "effect_colors" -> net.minecraft.world.effect.MobEffect.kiln$colors(f.length > 1 ? f[1] : "");
             case "key" -> KeyMappingHelper.kiln$pressed(f[1]);
             // The key the player chose for a mod's mapping in Options > Mods.
             case "bind" -> net.minecraft.client.KeyMapping.kiln$bind(f[1], f[2]);
+            // Kiln's run before the game (D-305): its own Java, which does this and is stopped.
+            case "gaps" -> Gaps.run(f[1]);
             case "command" -> ClientCommands.kiln$run(f[1]);
             case "adv" -> Minecraft.getInstance().kiln$connection().getAdvancements().kiln$done(f[1]);
+            case "advt" -> Minecraft.getInstance().kiln$connection().getAdvancements().kiln$tree(f);
             case "chunks" -> chunks.add(new String[] {f[1], f[2]});
             // A chunk's blocks Java asked for (D-186).
             case "chunk_blocks" -> ClientChunks.put(f[1], f[2], f.length > 3 ? f[3] : "");
+            // A block column horizon-gaps tints met, for the mods' resolvers (D-304).
+            case "tint_column" -> Tints.ask(f[1], f[2], f[3], f.length > 4 ? f[4] : "");
+            // One of Horizon's falling drips landed, for the mods' mixins in its landing (D-304).
+            case "drip" -> Drips.landed(f[1], f[2]);
+            // One of Horizon's pickups, for the mods' mixins in the client's handleTakeItemEntity (D-304).
+            case "take_item" -> Pickups.came(f);
+            // One of Horizon's rain sounds, for the mods' mixins in the client level's weather (D-304).
+            case "rain_sound" -> net.minecraft.client.multiplayer.ClientLevel.kiln$rainSound(f[1], f[2], f[3], f[4]);
             case "message" -> {
                 // The game's messages; a player's need what Kiln can't give (their signed message, their profile).
                 // As the game's component when it came (D-211): a death message keeps its death.* translation.
-                Component message = f.length > 3 ? ChatJson.component(f[3], f[2]) : Component.literal(f[2]);
+                Component message = f.length > 3 && !f[3].isEmpty() ? ChatJson.component(f[3], f[2])
+                        : Component.literal(f[2]);
+                // Its arrival number in Horizon's chat, when known: a mod's change to it goes back by it (D-307).
+                long arrival = f.length > 4 ? Long.parseLong(f[4]) : -1;
                 if (f[1].equals("game")) {
                     ClientReceiveMessageEvents.GAME.invoker().onReceiveGameMessage(message, false);
                 }
-                // Then into the chat, as the game's ChatComponent.addMessage: the mods' mixins in it (D-106).
-                Minecraft.getInstance().gui.hud.getChat().kiln$received(message);
+                // Then into the chat, the game's way (ChatListener, ChatComponent.addMessage): the mods' mixins in it
+                // (D-106, D-307).
+                Minecraft.getInstance().gui.hud.getChat().kiln$received(message, arrival);
             }
             case "tick" -> {
                 ClientChunks.host();
                 tick(Minecraft.getInstance(), f);
             }
-            case "from_server" -> Net.fromServer(f[1]);
+            case "from_server" -> {
+                Net.HEARD.incrementAndGet();
+                Net.fromServer(f[1]);
+            }
             case "sin" -> Screens.input(f);
             case "sclosed" -> Screens.closed();
             case "modmenu" -> Settings.register(f[1], f[2]);
@@ -291,6 +343,8 @@ public final class Host {
      * Minecraft.disconnect}, {@code setLevel}, {@code Gui.setScreen} and {@code Minecraft.tick} (D-080).
      */
     /** The connection whose recipes are still to come (D-170), and how many ticks they have waited. */
+    /** The connection whose single-player server Kiln started (Fabric's SERVER_STARTED, D-344). */
+    private static ClientPacketListener serverStartedFor;
     private static ClientPacketListener recipesDue;
     private static int recipesWaited;
 
@@ -329,14 +383,20 @@ public final class Host {
             }
             mc.kiln$singleplayer("1".equals(state.get("single")));
             mc.kiln$level(java.net.URLDecoder.decode(state.getOrDefault("level", ""), StandardCharsets.UTF_8));
+            Server.windowWorld(java.net.URLDecoder.decode(state.getOrDefault("world", ""), StandardCharsets.UTF_8));
             mc.kiln$server(java.net.URLDecoder.decode(state.getOrDefault("server", ""), StandardCharsets.UTF_8));
-            mc.getLanguageManager().kiln$selected(state.get("language"));
+            // The language the game shows (a mod may have selected one, D-251), and the player's own in the options.
+            mc.getLanguageManager().kiln$selected(state.getOrDefault("language_shown", state.get("language")));
+            if (state.get("language") != null && !state.get("language").isEmpty()) {
+                mc.options.languageCode = state.get("language");
+            }
             Back.taken(state.getOrDefault("backs_taken", "0"));
             try {
                 mc.options.kiln$set(Math.round(Float.parseFloat(state.getOrDefault("fov", "70"))),
                         Integer.parseInt(state.getOrDefault("render_distance", "12")),
                         Integer.parseInt(state.getOrDefault("gui_scale", "0")));
                 mc.options.kiln$subtitles("1".equals(state.get("subtitles")));
+                mc.options.kiln$advancedTooltips("1".equals(state.get("advanced_tooltips")));
                 // Rounded to a float, as Horizon keeps it: a mod's 0.7 and Horizon's "0.7" are the same value.
                 mc.options.kiln$gamma(Double.parseDouble(state.getOrDefault("gamma", "0.5")));
                 // The volume sliders and the window's focus (D-232).
@@ -346,7 +406,10 @@ public final class Host {
                 send("log", "the game's options didn't read: " + f[after + 3]);
             }
             String held = state.getOrDefault("held", "");
-            net.minecraft.client.KeyMapping.kiln$held(held.isEmpty() ? java.util.Set.of() : java.util.Set.of(held.split(",")));
+            // A screen open in the game this tick, the game's or a mod's Kiln shows: the mappings take no press then (D-351).
+            boolean screenOpen = !"playing".equals(state.getOrDefault("screen", "playing")) || Screens.mod() != null;
+            net.minecraft.client.KeyMapping.kiln$held(held.isEmpty() ? java.util.Set.of() : java.util.Set.of(held.split(",")),
+                    screenOpen);
             mc.level.kiln$place(state.getOrDefault("difficulty", "normal"), state.getOrDefault("biome", ""),
                     Integer.parseInt(state.getOrDefault("block_light", "0")), Integer.parseInt(state.getOrDefault("sky_light", "0")));
             try {
@@ -378,22 +441,36 @@ public final class Host {
                     mc.getWindow().getGuiScale());
             mc.level.kiln$blocks(mc.player.blockPosition(), state.getOrDefault("blocks", ""));
             mc.level.kiln$mobs(state.getOrDefault("mobs", ""));
+            mc.player.tickCount++;
+            try {
+                mc.pick(1.0F);
+            } catch (RuntimeException | LinkageError e) {
+                send("log", "Minecraft.pick threw: " + e);
+            }
             screen = java.net.URLDecoder.decode(state.getOrDefault("screen", "playing"), StandardCharsets.UTF_8);
         }
         if (!started) {
             started = true;
+            Reloads.runClient(mc);
             ClientLifecycleEvents.CLIENT_STARTED.invoker().onClientStarted(mc);
+            // The game's first frame, before a world's server starts (D-361): XaeroLib's mixin at its renderFrame call
+            // finishes its load there.
+            mc.kiln$firstFrame();
         }
         if (connection != null && mc.getConnection() != connection) {
             // The world left, as the game leaves one (Minecraft.disconnect): Fabric's DISCONNECT comes in it. Out of a
             // world Kiln doesn't know the game's screen: the title screen is where the game goes from its own world.
             mc.kiln$leave(connection, level, player, new TitleScreen());
         }
+        // A single-player world: its integrated server loaded it before the client connected (D-093), once per
+        // connection. The game says it is single player with the world's state, which a tick may not carry yet as the
+        // connection is made (Java behind the game at a join): the server starts on the first tick that says so
+        // (D-344: Chunky made its Chunky at SERVER_STARTED, which never came).
+        if (mc.getConnection() != null && mc.hasSingleplayerServer() && serverStartedFor != mc.getConnection()) {
+            serverStartedFor = mc.getConnection();
+            net.minecraft.server.MinecraftServer.kiln$server().kiln$loadLevel();
+        }
         if (mc.getConnection() != null && mc.getConnection() != connection) {
-            // A single-player world: its integrated server loaded it before the client connected (D-093).
-            if (mc.hasSingleplayerServer()) {
-                net.minecraft.server.MinecraftServer.kiln$server().kiln$loadLevel();
-            }
             ClientPlayConnectionEvents.INIT.invoker().onPlayInit(mc.getConnection(), mc);
         }
         if (level != mc.level) {
@@ -420,8 +497,16 @@ public final class Host {
                         }
                     }
                     joined = mc.getConnection();
+                    // A single-player world's server started before its client joins (D-093): when the world's state
+                    // said "single" only now, after the connection came (D-341: ALI's server half never started).
+                    if (mc.hasSingleplayerServer()) {
+                        net.minecraft.server.MinecraftServer.kiln$server().kiln$loadLevel();
+                    }
                     // The game's ClientPacketListener.handleLogin, the level and player there, before JOIN (D-106).
-                    joined.handleLogin(null);
+                    // The connection has no level before it, as the game's at login (malilib's world-load events: its
+                    // handleLogin mixins read the level before and after, D-359); the stand-in's end gives it back.
+                    joined.kiln$level(null);
+                    joined.handleLogin(net.minecraft.client.multiplayer.ClientPacketListener.kiln$loginPacket());
                     ClientPlayConnectionEvents.JOIN.invoker().onPlayReady(joined, Net.TO_SERVER, mc);
                     // Then the recipes (below), as a server synchronizes them after the login.
                     recipesDue = joined;
@@ -431,6 +516,7 @@ public final class Host {
                 }
             }
         }
+        ModMenus.show(mc);
         if (recipesDue != null && recipesDue == mc.getConnection() && mc.level != null) {
             // The recipes come from the server after it took the player in: in single player once its first call has
             // said the world's folder (a recipe viewer starts here and reads the world's bookmarks there, D-170), at
@@ -438,7 +524,7 @@ public final class Host {
             if (Server.worldFolder() != null || !mc.hasSingleplayerServer() || ++recipesWaited > 40) {
                 recipesDue = null;
                 GameTabs.register();
-                GameEnchantments.register();
+                GameEnchantments.registerMods();
                 ClientRecipes.synchronize(mc);
             }
         } else if (recipesDue != null && recipesDue != mc.getConnection()) {
@@ -460,6 +546,8 @@ public final class Host {
             chunkDimension = "";
         }
         chunks.clear();
+        // The drips that landed since the last tick, in the level (D-304).
+        Drips.land(mc.level);
         // The screen open, as vanilla's screen changes come during the client's tick.
         if (screen != null) {
             Screens.tick(mc, screen, Integer.parseInt(f[7]), Integer.parseInt(f[8]));
@@ -468,27 +556,54 @@ public final class Host {
         }
         // The client's tick, as the game's (Minecraft.tick): Fabric's tick events in it, the player's in the level's.
         mc.tick();
+        // Horizon's pickups since the last tick, after the client's tick took the server's messages (D-304).
+        Pickups.take(mc);
+        // The weather's effects of the client's level: Horizon's rain sounds through the mods' mixins (D-304).
+        if (mc.level != null) {
+            mc.level.kiln$tickWeather();
+        }
         // A mod's own screen, after the tick that may have opened it: it ticks and draws.
         Screens.tickMod();
         List<String> ops = List.of();
+        List<String> layered = new ArrayList<>();
         if (inWorld) {
             mc.kiln$frame();
             // The level drawn, then the HUD over it.
             LevelRenderEvents.kiln$frame();
             GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(Integer.parseInt(f[7]), Integer.parseInt(f[8]));
-            // The HUD, as the game draws it (Hud.extractRenderState): the mods' elements in it (D-093).
+            // The HUD, as the game draws it (Gui.extractRenderState: Hud.extractRenderState, then the toasts): the
+            // mods' elements in it (D-093, D-337).
             net.minecraft.client.gui.Hud.kiln$begin();
-            mc.gui.hud.extractRenderState(graphics, DeltaTracker.ZERO);
+            mc.gui.kiln$frame(graphics);
             ops = new ArrayList<>(graphics.kiln$ops());
+            // What went over Horizon's own layers (D-267): each layer's name, its ops' count, its ops.
+            for (var e : graphics.kiln$layered().entrySet()) {
+                if (!e.getValue().isEmpty()) {
+                    layered.add(e.getKey());
+                    layered.add(Integer.toString(e.getValue().size()));
+                    layered.addAll(e.getValue());
+                }
+            }
+            if (HUD_TRACE && (++traced % 100 == 1 || HUD_TRACE_CHANGES && !ops.equals(drawn))) {
+                Native.log("the HUD's trace: methods " + net.minecraft.client.gui.Hud.kiln$ran() + "; " + ops.size()
+                        + " ops " + String.join(" | ", ops.subList(0, Math.min(40, ops.size()))) + "; over layers "
+                        + String.join(" | ", layered.subList(0, Math.min(40, layered.size()))));
+            }
         }
         if (!ops.equals(drawn)) {
             drawn = ops;
             send("draw", ops.toArray(String[]::new));
         }
+        if (!layered.equals(drawnLayered)) {
+            drawnLayered = layered;
+            send("ldraw", layered.toArray(String[]::new));
+        }
         // Keys a mod registered after its entrypoint ran (in a tick or lifecycle event), if any.
         KeyMappingHelper.kiln$announce("");
         // What the mods changed of what Horizon owns, back to it, in a world (D-105).
         if (inWorld && mc.player != null) {
+            // What the mods' code changed of the chat (D-307), with the rest.
+            ChatLook.tick(mc);
             Back.send(mc);
         }
     }

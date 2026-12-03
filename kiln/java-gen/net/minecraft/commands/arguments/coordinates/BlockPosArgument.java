@@ -10,5 +10,5 @@ public class BlockPosArgument implements com.mojang.brigadier.arguments.Argument
     public static net.minecraft.core.BlockPos getBlockPos(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos"); return null; }
     public static net.minecraft.core.BlockPos getSpawnablePos(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.coordinates.BlockPosArgument.getSpawnablePos"); return null; }
     public net.minecraft.commands.arguments.coordinates.Coordinates parse(com.mojang.brigadier.StringReader p0) { kiln.Missing.called("net.minecraft.commands.arguments.coordinates.BlockPosArgument.parse"); return null; }
-    public java.util.Collection<java.lang.String> getExamples() { kiln.Missing.called("net.minecraft.commands.arguments.coordinates.BlockPosArgument.getExamples"); return null; }
+    public java.util.Collection<java.lang.String> getExamples() { kiln.Missing.called("net.minecraft.commands.arguments.coordinates.BlockPosArgument.getExamples"); return new java.util.ArrayList<>(); }
 }

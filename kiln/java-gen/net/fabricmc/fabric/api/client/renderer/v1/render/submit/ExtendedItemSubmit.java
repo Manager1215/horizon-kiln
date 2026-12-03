@@ -3,5 +3,8 @@
 
 package net.fabricmc.fabric.api.client.renderer.v1.render.submit;
 
-public record ExtendedItemSubmit(com.mojang.blaze3d.vertex.PoseStack.Pose pose, net.minecraft.world.item.ItemDisplayContext displayContext, int lightCoords, int overlayCoords, int outlineColor, int[] tintLayers, java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> quads, net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView mesh, net.minecraft.client.renderer.item.ItemStackRenderState.FoilType foilType) {
+public record ExtendedItemSubmit(com.mojang.blaze3d.vertex.PoseStack.Pose pose, net.minecraft.world.item.ItemDisplayContext displayContext, int lightCoords, int overlayCoords, int outlineColor, int[] tintLayers, java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> quads, net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView mesh, net.minecraft.client.renderer.item.ItemStackRenderState.FoilType foilType) implements net.minecraft.client.renderer.feature.submit.TranslucentSubmit {
+    public static final net.minecraft.client.renderer.feature.FeatureRendererType<net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit> TYPE = new net.minecraft.client.renderer.feature.FeatureRendererType<>((int) 0, (java.lang.String) null);
+    public float distanceToCameraSq() { kiln.Missing.called("net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit.distanceToCameraSq"); return 0.0F; }
+    public net.minecraft.client.renderer.feature.FeatureRendererType<? extends net.minecraft.client.renderer.feature.submit.TranslucentSubmit> featureType() { kiln.Missing.called("net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit.featureType"); return new net.minecraft.client.renderer.feature.FeatureRendererType<>((int) 0, (java.lang.String) null); }
 }

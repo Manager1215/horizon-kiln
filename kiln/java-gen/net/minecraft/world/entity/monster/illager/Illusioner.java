@@ -5,7 +5,12 @@ package net.minecraft.world.entity.monster.illager;
 
 public class Illusioner extends net.minecraft.world.entity.monster.illager.SpellcasterIllager implements net.minecraft.world.entity.monster.RangedAttackMob {
     public Illusioner(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.illager.Illusioner> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Illusioner.registerGoals"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Illusioner.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Illusioner.finalizeSpawn"); return null; }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Illusioner.aiStep"); }
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Illusioner.performRangedAttack"); }
+    public net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose getArmPose() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Illusioner.getArmPose"); return null; }
     protected Illusioner() { super(); }
     public class IllusionerBlindnessSpellGoal extends net.minecraft.world.entity.monster.illager.SpellcasterIllager.SpellcasterUseSpellGoal {
         protected IllusionerBlindnessSpellGoal() { super(); }

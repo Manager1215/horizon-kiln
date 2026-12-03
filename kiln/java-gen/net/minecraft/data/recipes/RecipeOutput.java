@@ -3,7 +3,7 @@
 
 package net.minecraft.data.recipes;
 
-public interface RecipeOutput extends net.minecraft.data.worldgen.BootstrapContextAccess {
+public interface RecipeOutput extends net.minecraft.data.worldgen.BootstrapContextAccess, net.fabricmc.fabric.api.datagen.v1.recipe.FabricRecipeOutput {
     void accept(net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> p0, net.minecraft.world.item.crafting.Recipe<?> p1, net.minecraft.advancements.AdvancementHolder p2);
     net.minecraft.advancements.Advancement.Builder advancement();
 }

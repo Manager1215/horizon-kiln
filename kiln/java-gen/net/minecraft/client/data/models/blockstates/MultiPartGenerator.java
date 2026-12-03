@@ -5,6 +5,10 @@ package net.minecraft.client.data.models.blockstates;
 
 public class MultiPartGenerator implements net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator {
     public net.minecraft.world.level.block.Block block() { kiln.Missing.called("net.minecraft.client.data.models.blockstates.MultiPartGenerator.block"); return null; }
+    public static net.minecraft.client.data.models.blockstates.MultiPartGenerator multiPart(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.blockstates.MultiPartGenerator.multiPart"); return new net.minecraft.client.data.models.blockstates.MultiPartGenerator(); }
+    public net.minecraft.client.data.models.blockstates.MultiPartGenerator with(net.minecraft.client.data.models.MultiVariant p0) { kiln.Missing.called("net.minecraft.client.data.models.blockstates.MultiPartGenerator.with"); return this; }
+    public net.minecraft.client.data.models.blockstates.MultiPartGenerator with(net.minecraft.client.renderer.block.dispatch.multipart.Condition p0, net.minecraft.client.data.models.MultiVariant p1) { kiln.Missing.called("net.minecraft.client.data.models.blockstates.MultiPartGenerator.with"); return this; }
+    public net.minecraft.client.data.models.blockstates.MultiPartGenerator with(net.minecraft.client.data.models.blockstates.ConditionBuilder p0, net.minecraft.client.data.models.MultiVariant p1) { kiln.Missing.called("net.minecraft.client.data.models.blockstates.MultiPartGenerator.with"); return this; }
     public net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher create() { kiln.Missing.called("net.minecraft.client.data.models.blockstates.MultiPartGenerator.create"); return new net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher((java.util.Optional) null, (java.util.Optional) null); }
     protected MultiPartGenerator() {  }
 }

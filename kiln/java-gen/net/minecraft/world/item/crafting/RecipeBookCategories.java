@@ -8,5 +8,8 @@ public class RecipeBookCategories {
     public static final net.minecraft.world.item.crafting.RecipeBookCategory CRAFTING_REDSTONE = new net.minecraft.world.item.crafting.RecipeBookCategory();
     public static final net.minecraft.world.item.crafting.RecipeBookCategory CRAFTING_EQUIPMENT = new net.minecraft.world.item.crafting.RecipeBookCategory();
     public static final net.minecraft.world.item.crafting.RecipeBookCategory CRAFTING_MISC = new net.minecraft.world.item.crafting.RecipeBookCategory();
+    public static final net.minecraft.world.item.crafting.RecipeBookCategory FURNACE_FOOD = new net.minecraft.world.item.crafting.RecipeBookCategory();
+    public static final net.minecraft.world.item.crafting.RecipeBookCategory FURNACE_BLOCKS = new net.minecraft.world.item.crafting.RecipeBookCategory();
+    public static final net.minecraft.world.item.crafting.RecipeBookCategory FURNACE_MISC = new net.minecraft.world.item.crafting.RecipeBookCategory();
     public RecipeBookCategories() {  }
 }

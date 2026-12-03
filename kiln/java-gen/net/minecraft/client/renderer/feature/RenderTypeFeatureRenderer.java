@@ -9,6 +9,7 @@ public abstract class RenderTypeFeatureRenderer<Submit extends net.minecraft.cli
     public RenderTypeFeatureRenderer() {  }
     public abstract void buildGroup(net.minecraft.client.renderer.feature.FeatureFrameContext p0, java.util.List<Submit> p1);
     public com.mojang.blaze3d.vertex.VertexConsumer getVertexBuilder(net.minecraft.client.renderer.rendertype.RenderType p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer.getVertexBuilder"); return null; }
+    public void executeGroup(net.minecraft.client.renderer.feature.FeatureFrameContext p0, net.minecraft.client.renderer.oit.OitStage p1, com.mojang.renderpearl.api.commands.RenderPass p2, int p3, java.util.List<Submit> p4, boolean p5) { kiln.Missing.called("net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer.executeGroup"); }
     public static class Group {
         public Group(net.minecraft.client.renderer.StagedVertexBuffer p0, boolean p1) {  }
         protected Group() {  }

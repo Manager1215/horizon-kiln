@@ -3,8 +3,13 @@
 
 package net.minecraft.data.loot;
 
-public abstract class BlockLootSubProvider implements net.minecraft.data.loot.LootTableSubProvider {
+public abstract class BlockLootSubProvider implements net.minecraft.data.loot.LootTableSubProvider, net.fabricmc.fabric.api.datagen.v1.loot.FabricBlockLootSubProvider {
+    protected net.minecraft.data.loot.LootTableSubProvider.Context output;
+    protected net.minecraft.core.HolderGetter<net.minecraft.world.item.enchantment.Enchantment> enchantments;
+    public net.minecraft.core.HolderGetter<net.minecraft.world.level.block.Block> blocks;
+    private net.minecraft.world.flag.FeatureFlagSet enabledFeatures;
     public java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable>, net.minecraft.world.level.storage.loot.LootTable.Builder> map;
+    public static final float[] NORMAL_LEAVES_STICK_CHANCES = null;
     protected BlockLootSubProvider(java.util.Set<net.minecraft.world.item.Item> p0, net.minecraft.world.flag.FeatureFlagSet p1, net.minecraft.data.loot.LootTableSubProvider.Context p2) {  }
     public net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition> hasSilkTouch() { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.hasSilkTouch"); return null; }
     public net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder doesNotHaveSilkTouch() { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.doesNotHaveSilkTouch"); return null; }
@@ -13,6 +18,7 @@ public abstract class BlockLootSubProvider implements net.minecraft.data.loot.Lo
     public net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder doesNotHaveShearsOrSilkTouch() { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.doesNotHaveShearsOrSilkTouch"); return null; }
     public <T extends net.minecraft.world.level.storage.loot.functions.FunctionUserBuilder<T>> T applyExplosionDecay(net.minecraft.world.level.ItemLike p0, net.minecraft.world.level.storage.loot.functions.FunctionUserBuilder<T> p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.applyExplosionDecay"); return null; }
     public <T extends net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder<T>> T applyExplosionCondition(net.minecraft.world.level.ItemLike p0, net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder<T> p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.applyExplosionCondition"); return null; }
+    public net.minecraft.world.level.storage.loot.LootTable.Builder createSingleItemTable(net.minecraft.world.level.ItemLike p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createSingleItemTable"); return null; }
     public static net.minecraft.world.level.storage.loot.LootTable.Builder createSelfDropDispatchTable(net.minecraft.world.level.block.Block p0, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition> p1, net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder<?> p2) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createSelfDropDispatchTable"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createSilkTouchDispatchTable(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder<?> p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createSilkTouchDispatchTable"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createShearsDispatchTable(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder<?> p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createShearsDispatchTable"); return null; }
@@ -37,6 +43,8 @@ public abstract class BlockLootSubProvider implements net.minecraft.data.loot.Lo
     public net.minecraft.world.level.storage.loot.LootTable.Builder createOreDrop(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createOreDrop"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createMushroomBlockDrop(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.ItemLike p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createMushroomBlockDrop"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createGrassDrops(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createGrassDrops"); return null; }
+    public net.minecraft.world.level.storage.loot.LootTable.Builder createStemDrops(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createStemDrops"); return null; }
+    public net.minecraft.world.level.storage.loot.LootTable.Builder createAttachedStemDrops(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createAttachedStemDrops"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createShearsOnlyDrop(net.minecraft.world.level.ItemLike p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createShearsOnlyDrop"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createShearsOrSilkTouchOnlyDrop(net.minecraft.world.level.ItemLike p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createShearsOrSilkTouchOnlyDrop"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createMultifaceBlockDrops(net.minecraft.world.level.block.Block p0, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition> p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createMultifaceBlockDrops"); return null; }
@@ -49,7 +57,9 @@ public abstract class BlockLootSubProvider implements net.minecraft.data.loot.Lo
     public net.minecraft.world.level.storage.loot.LootTable.Builder createDoublePlantShearsDrop(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createDoublePlantShearsDrop"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createDoublePlantWithSeedDrops(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createDoublePlantWithSeedDrops"); return null; }
     public net.minecraft.world.level.storage.loot.LootTable.Builder createCandleDrops(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createCandleDrops"); return null; }
+    public net.minecraft.world.level.storage.loot.LootTable.Builder createSegmentedBlockDrops(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createSegmentedBlockDrops"); return null; }
     public static net.minecraft.world.level.storage.loot.LootTable.Builder createCandleCakeDrops(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.createCandleCakeDrops"); return null; }
+    public static net.minecraft.world.level.storage.loot.LootTable.Builder noDrop() { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.noDrop"); return null; }
     public abstract void generate();
     public void run() { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.run"); }
     public void addNetherVinesDropTable(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.data.loot.BlockLootSubProvider.addNetherVinesDropTable"); }

@@ -5,7 +5,7 @@ package net.minecraft.world.entity.animal.wolf;
 
 public record WolfVariant(net.minecraft.world.entity.animal.wolf.WolfVariant.AssetInfo adultInfo, net.minecraft.world.entity.animal.wolf.WolfVariant.AssetInfo babyInfo, net.minecraft.world.entity.variant.SpawnPrioritySelectors spawnConditions) implements net.minecraft.world.entity.variant.PriorityProvider<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition> {
     public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.entity.animal.wolf.WolfVariant>> CODEC = kiln.Constants.codec("net.minecraft.world.entity.animal.wolf.WolfVariant.CODEC");
-    public java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.WolfVariant.selectors"); return null; }
+    public java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.WolfVariant.selectors"); return new java.util.ArrayList<>(); }
     public static record AssetInfo(net.minecraft.core.ClientAsset.ResourceTexture wild, net.minecraft.core.ClientAsset.ResourceTexture tame, net.minecraft.core.ClientAsset.ResourceTexture angry) {
     }
 }

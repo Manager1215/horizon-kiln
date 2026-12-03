@@ -4,7 +4,7 @@
 package net.fabricmc.fabric.api.message.v1;
 
 public class ServerMessageDecoratorEvent {
-    public static final net.minecraft.resources.Identifier CONTENT_PHASE = null;
+    public static final net.minecraft.resources.Identifier CONTENT_PHASE = net.minecraft.resources.Identifier.fromNamespaceAndPath("fabric", "content");
     public static final net.fabricmc.fabric.api.event.Event<net.minecraft.network.chat.ChatDecorator> EVENT = kiln.Constants.event(net.minecraft.network.chat.ChatDecorator.class);
     protected ServerMessageDecoratorEvent() {  }
 }

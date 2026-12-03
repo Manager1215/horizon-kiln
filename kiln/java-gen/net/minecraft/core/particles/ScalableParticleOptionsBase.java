@@ -5,5 +5,6 @@ package net.minecraft.core.particles;
 
 public abstract class ScalableParticleOptionsBase implements net.minecraft.core.particles.ParticleOptions {
     public ScalableParticleOptionsBase(float p0) {  }
+    public float getScale() { kiln.Missing.called("net.minecraft.core.particles.ScalableParticleOptionsBase.getScale"); return 0.0F; }
     protected ScalableParticleOptionsBase() {  }
 }

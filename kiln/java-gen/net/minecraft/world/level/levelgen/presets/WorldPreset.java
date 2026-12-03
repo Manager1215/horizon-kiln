@@ -4,6 +4,8 @@
 package net.minecraft.world.level.levelgen.presets;
 
 public class WorldPreset {
+    private java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.LevelStem>, net.minecraft.world.level.dimension.LevelStem> dimensions;
     public WorldPreset(java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.LevelStem>, net.minecraft.world.level.dimension.LevelStem> p0) {  }
+    public net.minecraft.world.level.levelgen.WorldDimensions createWorldDimensions() { kiln.Missing.called("net.minecraft.world.level.levelgen.presets.WorldPreset.createWorldDimensions"); return new net.minecraft.world.level.levelgen.WorldDimensions((java.util.Map) null); }
     protected WorldPreset() {  }
 }

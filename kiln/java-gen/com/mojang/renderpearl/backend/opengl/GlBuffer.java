@@ -7,5 +7,6 @@ public abstract class GlBuffer extends com.mojang.renderpearl.backend.common.Bas
     public static final java.lang.Object MEMORY_POOL = null;
     public int handle;
     protected GlBuffer(int p0, long p1, int p2, boolean p3) { super(p0, p1); }
+    public int handle() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlBuffer.handle"); return 0; }
     protected GlBuffer() { super(); }
 }

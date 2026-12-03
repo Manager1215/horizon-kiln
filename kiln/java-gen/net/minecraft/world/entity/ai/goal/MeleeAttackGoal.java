@@ -4,11 +4,16 @@
 package net.minecraft.world.entity.ai.goal;
 
 public class MeleeAttackGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.PathfinderMob mob;
     public MeleeAttackGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, boolean p2) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.canUse"); return false; }
     public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.canContinueToUse"); return false; }
     public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.start"); }
     public void stop() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.stop"); }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.tick"); }
+    protected void resetAttackCooldown() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.resetAttackCooldown"); }
+    protected boolean isTimeToAttack() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.isTimeToAttack"); return false; }
+    protected int getTicksUntilNextAttack() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.getTicksUntilNextAttack"); return 0; }
+    protected int getAttackInterval() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.getAttackInterval"); return 0; }
     protected MeleeAttackGoal() { super(); }
 }

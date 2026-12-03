@@ -11,6 +11,8 @@ public class FeatureRenderDispatcher implements java.lang.AutoCloseable {
     protected FeatureRenderDispatcher() {  }
     public class PreparedFrame implements java.lang.AutoCloseable {
         public PreparedFrame() {  }
+        public void executeSolid(com.mojang.renderpearl.api.commands.RenderPass p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRenderDispatcher.PreparedFrame.executeSolid"); }
+        public void executeAlwaysOnTop(com.mojang.renderpearl.api.commands.RenderPass p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRenderDispatcher.PreparedFrame.executeAlwaysOnTop"); }
         public void close() { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRenderDispatcher.PreparedFrame.close"); }
     }
     public static class PhaseSubmitGrouper implements net.minecraft.client.renderer.feature.phase.FeatureRenderPhase.Output {

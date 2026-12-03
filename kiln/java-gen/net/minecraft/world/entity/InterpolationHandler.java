@@ -4,6 +4,7 @@
 package net.minecraft.world.entity;
 
 public interface InterpolationHandler {
+    default net.minecraft.world.entity.InterpolationTracker interpolationTracker() { kiln.Missing.called("net.minecraft.world.entity.InterpolationHandler.interpolationTracker"); return null; }
     net.minecraft.core.PositionAndRotation target();
     boolean interpolateTo(net.minecraft.world.entity.PositionPath p0, float p1, float p2, boolean p3);
     void interpolate();

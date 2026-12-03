@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public interface ChangeOverTimeBlock<T extends java.lang.Enum<T>> {
     java.util.Optional<net.minecraft.world.level.block.state.BlockState> getNext(net.minecraft.world.level.block.state.BlockState p0);
     float getChanceModifier();
+    default void changeOverTime(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.server.level.ServerLevel p1, net.minecraft.core.BlockPos p2, net.minecraft.util.RandomSource p3) { kiln.Missing.called("net.minecraft.world.level.block.ChangeOverTimeBlock.changeOverTime"); }
     T getAge();
 }

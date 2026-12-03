@@ -7,5 +7,6 @@ public class ServerScoreboard extends net.minecraft.world.scores.Scoreboard {
     private net.minecraft.server.MinecraftServer server;
     public ServerScoreboard(net.minecraft.server.MinecraftServer p0) { super(); }
     public boolean addPlayerToTeam(java.lang.String p0, net.minecraft.world.scores.PlayerTeam p1) { kiln.Missing.called("net.minecraft.server.ServerScoreboard.addPlayerToTeam"); return false; }
+    public void removePlayerFromTeam(java.lang.String p0, net.minecraft.world.scores.PlayerTeam p1) { kiln.Missing.called("net.minecraft.server.ServerScoreboard.removePlayerFromTeam"); }
     protected ServerScoreboard() { super(); }
 }

@@ -4,6 +4,8 @@
 package net.minecraft.client.renderer;
 
 public class LevelRenderer implements java.lang.AutoCloseable {
+    public static final int OIT_COEFFICIENT_COUNT = 0;
+    public static final int OIT_TRANSMITTANCE_TARGET_COUNT = 0;
     private net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
     public net.minecraft.client.renderer.RenderBuffers renderBuffers;
     public net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher;
@@ -18,6 +20,17 @@ public class LevelRenderer implements java.lang.AutoCloseable {
     public LevelRenderer(net.minecraft.client.renderer.entity.EntityRenderDispatcher p0, net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher p1, net.minecraft.client.resources.model.ModelManager p2, net.minecraft.client.renderer.texture.TextureManager p3, net.minecraft.client.resources.model.sprite.AtlasManager p4, net.minecraft.client.renderer.ShaderManager p5, net.minecraft.client.renderer.GameRenderer p6, int p7, int p8) {  }
     public void executeAlwaysOnTop(net.minecraft.client.renderer.feature.FeatureRenderDispatcher.PreparedFrame p0, com.mojang.blaze3d.pipeline.RenderTarget p1, boolean p2) { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.executeAlwaysOnTop"); }
     public boolean frameHasAlwaysOnTopGizmos() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.frameHasAlwaysOnTopGizmos"); return false; }
+    public void removeTransientBlocksInSection(long p0, long p1) { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.removeTransientBlocksInSection"); }
+    public void endFrame() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.endFrame"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.close"); }
+    public void invalidateCompiledGeometry(net.minecraft.client.multiplayer.ClientLevel p0, net.minecraft.client.Options p1, net.minecraft.client.Camera p2, net.minecraft.client.color.block.BlockColors p3) { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.invalidateCompiledGeometry"); }
+    public void clearVisibleSections() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.clearVisibleSections"); }
+    public boolean isSectionCompiledAndVisible(net.minecraft.core.BlockPos p0, long p1) { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.isSectionCompiledAndVisible"); return false; }
+    public net.minecraft.client.renderer.chunk.SectionRenderDispatcher sectionRenderDispatcher() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.sectionRenderDispatcher"); return null; }
+    public net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher blockEntityRenderDispatcher() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.blockEntityRenderDispatcher"); return null; }
+    public net.minecraft.client.renderer.CloudRenderer cloudRenderer() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.cloudRenderer"); return null; }
+    public net.minecraft.client.renderer.ViewArea viewArea() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.viewArea"); return null; }
+    public it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection> visibleSections() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.visibleSections"); return null; }
+    public net.minecraft.client.renderer.SectionOcclusionGraph sectionOcclusionGraph() { kiln.Missing.called("net.minecraft.client.renderer.LevelRenderer.sectionOcclusionGraph"); return null; }
     protected LevelRenderer() {  }
 }

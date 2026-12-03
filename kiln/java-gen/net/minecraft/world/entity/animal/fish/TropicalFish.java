@@ -12,6 +12,7 @@ public class TropicalFish extends net.minecraft.world.entity.animal.fish.Abstrac
     public net.minecraft.world.entity.animal.fish.TropicalFish.Pattern getPattern() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.TropicalFish.getPattern"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fish.TropicalFish.get"); return null; }
     public net.minecraft.world.item.ItemStack getBucketItemStack() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.TropicalFish.getBucketItemStack"); return null; }
+    public static boolean checkTropicalFishSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.fish.TropicalFish> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.fish.TropicalFish.checkTropicalFishSpawnRules"); return false; }
     protected TropicalFish() { super(); }
     public static enum Pattern implements net.minecraft.util.StringRepresentable, net.minecraft.world.item.component.TooltipProvider {
         KOB, SUNSTREAK, SNOOPER, DASHER, BRINELY, SPOTTY, FLOPPER, STRIPEY, GLITTER, BLOCKFISH, BETTY, CLAYFISH;

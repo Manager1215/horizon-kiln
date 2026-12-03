@@ -5,7 +5,7 @@ package net.minecraft.client.sounds;
 
 public class ChannelAccess {
     public ChannelAccess(com.mojang.blaze3d.audio.Library p0, java.util.concurrent.Executor p1) {  }
-    public java.util.concurrent.CompletableFuture<net.minecraft.client.sounds.ChannelAccess.ChannelHandle> createHandle(java.lang.Object p0) { kiln.Missing.called("net.minecraft.client.sounds.ChannelAccess.createHandle"); return null; }
+    public java.util.concurrent.CompletableFuture<net.minecraft.client.sounds.ChannelAccess.ChannelHandle> createHandle(com.mojang.blaze3d.audio.Library.Pool p0) { kiln.Missing.called("net.minecraft.client.sounds.ChannelAccess.createHandle"); return null; }
     protected ChannelAccess() {  }
     public class ChannelHandle {
         public com.mojang.blaze3d.audio.Channel channel;

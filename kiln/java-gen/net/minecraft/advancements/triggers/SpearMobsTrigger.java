@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class SpearMobsTrigger {
-    public SpearMobsTrigger() {  }
+public class SpearMobsTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.SpearMobsTrigger.TriggerInstance> {
+    public SpearMobsTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.SpearMobsTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.SpearMobsTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.SpearMobsTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<java.lang.Integer> count) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

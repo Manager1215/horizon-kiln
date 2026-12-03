@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class PlaceOnWaterBlockItem extends net.minecraft.world.item.BlockItem {
     public PlaceOnWaterBlockItem(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item.Properties p1) { super(p0, p1); }
-    protected PlaceOnWaterBlockItem() { super((net.minecraft.world.level.block.Block) null, (net.minecraft.world.item.Item.Properties) null); }
+    protected PlaceOnWaterBlockItem() { super((net.minecraft.world.level.block.Block) null, kiln.Constants.itemProperties()); }
 }

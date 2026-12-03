@@ -3,7 +3,7 @@
 
 package net.minecraft.core.particles;
 
-public class BlockParticleOption implements net.minecraft.core.particles.ParticleOptions {
+public class BlockParticleOption implements net.minecraft.core.particles.ParticleOptions, net.fabricmc.fabric.api.particle.v1.FabricBlockParticleOption {
     public static com.mojang.serialization.MapCodec<net.minecraft.core.particles.BlockParticleOption> codec(net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> p0) { kiln.Missing.called("net.minecraft.core.particles.BlockParticleOption.codec"); return kiln.Constants.mapCodec("net.minecraft.core.particles.BlockParticleOption.codec"); }
     public static net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.particles.BlockParticleOption> streamCodec(net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> p0) { kiln.Missing.called("net.minecraft.core.particles.BlockParticleOption.streamCodec"); return kiln.Constants.nothing(net.minecraft.network.codec.StreamCodec.class); }
     public BlockParticleOption(net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> p0, net.minecraft.world.level.block.state.BlockState p1) {  }

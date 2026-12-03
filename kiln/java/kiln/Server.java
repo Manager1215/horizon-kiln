@@ -40,6 +40,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -63,6 +64,8 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  *   <li>{@code use ... <item> <main|off> <player>}: a player uses Horizon's item of the id a mod registered
  *       ({@code Item.use});
+ *   <li>{@code craft ... <dimension> <size> <stack>...}: a crafting grid Horizon's recipes don't make, for the mods'
+ *       own crafting recipes (D-255);
  *   <li>{@code join ... <player>}: a player came into a level, joining the game or changing dimension (Fabric's
  *       {@code ServerEntityEvents.ENTITY_LOAD});
  *   <li>{@code respawn ... <alive 0|1> <old player> <new player>}: a player respawned, the old one as they last were
@@ -116,6 +119,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>{@code block_entity <x> <y> <z> <nbt>}: what the block entity there saves now, binary NBT in base64
  *       ({@link BlockEntities});
  *   <li>{@code net <uuid> <hex>}: a mod's payload for that player ({@link Net}), whoever the call's player is;
+ *   <li>{@code tell_to <uuid> <json>}: a line in that player's chat, whoever the call's player is: what a command
+ *       said from a mod's own thread after its call (D-281);
  *   <li>{@code slots <SNBT>}: what a payload's code moved among the player's 36 inventory slots and the open crafting
  *       grid ({@link PlayerMenus}, D-166): {@code Items} (the slots as they are, 0 to 35 then the grid's cells from 36)
  *       and {@code Before} (as the game had them).
@@ -134,7 +139,7 @@ public final class Server {
     private static Path world;
     private static SavedDataStorage storage;
     private static List<String> announcedItems = List.of();
-    private static List<String> announcedEvents = List.of();
+    private static volatile List<String> announcedEvents = List.of();
     private static List<String> announcedBlocks = List.of();
 
     private Server() {}
@@ -185,6 +190,7 @@ public final class Server {
             net.minecraft.server.MinecraftServer.kiln$server().kiln$runTasks();
             String result = switch (f[0]) {
                 case "use" -> use(f[4], f[5], player(f, 6, gameTime, storage));
+                case "craft" -> craft(new ServerLevel(f[4], gameTime, storage), Integer.parseInt(f[5]), f, 6);
                 case "join" -> join(player(f, 4, gameTime, storage));
                 case "from_client" -> fromClient(f[4], player(f, 5, gameTime, storage));
                 case "respawn" -> respawn(f[4].equals("1"), player(f, 5, gameTime, storage),
@@ -221,6 +227,7 @@ public final class Server {
             BlockEntities.save();
             GameContainers.save();
             EnderChests.save();
+            WorldItems.save();
             Attachments.callDone();
             storage.kiln$save();
             // A mod that began to listen during the call (a class whose loading registers a tick listener): the game
@@ -235,6 +242,9 @@ public final class Server {
             return reply.toArray(String[]::new);
         } catch (RuntimeException | LinkageError e) {
             // A mod that calls what Kiln has no stand-in for: the game goes on as Horizon's own.
+            if (System.getenv("KILN_TRACE") != null) {
+                e.printStackTrace();
+            }
             BlockEntities.drop();
             GameContainers.drop();
             Attachments.callDone();
@@ -243,6 +253,7 @@ public final class Server {
             Players.end();
             // A call that failed leaves the player's ender chest to the game as it is.
             EnderChests.drop();
+            WorldItems.drop();
             effects = null;
             call = null;
             callThread = null;
@@ -267,6 +278,38 @@ public final class Server {
         }
         before.changes(player);
         return name(result);
+    }
+
+    /**
+     * A crafting grid of {@code size} by {@code size} (its stacks as SNBT from {@code f[at]}, row by row, empty for
+     * none) that Horizon's own recipes don't make: {@code RecipeManager.getRecipeFor(CRAFTING)} over the mods'
+     * crafting recipes of their own types (D-255), each matched and assembled by its mod's code. The first that makes
+     * something says so: {@code out recipe <id>}, {@code out result <stack>}.
+     */
+    private static String craft(ServerLevel level, int size, String[] f, int at) {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (int i = 0; i < size * size; i++) {
+            String text = at + i < f.length ? f[at + i] : "";
+            stacks.add(text.isEmpty() ? ItemStack.EMPTY : ItemStack.kiln$fromSnbt(text));
+        }
+        net.minecraft.world.item.crafting.CraftingInput input =
+                net.minecraft.world.item.crafting.CraftingInput.of(size, size, stacks);
+        if (input.isEmpty()) {
+            return "pass";
+        }
+        for (net.minecraft.world.item.crafting.RecipeHolder<?> holder : Recipes.modRecipes()) {
+            if (!(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe recipe)
+                    || !recipe.matches(input, level)) {
+                continue;
+            }
+            ItemStack made = recipe.assemble(input);
+            if (made != null && !made.isEmpty()) {
+                effects.add("out recipe " + holder.id().identifier());
+                effects.add("out result " + made.kiln$snbt());
+                return "pass";
+            }
+        }
+        return "pass";
     }
 
     private static String join(ServerPlayer player) {
@@ -317,23 +360,9 @@ public final class Server {
         before.changes(player);
         // A menu the command opened (an ender chest's, a crafting table's anywhere) is the game's own menu, shown with
         // its clicks (D-216); one Kiln doesn't show yet is said once a menu's class (D-209).
-        net.minecraft.world.inventory.AbstractContainerMenu opened = player.kiln$openedMenu();
-        if (opened != null) {
-            String kind = CommandMenus.kind(opened, player);
-            if (kind != null) {
-                net.minecraft.network.chat.Component title = player.kiln$openedMenuTitle();
-                Server.effect("open_menu " + kind + " "
-                        + (title != null ? title : CommandMenus.title(kind)).kiln$json());
-            } else if (UNSHOWN.add(opened.getClass().getName())) {
-                Host.send("log", "/" + line + " opened a menu (" + opened.getClass().getName()
-                        + "), which Kiln doesn't show yet");
-            }
-        }
+        CommandMenus.show(player, "/" + line);
         return result;
     }
-
-    /** The classes of the menus server commands opened that Kiln's log named. */
-    private static final java.util.Set<String> UNSHOWN = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** A player for the mods' command requirements to be tried with: nobody, whose changes go nowhere. */
     private static ServerPlayer probe(long gameTime, SavedDataStorage storage) {
@@ -348,6 +377,8 @@ public final class Server {
         Hands before = new Hands(player);
         // The menu the game has the player in, for the mods that move their items (D-166).
         PlayerMenus.Open menu = PlayerMenus.open(player);
+        // Or a mod's menu its own screen shows (D-330): the server's, kept while the screen is open.
+        ModMenus.attach(player);
         String result;
         try {
             result = Net.fromClient(hex, player);
@@ -399,8 +430,18 @@ public final class Server {
                 result = state.useWithoutItem(player.level(), player, hit);
             }
         }
+        // Then the held item's use on the block (ServerPlayerGameMode.useItemOn's last step), for a mod's item that
+        // has one (D-255): the game's own items' are Horizon's, which runs them when this passes.
+        ItemStack held = player.getItemInHand(hand);
+        if ((result == InteractionResult.PASS || result instanceof InteractionResult.TryEmptyHandInteraction)
+                && !held.isEmpty() && overridesUseOn(held.getItem().getClass())) {
+            InteractionResult used = held.getItem().useOn(new UseOnContext(player, hand, hit));
+            result = used != null ? used : InteractionResult.PASS;
+        }
         before.changes(player);
-        if (player.kiln$openedMenu() != null) {
+        if (player.kiln$openedMenu() != null && ModMenus.opened(player)) {
+            // A mod's menu with a screen of its own: Kiln's client shows the mod's screen (D-330).
+        } else if (player.kiln$openedMenu() != null) {
             BlockEntity opened = player.level().getBlockEntity(pos);
             // A menu a mod's code opened over one of the game's containers lays out no block's slots of a mod.
             Menus.opened(player.kiln$openedMenu(), player.getInventory(),
@@ -556,8 +597,19 @@ public final class Server {
         if (UseBlockCallback.EVENT.kiln$heard()) {
             events.add("use_block");
         }
+        // The mods' items with a use on blocks of their own (Item.useOn, D-255): a click on any block with one.
+        for (Identifier id : BuiltInRegistries.ITEM.keySet()) {
+            if (overridesUseOn(BuiltInRegistries.ITEM.getValue(id).getClass())) {
+                events.add("use_on:" + id);
+            }
+        }
         // How many mods register server commands: the game asks for them again when more do.
         int commandMods = net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.kiln$listeners();
+        // A mod may register its commands by a mixin in the game's Commands constructor instead (Carpet's
+        // Commands_customCommandsMixin, D-313): it counts as one more.
+        if (!Mixins.mixinsInto("net.minecraft.commands.Commands", "<init>", null).isEmpty()) {
+            commandMods++;
+        }
         if (commandMods > 0) {
             events.add("commands:" + commandMods);
         }
@@ -580,9 +632,29 @@ public final class Server {
             events.add("disconnect");
         }
         TickEvents.heard(events);
+        // Tasks handed to the server and not run yet (MinecraftServer.execute, D-291): the server's next tick runs them.
+        if (net.minecraft.server.MinecraftServer.kiln$server().kiln$tasksWaiting() && !events.contains("server_tick_end")) {
+            events.add("server_tick_end");
+        }
         // Kiln's own calls a mod's mixin needs (PlayerList.placeNewPlayer at connect...: Kiln's Mixin bridge, D-102).
         Bridge.heard(events);
         return events;
+    }
+
+    /**
+     * A task was handed to the server outside its calls (MinecraftServer.execute from a mod's own thread: VeinMiner's
+     * breaks of the rest of a vein, D-291): the game is to call at the server's next tick's end, where the task runs, so
+     * {@code server_tick_end} is said heard until the call that runs it is done.
+     */
+    public static synchronized void tasksWaiting() {
+        List<String> events = announcedEvents;
+        if (events.contains("server_tick_end")) {
+            return;
+        }
+        List<String> now = new ArrayList<>(events);
+        now.add("server_tick_end");
+        announcedEvents = List.copyOf(now);
+        Host.send("listens", now.toArray(String[]::new));
     }
 
     /**
@@ -768,6 +840,16 @@ public final class Server {
         return false;
     }
 
+    /** Whether a mod's own class (not one of Kiln's stand-ins) overrides {@code Item.useOn}. */
+    private static boolean overridesUseOn(Class<?> c) {
+        try {
+            Class<?> declaring = c.getMethod("useOn", UseOnContext.class).getDeclaringClass();
+            return declaring != Item.class && !declaring.getName().startsWith("net.minecraft.");
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
+    }
+
     private static boolean overridesUse(Class<?> c) {
         try {
             return c.getMethod("use", Level.class, Player.class, InteractionHand.class).getDeclaringClass() != Item.class;
@@ -781,11 +863,40 @@ public final class Server {
         return world;
     }
 
+    /** Kiln's own: the open world's storage, none before a world is open (D-328: a level made without one asks it). */
+    public static SavedDataStorage worldStorage() {
+        return storage;
+    }
+
+    /** The integrated server's world folder as the window's tick names it (D-327); empty out of single player. */
+    private static volatile String windowWorld = "";
+
+    /** Kiln's runtime: the window's tick named the single-player world's folder ({@code world}, D-327). */
+    public static void windowWorld(String folder) {
+        windowWorld = folder == null ? "" : folder;
+    }
+
+    /**
+     * The world's saved data for {@code MinecraftServer.getDataStorage} (D-327): the window's single-player world's
+     * as soon as the window names it (Fabric's {@code SERVER_STARTED} runs before the server's first call, and
+     * Waystones keeps its waystones from there), else the one the last call opened; null when neither is known.
+     */
+    public static SavedDataStorage openStorage() {
+        String folder = windowWorld;
+        if (!folder.isEmpty()) {
+            return storage(Path.of(folder));
+        }
+        synchronized (Server.class) {
+            return storage;
+        }
+    }
+
     /** The world's storage: the one open, or a new one when the world changed (the old one written first). */
-    private static SavedDataStorage storage(Path folder) {
+    private static synchronized SavedDataStorage storage(Path folder) {
         if (!folder.equals(world)) {
             if (storage != null) {
                 Attachments.forget();
+                MixinFields.forget();
                 storage.kiln$save();
             }
             world = folder;
@@ -814,6 +925,8 @@ public final class Server {
         }
         player.setShiftKeyDown(f[at + 13].equals("1"));
         player.kiln$experience(Integer.parseInt(f[at + 14]), Float.parseFloat(f[at + 15]), Integer.parseInt(f[at + 16]));
+        // The player's own tick count, as vanilla's Entity.tickCount: the server's ticks (a new object is made each call, D-321).
+        player.tickCount = MinecraftServer.kiln$server().getTickCount();
         Players.described(player);
         return player;
     }
@@ -864,8 +977,8 @@ public final class Server {
     private static String name(InteractionResult result) {
         if (result instanceof InteractionResult.Success s) {
             return switch (s.swingSource()) {
-                case CLIENT -> "success";
-                case SERVER -> "success_server";
+                case PREDICTED -> "success";
+                case SERVER_ONLY -> "success_server";
                 case NONE -> "consume";
             };
         }

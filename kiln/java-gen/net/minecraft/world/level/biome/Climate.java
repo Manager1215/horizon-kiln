@@ -5,6 +5,7 @@ package net.minecraft.world.level.biome;
 
 public class Climate {
     public Climate() {  }
+    public static net.minecraft.world.level.biome.Climate.ParameterPoint parameters(float p0, float p1, float p2, float p3, float p4, float p5, float p6) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.parameters"); return new net.minecraft.world.level.biome.Climate.ParameterPoint((net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (long) 0L); }
     public static net.minecraft.world.level.biome.Climate.ParameterPoint parameters(net.minecraft.world.level.biome.Climate.Parameter p0, net.minecraft.world.level.biome.Climate.Parameter p1, net.minecraft.world.level.biome.Climate.Parameter p2, net.minecraft.world.level.biome.Climate.Parameter p3, net.minecraft.world.level.biome.Climate.Parameter p4, net.minecraft.world.level.biome.Climate.Parameter p5, float p6) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.parameters"); return new net.minecraft.world.level.biome.Climate.ParameterPoint((net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (net.minecraft.world.level.biome.Climate.Parameter) null, (long) 0L); }
     public static long quantizeCoord(float p0) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.quantizeCoord"); return 0L; }
     public static float unquantizeCoord(long p0) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.unquantizeCoord"); return 0.0F; }
@@ -12,6 +13,7 @@ public class Climate {
     }
     public static record ParameterPoint(net.minecraft.world.level.biome.Climate.Parameter temperature, net.minecraft.world.level.biome.Climate.Parameter humidity, net.minecraft.world.level.biome.Climate.Parameter continentalness, net.minecraft.world.level.biome.Climate.Parameter erosion, net.minecraft.world.level.biome.Climate.Parameter depth, net.minecraft.world.level.biome.Climate.Parameter weirdness, long offset) {
         public static final com.mojang.serialization.Codec<net.minecraft.world.level.biome.Climate.ParameterPoint> CODEC = kiln.Constants.codec("net.minecraft.world.level.biome.Climate.ParameterPoint.CODEC");
+        public java.lang.String toString() { kiln.Missing.called("net.minecraft.world.level.biome.Climate.ParameterPoint.toString"); return kiln.Constants.stringOf(this); }
         public boolean equals(java.lang.Object p0) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.ParameterPoint.equals"); return false; }
     }
     public static record Parameter(long min, long max) {
@@ -28,7 +30,7 @@ public class Climate {
         private net.minecraft.world.level.biome.Climate.RTree<T> index;
         public static <T> com.mojang.serialization.Codec<net.minecraft.world.level.biome.Climate.ParameterList<T>> codec(com.mojang.serialization.MapCodec<T> p0) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.ParameterList.codec"); return kiln.Constants.codec("net.minecraft.world.level.biome.Climate.ParameterList.codec"); }
         public ParameterList(java.util.List<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, T>> p0) {  }
-        public java.util.List<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, T>> values() { kiln.Missing.called("net.minecraft.world.level.biome.Climate.ParameterList.values"); return null; }
+        public java.util.List<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint, T>> values() { kiln.Missing.called("net.minecraft.world.level.biome.Climate.ParameterList.values"); return new java.util.ArrayList<>(); }
         public T findValue(net.minecraft.world.level.biome.Climate.TargetPoint p0) { kiln.Missing.called("net.minecraft.world.level.biome.Climate.ParameterList.findValue"); return null; }
         protected ParameterList() {  }
     }

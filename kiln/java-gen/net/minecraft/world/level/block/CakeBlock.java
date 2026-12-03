@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class CakeBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty BITES = net.minecraft.world.level.block.state.properties.BlockStateProperties.BITES;
     public CakeBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.CakeBlock.BITES); }
     protected CakeBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

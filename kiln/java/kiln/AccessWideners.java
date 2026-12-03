@@ -201,6 +201,8 @@ final class AccessWideners {
          * invokevirtual. Found before the methods are visited, so a call above its method is rewritten too.
          */
         private final Set<String> nowVirtual;
+        /** Whether the class is an interface: its fields stay final (a mutable one is a ClassFormatError, D-263). */
+        private boolean itf;
 
         Widen(ClassVisitor next, String name, Target target, Set<String> nowVirtual) {
             super(Opcodes.ASM9, next);
@@ -211,6 +213,7 @@ final class AccessWideners {
 
         @Override
         public void visit(int version, int access, String n, String signature, String superName, String[] ifaces) {
+            itf = (access & Opcodes.ACC_INTERFACE) != 0;
             super.visit(version, classAccess(access, target.access), n, signature, superName, ifaces);
         }
 
@@ -227,7 +230,7 @@ final class AccessWideners {
                 if ((asked & ACCESSIBLE) != 0) {
                     access = publicOf(access);
                 }
-                if ((asked & MUTABLE) != 0) {
+                if ((asked & MUTABLE) != 0 && !itf) {
                     access &= ~Opcodes.ACC_FINAL;
                 }
             }

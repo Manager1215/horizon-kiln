@@ -21,6 +21,7 @@ public class ModelProvider implements net.minecraft.data.DataProvider {
         public java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator> generators;
         public BlockStateGeneratorCollector() {  }
         public void accept(net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator p0) { kiln.Missing.called("net.minecraft.client.data.models.ModelProvider.BlockStateGeneratorCollector.accept"); }
+        public java.util.concurrent.CompletableFuture<?> save(net.minecraft.data.CachedOutput p0, net.minecraft.data.PackOutput.PathProvider p1) { kiln.Missing.called("net.minecraft.client.data.models.ModelProvider.BlockStateGeneratorCollector.save"); return null; }
     }
     public static class SimpleModelCollector implements java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.client.data.models.model.ModelInstance> {
         public SimpleModelCollector() {  }

@@ -5,8 +5,12 @@ package net.minecraft.world.level.levelgen.synth;
 
 public abstract class GradientNoise implements net.minecraft.world.level.levelgen.synth.Noise {
     protected byte[] perms;
+    protected double offsetX;
+    protected double offsetY;
+    protected double offsetZ;
     protected GradientNoise(net.minecraft.util.RandomSource p0) {  }
     protected GradientNoise(net.minecraft.util.RandomSource p0, double p1) {  }
+    protected static double wrap(double p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.GradientNoise.wrap"); return 0.0; }
     protected GradientNoise() {  }
     public static record Gradient(int x, int y, int z) {
     }

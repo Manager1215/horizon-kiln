@@ -3,12 +3,13 @@
 
 package net.minecraft.client.renderer.block.dispatch;
 
-public interface BlockStateModel {
+public interface BlockStateModel extends net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel {
     void collectParts(net.minecraft.util.RandomSource p0, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p1);
     net.minecraft.client.resources.model.sprite.Material.Baked particleMaterial();
     int materialFlags();
     default boolean hasMaterialFlag(int p0) { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.BlockStateModel.hasMaterialFlag"); return false; }
     public static interface Unbaked extends net.minecraft.client.resources.model.ResolvableModel {
+        public static final com.mojang.serialization.Codec<net.minecraft.client.renderer.block.dispatch.BlockStateModel.Unbaked> CODEC = kiln.Constants.codec("net.minecraft.client.renderer.block.dispatch.BlockStateModel.Unbaked.CODEC");
         net.minecraft.client.renderer.block.dispatch.BlockStateModel bake(net.minecraft.client.resources.model.ModelBaker p0);
     }
     public static interface UnbakedRoot extends net.minecraft.client.resources.model.ResolvableModel {

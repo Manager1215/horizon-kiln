@@ -5,5 +5,12 @@ package net.minecraft.world.entity.monster.illager;
 
 public class Vindicator extends net.minecraft.world.entity.monster.illager.AbstractIllager {
     public Vindicator(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.illager.Vindicator> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.registerGoals"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.addAdditionalSaveData"); }
+    public net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose getArmPose() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.getArmPose"); return null; }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.readAdditionalSaveData"); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.finalizeSpawn"); return null; }
+    public void setCustomName(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Vindicator.setCustomName"); }
     protected Vindicator() { super(); }
 }

@@ -169,6 +169,9 @@ fn run(kiln_dir: &Path, jars: &[PathBuf]) -> Result<BTreeMap<String, Value>, Str
     class_path.extend(jars.iter().cloned());
     // A process of its own, gone when done: the game's process has one JVM (D-112), the game's Kiln's.
     let mut java = JavaHost::start_separate(&home, &class_path, kiln_dir, "java-loot.log")?;
+    // No client in this run, as on a dedicated server (D-361): the mods' client mixins in Minecraft's constructor
+    // would run without their client entrypoints (Shoulder Surfing's stopped this Java).
+    java.send("server", &[])?;
     for class in mods.iter().flat_map(|m| &m.main) {
         java.send("load", &[class, "main"])?;
     }

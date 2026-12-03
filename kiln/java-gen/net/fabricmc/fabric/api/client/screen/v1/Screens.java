@@ -4,7 +4,7 @@
 package net.fabricmc.fabric.api.client.screen.v1;
 
 public class Screens {
-    public static java.util.List<net.minecraft.client.gui.components.AbstractWidget> getWidgets(net.minecraft.client.gui.screens.Screen p0) { kiln.Missing.called("net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets"); return null; }
+    public static java.util.List<net.minecraft.client.gui.components.AbstractWidget> getWidgets(net.minecraft.client.gui.screens.Screen p0) { kiln.Missing.called("net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets"); return new java.util.ArrayList<>(); }
     public static net.minecraft.client.Minecraft getMinecraft(net.minecraft.client.gui.screens.Screen p0) { kiln.Missing.called("net.fabricmc.fabric.api.client.screen.v1.Screens.getMinecraft"); return null; }
     protected Screens() {  }
 }

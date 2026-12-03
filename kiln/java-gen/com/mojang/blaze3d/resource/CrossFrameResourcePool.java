@@ -3,7 +3,11 @@
 
 package com.mojang.blaze3d.resource;
 
-public class CrossFrameResourcePool {
+public class CrossFrameResourcePool implements com.mojang.blaze3d.resource.GraphicsResourceAllocator, java.lang.AutoCloseable {
     public CrossFrameResourcePool(int p0) {  }
+    public <T> T acquire(com.mojang.blaze3d.resource.ResourceDescriptor<T> p0) { kiln.Missing.called("com.mojang.blaze3d.resource.CrossFrameResourcePool.acquire"); return null; }
+    public <T> void release(com.mojang.blaze3d.resource.ResourceDescriptor<T> p0, T p1) { kiln.Missing.called("com.mojang.blaze3d.resource.CrossFrameResourcePool.release"); }
+    public void clear() { kiln.Missing.called("com.mojang.blaze3d.resource.CrossFrameResourcePool.clear"); }
+    public void close() { kiln.Missing.called("com.mojang.blaze3d.resource.CrossFrameResourcePool.close"); }
     protected CrossFrameResourcePool() {  }
 }

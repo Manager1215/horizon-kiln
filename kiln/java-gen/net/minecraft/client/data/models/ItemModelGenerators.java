@@ -9,7 +9,7 @@ public class ItemModelGenerators {
     public static final net.minecraft.resources.Identifier TRIM_PREFIX_CHESTPLATE = null;
     public static final net.minecraft.resources.Identifier TRIM_PREFIX_LEGGINGS = null;
     public static final net.minecraft.resources.Identifier TRIM_PREFIX_BOOTS = null;
-    public static final java.util.List<net.minecraft.client.data.models.ItemModelGenerators.TrimMaterialData> TRIM_MATERIAL_MODELS = null;
+    public static final java.util.List<net.minecraft.client.data.models.ItemModelGenerators.TrimMaterialData> TRIM_MATERIAL_MODELS = new java.util.ArrayList<>();
     public net.minecraft.client.data.models.ItemModelOutput itemModelOutput;
     public java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.client.data.models.model.ModelInstance> modelOutput;
     public static net.minecraft.resources.Identifier prefixForSlotTrim(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.prefixForSlotTrim"); return null; }
@@ -24,7 +24,7 @@ public class ItemModelGenerators {
     public void generateItemWithTintedOverlay(net.minecraft.world.item.Item p0, net.minecraft.client.color.item.ItemTintSource p1) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.generateItemWithTintedOverlay"); }
     public void generateItemWithTintedOverlay(net.minecraft.world.item.Item p0, java.lang.String p1, net.minecraft.client.color.item.ItemTintSource p2) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.generateItemWithTintedOverlay"); }
     public void generateItemWithTintedBaseLayer(net.minecraft.world.item.Item p0, int p1) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.generateItemWithTintedBaseLayer"); }
-    public java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> createCompassModels(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.createCompassModels"); return null; }
+    public java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> createCompassModels(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.createCompassModels"); return new java.util.ArrayList<>(); }
     public void generateStandardCompassItem(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.generateStandardCompassItem"); }
     public void generateRecoveryCompassItem(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.generateRecoveryCompassItem"); }
     public void generateClockItem(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.client.data.models.ItemModelGenerators.generateClockItem"); }

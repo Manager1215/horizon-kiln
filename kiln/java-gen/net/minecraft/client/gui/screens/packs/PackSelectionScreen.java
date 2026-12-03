@@ -11,6 +11,7 @@ public class PackSelectionScreen extends net.minecraft.client.gui.screens.Screen
     protected PackSelectionScreen() { super((net.minecraft.network.chat.Component) null); }
     public static class Watcher implements java.lang.AutoCloseable {
         public Watcher(java.nio.file.Path p0) {  }
+        public boolean pollForChanges() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionScreen.Watcher.pollForChanges"); return false; }
         public void close() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionScreen.Watcher.close"); }
         protected Watcher() {  }
     }

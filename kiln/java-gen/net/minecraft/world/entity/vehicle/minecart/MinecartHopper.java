@@ -3,6 +3,13 @@
 
 package net.minecraft.world.entity.vehicle.minecart;
 
-public class MinecartHopper {
-    protected MinecartHopper() {}
+public class MinecartHopper extends net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer implements net.minecraft.world.level.block.entity.Hopper {
+    public MinecartHopper(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.vehicle.minecart.MinecartHopper> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public int getContainerSize() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartHopper.getContainerSize"); return 0; }
+    public double getLevelX() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartHopper.getLevelX"); return 0.0; }
+    public double getLevelY() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartHopper.getLevelY"); return 0.0; }
+    public double getLevelZ() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartHopper.getLevelZ"); return 0.0; }
+    public boolean isGridAligned() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartHopper.isGridAligned"); return false; }
+    public net.minecraft.world.item.ItemStack getPickResult() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartHopper.getPickResult"); return null; }
+    protected MinecartHopper() { super(); }
 }

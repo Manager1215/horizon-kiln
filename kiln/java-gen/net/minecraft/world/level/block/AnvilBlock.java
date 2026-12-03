@@ -7,7 +7,7 @@ public class AnvilBlock extends net.minecraft.world.level.block.FallingBlock {
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
     public AnvilBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public static net.minecraft.world.level.block.state.BlockState damage(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.AnvilBlock.damage"); return null; }
-    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { kiln.Missing.called("net.minecraft.world.level.block.AnvilBlock.createBlockStateDefinition"); }
     public int getDustColor(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.AnvilBlock.getDustColor"); return 0; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.AnvilBlock.FACING); }
     protected AnvilBlock() { super(); }
 }

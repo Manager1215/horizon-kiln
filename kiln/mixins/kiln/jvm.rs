@@ -93,6 +93,9 @@ pub enum Reply {
     Failed(String, String),
     /// What the Java mods draw on the HUD changed: all of it, in order.
     Draw(Vec<HudOp>),
+    /// What the Java mods draw over Horizon's own HUD layers changed (D-267): by layer (`minecraft:player_health`),
+    /// what is drawn after it, in order.
+    LayerDraw(Vec<(String, Vec<HudOp>)>),
     /// A mod's own screen opened (whether it pauses the game, its class) or closed (`screen open|close`, D-094).
     Screen(Option<(bool, String)>),
     /// What the mod's own screen draws changed: all of it, in order.
@@ -100,6 +103,18 @@ pub enum Reply {
     /// What the mods draw over the game's container screen (D-156), whether they take the keys, and where they take
     /// the mouse (`odraw <keys 0|1> <x,y,w,h;...> <op>...`).
     OverDraw(Vec<HudOp>, bool, Vec<[f32; 4]>),
+    /// The game's own widgets as Java's mirror of the open screen has them after the mods' mixins and events
+    /// (`owidgets <name>=0|1...`, D-306): `recipe_book` false when a mod took the recipe book away.
+    Widgets(Vec<(String, bool)>),
+    /// Whether a mod changed the text fields' word rule (`EditBox.getWordPosition`), so the game asks Java's tables
+    /// (`wordrule 0|1`, D-306).
+    WordRule(bool),
+    /// The game's screens the mods swap for their own at `Gui.setScreen` (`otaken <name>...`, D-335): `key_binds`,
+    /// `advancements`; all of them each time.
+    Taken(Vec<String>),
+    /// The word table of a text as the mods' `EditBox.getWordPosition` gives it: each position's word to the left and to
+    /// the right (`words <text> <l0,l1,...> <r0,r1,...>`, D-306).
+    Words(String, Vec<usize>, Vec<usize>),
     /// The mods with a settings page (a Mod Menu config screen), by mod id: all of them, when that changed.
     Settings(Vec<String>),
     /// A line for the game's log.
@@ -169,6 +184,9 @@ pub enum Reply {
     RestartGame,
     /// A mod's GUI picture for the game's atlas (D-160): its name, width, height and RGBA pixels.
     Sprite(String, u32, u32, Vec<u8>),
+    /// A mod's own particle type's sprite set (D-367): the type's name, then each frame's picture name (sent as a
+    /// `Sprite`) and whether it is translucent.
+    ParticleSet(String, Vec<(String, bool)>),
     /// A command was done (its name).
     Done(String),
     /// The Java process ended: why.
@@ -483,12 +501,30 @@ fn plain_text(json: &serde_json::Value) -> String {
     }
 }
 
+/// `ldraw`'s fields: each layer's name, the count of its ops, its ops (D-267). A count that doesn't read ends them.
+fn parse_layers<'a>(mut fields: impl Iterator<Item = &'a str>) -> Vec<(String, Vec<HudOp>)> {
+    let mut layers = Vec::new();
+    while let Some(layer) = fields.next() {
+        let Some(count) = fields.next().and_then(|c| c.parse::<usize>().ok()) else {
+            break;
+        };
+        let ops = fields
+            .by_ref()
+            .take(count)
+            .filter_map(|f| parse_op(&unescape(f)))
+            .collect();
+        layers.push((unescape(layer), ops));
+    }
+    layers
+}
+
 /// A reply line: a word and tab-separated, escaped fields.
 pub fn parse(line: &str) -> Reply {
     let mut fields = line.split('\t');
     let kind = fields.next().unwrap_or("");
     match kind {
         "draw" => return Reply::Draw(fields.filter_map(|f| parse_op(&unescape(f))).collect()),
+        "ldraw" => return Reply::LayerDraw(parse_layers(fields)),
         "sdraw" => {
             return Reply::ScreenDraw(fields.filter_map(|f| parse_op(&unescape(f))).collect());
         }
@@ -508,6 +544,30 @@ pub fn parse(line: &str) -> Reply {
                 keys,
                 claims,
             );
+        }
+        "owidgets" => {
+            return Reply::Widgets(
+                fields
+                    .filter_map(|f| {
+                        let f = unescape(f);
+                        let (name, shown) = f.split_once('=')?;
+                        Some((name.to_owned(), shown == "1"))
+                    })
+                    .collect(),
+            );
+        }
+        "wordrule" => return Reply::WordRule(fields.next() == Some("1")),
+        "otaken" => return Reply::Taken(fields.map(unescape).filter(|f| !f.is_empty()).collect()),
+        "words" => {
+            let text = unescape(fields.next().unwrap_or(""));
+            let list = |f: Option<&str>| -> Vec<usize> {
+                f.unwrap_or("")
+                    .split(',')
+                    .filter_map(|n| n.parse().ok())
+                    .collect()
+            };
+            let left = list(fields.next());
+            return Reply::Words(text, left, list(fields.next()));
         }
         "settings" => return Reply::Settings(fields.map(unescape).collect()),
         "items" => return Reply::Items(fields.map(unescape).collect()),
@@ -571,6 +631,17 @@ pub fn parse(line: &str) -> Reply {
             let (width, height) = (next().parse().unwrap_or(0), next().parse().unwrap_or(0));
             let rgba = crate::game::kiln_sprites::base64(&next()).unwrap_or_default();
             Reply::Sprite(name, width, height, rgba)
+        }
+        // `particle_set <type> <picture>=<0|1>,...` (1: translucent).
+        "particle_set" => {
+            let name = next();
+            let frames = next()
+                .split(',')
+                .filter_map(|f| f.rsplit_once('='))
+                .filter(|(n, _)| !n.is_empty())
+                .map(|(n, t)| (n.to_owned(), t == "1"))
+                .collect();
+            Reply::ParticleSet(name, frames)
         }
         "screen" => match next().as_str() {
             "open" => {
@@ -1127,6 +1198,10 @@ impl JavaHost {
             format!("-Dkiln.version={}", crate::game::kiln::VERSION),
         ];
         let mut options = options;
+        // The overlay's line on another Horizon than the one Kiln was tested on (D-340).
+        if let Some(line) = crate::game::kiln::horizon_line() {
+            options.push(format!("-Dkiln.horizon.line={line}"));
+        }
         options.extend(
             crash_options(&dir, log)
                 .into_iter()
@@ -1246,6 +1321,10 @@ impl JavaHost {
             .arg(kiln_dir)
             // The overlay's version line (D-220).
             .arg(format!("-Dkiln.version={}", crate::game::kiln::VERSION))
+            // The overlay's line on another Horizon than the one Kiln was tested on (D-340).
+            .args(
+                crate::game::kiln::horizon_line().map(|line| format!("-Dkiln.horizon.line={line}")),
+            )
             // Its log, which stderr writes here: the Crashes tab keeps its tail with a crash (D-191).
             .arg({
                 let mut property = OsString::from("-Dkiln.log=");
@@ -1704,6 +1783,28 @@ mod tests {
         );
         assert_eq!(parse("draw"), Reply::Draw(Vec::new()));
         assert_eq!(
+            parse(
+                "ldraw\tminecraft:player_health\t2\tf 1 2 3 4 5\tc\tminecraft:title\t0\tminecraft:x\tz"
+            ),
+            Reply::LayerDraw(vec![
+                (
+                    "minecraft:player_health".into(),
+                    vec![
+                        HudOp::Fill {
+                            x: 1.0,
+                            y: 2.0,
+                            w: 3.0,
+                            h: 4.0,
+                            argb: 5
+                        },
+                        HudOp::Clip(None)
+                    ]
+                ),
+                ("minecraft:title".into(), Vec::new()),
+            ])
+        );
+        assert_eq!(parse("ldraw"), Reply::LayerDraw(Vec::new()));
+        assert_eq!(
             parse_op("t 1 2 3 0 "),
             Some(HudOp::Text {
                 x: 1.0,
@@ -1975,6 +2076,22 @@ mod tests {
         assert_eq!(
             parse("odraw\t0\t"),
             Reply::OverDraw(Vec::new(), false, Vec::new())
+        );
+        // The screens gap's lines (D-306).
+        assert_eq!(
+            parse("owidgets\trecipe_book=0\tother=1"),
+            Reply::Widgets(vec![("recipe_book".into(), false), ("other".into(), true)])
+        );
+        assert_eq!(parse("wordrule\t1"), Reply::WordRule(true));
+        // The takeover gap's line (D-335).
+        assert_eq!(
+            parse("otaken\tkey_binds\tadvancements"),
+            Reply::Taken(vec!["key_binds".into(), "advancements".into()])
+        );
+        assert_eq!(parse("otaken"), Reply::Taken(Vec::new()));
+        assert_eq!(
+            parse("words\tab_c\t0,0,0,3\t3,3,3,4"),
+            Reply::Words("ab_c".into(), vec![0, 0, 0, 3], vec![3, 3, 3, 4])
         );
         assert_eq!(
             parse("settings\tarmour_durability\tshowfps"),

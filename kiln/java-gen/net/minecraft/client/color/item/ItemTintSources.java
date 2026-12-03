@@ -4,7 +4,7 @@
 package net.minecraft.client.color.item;
 
 public class ItemTintSources {
-    public static final net.minecraft.util.ExtraCodecs.LateBoundIdMapper<net.minecraft.resources.Identifier, com.mojang.serialization.MapCodec<? extends net.minecraft.client.color.item.ItemTintSource>> ID_MAPPER = null;
+    public static final net.minecraft.util.ExtraCodecs.LateBoundIdMapper<net.minecraft.resources.Identifier, com.mojang.serialization.MapCodec<? extends net.minecraft.client.color.item.ItemTintSource>> ID_MAPPER = new net.minecraft.util.ExtraCodecs.LateBoundIdMapper<>();
     public static final com.mojang.serialization.Codec<net.minecraft.client.color.item.ItemTintSource> CODEC = kiln.Constants.codec("net.minecraft.client.color.item.ItemTintSources.CODEC");
     public ItemTintSources() {  }
 }

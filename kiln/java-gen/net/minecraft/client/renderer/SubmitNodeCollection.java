@@ -4,6 +4,12 @@
 package net.minecraft.client.renderer;
 
 public class SubmitNodeCollection {
+    public net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase solid;
+    public net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase waterMask;
+    public net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<? super net.minecraft.client.renderer.feature.submit.TranslucentSubmit> translucentBlocksAndItems;
+    public net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<? super net.minecraft.client.renderer.feature.submit.TranslucentSubmit> translucentModels;
+    public net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase breakingOverlay;
+    public net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase afterTerrain;
     public SubmitNodeCollection(boolean p0, net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase p1) {  }
     public void submitMovingBlock(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.block.MovingBlockRenderState p1, int p2) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeCollection.submitMovingBlock"); }
     public void submitBlockModel(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.rendertype.RenderType p1, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p2, int[] p3, int p4, int p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeCollection.submitBlockModel"); }

@@ -10,7 +10,7 @@ public class RenderSetup {
     public net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty outlineProperty;
     public net.minecraft.client.renderer.rendertype.LayeringTransform layeringTransform;
     public static net.minecraft.client.renderer.rendertype.RenderSetup.RenderSetupBuilder builder(com.mojang.renderpearl.api.pipeline.RenderPipeline p0) { kiln.Missing.called("net.minecraft.client.renderer.rendertype.RenderSetup.builder"); return new net.minecraft.client.renderer.rendertype.RenderSetup.RenderSetupBuilder(); }
-    public java.util.List<java.lang.Object> prepareTextures(net.minecraft.client.renderer.texture.TextureManager p0, com.mojang.blaze3d.systems.SamplerCache p1, com.mojang.renderpearl.api.textures.GpuTextureView p2, com.mojang.renderpearl.api.textures.GpuTextureView p3) { kiln.Missing.called("net.minecraft.client.renderer.rendertype.RenderSetup.prepareTextures"); return null; }
+    public java.util.List<net.minecraft.client.renderer.rendertype.PreparedRenderType.Texture> prepareTextures(net.minecraft.client.renderer.texture.TextureManager p0, com.mojang.blaze3d.systems.SamplerCache p1, com.mojang.renderpearl.api.textures.GpuTextureView p2, com.mojang.renderpearl.api.textures.GpuTextureView p3) { kiln.Missing.called("net.minecraft.client.renderer.rendertype.RenderSetup.prepareTextures"); return new java.util.ArrayList<>(); }
     protected RenderSetup() {  }
     public static enum OutlineProperty {
         NONE, IS_OUTLINE, AFFECTS_OUTLINE;

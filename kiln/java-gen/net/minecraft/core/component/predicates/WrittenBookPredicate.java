@@ -3,8 +3,9 @@
 
 package net.minecraft.core.component.predicates;
 
-public class WrittenBookPredicate {
-    protected WrittenBookPredicate() {}
+public record WrittenBookPredicate(java.util.Optional<net.minecraft.advancements.predicates.CollectionPredicate<net.minecraft.server.network.Filterable<net.minecraft.network.chat.Component>, net.minecraft.core.component.predicates.WrittenBookPredicate.PagePredicate>> pages, java.util.Optional<java.lang.String> author, java.util.Optional<java.lang.String> title, net.minecraft.advancements.predicates.MinMaxBounds.Ints generation, java.util.Optional<java.lang.Boolean> resolved) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.component.WrittenBookContent> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.WrittenBookContent> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.WrittenBookPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.component.WrittenBookContent p0) { kiln.Missing.called("net.minecraft.core.component.predicates.WrittenBookPredicate.matches"); return false; }
     public static record PagePredicate(net.minecraft.network.chat.Component contents) implements java.util.function.Predicate<net.minecraft.server.network.Filterable<net.minecraft.network.chat.Component>> {
         public boolean test(net.minecraft.server.network.Filterable<net.minecraft.network.chat.Component> p0) { kiln.Missing.called("net.minecraft.core.component.predicates.WrittenBookPredicate.PagePredicate.test"); return false; }
     }

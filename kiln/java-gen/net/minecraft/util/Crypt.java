@@ -5,7 +5,7 @@ package net.minecraft.util;
 
 public class Crypt {
     public Crypt() {  }
-    public static byte[] digestData(java.lang.String p0, java.security.PublicKey p1, javax.crypto.SecretKey p2) { kiln.Missing.called("net.minecraft.util.Crypt.digestData"); return null; }
-    public static byte[] encryptUsingKey(java.security.Key p0, byte[] p1) { kiln.Missing.called("net.minecraft.util.Crypt.encryptUsingKey"); return null; }
+    public static byte[] digestData(java.lang.String p0, java.security.PublicKey p1, javax.crypto.SecretKey p2) { kiln.Missing.called("net.minecraft.util.Crypt.digestData"); return new byte[0]; }
+    public static byte[] encryptUsingKey(java.security.Key p0, byte[] p1) { kiln.Missing.called("net.minecraft.util.Crypt.encryptUsingKey"); return new byte[0]; }
     public static javax.crypto.Cipher getCipher(int p0, java.security.Key p1) { kiln.Missing.called("net.minecraft.util.Crypt.getCipher"); return null; }
 }

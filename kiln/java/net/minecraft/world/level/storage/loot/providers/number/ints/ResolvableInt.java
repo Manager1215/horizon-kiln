@@ -20,6 +20,11 @@ public interface ResolvableInt {
         return (context, fallback) -> value;
     }
 
+    /** One of the game's {@code context_int_provider} files, by its key (a fuel's burn time, D-314). */
+    static ResolvableInt fromKey(net.minecraft.resources.ResourceKey<ContextIntProvider> key) {
+        return new Reference(key);
+    }
+
     /** A number given in the data itself (a compostable item's layers). */
     record Constant(int value) implements ResolvableInt {
         @Override

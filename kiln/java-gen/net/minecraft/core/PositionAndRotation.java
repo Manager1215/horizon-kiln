@@ -8,6 +8,7 @@ public interface PositionAndRotation {
     float yRot();
     float xRot();
     net.minecraft.core.PositionAndRotation immutable();
+    static net.minecraft.core.PositionAndRotation of(net.minecraft.world.phys.Vec3 p0, float p1, float p2) { kiln.Missing.called("net.minecraft.core.PositionAndRotation.of"); return kiln.Constants.nothing(net.minecraft.core.PositionAndRotation.class); }
     public static class Mutable implements net.minecraft.core.PositionAndRotation {
         public Mutable() {  }
         public net.minecraft.world.phys.Vec3 position() { kiln.Missing.called("net.minecraft.core.PositionAndRotation.Mutable.position"); return null; }

@@ -9,5 +9,6 @@ public class ResultSlot extends net.minecraft.world.inventory.Slot {
     public int removeCount;
     public ResultSlot(net.minecraft.world.entity.player.Player p0, net.minecraft.world.inventory.CraftingContainer p1, net.minecraft.world.Container p2, int p3, int p4, int p5) { super(p2, p3, p4, p5); }
     protected void onSwapCraft(int p0) { kiln.Missing.called("net.minecraft.world.inventory.ResultSlot.onSwapCraft"); }
+    protected void checkTakeAchievements(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.inventory.ResultSlot.checkTakeAchievements"); }
     protected ResultSlot() { super((net.minecraft.world.Container) null, (int) 0, (int) 0, (int) 0); }
 }

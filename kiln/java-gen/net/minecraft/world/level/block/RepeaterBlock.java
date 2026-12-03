@@ -7,5 +7,6 @@ public class RepeaterBlock extends net.minecraft.world.level.block.DiodeBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty LOCKED = net.minecraft.world.level.block.state.properties.BlockStateProperties.LOCKED;
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty DELAY = net.minecraft.world.level.block.state.properties.BlockStateProperties.DELAY;
     public RepeaterBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, net.minecraft.world.level.block.RepeaterBlock.DELAY, net.minecraft.world.level.block.RepeaterBlock.LOCKED, net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED); }
     protected RepeaterBlock() { super(); }
 }

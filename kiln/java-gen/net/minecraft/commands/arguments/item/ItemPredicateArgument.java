@@ -3,8 +3,10 @@
 
 package net.minecraft.commands.arguments.item;
 
-public class ItemPredicateArgument extends net.minecraft.util.parsing.packrat.commands.ParserBasedArgument<java.lang.Object> {
+public class ItemPredicateArgument extends net.minecraft.util.parsing.packrat.commands.ParserBasedArgument<net.minecraft.commands.arguments.item.ItemPredicateArgument.Result> {
     public ItemPredicateArgument(net.minecraft.commands.CommandBuildContext p0) { super(); }
     public static net.minecraft.commands.arguments.item.ItemPredicateArgument itemPredicate(net.minecraft.commands.CommandBuildContext p0) { kiln.Missing.called("net.minecraft.commands.arguments.item.ItemPredicateArgument.itemPredicate"); return new net.minecraft.commands.arguments.item.ItemPredicateArgument(); }
     protected ItemPredicateArgument() { super(); }
+    public static interface Result extends java.util.function.Predicate<net.minecraft.world.item.ItemStack> {
+    }
 }

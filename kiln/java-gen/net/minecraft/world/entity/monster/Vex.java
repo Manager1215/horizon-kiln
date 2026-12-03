@@ -5,7 +5,13 @@ package net.minecraft.world.entity.monster;
 
 public class Vex extends net.minecraft.world.entity.monster.Monster implements net.minecraft.world.entity.TraceableEntity, net.minecraft.world.entity.OwnableEntity {
     public Vex(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Vex> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.defineSynchedData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.readAdditionalSaveData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.addAdditionalSaveData"); }
     public net.minecraft.world.entity.LivingEntity getOwner() { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.getOwner"); return null; }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getOwnerReference() { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.getOwnerReference"); return null; }
     public boolean isCharging() { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.isCharging"); return false; }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.Vex.finalizeSpawn"); return null; }
     protected Vex() { super(); }
 }

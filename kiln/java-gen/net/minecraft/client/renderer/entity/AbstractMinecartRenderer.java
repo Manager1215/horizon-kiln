@@ -5,5 +5,7 @@ package net.minecraft.client.renderer.entity;
 
 public abstract class AbstractMinecartRenderer<T extends net.minecraft.world.entity.vehicle.minecart.AbstractMinecart, S extends net.minecraft.client.renderer.entity.state.MinecartRenderState> extends net.minecraft.client.renderer.entity.EntityRenderer<T, S> {
     public AbstractMinecartRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0, net.minecraft.client.model.geom.ModelLayerLocation p1) { super(p0); }
+    public void extractRenderState(T p0, S p1, float p2) { kiln.Missing.called("net.minecraft.client.renderer.entity.AbstractMinecartRenderer.extractRenderState"); }
+    protected void submitMinecartContents(S p0, net.minecraft.client.renderer.block.BlockModelRenderState p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.SubmitNodeCollector p3, int p4) { kiln.Missing.called("net.minecraft.client.renderer.entity.AbstractMinecartRenderer.submitMinecartContents"); }
     protected AbstractMinecartRenderer() { super(); }
 }

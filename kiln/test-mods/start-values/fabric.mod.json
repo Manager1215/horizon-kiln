@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "kiln_test_start_values",
+  "version": "0.0.1",
+  "name": "Kiln Test Start Values",
+  "description": "A mod for Kiln's tests: it reads the game's static values mods read at start (Direction's codec, the chat colours, the villagers' biome map, the registries' list, the weather's ranges, the goat horns' sounds, the dye colours' list, a point of interest's states, a tag's lines, an option, the system); its entrypoint fails unless each has a real value.",
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["kiln.test.startvalues.Checks", "kiln.test.startvalues.Sweep46"]
+  }
+}

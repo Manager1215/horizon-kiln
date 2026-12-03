@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.goal;
 
 public class MoveTowardsRestrictionGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public MoveTowardsRestrictionGoal(net.minecraft.world.entity.PathfinderMob p0, double p1) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal.canUse"); return false; }
     protected MoveTowardsRestrictionGoal() { super(); }
 }

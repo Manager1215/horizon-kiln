@@ -4,8 +4,10 @@
 package net.fabricmc.fabric.api.client.model.loading.v1.wrapper;
 
 public abstract class WrapperBlockStateModel implements net.minecraft.client.renderer.block.dispatch.BlockStateModel {
+    protected net.minecraft.client.renderer.block.dispatch.BlockStateModel wrapped;
     protected WrapperBlockStateModel() {  }
     protected WrapperBlockStateModel(net.minecraft.client.renderer.block.dispatch.BlockStateModel p0) {  }
     public void emitQuads(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter p0, net.minecraft.client.renderer.block.BlockAndTintGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.level.block.state.BlockState p3, net.minecraft.util.RandomSource p4, java.util.function.Predicate<net.minecraft.core.Direction> p5) { kiln.Missing.called("net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel.emitQuads"); }
     public java.lang.Object createGeometryKey(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.util.RandomSource p3) { kiln.Missing.called("net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel.createGeometryKey"); return null; }
+    public net.minecraft.client.resources.model.sprite.Material.Baked particleMaterial(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel.particleMaterial"); return new net.minecraft.client.resources.model.sprite.Material.Baked((net.minecraft.client.renderer.texture.TextureAtlasSprite) null, (boolean) false); }
 }

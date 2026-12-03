@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class BaseCoralWallFanBlock extends net.minecraft.world.level.block.BaseCoralFanBlock {
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
     public BaseCoralWallFanBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.BaseCoralWallFanBlock.FACING, net.minecraft.world.level.block.BaseCoralPlantTypeBlock.WATERLOGGED); }
     protected BaseCoralWallFanBlock() { super(); }
 }

@@ -33,8 +33,8 @@ public class PrimaryLevelData implements net.minecraft.world.level.storage.Serve
     public void setDataConfiguration(net.minecraft.world.level.WorldDataConfiguration p0) { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.setDataConfiguration"); }
     public void setModdedInfo(java.lang.String p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.setModdedInfo"); }
     public boolean wasModded() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.wasModded"); return false; }
-    public java.util.Set<java.lang.String> getKnownServerBrands() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.getKnownServerBrands"); return null; }
-    public java.util.Set<java.lang.String> getRemovedFeatureFlags() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.getRemovedFeatureFlags"); return null; }
+    public java.util.Set<java.lang.String> getKnownServerBrands() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.getKnownServerBrands"); return new java.util.HashSet<>(); }
+    public java.util.Set<java.lang.String> getRemovedFeatureFlags() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.getRemovedFeatureFlags"); return new java.util.HashSet<>(); }
     public net.minecraft.world.level.storage.ServerLevelData overworldData() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.overworldData"); return null; }
     public net.minecraft.world.level.LevelSettings getLevelSettings() { kiln.Missing.called("net.minecraft.world.level.storage.PrimaryLevelData.getLevelSettings"); return new net.minecraft.world.level.LevelSettings((java.lang.String) null, (net.minecraft.world.level.GameType) null, (net.minecraft.world.level.LevelSettings.DifficultySettings) null, (boolean) false, (net.minecraft.world.level.WorldDataConfiguration) null); }
     protected PrimaryLevelData() {  }

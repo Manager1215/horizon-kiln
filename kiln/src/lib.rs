@@ -10,6 +10,8 @@ pub mod game {
     pub mod kiln_carry;
     #[path = "convention_tags.rs"]
     pub mod kiln_convention_tags;
+    #[path = "gaps_run.rs"]
+    pub mod kiln_gaps_run;
     #[path = "jvm.rs"]
     pub mod kiln_jvm;
     #[path = "loot.rs"]
@@ -18,4 +20,8 @@ pub mod game {
     pub mod kiln_sprites;
     #[path = "structures.rs"]
     pub mod kiln_structures;
+    // horizon-gaps `worldgen` (D-299): in the game a child of `horizon_world::worldgen::overrides`; it needs
+    // only serde_json and log, so its tests run here too.
+    #[path = "gap_worldgen.rs"]
+    pub mod gap_worldgen;
 }

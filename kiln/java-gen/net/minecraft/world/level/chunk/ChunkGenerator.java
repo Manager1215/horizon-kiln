@@ -4,8 +4,9 @@
 package net.minecraft.world.level.chunk;
 
 public abstract class ChunkGenerator {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.level.chunk.ChunkGenerator> CODEC = kiln.Constants.codec("net.minecraft.world.level.chunk.ChunkGenerator.CODEC");
     protected net.minecraft.world.level.biome.BiomeSource biomeSource;
-    private java.util.function.Supplier<java.util.List<net.minecraft.world.level.biome.FeatureSorter.StepFeatureData>> featuresPerStep;
+    public java.util.function.Supplier<java.util.List<net.minecraft.world.level.biome.FeatureSorter.StepFeatureData>> featuresPerStep;
     private java.util.function.Function<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>, net.minecraft.world.level.biome.BiomeGenerationSettings> generationSettingsGetter;
     public ChunkGenerator(net.minecraft.world.level.biome.BiomeSource p0) {  }
     public ChunkGenerator(net.minecraft.world.level.biome.BiomeSource p0, java.util.function.Function<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>, net.minecraft.world.level.biome.BiomeGenerationSettings> p1) {  }
@@ -24,5 +25,6 @@ public abstract class ChunkGenerator {
     public abstract net.minecraft.world.level.NoiseColumn getBaseColumn(int p0, int p1, net.minecraft.world.level.LevelHeightAccessor p2, net.minecraft.world.level.levelgen.RandomState p3);
     public int getFirstFreeHeight(int p0, int p1, net.minecraft.world.level.levelgen.Heightmap.Types p2, net.minecraft.world.level.LevelHeightAccessor p3, net.minecraft.world.level.levelgen.RandomState p4) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGenerator.getFirstFreeHeight"); return 0; }
     public int getFirstOccupiedHeight(int p0, int p1, net.minecraft.world.level.levelgen.Heightmap.Types p2, net.minecraft.world.level.LevelHeightAccessor p3, net.minecraft.world.level.levelgen.RandomState p4) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGenerator.getFirstOccupiedHeight"); return 0; }
+    public net.minecraft.world.level.biome.BiomeGenerationSettings getBiomeGenerationSettings(net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGenerator.getBiomeGenerationSettings"); return null; }
     protected ChunkGenerator() {  }
 }

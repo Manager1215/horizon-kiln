@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class LootTableTrigger {
-    public LootTableTrigger() {  }
+public class LootTableTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.LootTableTrigger.TriggerInstance> {
+    public LootTableTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.LootTableTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.LootTableTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.LootTableTrigger.codec"); }
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> p1) { kiln.Missing.called("net.minecraft.advancements.triggers.LootTableTrigger.trigger"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, net.minecraft.core.HolderSet<net.minecraft.world.level.storage.loot.LootTable> lootTable) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {

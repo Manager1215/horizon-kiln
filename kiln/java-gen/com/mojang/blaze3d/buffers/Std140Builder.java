@@ -4,5 +4,19 @@
 package com.mojang.blaze3d.buffers;
 
 public class Std140Builder {
+    public static com.mojang.blaze3d.buffers.Std140Builder intoBuffer(java.nio.ByteBuffer p0) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.intoBuffer"); return new com.mojang.blaze3d.buffers.Std140Builder(); }
+    public static com.mojang.blaze3d.buffers.Std140Builder onStack(org.lwjgl.system.MemoryStack p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.onStack"); return new com.mojang.blaze3d.buffers.Std140Builder(); }
+    public java.nio.ByteBuffer get() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.get"); return null; }
+    public com.mojang.blaze3d.buffers.Std140Builder putFloat(float p0) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putFloat"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putInt(int p0) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putInt"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putVec2(float p0, float p1) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putVec2"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putIVec2(int p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putIVec2"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putVec3(float p0, float p1, float p2) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putVec3"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putVec3(org.joml.Vector3fc p0) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putVec3"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putIVec3(int p0, int p1, int p2) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putIVec3"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putVec4(float p0, float p1, float p2, float p3) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putVec4"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putVec4(org.joml.Vector4fc p0) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putVec4"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putIVec4(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putIVec4"); return this; }
+    public com.mojang.blaze3d.buffers.Std140Builder putMat4f(org.joml.Matrix4fc p0) { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140Builder.putMat4f"); return this; }
     protected Std140Builder() {  }
 }

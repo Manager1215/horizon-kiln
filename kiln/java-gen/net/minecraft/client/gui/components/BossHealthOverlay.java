@@ -6,5 +6,7 @@ package net.minecraft.client.gui.components;
 public class BossHealthOverlay {
     public java.util.Map<java.util.UUID, net.minecraft.client.gui.components.LerpingBossEvent> events;
     public BossHealthOverlay(net.minecraft.client.Minecraft p0) {  }
+    public boolean shouldPlayMusic() { kiln.Missing.called("net.minecraft.client.gui.components.BossHealthOverlay.shouldPlayMusic"); return false; }
+    public boolean shouldCreateWorldFog() { kiln.Missing.called("net.minecraft.client.gui.components.BossHealthOverlay.shouldCreateWorldFog"); return false; }
     protected BossHealthOverlay() {  }
 }

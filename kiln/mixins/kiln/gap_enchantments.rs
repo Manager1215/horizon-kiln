@@ -54,13 +54,60 @@ pub fn files(root: &Path, overlay: &PackOverlay) -> BTreeMap<String, Value> {
     out
 }
 
+/// `id` with the `minecraft:` namespace when it names none (`elytra`, `#swords`), as the game reads an identifier.
+fn namespaced(id: &str) -> String {
+    let (tag, bare) = id.strip_prefix('#').map_or(("", id), |b| ("#", b));
+    if bare.contains(':') || bare.is_empty() {
+        id.to_owned()
+    } else {
+        format!("{tag}minecraft:{bare}")
+    }
+}
+
+/// `v` with every identifier Horizon compares as text namespaced: an effect component's key, and each `type`,
+/// `condition` and `attribute` value below it. A mod may write them bare (`"tick"`, `"linear"`, `"attack_speed"`);
+/// the game reads them as `minecraft:` ids, Horizon's code compares the full id.
+fn namespaced_effects(v: &Value) -> Value {
+    fn walk(v: &mut Value) {
+        match v {
+            Value::Object(map) => {
+                for (key, value) in map.iter_mut() {
+                    if matches!(key.as_str(), "type" | "condition" | "attribute") {
+                        if let Value::String(s) = value {
+                            *s = namespaced(s);
+                        }
+                    }
+                    walk(value);
+                }
+            }
+            Value::Array(list) => list.iter_mut().for_each(walk),
+            _ => {}
+        }
+    }
+    let Value::Object(map) = v else {
+        return v.clone();
+    };
+    let mut out: serde_json::Map<String, Value> = map
+        .iter()
+        .map(|(key, value)| (namespaced(key), value.clone()))
+        .collect();
+    out.values_mut().for_each(walk);
+    Value::Object(out)
+}
+
+fn namespaced_list(v: &Value) -> Vec<String> {
+    string_list(v).iter().map(|s| namespaced(s)).collect()
+}
+
 /// One entry as `Enchantments::load_with` builds it; `exclusive_set` as a tag reads the registry's tags.
 fn entry(id: &str, v: &Value, registry: &Enchantments) -> Enchantment {
     let exclusive = match &v["exclusive_set"] {
-        Value::String(s) if s.starts_with('#') => {
-            registry.tags.get(&s[1..]).cloned().unwrap_or_default()
-        }
-        other => string_list(other)
+        Value::String(s) if s.starts_with('#') => registry
+            .tags
+            .get(&namespaced(&s[1..]))
+            .cloned()
+            .unwrap_or_default(),
+        other => namespaced_list(other)
             .into_iter()
             .map(|s| Arc::from(s.as_str()))
             .collect(),
@@ -82,11 +129,11 @@ fn entry(id: &str, v: &Value, registry: &Enchantments) -> Enchantment {
         anvil_cost: v["anvil_cost"].as_u64().unwrap_or(0) as u32,
         min_cost: Cost::parse(&v["min_cost"]),
         max_cost: Cost::parse(&v["max_cost"]),
-        supported: string_list(&v["supported_items"]),
-        primary: v.get("primary_items").map(string_list),
+        supported: namespaced_list(&v["supported_items"]),
+        primary: v.get("primary_items").map(namespaced_list),
         exclusive: exclusive.into_iter().collect(),
         slots: string_list(&v["slots"]),
-        effects: v["effects"].clone(),
+        effects: namespaced_effects(&v["effects"]),
     }
 }
 
@@ -134,6 +181,22 @@ pub fn add(mut registry: Enchantments, root: &Path, overlay: &PackOverlay) -> En
         .collect();
     log::info!("horizon-gaps: {count} enchantments from mods' namespaces and data packs");
     registry
+}
+
+/// `ids` (the ids an `enchantment` command argument accepts, which the game fills from its own folder when a world
+/// opens) with every id of `registry` that it lacks, sorted; whether any was added.
+pub fn command_ids(ids: &mut Vec<String>, registry: &Enchantments) -> bool {
+    let before = ids.len();
+    for e in &registry.list {
+        if !ids.iter().any(|id| id.as_str() == &*e.id) {
+            ids.push(e.id.to_string());
+        }
+    }
+    if ids.len() == before {
+        return false;
+    }
+    ids.sort();
+    true
 }
 
 #[cfg(test)]
@@ -184,6 +247,12 @@ mod tests {
                 br#"{"max_level": 4, "description": {"translate": "enchantment.minecraft.lunge"}}"#.to_vec(),
             ]),
             ("enchantment/pack:sub/zap".to_owned(), vec![br#"{"max_level": 2}"#.to_vec()]),
+            ("enchantment/pack:bare".to_owned(), vec![br##"{"supported_items": ["elytra", "#swords"],
+                "exclusive_set": "mending",
+                "effects": {"tick": [{"requirements": {"condition": "entity_properties"},
+                  "effect": {"type": "apply_impulse", "entity": "this"}}],
+                  "attributes": [{"attribute": "attack_speed", "id": "pack:a",
+                  "amount": {"type": "linear", "base": 0.5}}]}}"##.to_vec()]),
             ("recipe/pack:zap".to_owned(), vec![b"{}".to_vec()]),
         ];
         let overlay = PackOverlay { files: &pack };
@@ -191,7 +260,12 @@ mod tests {
         let ids: Vec<&str> = registry.list.iter().map(|e| &*e.id).collect();
         assert_eq!(
             ids,
-            ["ghast:aerial_swiftness", "minecraft:lunge", "pack:sub/zap"]
+            [
+                "ghast:aerial_swiftness",
+                "minecraft:lunge",
+                "pack:bare",
+                "pack:sub/zap"
+            ]
         );
         let swift = registry
             .get("ghast:aerial_swiftness")
@@ -207,7 +281,35 @@ mod tests {
             "the last pack's file replaces the game's"
         );
         assert_eq!(registry.get("pack:sub/zap").unwrap().description, "sub/zap");
+        let bare = registry.get("pack:bare").expect("bare ids");
+        assert_eq!(bare.supported, ["minecraft:elytra", "#minecraft:swords"]);
+        assert!(bare.exclusive.contains("minecraft:mending") && bare.exclusive.len() == 1);
+        let tick = &bare.effects["minecraft:tick"][0];
+        assert_eq!(tick["effect"]["type"], "minecraft:apply_impulse");
+        assert_eq!(
+            tick["requirements"]["condition"],
+            "minecraft:entity_properties"
+        );
+        assert_eq!(tick["effect"]["entity"], "this", "other values stay");
+        let attribute = &bare.effects["minecraft:attributes"][0];
+        assert_eq!(attribute["attribute"], "minecraft:attack_speed");
+        assert_eq!(attribute["amount"]["type"], "minecraft:linear");
+        assert_eq!(attribute["id"], "pack:a", "a namespaced id stays");
         assert!(registry.get("ghast:broken").is_none());
+        // `/enchant`'s argument list, the game's own folder's ids, gets the added ones once.
+        let mut command = vec!["minecraft:lunge".to_owned(), "minecraft:other".to_owned()];
+        assert!(command_ids(&mut command, &registry));
+        assert_eq!(
+            command,
+            [
+                "ghast:aerial_swiftness",
+                "minecraft:lunge",
+                "minecraft:other",
+                "pack:bare",
+                "pack:sub/zap"
+            ]
+        );
+        assert!(!command_ids(&mut command, &registry), "nothing twice");
         let _ = std::fs::remove_dir_all(root);
     }
 

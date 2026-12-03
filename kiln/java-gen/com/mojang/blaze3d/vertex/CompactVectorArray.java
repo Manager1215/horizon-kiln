@@ -5,5 +5,10 @@ package com.mojang.blaze3d.vertex;
 
 public class CompactVectorArray {
     public CompactVectorArray(int p0) {  }
+    public int size() { kiln.Missing.called("com.mojang.blaze3d.vertex.CompactVectorArray.size"); return 0; }
+    public void set(int p0, float p1, float p2, float p3) { kiln.Missing.called("com.mojang.blaze3d.vertex.CompactVectorArray.set"); }
+    public float getX(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.CompactVectorArray.getX"); return 0.0F; }
+    public float getY(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.CompactVectorArray.getY"); return 0.0F; }
+    public float getZ(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.CompactVectorArray.getZ"); return 0.0F; }
     protected CompactVectorArray() {  }
 }

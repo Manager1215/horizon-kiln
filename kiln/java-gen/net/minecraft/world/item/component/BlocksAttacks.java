@@ -4,9 +4,13 @@
 package net.minecraft.world.item.component;
 
 public record BlocksAttacks(float blockDelaySeconds, float disableCooldownScale, java.util.List<net.minecraft.world.item.component.BlocksAttacks.DamageReduction> damageReductions, net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction itemDamage, java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.damagesource.DamageType>> bypassedBy, java.util.Optional<net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>> blockSound, java.util.Optional<net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>> disableSound) {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.BlocksAttacks> CODEC = kiln.Constants.codec("net.minecraft.world.item.component.BlocksAttacks.CODEC");
     public float resolveBlockedDamage(net.minecraft.world.damagesource.DamageSource p0, float p1, double p2) { kiln.Missing.called("net.minecraft.world.item.component.BlocksAttacks.resolveBlockedDamage"); return 0.0F; }
     public static record ItemDamageFunction(float threshold, float base, float factor) {
+        public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction> CODEC = kiln.Constants.codec("net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction.CODEC");
+        public static final net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction DEFAULT = new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction((float) 0.0F, (float) 0.0F, (float) 0.0F);
     }
     public static record DamageReduction(float horizontalBlockingAngle, java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.damagesource.DamageType>> type, float base, float factor) {
+        public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.BlocksAttacks.DamageReduction> CODEC = kiln.Constants.codec("net.minecraft.world.item.component.BlocksAttacks.DamageReduction.CODEC");
     }
 }

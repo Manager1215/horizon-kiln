@@ -5,4 +5,5 @@ package net.minecraft.client.resources.model.geometry;
 
 public record ItemQuads(java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> all, java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> solid, java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> translucent) {
     public static net.minecraft.client.resources.model.geometry.ItemQuads split(java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> p0) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.ItemQuads.split"); return new net.minecraft.client.resources.model.geometry.ItemQuads((java.util.List) null, (java.util.List) null, (java.util.List) null); }
+    public boolean isEmpty() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.ItemQuads.isEmpty"); return false; }
 }

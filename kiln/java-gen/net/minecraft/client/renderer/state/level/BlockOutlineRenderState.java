@@ -3,6 +3,6 @@
 
 package net.minecraft.client.renderer.state.level;
 
-public record BlockOutlineRenderState(net.minecraft.core.BlockPos pos, boolean isTranslucent, boolean highContrast, net.minecraft.world.phys.shapes.VoxelShape shape, net.minecraft.world.phys.shapes.VoxelShape collisionShape, net.minecraft.world.phys.shapes.VoxelShape occlusionShape, net.minecraft.world.phys.shapes.VoxelShape interactionShape) {
+public record BlockOutlineRenderState(net.minecraft.core.BlockPos pos, boolean isTranslucent, boolean highContrast, net.minecraft.world.phys.shapes.VoxelShape shape, net.minecraft.world.phys.shapes.VoxelShape collisionShape, net.minecraft.world.phys.shapes.VoxelShape occlusionShape, net.minecraft.world.phys.shapes.VoxelShape interactionShape) implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
     public BlockOutlineRenderState(net.minecraft.core.BlockPos p0, boolean p1, boolean p2, net.minecraft.world.phys.shapes.VoxelShape p3) { this(p0, p1, p2, p3, (net.minecraft.world.phys.shapes.VoxelShape) null, (net.minecraft.world.phys.shapes.VoxelShape) null, (net.minecraft.world.phys.shapes.VoxelShape) null); }
 }

@@ -4,8 +4,12 @@
 package net.fabricmc.fabric.api.registry;
 
 public class LandPathTypeRegistry {
+    public static void register(net.minecraft.world.level.block.Block p0, net.fabricmc.fabric.api.registry.LandPathTypeRegistry.StaticPathTypeProvider p1) { kiln.Missing.called("net.fabricmc.fabric.api.registry.LandPathTypeRegistry.register"); }
     public static void registerDynamic(net.minecraft.world.level.block.Block p0, net.fabricmc.fabric.api.registry.LandPathTypeRegistry.DynamicPathTypeProvider p1) { kiln.Missing.called("net.fabricmc.fabric.api.registry.LandPathTypeRegistry.registerDynamic"); }
     protected LandPathTypeRegistry() {  }
+    public static interface StaticPathTypeProvider extends net.fabricmc.fabric.api.registry.LandPathTypeRegistry.PathTypeProvider {
+        net.minecraft.world.level.pathfinder.PathType getPathType(net.minecraft.world.level.block.state.BlockState p0, boolean p1);
+    }
     public static interface PathTypeProvider {
     }
     public static interface DynamicPathTypeProvider extends net.fabricmc.fabric.api.registry.LandPathTypeRegistry.PathTypeProvider {

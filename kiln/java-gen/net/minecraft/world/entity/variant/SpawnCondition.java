@@ -4,5 +4,6 @@
 package net.minecraft.world.entity.variant;
 
 public interface SpawnCondition extends net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition<net.minecraft.world.entity.variant.SpawnContext> {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.entity.variant.SpawnCondition> CODEC = kiln.Constants.codec("net.minecraft.world.entity.variant.SpawnCondition.CODEC");
     com.mojang.serialization.MapCodec<? extends net.minecraft.world.entity.variant.SpawnCondition> codec();
 }

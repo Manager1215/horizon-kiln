@@ -4,6 +4,7 @@
 package net.fabricmc.fabric.api.resource.conditions.v1;
 
 public interface ResourceCondition {
+    public static final com.mojang.serialization.Codec<java.util.List<net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition>> LIST_CODEC = kiln.Constants.codec("net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition.LIST_CODEC");
     public static final com.mojang.serialization.Codec<net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition> CONDITION_CODEC = kiln.Constants.codec("net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition.CONDITION_CODEC");
     net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<?> getType();
     boolean test(net.minecraft.resources.RegistryOps.RegistryInfoLookup p0);

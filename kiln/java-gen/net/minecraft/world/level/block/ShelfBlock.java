@@ -4,6 +4,9 @@
 package net.minecraft.world.level.block;
 
 public class ShelfBlock extends net.minecraft.world.level.block.BaseEntityBlock implements net.minecraft.world.level.block.SelectableSlotContainer, net.minecraft.world.level.block.SideChainPartBlock, net.minecraft.world.level.block.SimpleWaterloggedBlock {
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty POWERED = net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.level.block.state.properties.SideChainPart> SIDE_CHAIN_PART = net.minecraft.world.level.block.state.properties.BlockStateProperties.SIDE_CHAIN_PART;
     public ShelfBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.ShelfBlock.newBlockEntity"); return null; }
     public int getRows() { kiln.Missing.called("net.minecraft.world.level.block.ShelfBlock.getRows"); return 0; }
@@ -13,5 +16,6 @@ public class ShelfBlock extends net.minecraft.world.level.block.BaseEntityBlock 
     public net.minecraft.core.Direction getFacing(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.ShelfBlock.getFacing"); return null; }
     public boolean isConnectable(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.ShelfBlock.isConnectable"); return false; }
     public int getMaxChainLength() { kiln.Missing.called("net.minecraft.world.level.block.ShelfBlock.getMaxChainLength"); return 0; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.ShelfBlock.FACING, net.minecraft.world.level.block.ShelfBlock.POWERED, net.minecraft.world.level.block.ShelfBlock.SIDE_CHAIN_PART, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected ShelfBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

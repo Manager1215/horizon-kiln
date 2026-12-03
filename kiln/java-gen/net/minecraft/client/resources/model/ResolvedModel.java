@@ -4,9 +4,14 @@
 package net.minecraft.client.resources.model;
 
 public interface ResolvedModel extends net.minecraft.client.resources.model.ModelDebugName {
+    public static final net.minecraft.client.resources.model.UnbakedModel.GuiLight DEFAULT_GUI_LIGHT = net.minecraft.client.resources.model.UnbakedModel.GuiLight.SIDE;
     net.minecraft.client.resources.model.UnbakedModel wrapped();
     net.minecraft.client.resources.model.ResolvedModel parent();
     default net.minecraft.client.resources.model.sprite.TextureSlots getTopTextureSlots() { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.getTopTextureSlots"); return null; }
+    default boolean getTopAmbientOcclusion() { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.getTopAmbientOcclusion"); return false; }
+    default net.minecraft.client.resources.model.UnbakedModel.GuiLight getTopGuiLight() { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.getTopGuiLight"); return null; }
     default net.minecraft.client.resources.model.geometry.UnbakedGeometry getTopGeometry() { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.getTopGeometry"); return null; }
     default net.minecraft.client.resources.model.geometry.QuadCollection bakeTopGeometry(net.minecraft.client.resources.model.sprite.TextureSlots p0, net.minecraft.client.resources.model.ModelBaker p1, net.minecraft.client.renderer.block.dispatch.ModelState p2) { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.bakeTopGeometry"); return null; }
+    default net.minecraft.client.resources.model.sprite.Material.Baked resolveParticleMaterial(net.minecraft.client.resources.model.sprite.TextureSlots p0, net.minecraft.client.resources.model.ModelBaker p1) { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.resolveParticleMaterial"); return new net.minecraft.client.resources.model.sprite.Material.Baked((net.minecraft.client.renderer.texture.TextureAtlasSprite) null, (boolean) false); }
+    default net.minecraft.client.resources.model.cuboid.ItemTransforms getTopTransforms() { kiln.Missing.called("net.minecraft.client.resources.model.ResolvedModel.getTopTransforms"); return new net.minecraft.client.resources.model.cuboid.ItemTransforms((net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null); }
 }

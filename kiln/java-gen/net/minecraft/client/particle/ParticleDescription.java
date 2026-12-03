@@ -5,5 +5,6 @@ package net.minecraft.client.particle;
 
 public class ParticleDescription {
     public ParticleDescription(java.util.List<net.minecraft.resources.Identifier> p0) {  }
+    public java.util.List<net.minecraft.resources.Identifier> getTextures() { kiln.Missing.called("net.minecraft.client.particle.ParticleDescription.getTextures"); return new java.util.ArrayList<>(); }
     protected ParticleDescription() {  }
 }

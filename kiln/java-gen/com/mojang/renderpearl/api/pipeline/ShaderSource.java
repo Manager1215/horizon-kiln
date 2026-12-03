@@ -8,6 +8,7 @@ public interface ShaderSource extends java.lang.AutoCloseable {
     com.mojang.renderpearl.api.pipeline.ShaderSource.CachedIncludeSource getInclude(net.minecraft.resources.Identifier p0);
     void close();
     public static record CachedIncludeSource(long includeResultPtr) implements java.lang.AutoCloseable {
+        public static com.mojang.renderpearl.api.pipeline.ShaderSource.CachedIncludeSource create(net.minecraft.resources.Identifier p0, java.lang.String p1) { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.ShaderSource.CachedIncludeSource.create"); return new com.mojang.renderpearl.api.pipeline.ShaderSource.CachedIncludeSource((long) 0L); }
         public void close() { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.ShaderSource.CachedIncludeSource.close"); }
     }
 }

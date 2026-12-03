@@ -7,5 +7,6 @@ public class TheEndGatewayBlockEntity extends net.minecraft.world.level.block.en
     public TheEndGatewayBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super(p0, p1); }
     public boolean isSpawning() { kiln.Missing.called("net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity.isSpawning"); return false; }
     public boolean isCoolingDown() { kiln.Missing.called("net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity.isCoolingDown"); return false; }
+    public void setExitPosition(net.minecraft.core.BlockPos p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity.setExitPosition"); }
     protected TheEndGatewayBlockEntity() { super(); }
 }

@@ -4,5 +4,11 @@
 package net.minecraft.client.renderer.blockentity.state;
 
 public class ChestRenderState extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState {
+    public net.minecraft.world.level.block.state.properties.ChestType type;
+    public float open;
+    public net.minecraft.core.Direction facing;
     public ChestRenderState() { super(); }
+    public static enum ChestMaterialType {
+        ENDER_CHEST, CHRISTMAS, TRAPPED, COPPER_UNAFFECTED, COPPER_EXPOSED, COPPER_WEATHERED, COPPER_OXIDIZED, REGULAR;
+    }
 }

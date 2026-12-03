@@ -6,7 +6,14 @@ package net.minecraft.client.renderer.item;
 public class CuboidItemModelWrapper implements net.minecraft.client.renderer.item.ItemModel {
     private net.minecraft.client.renderer.item.ModelRenderProperties properties;
     public CuboidItemModelWrapper(java.util.List<net.minecraft.client.color.item.ItemTintSource> p0, net.minecraft.client.resources.model.geometry.QuadCollection p1, net.minecraft.client.renderer.item.ModelRenderProperties p2, org.joml.Matrix4fc p3) {  }
+    public static org.joml.Vector3fc[] computeExtents(java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> p0) { kiln.Missing.called("net.minecraft.client.renderer.item.CuboidItemModelWrapper.computeExtents"); return new org.joml.Vector3fc[0]; }
     public void update(net.minecraft.client.renderer.item.ItemStackRenderState p0, net.minecraft.world.item.ItemStack p1, net.minecraft.client.renderer.item.ItemModelResolver p2, net.minecraft.world.item.ItemDisplayContext p3, net.minecraft.client.multiplayer.ClientLevel p4, net.minecraft.world.entity.ItemOwner p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.item.CuboidItemModelWrapper.update"); }
     public static boolean hasSpecialAnimatedTexture(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.client.renderer.item.CuboidItemModelWrapper.hasSpecialAnimatedTexture"); return false; }
     protected CuboidItemModelWrapper() {  }
+    public static record Unbaked(net.minecraft.resources.Identifier model, java.util.Optional<com.mojang.math.Transformation> transformation, java.util.List<net.minecraft.client.color.item.ItemTintSource> tints) implements net.minecraft.client.renderer.item.ItemModel.Unbaked {
+        public static final com.mojang.serialization.MapCodec<net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked> MAP_CODEC = kiln.Constants.mapCodec("net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked.MAP_CODEC");
+        public void resolveDependencies(net.minecraft.client.resources.model.ResolvableModel.Resolver p0) { kiln.Missing.called("net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked.resolveDependencies"); }
+        public net.minecraft.client.renderer.item.ItemModel bake(net.minecraft.client.renderer.item.ItemModel.BakingContext p0, org.joml.Matrix4fc p1) { kiln.Missing.called("net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked.bake"); return null; }
+        public com.mojang.serialization.MapCodec<net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked> type() { kiln.Missing.called("net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked.type"); return kiln.Constants.mapCodec("net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked.type"); }
+    }
 }

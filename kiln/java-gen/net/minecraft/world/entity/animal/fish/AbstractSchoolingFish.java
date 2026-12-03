@@ -6,6 +6,7 @@ package net.minecraft.world.entity.animal.fish;
 public abstract class AbstractSchoolingFish extends net.minecraft.world.entity.animal.fish.AbstractFish {
     public AbstractSchoolingFish(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.fish.AbstractSchoolingFish> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractSchoolingFish.registerGoals"); }
+    public boolean isFollower() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractSchoolingFish.isFollower"); return false; }
     public net.minecraft.world.entity.animal.fish.AbstractSchoolingFish startFollowing(net.minecraft.world.entity.animal.fish.AbstractSchoolingFish p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractSchoolingFish.startFollowing"); return this; }
     public void stopFollowing() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractSchoolingFish.stopFollowing"); }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractSchoolingFish.tick"); }

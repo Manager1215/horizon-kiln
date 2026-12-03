@@ -4,6 +4,8 @@
 package net.minecraft.world.damagesource;
 
 public record DamageType(java.lang.String msgId, net.minecraft.world.damagesource.DamageScaling scaling, float exhaustion, net.minecraft.world.damagesource.DamageEffects effects, net.minecraft.world.damagesource.DeathMessageType deathMessageType) {
+    public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.damagesource.DamageType>> CODEC = kiln.Constants.codec("net.minecraft.world.damagesource.DamageType.CODEC");
+    public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.Holder<net.minecraft.world.damagesource.DamageType>> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.world.damagesource.DamageType.STREAM_CODEC");
     public DamageType(java.lang.String p0, net.minecraft.world.damagesource.DamageScaling p1, float p2) { this(p0, p1, p2, (net.minecraft.world.damagesource.DamageEffects) null, (net.minecraft.world.damagesource.DeathMessageType) null); }
     public DamageType(java.lang.String p0, net.minecraft.world.damagesource.DamageScaling p1, float p2, net.minecraft.world.damagesource.DamageEffects p3) { this(p0, p1, p2, p3, (net.minecraft.world.damagesource.DeathMessageType) null); }
     public DamageType(java.lang.String p0, float p1, net.minecraft.world.damagesource.DamageEffects p2) { this(p0, (net.minecraft.world.damagesource.DamageScaling) null, p1, p2, (net.minecraft.world.damagesource.DeathMessageType) null); }

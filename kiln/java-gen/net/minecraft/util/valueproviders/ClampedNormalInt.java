@@ -6,6 +6,5 @@ package net.minecraft.util.valueproviders;
 public record ClampedNormalInt(float mean, float deviation, int minInclusive, int maxInclusive) implements net.minecraft.util.valueproviders.IntProvider {
     public static net.minecraft.util.valueproviders.ClampedNormalInt of(float p0, float p1, int p2, int p3) { kiln.Missing.called("net.minecraft.util.valueproviders.ClampedNormalInt.of"); return new net.minecraft.util.valueproviders.ClampedNormalInt((float) 0.0F, (float) 0.0F, (int) 0, (int) 0); }
     public int sample(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.util.valueproviders.ClampedNormalInt.sample"); return 0; }
-    public static int sample(net.minecraft.util.RandomSource p0, float p1, float p2, float p3, float p4) { kiln.Missing.called("net.minecraft.util.valueproviders.ClampedNormalInt.sample"); return 0; }
     public com.mojang.serialization.MapCodec<net.minecraft.util.valueproviders.ClampedNormalInt> codec() { kiln.Missing.called("net.minecraft.util.valueproviders.ClampedNormalInt.codec"); return kiln.Constants.mapCodec("net.minecraft.util.valueproviders.ClampedNormalInt.codec"); }
 }

@@ -4,6 +4,7 @@
 package net.minecraft.advancements.predicates;
 
 public interface SingleComponentItemPredicate<T> extends net.minecraft.core.component.predicates.DataComponentPredicate {
+    default boolean matches(net.minecraft.core.component.DataComponentGetter p0) { kiln.Missing.called("net.minecraft.advancements.predicates.SingleComponentItemPredicate.matches"); return false; }
     net.minecraft.core.component.DataComponentType<T> componentType();
     boolean matches(T p0);
 }

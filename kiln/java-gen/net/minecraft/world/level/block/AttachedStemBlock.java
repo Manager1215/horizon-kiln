@@ -5,5 +5,6 @@ package net.minecraft.world.level.block;
 
 public class AttachedStemBlock extends net.minecraft.world.level.block.VegetationBlock {
     public AttachedStemBlock(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.Block> p0, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.Block> p1, net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> p2, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> p3, net.minecraft.world.level.block.state.BlockBehaviour.Properties p4) { super(p4); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING); }
     protected AttachedStemBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

@@ -51,6 +51,12 @@ public class AnvilMenu extends ItemCombinerMenu {
         kiln$inventory(inventory, 8, 84);
     }
 
+    /** The game's: an anvil's menu at {@code access} (Easy Anvils' own menu passes it on, D-324). */
+    public AnvilMenu(int containerId, Inventory inventory, ContainerLevelAccess access) {
+        this(containerId, inventory);
+        this.access = access == null ? ContainerLevelAccess.NULL : access;
+    }
+
     /**
      * Kiln's own: the menu of the game's anvil screen, whose two inputs show what {@code seen} holds (the game's slots,
      * as the tick says them, D-176): a recipe viewer's "+" counts what is in them.

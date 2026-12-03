@@ -5,6 +5,7 @@ package net.minecraft.world.entity.monster.hoglin;
 
 public class Hoglin extends net.minecraft.world.entity.animal.Animal implements net.minecraft.world.entity.monster.Enemy, net.minecraft.world.entity.monster.hoglin.HoglinBase {
     public Hoglin(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.hoglin.Hoglin> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkHoglinSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.hoglin.Hoglin> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.hoglin.Hoglin.checkHoglinSpawnRules"); return false; }
     public int getAttackAnimationRemainingTicks() { kiln.Missing.called("net.minecraft.world.entity.monster.hoglin.Hoglin.getAttackAnimationRemainingTicks"); return 0; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.monster.hoglin.Hoglin.isFood"); return false; }
     protected Hoglin() { super(); }

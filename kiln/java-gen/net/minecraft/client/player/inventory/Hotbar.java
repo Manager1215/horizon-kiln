@@ -5,5 +5,5 @@ package net.minecraft.client.player.inventory;
 
 public class Hotbar {
     public Hotbar() {  }
-    public java.util.List<net.minecraft.world.item.ItemStack> load(net.minecraft.core.HolderLookup.Provider p0) { kiln.Missing.called("net.minecraft.client.player.inventory.Hotbar.load"); return null; }
+    public java.util.List<net.minecraft.world.item.ItemStack> load(net.minecraft.core.HolderLookup.Provider p0) { kiln.Missing.called("net.minecraft.client.player.inventory.Hotbar.load"); return new java.util.ArrayList<>(); }
 }

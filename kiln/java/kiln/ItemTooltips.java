@@ -60,6 +60,43 @@ public final class ItemTooltips {
         return lines;
     }
 
+    /** The stack whose game lines the bridge's tooltip call under way collects, and the list they go to (D-281). */
+    private record Collecting(ItemStack stack, List<Component> game) {}
+
+    private static final ThreadLocal<Collecting> COLLECTING = new ThreadLocal<>();
+
+    /** The enchantment lines Kiln itself writes while {@link #details} asks for them, by identity; null otherwise. */
+    private static final ThreadLocal<Set<Object>> OWN = new ThreadLocal<>();
+
+    /**
+     * Kiln's own: the lines {@link #details} writes of {@code stack} itself go to {@code game} too (null: none), until
+     * {@link #collected} with what this gave back. A mod's line among them (its Mixin's, inside the game's code) is
+     * left out, so the bridge's answer keeps it (D-281).
+     */
+    public static Object collect(ItemStack stack, List<Component> game) {
+        Collecting outer = COLLECTING.get();
+        COLLECTING.set(game == null ? null : new Collecting(stack, game));
+        return outer;
+    }
+
+    /** Kiln's own: the end of a {@link #collect}, {@code outer} what it gave back. */
+    public static void collected(Object outer) {
+        if (outer instanceof Collecting c) {
+            COLLECTING.set(c);
+        } else {
+            COLLECTING.remove();
+        }
+    }
+
+    /** Kiln's own: {@code line} is one Kiln writes as the game does (an enchantment's name and level), not a mod's. */
+    public static Component own(Component line) {
+        Set<Object> own = OWN.get();
+        if (own != null) {
+            own.add(line);
+        }
+        return line;
+    }
+
     /** A {@code minecraft:rarity} as saved ({@code "rare"}); null for none or one the game hasn't. */
     public static Rarity rarity(Object saved) {
         if (!(saved instanceof String name)) {
@@ -108,7 +145,14 @@ public final class ItemTooltips {
      * The lines, with {@code player} the one who looks (a weapon's attack then shows as the player's total, D-177).
      */
     public static void details(ItemStack stack, Item.TooltipContext context, net.minecraft.world.entity.player.Player player,
-            TooltipFlag flag, Consumer<Component> lines) {
+            TooltipFlag flag, Consumer<Component> out) {
+        Collecting collecting = COLLECTING.get();
+        // Only this stack's own lines are the game's: not those of another stack a mod's code asks for meanwhile.
+        List<Component> game = collecting != null && collecting.stack() == stack ? collecting.game() : null;
+        Consumer<Component> lines = game == null ? out : line -> {
+            game.add(line);
+            out.accept(line);
+        };
         Set<String> own = stack.kiln$savedIds();
         components(stack, "before", context, flag, lines);
         if (own.contains("minecraft:potion_contents") && !hides(stack, "minecraft:potion_contents")) {
@@ -126,7 +170,24 @@ public final class ItemTooltips {
                 ItemEnchantments enchantments = stack.get(id.endsWith("stored_enchantments")
                         ? DataComponents.STORED_ENCHANTMENTS : DataComponents.ENCHANTMENTS);
                 if (enchantments != null) {
-                    enchantments.addToTooltip(context, lines, flag, null);
+                    // The lines a mod's Mixin adds among the enchantments (Enchantment Descriptions' description
+                    // under each) are the mod's, not the game's (D-281).
+                    Set<Object> written = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                    Set<Object> outer = OWN.get();
+                    List<Component> made = new java.util.ArrayList<>();
+                    OWN.set(written);
+                    try {
+                        enchantments.addToTooltip(context, made::add, flag, null);
+                    } finally {
+                        if (outer == null) {
+                            OWN.remove();
+                        } else {
+                            OWN.set(outer);
+                        }
+                    }
+                    for (Component line : made) {
+                        (written.contains(line) ? lines : out).accept(line);
+                    }
                 }
             }
         }

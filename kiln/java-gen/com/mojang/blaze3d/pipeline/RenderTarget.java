@@ -4,11 +4,22 @@
 package com.mojang.blaze3d.pipeline;
 
 public abstract class RenderTarget {
+    public int width;
     public int height;
+    protected com.mojang.renderpearl.api.GpuFormat colorFormat;
+    protected com.mojang.renderpearl.api.textures.GpuTexture colorTexture;
+    protected com.mojang.renderpearl.api.textures.GpuTextureView colorTextureView;
+    protected com.mojang.renderpearl.api.textures.GpuTexture depthTexture;
+    protected com.mojang.renderpearl.api.textures.GpuTextureView depthTextureView;
     public RenderTarget(java.lang.String p0, com.mojang.renderpearl.api.GpuFormat p1, com.mojang.renderpearl.api.GpuFormat p2) {  }
+    public void resize(int p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.resize"); }
+    public void destroyBuffers() { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.destroyBuffers"); }
+    public void copyDepthFrom(com.mojang.blaze3d.pipeline.RenderTarget p0) { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.copyDepthFrom"); }
+    public void createBuffers(int p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.createBuffers"); }
     public com.mojang.renderpearl.api.textures.GpuTexture getColorTexture() { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.getColorTexture"); return null; }
     public com.mojang.renderpearl.api.textures.GpuTextureView getColorTextureView() { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.getColorTextureView"); return null; }
     public com.mojang.renderpearl.api.textures.GpuTexture getDepthTexture() { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.getDepthTexture"); return null; }
     public com.mojang.renderpearl.api.textures.GpuTextureView getDepthTextureView() { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.getDepthTextureView"); return null; }
+    public boolean hasDepth() { kiln.Missing.called("com.mojang.blaze3d.pipeline.RenderTarget.hasDepth"); return false; }
     protected RenderTarget() {  }
 }

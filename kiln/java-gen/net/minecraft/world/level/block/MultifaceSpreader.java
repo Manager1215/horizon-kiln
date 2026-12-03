@@ -4,14 +4,25 @@
 package net.minecraft.world.level.block;
 
 public class MultifaceSpreader {
+    public net.minecraft.world.level.block.MultifaceSpreader.SpreadConfig config;
     public MultifaceSpreader(net.minecraft.world.level.block.MultifaceBlock p0) {  }
     public MultifaceSpreader(net.minecraft.world.level.block.MultifaceSpreader.SpreadConfig p0) {  }
     public boolean canSpreadInAnyDirection(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.core.Direction p3) { kiln.Missing.called("net.minecraft.world.level.block.MultifaceSpreader.canSpreadInAnyDirection"); return false; }
     public java.util.Optional<net.minecraft.world.level.block.MultifaceSpreader.SpreadPos> spreadFromRandomFaceTowardRandomDirection(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2, net.minecraft.util.RandomSource p3) { kiln.Missing.called("net.minecraft.world.level.block.MultifaceSpreader.spreadFromRandomFaceTowardRandomDirection"); return java.util.Optional.empty(); }
     protected MultifaceSpreader() {  }
+    public static class DefaultSpreaderConfig implements net.minecraft.world.level.block.MultifaceSpreader.SpreadConfig {
+        public net.minecraft.world.level.block.MultifaceBlock block;
+        public DefaultSpreaderConfig(net.minecraft.world.level.block.MultifaceBlock p0) {  }
+        public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.core.Direction p3) { kiln.Missing.called("net.minecraft.world.level.block.MultifaceSpreader.DefaultSpreaderConfig.getStateForPlacement"); return null; }
+        public boolean canSpreadInto(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.MultifaceSpreader.SpreadPos p2) { kiln.Missing.called("net.minecraft.world.level.block.MultifaceSpreader.DefaultSpreaderConfig.canSpreadInto"); return false; }
+        protected DefaultSpreaderConfig() {  }
+    }
     public static interface SpreadConfig {
         net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.core.Direction p3);
         boolean canSpreadInto(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.MultifaceSpreader.SpreadPos p2);
+    }
+    public static enum SpreadType {
+        SAME_POSITION, SAME_PLANE, WRAP_AROUND;
     }
     public static record SpreadPos(net.minecraft.core.BlockPos pos, net.minecraft.core.Direction face) {
     }

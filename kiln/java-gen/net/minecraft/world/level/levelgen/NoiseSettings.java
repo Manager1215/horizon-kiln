@@ -4,6 +4,7 @@
 package net.minecraft.world.level.levelgen;
 
 public record NoiseSettings(int minY, int height) {
+    public static net.minecraft.world.level.levelgen.NoiseSettings create(int p0, int p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseSettings.create"); return new net.minecraft.world.level.levelgen.NoiseSettings((int) 0, (int) 0); }
     public net.minecraft.world.level.levelgen.NoiseSettings clampToHeightAccessor(net.minecraft.world.level.LevelHeightAccessor p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseSettings.clampToHeightAccessor"); return this; }
     public boolean equals(java.lang.Object p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseSettings.equals"); return false; }
 }

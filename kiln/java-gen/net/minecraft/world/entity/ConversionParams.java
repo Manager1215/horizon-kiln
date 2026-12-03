@@ -4,4 +4,7 @@
 package net.minecraft.world.entity;
 
 public record ConversionParams(net.minecraft.world.entity.ConversionType type, boolean keepEquipment, boolean preserveCanPickUpLoot, net.minecraft.world.scores.PlayerTeam team) {
+    public static interface AfterConversion<T extends net.minecraft.world.entity.Mob> {
+        void finalizeConversion(T p0);
+    }
 }

@@ -5,4 +5,6 @@ package com.mojang.renderpearl.api.pipeline;
 
 public enum IndexType {
     SHORT, INT;
+    public int bytes;
+    public static com.mojang.renderpearl.api.pipeline.IndexType least(int p0) { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.IndexType.least"); return null; }
 }

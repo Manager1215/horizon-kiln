@@ -31,15 +31,18 @@ public class ItemEnchantments implements net.minecraft.world.item.component.Tool
             },
             enchantments -> {
                 Map<String, Integer> out = new LinkedHashMap<>();
-                enchantments.enchantments.forEach((holder, level) ->
+                enchantments.ordered.forEach((holder, level) ->
                         holder.unwrapKey().ifPresent(k -> out.put(k.identifier().toString(), level)));
                 return out;
             });
 
-    private final Object2IntLinkedOpenHashMap<Holder<Enchantment>> enchantments;
+    /** The game's field (Advanced Loot Info reads it, D-341); in their order. */
+    final it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap<Holder<Enchantment>> enchantments;
+    private final Object2IntLinkedOpenHashMap<Holder<Enchantment>> ordered;
 
     ItemEnchantments(Object2IntLinkedOpenHashMap<Holder<Enchantment>> enchantments) {
-        this.enchantments = enchantments;
+        this.ordered = enchantments;
+        this.enchantments = new it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap<>(enchantments);
     }
 
     /** The game's: the enchantments of {@code enchantments}, in their order. */
@@ -52,62 +55,94 @@ public class ItemEnchantments implements net.minecraft.world.item.component.Tool
     }
 
     public int getLevel(Holder<Enchantment> enchantment) {
-        return enchantments.getInt(enchantment);
+        return ordered.getInt(enchantment);
     }
 
     public Set<Holder<Enchantment>> keySet() {
-        return java.util.Collections.unmodifiableSet(enchantments.keySet());
+        return java.util.Collections.unmodifiableSet(ordered.keySet());
     }
 
     public Set<Object2IntMap.Entry<Holder<Enchantment>>> entrySet() {
-        return java.util.Collections.unmodifiableSet(enchantments.object2IntEntrySet());
+        return java.util.Collections.unmodifiableSet(ordered.object2IntEntrySet());
     }
 
     public int size() {
-        return enchantments.size();
+        return ordered.size();
     }
 
     public boolean isEmpty() {
-        return enchantments.isEmpty();
+        return ordered.isEmpty();
     }
 
     /**
-     * Its lines in a tooltip, each enchantment's name and level, as the game's: those of the game's tag
-     * {@code tooltip_order} first, in its order, then the others.
+     * The tooltip's lines, the ordered enchantments first (the game's tag {@code minecraft:tooltip_order}), then the
+     * others. Its locals are the game's, in the game's order (D-281): a mod's Mixin captures them after each line
+     * (Enchantment Descriptions adds each enchantment's description there).
      */
     @Override
     public void addToTooltip(net.minecraft.world.item.Item.TooltipContext context, Consumer<Component> lines,
             net.minecraft.world.item.TooltipFlag flag, net.minecraft.core.component.DataComponentGetter components) {
-        java.util.Set<Holder<Enchantment>> shown = new java.util.HashSet<>();
-        for (Holder<Enchantment> ordered : kiln.GameEnchantments.tooltipOrder()) {
-            String key = kiln.GameEnchantments.key(ordered);
-            for (Object2IntMap.Entry<Holder<Enchantment>> e : enchantments.object2IntEntrySet()) {
-                if (!shown.contains(e.getKey()) && kiln.GameEnchantments.key(e.getKey()).equals(key)) {
-                    shown.add(e.getKey());
-                    lines.accept(Enchantment.getFullname(e.getKey(), e.getIntValue()));
-                }
+        net.minecraft.core.HolderLookup.Provider registries = context == null ? null : context.registries();
+        net.minecraft.core.HolderSet<Enchantment> order = net.minecraft.core.HolderSet.direct(kiln.GameEnchantments.tooltipOrder());
+        for (Holder<Enchantment> holder : order) {
+            int level = kiln$level(holder);
+            if (level > 0) {
+                lines.accept(kiln.ItemTooltips.own(Enchantment.getFullname(kiln$held(holder), level)));
             }
         }
-        enchantments.forEach((holder, level) -> {
-            if (!shown.contains(holder)) {
-                lines.accept(Enchantment.getFullname(holder, level));
+        // The game's iterator type, an ObjectIterator (its map's): a Mixin capturing the locals wants it so
+        // (Enchantment Descriptions'), not the linked map's bidirectional one.
+        it.unimi.dsi.fastutil.objects.ObjectIterator<Object2IntMap.Entry<Holder<Enchantment>>> entries =
+                ordered.object2IntEntrySet().iterator();
+        while (entries.hasNext()) {
+            Object2IntMap.Entry<Holder<Enchantment>> entry = entries.next();
+            Holder<Enchantment> holder = entry.getKey();
+            if (!kiln$ordered(holder)) {
+                lines.accept(kiln.ItemTooltips.own(Enchantment.getFullname(holder, entry.getIntValue())));
             }
-        });
+        }
+    }
+
+    /** The level of the enchantment {@code holder} names (by its key: the tag's holder and the item's may differ). */
+    private int kiln$level(Holder<Enchantment> holder) {
+        Holder<Enchantment> held = kiln$held(holder);
+        return held == null ? 0 : ordered.getInt(held);
+    }
+
+    /** The item's holder of the enchantment {@code holder} names; null when the item hasn't it. */
+    private Holder<Enchantment> kiln$held(Holder<Enchantment> holder) {
+        String key = kiln.GameEnchantments.key(holder);
+        for (Holder<Enchantment> held : ordered.keySet()) {
+            if (held.equals(holder) || kiln.GameEnchantments.key(held).equals(key)) {
+                return held;
+            }
+        }
+        return null;
+    }
+
+    private static boolean kiln$ordered(Holder<Enchantment> holder) {
+        String key = kiln.GameEnchantments.key(holder);
+        for (Holder<Enchantment> ordered : kiln.GameEnchantments.tooltipOrder()) {
+            if (ordered.equals(holder) || kiln.GameEnchantments.key(ordered).equals(key)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof ItemEnchantments other && enchantments.equals(other.enchantments);
+        return o instanceof ItemEnchantments other && ordered.equals(other.ordered);
     }
 
     @Override
     public int hashCode() {
-        return enchantments.hashCode();
+        return ordered.hashCode();
     }
 
     @Override
     public String toString() {
-        return "ItemEnchantments{" + enchantments + "}";
+        return "ItemEnchantments{" + ordered + "}";
     }
 
     /** Enchantments being changed, made into an {@link ItemEnchantments} with {@link #toImmutable}. */
@@ -115,7 +150,7 @@ public class ItemEnchantments implements net.minecraft.world.item.component.Tool
         private final Object2IntLinkedOpenHashMap<Holder<Enchantment>> enchantments;
 
         public Mutable(ItemEnchantments from) {
-            enchantments = new Object2IntLinkedOpenHashMap<>(from.enchantments);
+            enchantments = new Object2IntLinkedOpenHashMap<>(from.ordered);
         }
 
         protected Mutable() {
@@ -154,6 +189,34 @@ public class ItemEnchantments implements net.minecraft.world.item.component.Tool
     }
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.enchantment.ItemEnchantments> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.world.item.enchantment.ItemEnchantments.STREAM_CODEC");
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

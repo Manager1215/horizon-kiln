@@ -4,6 +4,9 @@
 package net.minecraft.world.item;
 
 public class MobBucketItem extends net.minecraft.world.item.BucketItem {
+    private net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type;
     public MobBucketItem(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> p0, net.minecraft.world.level.material.Fluid p1, net.minecraft.sounds.SoundEvent p2, net.minecraft.world.item.Item.Properties p3) { super(p1, p3); }
-    protected MobBucketItem() { super((net.minecraft.world.level.material.Fluid) null, (net.minecraft.world.item.Item.Properties) null); }
+    public void checkExtraContent(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.level.Level p1, net.minecraft.world.item.ItemStack p2, net.minecraft.core.BlockPos p3) { kiln.Missing.called("net.minecraft.world.item.MobBucketItem.checkExtraContent"); }
+    protected void playEmptySound(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.item.MobBucketItem.playEmptySound"); }
+    protected MobBucketItem() { super((net.minecraft.world.level.material.Fluid) null, kiln.Constants.itemProperties()); }
 }

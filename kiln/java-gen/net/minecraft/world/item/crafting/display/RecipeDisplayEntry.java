@@ -4,5 +4,7 @@
 package net.minecraft.world.item.crafting.display;
 
 public record RecipeDisplayEntry(net.minecraft.world.item.crafting.display.RecipeDisplayId id, net.minecraft.world.item.crafting.display.RecipeDisplay display, java.util.OptionalInt group, net.minecraft.world.item.crafting.RecipeBookCategory category, java.util.Optional<java.util.List<net.minecraft.world.item.crafting.Ingredient>> craftingRequirements) {
-    public java.util.List<net.minecraft.world.item.ItemStack> resultItems(net.minecraft.util.context.ContextMap p0) { kiln.Missing.called("net.minecraft.world.item.crafting.display.RecipeDisplayEntry.resultItems"); return null; }
+    public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.crafting.display.RecipeDisplayEntry> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.world.item.crafting.display.RecipeDisplayEntry.STREAM_CODEC");
+    public java.util.List<net.minecraft.world.item.ItemStack> resultItems(net.minecraft.util.context.ContextMap p0) { kiln.Missing.called("net.minecraft.world.item.crafting.display.RecipeDisplayEntry.resultItems"); return new java.util.ArrayList<>(); }
+    public boolean canCraft(net.minecraft.world.entity.player.StackedItemContents p0) { kiln.Missing.called("net.minecraft.world.item.crafting.display.RecipeDisplayEntry.canCraft"); return false; }
 }

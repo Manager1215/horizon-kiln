@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `mob-persistence`: whether a mob that picked up an item stays persistent is a native mod's to decide.
+# README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-mob-persistence"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "mob-persistence"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_mob_persistence"
+source = "gap_mob_persistence.rs"
+
+[[injection]]
+id = "mob-looting-head"
+kind = "HEAD"
+target = "horizon_client::game::mob_looting::Game<'_>::tick_mob_looting"
+helper = "gap_mob_looting_head.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+]
+
+[[injection]]
+id = "mob-looting-return"
+kind = "RETURN"
+target = "horizon_client::game::mob_looting::Game<'_>::tick_mob_looting"
+helper = "gap_mob_looting_return.rs"
+bindings = [
+  { name = "value", ty = "()", value = "$value" },
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]

@@ -3,9 +3,10 @@
 
 package net.minecraft.advancements.triggers;
 
-public class PlayerInteractTrigger {
-    public PlayerInteractTrigger() {  }
+public class PlayerInteractTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.PlayerInteractTrigger.TriggerInstance> {
+    public PlayerInteractTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.PlayerInteractTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.PlayerInteractTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.PlayerInteractTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> entity) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
+        public static net.minecraft.advancements.triggers.Criterion<net.minecraft.advancements.triggers.PlayerInteractTrigger.TriggerInstance> itemUsedOnEntity(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p0, net.minecraft.advancements.predicates.ItemPredicate.Builder p1, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p2) { kiln.Missing.called("net.minecraft.advancements.triggers.PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity"); return new net.minecraft.advancements.triggers.Criterion<>((net.minecraft.advancements.triggers.CriterionTrigger) null, (net.minecraft.advancements.CriterionTriggerInstance) null); }
     }
 }

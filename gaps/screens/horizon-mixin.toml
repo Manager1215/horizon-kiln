@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `screens`: a native mod takes a widget away from the game's own screens (the recipe book) and gives the
+# game's text fields its word rule. README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-screens"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "screens"
+file = "crates/horizon-client-render/src/ui.rs"
+name = "gap_screens"
+source = "gap_screens.rs"
+visibility = "pub"
+
+[[injection]]
+id = "word-position"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::ui::word_position"
+helper = "gap_word_hook.rs"
+bindings = [
+  { name = "value", ty = "&str", value = "value" },
+  { name = "dir", ty = "isize", value = "dir" },
+  { name = "from", ty = "usize", value = "from" },
+]
+
+[[injection]]
+id = "text-seen"
+kind = "HEAD"
+target = "horizon_client_render::ui::EditBox::set_cursor"
+helper = "gap_text_seen_hook.rs"
+bindings = [
+  { name = "edit", ty = "&EditBox", value = "&*self" },
+]
+
+[[injection]]
+id = "recipe-book"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::recipe_book::Game<'_>::active_book"
+helper = "gap_recipe_book_hook.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+]

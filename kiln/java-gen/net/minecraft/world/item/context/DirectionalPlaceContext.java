@@ -5,5 +5,5 @@ package net.minecraft.world.item.context;
 
 public class DirectionalPlaceContext extends net.minecraft.world.item.context.BlockPlaceContext {
     public DirectionalPlaceContext(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Direction p2, net.minecraft.world.item.ItemStack p3, net.minecraft.core.Direction p4) { super(p0, (net.minecraft.world.entity.player.Player) null, (net.minecraft.world.InteractionHand) null, p3, (net.minecraft.world.phys.BlockHitResult) null, (float) 0.0F, (float) 0.0F, (boolean) false, p1, (boolean) false); }
-    protected DirectionalPlaceContext() { super((net.minecraft.world.entity.player.Player) null, (net.minecraft.world.InteractionHand) null, (net.minecraft.world.item.ItemStack) null, (net.minecraft.world.phys.BlockHitResult) null); }
+    protected DirectionalPlaceContext() { super((net.minecraft.world.item.context.UseOnContext) null); }
 }

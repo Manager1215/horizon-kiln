@@ -7,8 +7,12 @@ public class ShufflingList<U> implements java.lang.Iterable<U> {
     protected java.util.List<net.minecraft.world.entity.ai.behavior.ShufflingList.WeightedEntry<U>> entries;
     public ShufflingList() {  }
     public ShufflingList(java.util.List<net.minecraft.world.entity.ai.behavior.ShufflingList.WeightedEntry<U>> p0) {  }
+    public net.minecraft.world.entity.ai.behavior.ShufflingList<U> add(U p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.add"); return this; }
+    public net.minecraft.world.entity.ai.behavior.ShufflingList<U> shuffle() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.shuffle"); return this; }
+    public java.util.stream.Stream<U> stream() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.stream"); return null; }
     public java.util.Iterator<U> iterator() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.iterator"); return null; }
     public static class WeightedEntry<T> {
+        private int weight;
         private double getRandWeight() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.WeightedEntry.getRandWeight"); return 0.0; }
         private void setRandom(float p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.WeightedEntry.setRandom"); }
         public T getData() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.ShufflingList.WeightedEntry.getData"); return null; }

@@ -4,4 +4,5 @@
 package net.minecraft.world.item.equipment.trim;
 
 public record TrimMaterial(net.minecraft.resources.Identifier paletteId, net.minecraft.network.chat.Component description) {
+    public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.item.equipment.trim.TrimMaterial>> CODEC = kiln.Constants.codec("net.minecraft.world.item.equipment.trim.TrimMaterial.CODEC");
 }

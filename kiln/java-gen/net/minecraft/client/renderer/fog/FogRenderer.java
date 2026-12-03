@@ -4,8 +4,15 @@
 package net.minecraft.client.renderer.fog;
 
 public class FogRenderer implements java.lang.AutoCloseable {
-    public static final java.util.List<net.minecraft.client.renderer.fog.environment.FogEnvironment> FOG_ENVIRONMENTS = null;
+    public static final java.util.List<net.minecraft.client.renderer.fog.environment.FogEnvironment> FOG_ENVIRONMENTS = new java.util.ArrayList<>();
     public FogRenderer() {  }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.fog.FogRenderer.close"); }
+    public void endFrame() { kiln.Missing.called("net.minecraft.client.renderer.fog.FogRenderer.endFrame"); }
+    public com.mojang.renderpearl.api.buffers.GpuBufferSlice getBuffer(net.minecraft.client.renderer.fog.FogRenderer.FogMode p0) { kiln.Missing.called("net.minecraft.client.renderer.fog.FogRenderer.getBuffer"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (long) 0L); }
     private void computeFogColor(net.minecraft.client.Camera p0, float p1, net.minecraft.client.multiplayer.ClientLevel p2, int p3, float p4, org.joml.Vector4f p5) { kiln.Missing.called("net.minecraft.client.renderer.fog.FogRenderer.computeFogColor"); }
+    public net.minecraft.client.renderer.fog.FogData setupFog(net.minecraft.client.Camera p0, int p1, net.minecraft.client.DeltaTracker p2, float p3, net.minecraft.client.multiplayer.ClientLevel p4) { kiln.Missing.called("net.minecraft.client.renderer.fog.FogRenderer.setupFog"); return null; }
+    public void updateBuffer(net.minecraft.client.renderer.fog.FogData p0) { kiln.Missing.called("net.minecraft.client.renderer.fog.FogRenderer.updateBuffer"); }
+    public static enum FogMode {
+        NONE, WORLD;
+    }
 }

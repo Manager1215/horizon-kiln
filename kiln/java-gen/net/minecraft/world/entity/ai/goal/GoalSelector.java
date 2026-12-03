@@ -7,6 +7,7 @@ public class GoalSelector {
     private java.util.Set<net.minecraft.world.entity.ai.goal.WrappedGoal> availableGoals;
     public GoalSelector() {  }
     public void addGoal(int p0, net.minecraft.world.entity.ai.goal.Goal p1) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.GoalSelector.addGoal"); }
+    public void removeAllGoals(java.util.function.Predicate<net.minecraft.world.entity.ai.goal.Goal> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.GoalSelector.removeAllGoals"); }
     public void removeGoal(net.minecraft.world.entity.ai.goal.Goal p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.GoalSelector.removeGoal"); }
-    public java.util.Set<net.minecraft.world.entity.ai.goal.WrappedGoal> getAvailableGoals() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.GoalSelector.getAvailableGoals"); return null; }
+    public java.util.Set<net.minecraft.world.entity.ai.goal.WrappedGoal> getAvailableGoals() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.GoalSelector.getAvailableGoals"); return new java.util.HashSet<>(); }
 }

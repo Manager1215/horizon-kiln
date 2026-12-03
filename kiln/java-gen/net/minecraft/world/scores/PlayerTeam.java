@@ -14,7 +14,7 @@ public class PlayerTeam extends net.minecraft.world.scores.Team {
     public net.minecraft.network.chat.Component getPlayerPrefix() { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.getPlayerPrefix"); return null; }
     public void setPlayerSuffix(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.setPlayerSuffix"); }
     public net.minecraft.network.chat.Component getPlayerSuffix() { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.getPlayerSuffix"); return null; }
-    public java.util.Collection<java.lang.String> getPlayers() { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.getPlayers"); return null; }
+    public java.util.Collection<java.lang.String> getPlayers() { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.getPlayers"); return new java.util.ArrayList<>(); }
     public net.minecraft.network.chat.MutableComponent getFormattedName(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.getFormattedName"); return null; }
     public static net.minecraft.network.chat.MutableComponent formatNameForTeam(net.minecraft.world.scores.Team p0, net.minecraft.network.chat.Component p1) { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.formatNameForTeam"); return null; }
     public boolean isAllowFriendlyFire() { kiln.Missing.called("net.minecraft.world.scores.PlayerTeam.isAllowFriendlyFire"); return false; }

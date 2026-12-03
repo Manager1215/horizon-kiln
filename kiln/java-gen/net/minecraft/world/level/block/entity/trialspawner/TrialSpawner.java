@@ -5,7 +5,11 @@ package net.minecraft.world.level.block.entity.trialspawner;
 
 public class TrialSpawner {
     public TrialSpawner(net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.FullConfig p0, net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.StateAccessor p1, net.minecraft.world.level.block.entity.trialspawner.PlayerDetector p2, net.minecraft.world.level.block.entity.trialspawner.PlayerDetector.EntitySelector p3) {  }
+    public int getRequiredPlayerRange() { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.getRequiredPlayerRange"); return 0; }
+    public net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState getState() { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.getState"); return null; }
     public net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData getStateData() { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.getStateData"); return null; }
+    public net.minecraft.world.level.block.entity.trialspawner.PlayerDetector getPlayerDetector() { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.getPlayerDetector"); return null; }
+    public net.minecraft.world.level.block.entity.trialspawner.PlayerDetector.EntitySelector getEntitySelector() { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.getEntitySelector"); return null; }
     public boolean canSpawnInLevel(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.canSpawnInLevel"); return false; }
     protected TrialSpawner() {  }
     public static record FullConfig(net.minecraft.core.Holder<net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerConfig> normal, net.minecraft.core.Holder<net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerConfig> ominous, int targetCooldownLength, int requiredPlayerRange) {

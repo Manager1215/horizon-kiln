@@ -3,9 +3,16 @@
 
 package net.minecraft.client.renderer.block;
 
-public class BlockModelRenderState {
+public class BlockModelRenderState implements net.fabricmc.fabric.api.client.renderer.v1.render.FabricBlockModelRenderState, net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public static final int[] EMPTY_TINTS = null;
+    public int blockLightCoords;
     public BlockModelRenderState() {  }
-    public java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> setupModel(org.joml.Matrix4fc p0, boolean p1) { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.setupModel"); return null; }
+    public void clear() { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.clear"); }
+    public it.unimi.dsi.fastutil.ints.IntList tintLayers() { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.tintLayers"); return null; }
+    public java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> setupModel(org.joml.Matrix4fc p0, boolean p1) { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.setupModel"); return new java.util.ArrayList<>(); }
     public void submit(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.SubmitNodeCollector p1, int p2, int p3, int p4) { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.submit"); }
+    public void submitOnlyOutline(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.SubmitNodeCollector p1, int p2, int p3, int p4) { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.submitOnlyOutline"); }
+    public void submitWithZOffset(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.SubmitNodeCollector p1, int p2, int p3, int p4) { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.submitWithZOffset"); }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.isEmpty"); return false; }
+    public net.minecraft.util.RandomSource scratchRandomSource(long p0) { kiln.Missing.called("net.minecraft.client.renderer.block.BlockModelRenderState.scratchRandomSource"); return null; }
 }

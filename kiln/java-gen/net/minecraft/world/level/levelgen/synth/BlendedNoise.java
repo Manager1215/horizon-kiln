@@ -4,9 +4,8 @@
 package net.minecraft.world.level.levelgen.synth;
 
 public record BlendedNoise(double xzScale, double yScale, double xzFactor, double yFactor, double smearScaleMultiplier) implements net.minecraft.world.level.levelgen.densityfunction.DensityFunction {
-    public static final net.minecraft.resources.Identifier NOISE_SEED = null;
+    public static final net.minecraft.resources.Identifier NOISE_SEED = net.minecraft.resources.Identifier.withDefaultNamespace("terrain");
     public net.minecraft.world.level.levelgen.densityfunction.DensitySampler compileSampler(net.minecraft.world.level.levelgen.densityfunction.DensityFunction.CompileContext p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.BlendedNoise.compileSampler"); return null; }
-    public net.minecraft.world.level.levelgen.densityfunction.DensitySampler compileSampler(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.BlendedNoise.compileSampler"); return null; }
     public net.minecraft.util.Interval range() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.BlendedNoise.range"); return null; }
     public int domainAxes() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.BlendedNoise.domainAxes"); return 0; }
     public com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.synth.BlendedNoise> codec() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.BlendedNoise.codec"); return kiln.Constants.mapCodec("net.minecraft.world.level.levelgen.synth.BlendedNoise.codec"); }

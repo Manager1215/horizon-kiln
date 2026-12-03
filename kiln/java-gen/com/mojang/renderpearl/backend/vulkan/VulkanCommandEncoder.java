@@ -7,6 +7,7 @@ public class VulkanCommandEncoder implements com.mojang.renderpearl.backend.api.
     public long currentSubmitIndex;
     public VulkanCommandEncoder(com.mojang.renderpearl.backend.vulkan.VulkanDevice p0) {  }
     public void destroy() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder.destroy"); }
+    public void queueForDestroy(com.mojang.renderpearl.backend.vulkan.Destroyable p0) { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder.queueForDestroy"); }
     public java.lang.Object commandBuffer() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder.commandBuffer"); return null; }
     java.lang.Object objectInitCommandBuffer() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder.objectInitCommandBuffer"); return null; }
     public void submit() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder.submit"); }

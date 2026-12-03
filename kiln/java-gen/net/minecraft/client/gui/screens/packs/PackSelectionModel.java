@@ -8,12 +8,17 @@ public class PackSelectionModel {
     public java.util.List<net.minecraft.server.packs.repository.Pack> selected;
     public java.util.function.Consumer<net.minecraft.client.gui.screens.packs.PackSelectionModel.EntryBase> onListChanged;
     public PackSelectionModel(java.util.function.Consumer<net.minecraft.client.gui.screens.packs.PackSelectionModel.EntryBase> p0, java.util.function.Function<net.minecraft.server.packs.repository.Pack, net.minecraft.resources.Identifier> p1, net.minecraft.server.packs.repository.PackRepository p2, java.util.function.Consumer<net.minecraft.server.packs.repository.PackRepository> p3) {  }
+    public java.util.stream.Stream<net.minecraft.client.gui.screens.packs.PackSelectionModel.Entry> getUnselected() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionModel.getUnselected"); return null; }
+    public java.util.stream.Stream<net.minecraft.client.gui.screens.packs.PackSelectionModel.Entry> getSelected() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionModel.getSelected"); return null; }
+    public void findNewPacks() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionModel.findNewPacks"); }
     protected PackSelectionModel() {  }
     public abstract class EntryBase implements net.minecraft.client.gui.screens.packs.PackSelectionModel.Entry {
         public net.minecraft.server.packs.repository.Pack pack;
         public EntryBase(net.minecraft.server.packs.repository.Pack p0) {  }
         public abstract java.util.List<net.minecraft.server.packs.repository.Pack> getSelfList();
         public abstract java.util.List<net.minecraft.server.packs.repository.Pack> getOtherList();
+        public net.minecraft.resources.Identifier getIconTexture() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionModel.EntryBase.getIconTexture"); return null; }
+        public net.minecraft.network.chat.Component getTitle() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionModel.EntryBase.getTitle"); return null; }
         protected EntryBase() {  }
     }
     public static interface Entry {
@@ -23,6 +28,7 @@ public class PackSelectionModel {
         net.minecraft.network.chat.Component getTitle();
         net.minecraft.network.chat.Component getDescription();
         net.minecraft.server.packs.repository.PackSource getPackSource();
+        default net.minecraft.network.chat.Component getExtendedDescription() { kiln.Missing.called("net.minecraft.client.gui.screens.packs.PackSelectionModel.Entry.getExtendedDescription"); return null; }
         boolean isFixedPosition();
         boolean isRequired();
         void select();

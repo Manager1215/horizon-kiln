@@ -10,5 +10,6 @@ public class Goat extends net.minecraft.world.entity.animal.Animal {
     public boolean hasRightHorn() { kiln.Missing.called("net.minecraft.world.entity.animal.goat.Goat.hasRightHorn"); return false; }
     public boolean isScreamingGoat() { kiln.Missing.called("net.minecraft.world.entity.animal.goat.Goat.isScreamingGoat"); return false; }
     public float getRammingXHeadRot() { kiln.Missing.called("net.minecraft.world.entity.animal.goat.Goat.getRammingXHeadRot"); return 0.0F; }
+    public static boolean checkGoatSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.goat.Goat.checkGoatSpawnRules"); return false; }
     protected Goat() { super(); }
 }

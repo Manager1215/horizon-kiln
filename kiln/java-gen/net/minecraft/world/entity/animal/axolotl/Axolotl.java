@@ -9,6 +9,7 @@ public class Axolotl extends net.minecraft.world.entity.animal.Animal implements
     public net.minecraft.util.BinaryAnimator onGroundAnimator;
     public net.minecraft.util.BinaryAnimator movingAnimator;
     public Axolotl(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.axolotl.Axolotl> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.entity.animal.axolotl.Axolotl.Variant getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.get"); return null; }
     public boolean isPlayingDead() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.isPlayingDead"); return false; }
     public boolean fromBucket() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.fromBucket"); return false; }
@@ -18,11 +19,18 @@ public class Axolotl extends net.minecraft.world.entity.animal.Animal implements
     public void loadFromBucketTag(net.minecraft.nbt.CompoundTag p0) { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.loadFromBucketTag"); }
     public net.minecraft.world.item.ItemStack getBucketItemStack() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.getBucketItemStack"); return null; }
     public net.minecraft.sounds.SoundEvent getPickupSound() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.getPickupSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    public static boolean checkAxolotlSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LivingEntity> p0, net.minecraft.world.level.ServerLevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.checkAxolotlSpawnRules"); return false; }
     protected Axolotl() { super(); }
     public static enum Variant implements net.minecraft.util.StringRepresentable {
         LUCY, WILD, GOLD, CYAN, BLUE;
+        public static final net.minecraft.world.entity.animal.axolotl.Axolotl.Variant DEFAULT = null;
+        public static final com.mojang.serialization.Codec<net.minecraft.world.entity.animal.axolotl.Axolotl.Variant> CODEC = kiln.Constants.codec("net.minecraft.world.entity.animal.axolotl.Axolotl.Variant.CODEC");
         public static final com.mojang.serialization.Codec<net.minecraft.world.entity.animal.axolotl.Axolotl.Variant> LEGACY_CODEC = kiln.Constants.codec("net.minecraft.world.entity.animal.axolotl.Axolotl.Variant.LEGACY_CODEC");
         public java.lang.String getName() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.Variant.getName"); return null; }
         public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.world.entity.animal.axolotl.Axolotl.Variant.getSerializedName"); return null; }
+    }
+    public static class AxolotlGroupData extends net.minecraft.world.entity.AgeableMob.AgeableMobGroupData {
+        public AxolotlGroupData(net.minecraft.world.entity.animal.axolotl.Axolotl.Variant... p0) { super(); }
+        protected AxolotlGroupData() { super(); }
     }
 }

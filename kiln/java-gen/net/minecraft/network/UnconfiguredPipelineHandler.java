@@ -6,13 +6,13 @@ package net.minecraft.network;
 public class UnconfiguredPipelineHandler {
     public UnconfiguredPipelineHandler() {  }
     public static interface InboundConfigurationTask {
-        void run(java.lang.Object p0);
+        void run(io.netty.channel.ChannelHandlerContext p0);
         default net.minecraft.network.UnconfiguredPipelineHandler.InboundConfigurationTask andThen(net.minecraft.network.UnconfiguredPipelineHandler.InboundConfigurationTask p0) { kiln.Missing.called("net.minecraft.network.UnconfiguredPipelineHandler.InboundConfigurationTask.andThen"); return this; }
     }
-    public static class Outbound {
+    public static class Outbound extends io.netty.channel.ChannelOutboundHandlerAdapter {
         public Outbound() {  }
     }
-    public static class Inbound {
+    public static class Inbound extends io.netty.channel.ChannelDuplexHandler {
         public Inbound() {  }
     }
 }

@@ -1,4 +1,4 @@
-# Installing horizon-kiln 0.4.9
+# Installing horizon-kiln 0.5.0
 
 Tested on Linux with Horizon Nightly 2026-11-04 · 3fb4c31. Since 0.4.5 Java runs inside the game, and that, the
 overlay and the crash window have not run on macOS or Windows yet (Kiln 0.2.0 ran on an Apple Silicon Mac and on
@@ -10,7 +10,7 @@ Windows 11). If something below doesn't go as it says on your system, tell us:
 | | |
 |---|---|
 | `kiln-native/` | Kiln, the native mod (an unpacked `.hnmod`) the launcher builds into the game |
-| `kiln-0.4.9.hnmod` | the same, as one file |
+| `kiln-0.5.0.hnmod` | the same, as one file |
 | `kiln/` | for the game folder: `kiln-runtime.jar` (Kiln's Java side), `lib/` (open-source libraries mods use, with their licenses) and an empty `mods/` for the Java mods you add |
 
 ## Horizon + Kiln
@@ -22,25 +22,25 @@ launcher's Java, installed JDKs); if you have none, install one, for example Tem
    explicitly agree. The source is in `kiln-native/mixins/kiln/` (and in this repository).
 2. **Build Kiln into the game** (in Terminal; the path is to the unpacked archive):
    ```sh
-   /Applications/Horizon.app/Contents/MacOS/horizon-launcher native-build ~/Downloads/horizon-kiln-0.4.9/kiln-native --trust-native-code
+   /Applications/Horizon.app/Contents/MacOS/horizon-launcher native-build ~/Downloads/horizon-kiln-0.5.0/kiln-native --trust-native-code
    ```
    On Windows, in PowerShell, in the folder you unpacked the launcher into (or its shortcut > Open file location).
    Windows' Extract All puts the archive one folder deeper, so the path has its name twice; if you unpacked it
    another way, give the folder that holds `kiln-native`:
    ```powershell
-   .\horizon-launcher.exe native-build "$env:USERPROFILE\Downloads\horizon-kiln-0.4.9\horizon-kiln-0.4.9\kiln-native" --trust-native-code
+   .\horizon-launcher.exe native-build "$env:USERPROFILE\Downloads\horizon-kiln-0.5.0\horizon-kiln-0.5.0\kiln-native" --trust-native-code
    ```
    The first time, the launcher downloads its own Rust (about 450 MB; on Windows MinGW too) and builds the game (10 to
    30 minutes); later builds take minutes. The launcher builds Kiln into the instance you play (in the launcher:
    "Native build · …"), with its worlds and options; older launchers made a separate **Native mods** instance. It
-   builds on that instance's Nightly: add `--version nightly-2026-11-04-3fb4c31` to build on the one Kiln is tested on.
+   builds on that instance's Nightly, and Kiln is written for one: **add `--version nightly-2026-11-04-3fb4c31`** to build on it. Kiln changes parts of Horizon's own code (its hooks and the fixes of `gaps/`), and a different Nightly can change those parts: the build may stop with an error, or Kiln may build and a feature may behave wrongly without saying so.
 3. **Play that instance** and enter any world. Kiln names its folder in chat (for Horizon's own instance on Windows,
    `%APPDATA%\horizon\kiln`):
    `Kiln: no Java mods yet. Put .jar mods in …/kiln/mods and kiln-runtime.jar in …/kiln`. Quit the game.
 4. **Copy** the contents of the archive's `kiln/` folder (`kiln-runtime.jar`, `lib/` and the empty `mods/`) into that `…/kiln` folder.
 5. **Add mods:** Kiln comes with none. Put Java mods' `.jar` files in `…/kiln/mods`: Fabric mods for 26.3 that Kiln
    runs ([horizon-kiln.cc](https://horizon-kiln.cc/mods.html)).
-6. **Play:** Options > Mods lists Kiln as "Kiln 0.4.9", and below it each Java mod in `…/kiln/mods` with a switch of
+6. **Play:** Options > Mods lists Kiln as "Kiln 0.5.0", and below it each Java mod in `…/kiln/mods` with a switch of
    its own: a mod turned off is left out from the next world you enter. A mod's page there lists its keys once it has
    run in a world: click one to choose another key.
 7. **Kiln's overlay:** in a world, press **F7** (or type `/kiln` in the chat, or Options > Mods > Kiln > "Java
@@ -51,7 +51,7 @@ launcher's Java, installed JDKs); if you have none, install one, for example Tem
 
 ### On a Mac
 
-Not tried by us yet with 0.4.9 (see the top): these are the steps as they should go.
+Not tried by us yet with 0.5.0 (see the top): these are the steps as they should go.
 
 - **Java 25:** the Temurin 25 installer (`.pkg`) for your Mac from adoptium.net (Apple Silicon: aarch64; Intel:
   x64), or `brew install --cask temurin` (the newest, 25 or later). Kiln finds it in
@@ -86,7 +86,7 @@ Not tried by us yet with 0.4.9 (see the top): these are the steps as they should
   switch there (or in the overlay) stops the mod at once where it can (the overlay says "off now: yes" or "partly"),
   and leaves it out from the next game start; Restart Java now in the overlay does that without leaving the world.
 - The build fails on another Horizon version: add `--version nightly-2026-11-04-3fb4c31` to the command (if that
-  build is still installed in the launcher); Kiln 0.4.9 is tested on it, as 0.4.8, 0.4.6, 0.4.5, 0.4.1, 0.4.0 and 0.3.0 were. Kiln
+  build is still installed in the launcher); Kiln 0.5.0 is tested on it, as 0.4.9, 0.4.8, 0.4.6, 0.4.5, 0.4.1, 0.4.0 and 0.3.0 were. Kiln
   0.2.0 needs Nightly 2026-11-01 and doesn't build on newer ones.
 - On Windows the build stops with "os error 3" or "os error 32" (a file not found, or in use): run the same command
   again; it goes on from where it stopped.
@@ -103,3 +103,19 @@ Not tried by us yet with 0.4.9 (see the top): these are the steps as they should
 - **Client mods from Modrinth** known to run: [Armour Durability HUD](https://modrinth.com/mod/armour-durablity-hud)
   and [Better Than Mending](https://modrinth.com/mod/better-than-mending), each jar in `…/kiln/mods`.
 - `tools/kiln-scan.py` in this repository says what a jar needs that Kiln doesn't have yet.
+
+### Known limits of 0.5.0
+
+- **Linux only so far.** Java in the game's process, the overlay and the crash window have not run on macOS or
+  Windows yet; the steps above are the way they should go. If something doesn't, tell us.
+- **Some mods work in part.** The mods' list on horizon-kiln.cc says, for each mod, what was seen and what is
+  missing. A mod turned off in Kiln's overlay stops at once or from the next world, as its row says.
+- **Drawing.** Horizon draws the game, so mods that replace or speed up Minecraft's renderer, add shaders or
+  change how blocks are drawn start and change nothing on screen. Mods' own HUD parts and screens do show.
+- **Only on that Nightly.** Kiln, and the fixes it carries for what Horizon lacks (the `gaps/` folder), are tested on Horizon Nightly 2026-11-04 · 3fb4c31 and on no other. On a newer Nightly the build can fail, or Kiln can build and some of those fixes can be wrong or do nothing, and Kiln says so in chat, once per world, only when it can tell which Horizon the game is (a build the launcher made from a commit); it cannot always tell. Build with `--version nightly-2026-11-04-3fb4c31`. The public `horizon-gaps` repository is a copy of those fixes for Horizon's developers; you do not install it, Kiln already has them.
+- **Mods that need more from Horizon** (the effects of a mod's enchantments, some menus a command opens, a dedicated
+  server) are not promised; the mod's page names the cause.
+- **A mod that stops the game.** A small window "Kiln: the game stopped" names the mod and offers to start without it;
+  `…/kiln/java.log` and the game's log say what happened.
+- **Native code.** Kiln builds into your game only after you say so (`--trust-native-code`); Java mods run with your
+  rights, so install mods you trust (docs/SAFETY.md).

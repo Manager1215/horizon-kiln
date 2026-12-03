@@ -10,5 +10,7 @@ public class BookViewScreen extends net.minecraft.client.gui.screens.Screen {
     public BookViewScreen() { super((net.minecraft.network.chat.Component) null); }
     public int getNumPages() { kiln.Missing.called("net.minecraft.client.gui.screens.inventory.BookViewScreen.getNumPages"); return 0; }
     public static record BookAccess(java.util.List<net.minecraft.network.chat.Component> pages) {
+        public net.minecraft.network.chat.Component getPage(int p0) { kiln.Missing.called("net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.getPage"); return null; }
+        public static net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess fromItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.fromItem"); return new net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess((java.util.List) null); }
     }
 }

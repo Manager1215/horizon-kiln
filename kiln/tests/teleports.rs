@@ -117,6 +117,35 @@ fn a_command_moves_the_player_to_a_level_the_server_names() {
         ]
     );
 
+    // A command line through `Commands.performPrefixedCommand` (D-250): the game's own (a data pack's function, as
+    // Standby runs its) goes to the game as a `command` effect, at the player's place, with the source's operator
+    // level, quiet as the source is; one of the Java mods' runs in Java at once.
+    let commands = |outcome: &m::Outcome| -> Vec<m::Effect> {
+        outcome
+            .effects
+            .iter()
+            .filter(|e| matches!(e, m::Effect::Command { .. }))
+            .cloned()
+            .collect()
+    };
+    let function = run(r#"tptest run function standby:new {player:"Kiln",alias:"a b"}"#);
+    assert_eq!(
+        commands(&function),
+        [m::Effect::Command {
+            dimension: "minecraft:overworld".into(),
+            permission: 4,
+            quiet: true,
+            pos: [0.5, 65.0, 0.5],
+            rot: [0.0, 0.0],
+            line: r#"function standby:new {player:"Kiln",alias:"a b"}"#.into()
+        }],
+        "{function:?}"
+    );
+    let own = run("tptest run /tptest levels");
+    // Run in Java, silently (the source's output is suppressed): no effect for the game, no answer.
+    assert_eq!(own.result, m::UseResult::Success, "{own:?}");
+    assert!(own.effects.is_empty(), "{own:?}");
+
     // Moved to the Nether: the game moves them once the command is done, and the mod reads the new place back.
     let nether = run("tptest go \"minecraft:the_nether\" 8.5 70 -3.5");
     assert_eq!(nether.result, m::UseResult::Success, "{nether:?}");

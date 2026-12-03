@@ -5,7 +5,7 @@ package net.minecraft.client.model.monster.zombie;
 
 public class ZombieVillagerModel<S extends net.minecraft.client.renderer.entity.state.ZombieVillagerRenderState> extends net.minecraft.client.model.HumanoidModel<S> implements net.minecraft.client.model.VillagerLikeModel<S> {
     public ZombieVillagerModel(net.minecraft.client.model.geom.ModelPart p0) { super(p0); }
-    public static net.minecraft.client.model.geom.builders.MeshDefinition createBaseArmorMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0) { kiln.Missing.called("net.minecraft.client.model.monster.zombie.ZombieVillagerModel.createBaseArmorMesh"); return new net.minecraft.client.model.geom.builders.MeshDefinition(); }
+    public static net.minecraft.client.model.geom.builders.MeshDefinition createBaseArmorMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0) { kiln.Missing.called("net.minecraft.client.model.monster.zombie.ZombieVillagerModel.createBaseArmorMesh"); return null; }
     public void translateToArms(net.minecraft.client.renderer.entity.state.ZombieVillagerRenderState p0, com.mojang.blaze3d.vertex.PoseStack p1) { kiln.Missing.called("net.minecraft.client.model.monster.zombie.ZombieVillagerModel.translateToArms"); }
     protected ZombieVillagerModel() { super(); }
 }

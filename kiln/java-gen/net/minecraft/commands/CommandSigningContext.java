@@ -6,4 +6,7 @@ package net.minecraft.commands;
 public interface CommandSigningContext {
     public static final net.minecraft.commands.CommandSigningContext ANONYMOUS = null;
     net.minecraft.network.chat.PlayerChatMessage getArgument(java.lang.String p0);
+    public static record SignedArguments(java.util.Map<java.lang.String, net.minecraft.network.chat.PlayerChatMessage> arguments) implements net.minecraft.commands.CommandSigningContext {
+        public net.minecraft.network.chat.PlayerChatMessage getArgument(java.lang.String p0) { kiln.Missing.called("net.minecraft.commands.CommandSigningContext.SignedArguments.getArgument"); return null; }
+    }
 }

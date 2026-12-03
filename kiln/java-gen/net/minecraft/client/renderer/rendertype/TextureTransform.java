@@ -4,6 +4,9 @@
 package net.minecraft.client.renderer.rendertype;
 
 public class TextureTransform {
+    public static final net.minecraft.client.renderer.rendertype.TextureTransform DEFAULT_TEXTURING = new net.minecraft.client.renderer.rendertype.TextureTransform();
+    public static final net.minecraft.client.renderer.rendertype.TextureTransform ARMOR_ENTITY_GLINT_TEXTURING = new net.minecraft.client.renderer.rendertype.TextureTransform();
     public TextureTransform(java.lang.String p0, java.util.function.Supplier<org.joml.Matrix4f> p1) {  }
+    public org.joml.Matrix4f createMatrix() { kiln.Missing.called("net.minecraft.client.renderer.rendertype.TextureTransform.createMatrix"); return null; }
     protected TextureTransform() {  }
 }

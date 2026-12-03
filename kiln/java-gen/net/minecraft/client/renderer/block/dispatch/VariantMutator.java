@@ -4,4 +4,10 @@
 package net.minecraft.client.renderer.block.dispatch;
 
 public interface VariantMutator extends java.util.function.UnaryOperator<net.minecraft.client.renderer.block.dispatch.Variant> {
+    public static final net.minecraft.client.renderer.block.dispatch.VariantMutator.VariantProperty<com.mojang.math.Quadrant> Y_ROT = null;
+    default net.minecraft.client.renderer.block.dispatch.VariantMutator then(net.minecraft.client.renderer.block.dispatch.VariantMutator p0) { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.VariantMutator.then"); return this; }
+    public static interface VariantProperty<T> {
+        net.minecraft.client.renderer.block.dispatch.Variant apply(net.minecraft.client.renderer.block.dispatch.Variant p0, T p1);
+        default net.minecraft.client.renderer.block.dispatch.VariantMutator withValue(T p0) { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.VariantMutator.VariantProperty.withValue"); return null; }
+    }
 }

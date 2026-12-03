@@ -7,6 +7,7 @@ public class WeighedSoundEvents implements net.minecraft.client.sounds.Weighted<
     public WeighedSoundEvents(net.minecraft.resources.Identifier p0, java.lang.String p1) {  }
     public int getWeight() { kiln.Missing.called("net.minecraft.client.sounds.WeighedSoundEvents.getWeight"); return 0; }
     public net.minecraft.client.resources.sounds.Sound getSound(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.client.sounds.WeighedSoundEvents.getSound"); return null; }
+    public void addSound(net.minecraft.client.sounds.Weighted<net.minecraft.client.resources.sounds.Sound> p0) { kiln.Missing.called("net.minecraft.client.sounds.WeighedSoundEvents.addSound"); }
     public net.minecraft.network.chat.Component getSubtitle() { kiln.Missing.called("net.minecraft.client.sounds.WeighedSoundEvents.getSubtitle"); return null; }
     public void preloadIfRequired(net.minecraft.client.sounds.SoundEngine p0) { kiln.Missing.called("net.minecraft.client.sounds.WeighedSoundEvents.preloadIfRequired"); }
     protected WeighedSoundEvents() {  }

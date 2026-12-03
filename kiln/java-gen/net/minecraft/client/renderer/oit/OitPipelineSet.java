@@ -4,4 +4,15 @@
 package net.minecraft.client.renderer.oit;
 
 public record OitPipelineSet(com.mojang.renderpearl.api.pipeline.RenderPipeline depthBoundsPipeline, com.mojang.renderpearl.api.pipeline.RenderPipeline transmittancePipeline, com.mojang.renderpearl.api.pipeline.RenderPipeline accumulatePipeline) {
+    public com.mojang.renderpearl.api.pipeline.RenderPipeline getPipeline(net.minecraft.client.renderer.oit.OitStage p0) { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.getPipeline"); return null; }
+    public static net.minecraft.client.renderer.oit.OitPipelineSet.Builder builder(java.lang.String p0, com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder p1) { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.builder"); return new net.minecraft.client.renderer.oit.OitPipelineSet.Builder(); }
+    public static class Builder {
+        public Builder(com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet p0, java.lang.String p1) {  }
+        public net.minecraft.client.renderer.oit.OitPipelineSet.Builder withDepthBoundsModifier(java.util.function.Consumer<com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder> p0) { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.Builder.withDepthBoundsModifier"); return this; }
+        public net.minecraft.client.renderer.oit.OitPipelineSet.Builder withTransmittanceModifier(java.util.function.Consumer<com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder> p0) { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.Builder.withTransmittanceModifier"); return this; }
+        public net.minecraft.client.renderer.oit.OitPipelineSet.Builder withAccumulateModifier(java.util.function.Consumer<com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder> p0) { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.Builder.withAccumulateModifier"); return this; }
+        public net.minecraft.client.renderer.oit.OitPipelineSet.Builder withoutDepthTest() { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.Builder.withoutDepthTest"); return this; }
+        public net.minecraft.client.renderer.oit.OitPipelineSet build() { kiln.Missing.called("net.minecraft.client.renderer.oit.OitPipelineSet.Builder.build"); return new net.minecraft.client.renderer.oit.OitPipelineSet((com.mojang.renderpearl.api.pipeline.RenderPipeline) null, (com.mojang.renderpearl.api.pipeline.RenderPipeline) null, (com.mojang.renderpearl.api.pipeline.RenderPipeline) null); }
+        protected Builder() {  }
+    }
 }

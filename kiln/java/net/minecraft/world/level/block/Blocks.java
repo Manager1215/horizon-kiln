@@ -1,13 +1,19 @@
 package net.minecraft.world.level.block;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Kiln's stand-in for {@code Blocks}: air and a few of the game's blocks mods name, registered in {@code
@@ -83,6 +89,28 @@ public final class Blocks {
         Identifier id = Identifier.withDefaultNamespace(name);
         return Registry.register(BuiltInRegistries.BLOCK, id,
                 make.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id))));
+    }
+
+    /**
+     * The game's registering of a block (a mod reaches it through Fabric's access widener): the block {@code make}
+     * gives from the properties with their id set, registered under {@code key}.
+     */
+    public static Block register(ResourceKey<Block> key, java.util.function.Function<BlockBehaviour.Properties, Block> make,
+            BlockBehaviour.Properties properties) {
+        return Registry.register(BuiltInRegistries.BLOCK, key, make.apply(properties.setId(key)));
+    }
+
+    public static Block register(ResourceKey<Block> key, BlockBehaviour.Properties properties) {
+        return register(key, Block::new, properties);
+    }
+
+    public static Block register(net.minecraft.references.BlockItemId id,
+            java.util.function.Function<BlockBehaviour.Properties, Block> make, BlockBehaviour.Properties properties) {
+        return register(id.block(), make, properties);
+    }
+
+    public static Block register(net.minecraft.references.BlockItemId id, BlockBehaviour.Properties properties) {
+        return register(id.block(), Block::new, properties);
     }
 
     // What a recipe viewer (JEI) names (D-152).
@@ -286,7 +314,7 @@ public final class Blocks {
     public static final Block CHEST = game("chest");
     public static final Block CHISELED_BOOKSHELF = game("chiseled_bookshelf");
     public static final Block CHISELED_CINNABAR = game("chiseled_cinnabar");
-    public static final Block CHISELED_COPPER = game("chiseled_copper");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> CHISELED_COPPER = kiln.Constants.copperBlocks("chiseled_copper");
     public static final Block CHISELED_DEEPSLATE = game("chiseled_deepslate");
     public static final Block CHISELED_NETHER_BRICKS = game("chiseled_nether_bricks");
     public static final Block CHISELED_POLISHED_BLACKSTONE = game("chiseled_polished_blackstone");
@@ -323,17 +351,17 @@ public final class Blocks {
     public static final Block COMMAND_BLOCK = game("command_block");
     public static final Block COMPARATOR = game("comparator");
     public static final Block CONDUIT = game("conduit");
-    public static final Block COPPER_BARS = game("copper_bars");
-    public static final Block COPPER_BULB = game("copper_bulb");
-    public static final Block COPPER_CHAIN = game("copper_chain");
-    public static final Block COPPER_CHEST = game("copper_chest");
-    public static final Block COPPER_DOOR = game("copper_door");
-    public static final Block COPPER_GOLEM_STATUE = game("copper_golem_statue");
-    public static final Block COPPER_GRATE = game("copper_grate");
-    public static final Block COPPER_LANTERN = game("copper_lantern");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_BARS = kiln.Constants.copperBlocks("copper_bars");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_BULB = kiln.Constants.copperBlocks("copper_bulb");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_CHAIN = kiln.Constants.copperBlocks("copper_chain");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_CHEST = kiln.Constants.copperBlocks("copper_chest");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_DOOR = kiln.Constants.copperBlocks("copper_door");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_GOLEM_STATUE = kiln.Constants.copperBlocks("copper_golem_statue");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_GRATE = kiln.Constants.copperBlocks("copper_grate");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_LANTERN = kiln.Constants.copperBlocks("copper_lantern");
     public static final Block COPPER_ORE = game("copper_ore");
     public static final Block COPPER_TORCH = game("copper_torch");
-    public static final Block COPPER_TRAPDOOR = game("copper_trapdoor");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> COPPER_TRAPDOOR = kiln.Constants.copperBlocks("copper_trapdoor");
     public static final Block COPPER_WALL_TORCH = game("copper_wall_torch");
     public static final Block CORNFLOWER = game("cornflower");
     public static final Block CRACKED_DEEPSLATE_BRICKS = game("cracked_deepslate_bricks");
@@ -364,9 +392,9 @@ public final class Blocks {
     public static final Block CRIMSON_WALL_HANGING_SIGN = game("crimson_wall_hanging_sign");
     public static final Block CRIMSON_WALL_SIGN = game("crimson_wall_sign");
     public static final Block CRYING_OBSIDIAN = game("crying_obsidian");
-    public static final Block CUT_COPPER = game("cut_copper");
-    public static final Block CUT_COPPER_SLAB = game("cut_copper_slab");
-    public static final Block CUT_COPPER_STAIRS = game("cut_copper_stairs");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> CUT_COPPER = kiln.Constants.copperBlocks("cut_copper");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> CUT_COPPER_SLAB = kiln.Constants.copperBlocks("cut_copper_slab");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> CUT_COPPER_STAIRS = kiln.Constants.copperBlocks("cut_copper_stairs");
     public static final Block CUT_RED_SANDSTONE = game("cut_red_sandstone");
     public static final Block CUT_RED_SANDSTONE_SLAB = game("cut_red_sandstone_slab");
     public static final Block CUT_SANDSTONE = game("cut_sandstone");
@@ -494,7 +522,7 @@ public final class Blocks {
     public static final Block EXPOSED_CUT_COPPER_STAIRS = game("exposed_cut_copper_stairs");
     public static final Block EXPOSED_LIGHTNING_ROD = game("exposed_lightning_rod");
     public static final Block FERN = game("fern");
-    public static final Block FIRE = game("fire");
+    public static final Block FIRE = register("fire", FireBlock::new); // its own class: GlitchCore casts it (D-314)
     public static final Block FIRE_CORAL = game("fire_coral");
     public static final Block FIRE_CORAL_BLOCK = game("fire_coral_block");
     public static final Block FIRE_CORAL_FAN = game("fire_coral_fan");
@@ -641,7 +669,7 @@ public final class Blocks {
     public static final Block LIGHT_GRAY_WOOL_SLAB = game("light_gray_wool_slab");
     public static final Block LIGHT_GRAY_WOOL_STAIRS = game("light_gray_wool_stairs");
     public static final Block LIGHT_WEIGHTED_PRESSURE_PLATE = game("light_weighted_pressure_plate");
-    public static final Block LIGHTNING_ROD = game("lightning_rod");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> LIGHTNING_ROD = kiln.Constants.copperBlocks("lightning_rod");
     public static final Block LILAC = game("lilac");
     public static final Block LILY_OF_THE_VALLEY = game("lily_of_the_valley");
     public static final Block LILY_PAD = game("lily_pad");
@@ -1136,8 +1164,11 @@ public final class Blocks {
     public static final Block SULFUR_STAIRS = game("sulfur_stairs");
     public static final Block SULFUR_WALL = game("sulfur_wall");
     public static final Block SUNFLOWER = game("sunflower");
-    public static final Block SUSPICIOUS_GRAVEL = game("suspicious_gravel");
-    public static final Block SUSPICIOUS_SAND = game("suspicious_sand");
+    // Suspicious gravel and sand are brushable blocks, with or without the game's data (D-281: Lootr casts them).
+    public static final Block SUSPICIOUS_GRAVEL = register("suspicious_gravel", p -> new BrushableBlock(GRAVEL,
+            net.minecraft.sounds.SoundEvents.BRUSH_GRAVEL, net.minecraft.sounds.SoundEvents.BRUSH_GRAVEL_COMPLETED, p));
+    public static final Block SUSPICIOUS_SAND = register("suspicious_sand", p -> new BrushableBlock(SAND,
+            net.minecraft.sounds.SoundEvents.BRUSH_SAND, net.minecraft.sounds.SoundEvents.BRUSH_SAND_COMPLETED, p));
     public static final Block SWEET_BERRY_BUSH = game("sweet_berry_bush");
     public static final Block TALL_DRY_GRASS = game("tall_dry_grass");
     public static final Block TALL_GRASS = game("tall_grass");
@@ -1170,7 +1201,7 @@ public final class Blocks {
     public static final Block TWISTING_VINES_PLANT = game("twisting_vines_plant");
     public static final Block VAULT = game("vault");
     public static final Block VERDANT_FROGLIGHT = game("verdant_froglight");
-    public static final Block VINE = game("vine");
+    public static final Block VINE = register("vine", VineBlock::new);
     public static final Block WALL_TORCH = game("wall_torch");
     public static final Block WARPED_BUTTON = game("warped_button");
     public static final Block WARPED_DOOR = game("warped_door");
@@ -1363,27 +1394,92 @@ public final class Blocks {
             Block.kiln$byId(id);
         }
     }
+    // The game's helpers for blocks' properties (a mod reaches them through Fabric's access widener), as the game's.
+    public static java.util.function.ToIntFunction<BlockState> litBlockEmission(int light) {
+        return state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? light : 0;
+    }
+
+    public static java.util.function.Function<BlockState, MapColor> waterloggedMapColor(MapColor color) {
+        return state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)
+                ? MapColor.WATER : color;
+    }
+
+    public static Boolean never(BlockState state, BlockGetter level, BlockPos pos, EntityType<?> type) {
+        return false;
+    }
+
+    public static Boolean always(BlockState state, BlockGetter level, BlockPos pos, EntityType<?> type) {
+        return true;
+    }
+
+    public static Boolean ocelotOrParrot(BlockState state, BlockGetter level, BlockPos pos, EntityType<?> type) {
+        return type == EntityType.OCELOT || type == EntityType.PARROT;
+    }
+
+    public static boolean always(BlockState state, BlockGetter level, BlockPos pos) {
+        return true;
+    }
+
+    public static boolean never(BlockState state, BlockGetter level, BlockPos pos) {
+        return false;
+    }
+
+    public static BlockBehaviour.Properties logProperties(MapColor top, MapColor side, SoundType sound) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == net.minecraft.core.Direction.Axis.Y ? top : side)
+                .instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS)
+                .strength(2.0F).sound(sound).ignitedByLava();
+    }
+
+    public static BlockBehaviour.Properties netherStemProperties(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(state -> color)
+                .instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS)
+                .strength(2.0F).sound(SoundType.STEM);
+    }
+
+    public static BlockBehaviour.Properties leavesProperties(SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(sound)
+                .noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never).ignitedByLava()
+                .pushReaction(PushReaction.POPPED).isRedstoneConductor(Blocks::never);
+    }
+
+    /** As the game's, but a closed box is never told apart from an open one (Kiln has no box's lid). */
+    public static BlockBehaviour.Properties shulkerBoxProperties(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).forceSolidOn().strength(2.0F).dynamicShape().noOcclusion()
+                .pushReaction(PushReaction.POPPED);
+    }
+
+    /** As the game's, but an extended piston is never told apart (Kiln moves no pistons in Java). */
+    public static BlockBehaviour.Properties pistonProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F).isRedstoneConductor(Blocks::never)
+                .pushReaction(PushReaction.IMMOVEABLE);
+    }
+
+    public static BlockBehaviour.Properties buttonProperties() {
+        return BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED);
+    }
+
+    public static BlockBehaviour.Properties flowerPotProperties() {
+        return BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.POPPED);
+    }
+
+    public static BlockBehaviour.Properties candleProperties(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).noOcclusion().strength(0.1F).sound(SoundType.CANDLE)
+                .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
+                        ? 3 * state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.CANDLES) : 0)
+                .pushReaction(PushReaction.POPPED);
+    }
+
+    public static BlockBehaviour.Properties wallVariant(Block block, boolean copyLoot) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().overrideLootTable(block.getLootTable());
+        if (copyLoot) {
+            properties = properties.overrideDescription(block.getDescriptionId());
+        }
+        return properties;
+    }
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public static final net.minecraft.world.level.block.Block POTTED_AZALEA = game("potted_azalea");
     public static final net.minecraft.world.level.block.Block POTTED_FLOWERING_AZALEA = game("potted_flowering_azalea");
-    public static java.util.function.ToIntFunction<net.minecraft.world.level.block.state.BlockState> litBlockEmission(int p0) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.litBlockEmission"); return kiln.Constants.nothing(java.util.function.ToIntFunction.class); }
-    public static java.util.function.Function<net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.material.MapColor> waterloggedMapColor(net.minecraft.world.level.material.MapColor p0) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.waterloggedMapColor"); return kiln.Constants.nothing(java.util.function.Function.class); }
-    public static java.lang.Boolean never(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.entity.EntityType<?> p3) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.never"); return null; }
-    public static java.lang.Boolean always(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.entity.EntityType<?> p3) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.always"); return null; }
-    public static java.lang.Boolean ocelotOrParrot(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.entity.EntityType<?> p3) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.ocelotOrParrot"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties logProperties(net.minecraft.world.level.material.MapColor p0, net.minecraft.world.level.material.MapColor p1, net.minecraft.world.level.block.SoundType p2) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.logProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties netherStemProperties(net.minecraft.world.level.material.MapColor p0) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.netherStemProperties"); return null; }
-    public static boolean always(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.always"); return false; }
-    public static boolean never(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.never"); return false; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties leavesProperties(net.minecraft.world.level.block.SoundType p0) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.leavesProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties shulkerBoxProperties(net.minecraft.world.level.material.MapColor p0) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.shulkerBoxProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties pistonProperties() { kiln.Missing.called("net.minecraft.world.level.block.Blocks.pistonProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties buttonProperties() { kiln.Missing.called("net.minecraft.world.level.block.Blocks.buttonProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties flowerPotProperties() { kiln.Missing.called("net.minecraft.world.level.block.Blocks.flowerPotProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties candleProperties(net.minecraft.world.level.material.MapColor p0) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.candleProperties"); return null; }
-    public static net.minecraft.world.level.block.state.BlockBehaviour.Properties wallVariant(net.minecraft.world.level.block.Block p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.wallVariant"); return null; }
-    public static net.minecraft.world.level.block.Block register(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.Block> p0, java.util.function.Function<net.minecraft.world.level.block.state.BlockBehaviour.Properties, net.minecraft.world.level.block.Block> p1, net.minecraft.world.level.block.state.BlockBehaviour.Properties p2) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.register"); return null; }
-    public static net.minecraft.world.level.block.Block register(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.Block> p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.register"); return null; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
@@ -1400,5 +1496,28 @@ public final class Blocks {
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public static final net.minecraft.world.level.block.state.BlockBehaviour.StateArgumentPredicate<net.minecraft.world.phys.AABB> NEAR_PLANE_INTERSECTS_OUTLINE = null;
+    public static net.minecraft.core.BlockPos postProcessSelf(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.postProcessSelf"); return null; }
+    public static net.minecraft.core.BlockPos postProcessAbove(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.postProcessAbove"); return null; }
+    public static net.minecraft.world.level.block.Block registerLegacyStair(net.minecraft.references.BlockItemId p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.registerLegacyStair"); return null; }
+    public static net.minecraft.world.level.block.Block registerStair(net.minecraft.references.BlockItemId p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.registerStair"); return null; }
+    public static net.minecraft.world.level.block.Block registerSlab(net.minecraft.references.BlockItemId p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.registerSlab"); return null; }
+    public static net.minecraft.world.level.block.Block registerWall(net.minecraft.references.BlockItemId p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.world.level.block.Blocks.registerWall"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public static final net.minecraft.world.level.block.state.BlockBehaviour.StatePredicate NOT_CLOSED_SHULKER = null;
+    public static final net.minecraft.world.level.block.state.BlockBehaviour.StatePredicate NOT_EXTENDED_PISTON = null;
     // End of what tools/kiln-stubs.py generated.
 }

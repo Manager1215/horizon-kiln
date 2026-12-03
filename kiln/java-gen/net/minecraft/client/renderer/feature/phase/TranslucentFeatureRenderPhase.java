@@ -3,7 +3,9 @@
 
 package net.minecraft.client.renderer.feature.phase;
 
-public class TranslucentFeatureRenderPhase {
+public class TranslucentFeatureRenderPhase implements net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<net.minecraft.client.renderer.feature.submit.TranslucentSubmit> {
     public TranslucentFeatureRenderPhase() {  }
+    public void submit(net.minecraft.client.renderer.feature.submit.TranslucentSubmit p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase.submit"); }
+    public void sortInto(net.minecraft.client.renderer.feature.phase.FeatureRenderPhase.Output p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase.sortInto"); }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase.isEmpty"); return false; }
 }

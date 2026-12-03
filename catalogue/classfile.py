@@ -349,6 +349,43 @@ def mixin_facts(jar_path, in_scope):
     return {"classes": sorted(classes), "targets": sorted(targets), "inside": sorted(inside)}
 
 
+def service_classes(jar_path):
+    """The classes a jar's META-INF/services files name (java.util.ServiceLoader's providers)."""
+    found = []
+    with zipfile.ZipFile(jar_path) as jar:
+        for name in jar.namelist():
+            if name.startswith("META-INF/services/") and not name.endswith("/"):
+                for line in jar.read(name).decode("utf-8", "replace").splitlines():
+                    line = line.split("#", 1)[0].strip()
+                    if line:
+                        found.append(line.replace(".", "/"))
+    return found
+
+
+def inherited_from(parsed_by_name, owner, name, desc):
+    """The first class outside the jar above its own `owner` (superclasses first, then interfaces), when no class of
+    the jar on the way declares the member: where javac's `owner.name` really points (tools/kiln-scan.py's `inherited`)."""
+    seen, queue = set(), [owner]
+    while queue:
+        current = queue.pop(0)
+        if not current or current in seen:
+            continue
+        seen.add(current)
+        parsed = parsed_by_name.get(current)
+        if parsed is None:
+            if current == "java/lang/Object":
+                # Every class's parent: its own methods only; an interface's default is looked for further on.
+                if name in ("equals", "hashCode", "toString", "getClass", "clone", "finalize", "notify", "notifyAll",
+                            "wait"):
+                    return None
+                continue
+            return None if current.startswith("java/") else current
+        if any(n == name and d == desc for n, d, _a in parsed["fields"] + parsed["methods"]):
+            return None
+        queue += [parsed["super"]] + parsed["interfaces"]
+    return None
+
+
 def collect_needs(jar_path, scope, ignore=()):
     """What a mod jar needs from the classes in scope, following its own classes from its entry points.
 
@@ -376,6 +413,9 @@ def collect_needs(jar_path, scope, ignore=()):
     root_kind = "client" if client_roots else "main" if main_roots else "none"
     if not roots:
         roots = sorted(own)
+    # What the jar's code loads through java.util.ServiceLoader (META-INF/services): Puzzles Lib's Fabric proxies,
+    # which register its events, are reached only so (D-235).
+    roots += [c for c in service_classes(jar_path) if c in own and c not in roots]
     # A mod's mixins run where Kiln applies them: their code counts as reachable too.
     roots += [c for c in mixin["classes"] if c in own and c not in roots]
 
@@ -405,6 +445,12 @@ def collect_needs(jar_path, scope, ignore=()):
             continue
         classes |= {c for c in parsed["class_refs"] if c not in own and in_scope(c)}
         members |= {m for m in parsed["member_refs"] if m[0] not in own and in_scope(m[0])}
+        # A member named on the mod's own class but declared in the game's above it (`this.setChanged()`, D-235).
+        for owner, mname, desc in parsed["member_refs"]:
+            if owner in own:
+                parent = inherited_from(parsed_by_name, owner, mname, desc)
+                if parent and in_scope(parent):
+                    members.add((parent, mname, desc))
 
     mixins = manifest.get("mixins") or []
     mixin_configs = []

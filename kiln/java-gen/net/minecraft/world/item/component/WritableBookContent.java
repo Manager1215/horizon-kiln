@@ -4,5 +4,6 @@
 package net.minecraft.world.item.component;
 
 public record WritableBookContent(java.util.List<net.minecraft.server.network.Filterable<java.lang.String>> pages) implements net.minecraft.world.item.component.BookContent<java.lang.String, net.minecraft.world.item.component.WritableBookContent> {
+    public static final net.minecraft.world.item.component.WritableBookContent EMPTY = new net.minecraft.world.item.component.WritableBookContent((java.util.List) null);
     public net.minecraft.world.item.component.WritableBookContent withReplacedPages(java.util.List<net.minecraft.server.network.Filterable<java.lang.String>> p0) { kiln.Missing.called("net.minecraft.world.item.component.WritableBookContent.withReplacedPages"); return this; }
 }

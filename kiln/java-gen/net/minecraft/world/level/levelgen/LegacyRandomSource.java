@@ -5,6 +5,7 @@ package net.minecraft.world.level.levelgen;
 
 public class LegacyRandomSource implements net.minecraft.world.level.levelgen.BitRandomSource {
     public LegacyRandomSource(long p0) {  }
+    public void setSeed(long p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.LegacyRandomSource.setSeed"); }
     public int next(int p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.LegacyRandomSource.next"); return 0; }
     protected LegacyRandomSource() {  }
     public static class LegacyPositionalRandomFactory implements net.minecraft.world.level.levelgen.PositionalRandomFactory {

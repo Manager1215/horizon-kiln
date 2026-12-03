@@ -20,10 +20,16 @@ public class TextureSlot {
     public static final net.minecraft.client.data.models.model.TextureSlot UP = new net.minecraft.client.data.models.model.TextureSlot();
     public static final net.minecraft.client.data.models.model.TextureSlot DOWN = new net.minecraft.client.data.models.model.TextureSlot();
     public static final net.minecraft.client.data.models.model.TextureSlot CROSS = new net.minecraft.client.data.models.model.TextureSlot();
+    public static final net.minecraft.client.data.models.model.TextureSlot CROSS_EMISSIVE = new net.minecraft.client.data.models.model.TextureSlot();
+    public static final net.minecraft.client.data.models.model.TextureSlot PLANT = new net.minecraft.client.data.models.model.TextureSlot();
     public static final net.minecraft.client.data.models.model.TextureSlot WALL = new net.minecraft.client.data.models.model.TextureSlot();
+    public static final net.minecraft.client.data.models.model.TextureSlot STEM = new net.minecraft.client.data.models.model.TextureSlot();
     public static final net.minecraft.client.data.models.model.TextureSlot LAYER0 = new net.minecraft.client.data.models.model.TextureSlot();
+    public static final net.minecraft.client.data.models.model.TextureSlot LAYER1 = new net.minecraft.client.data.models.model.TextureSlot();
+    public static final net.minecraft.client.data.models.model.TextureSlot FLOWERBED = new net.minecraft.client.data.models.model.TextureSlot();
     public static net.minecraft.client.data.models.model.TextureSlot create(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.data.models.model.TextureSlot.create"); return new net.minecraft.client.data.models.model.TextureSlot(); }
     public static net.minecraft.client.data.models.model.TextureSlot create(java.lang.String p0, net.minecraft.client.data.models.model.TextureSlot p1) { kiln.Missing.called("net.minecraft.client.data.models.model.TextureSlot.create"); return new net.minecraft.client.data.models.model.TextureSlot(); }
+    public TextureSlot(java.lang.String p0, net.minecraft.client.data.models.model.TextureSlot p1) {  }
     public java.lang.String getId() { kiln.Missing.called("net.minecraft.client.data.models.model.TextureSlot.getId"); return null; }
     protected TextureSlot() {  }
 }

@@ -37,6 +37,21 @@ public final class Back {
 
     private Back() {}
 
+    /** The input's walk with a screen open, or "-" (D-351). */
+    static String screenMove(Minecraft mc, LocalPlayer player) {
+        if (mc.gui == null || mc.gui.screen() == null || player.input == null) {
+            return "-";
+        }
+        net.minecraft.world.phys.Vec2 move = player.input.getMoveVector();
+        net.minecraft.world.entity.player.Input keys = player.input.keyPresses;
+        boolean jump = keys != null && keys.jump();
+        boolean sneak = keys != null && keys.shift();
+        if (move.x == 0.0F && move.y == 0.0F && !jump && !sneak) {
+            return "-";
+        }
+        return move.y + " " + move.x + " " + (jump ? 1 : 0) + " " + (sneak ? 1 : 0);
+    }
+
     /** Whether the game's tick has taken every `back` message Java sent (the state's {@code backs_taken}). */
     private static boolean advanced = true;
     /** How many `back` messages Java has sent. */
@@ -139,10 +154,59 @@ public final class Back {
                 now.put("view_gamma", viewed ? text(shown) : "-");
             }
         }
+        // The hands the mods' mixins keep up while the player paddles a boat (Boat Item View), for Horizon's first-person
+        // hands (D-304): `main`, `off`, both joined by `,`, or "-".
+        if (player != null) {
+            String shown = player.firstPersonHandsAndItems().kiln$tick(player);
+            if (!"-".equals(shown) || SENT.containsKey("hands_shown")) {
+                now.put("hands_shown", shown);
+            }
+        }
+        // The walk the player's input makes while a screen is open (InvMove presses the movement keys there), for
+        // Horizon's movement input, which has none then (D-351): "<forward> <left> <jump> <sneak>", "-" when none.
+        if (player != null) {
+            String move = screenMove(mc, player);
+            if (!"-".equals(move) || SENT.containsKey("screen_move")) {
+                now.put("screen_move", move);
+            }
+        }
+        // The frame rate the mods' mixins hold the window to below the game's own (Dynamic FPS's in the background),
+        // for Horizon's frame loop, which keeps the lower (D-304). "-" when they leave it.
+        int limit = mc.getFramerateLimitTracker().kiln$asked();
+        if (limit > 0 || SENT.containsKey("frame_limit")) {
+            now.put("frame_limit", limit > 0 ? String.valueOf(limit) : "-");
+        }
+        // The minimap a minimap mod's own settings ask for (Xaero's Minimap, JourneyMap), for Horizon's minimap (D-338).
+        if (player != null) {
+            String minimap = Minimaps.asked(mc);
+            if (!"-".equals(minimap) || SENT.containsKey("minimap")) {
+                now.put("minimap", minimap);
+            }
+        }
+        // The kinds of tint whose BiomeColors resolver a mod replaced (Ambient Environment), for gaps tints (D-304).
+        int tints = Tints.kinds();
+        if (tints != 0 || SENT.containsKey("tints")) {
+            now.put("tints", String.valueOf(tints));
+        }
+        // A mod's mixin is in the game's drip landing (Drip Sounds), for horizon-gaps drips (D-304).
+        if (Drips.wanted()) {
+            now.put("drips", "1");
+        }
+        // A mod's mixin is in the client's pickups (Pick Up Notifier), for horizon-gaps pickups (D-304).
+        if (Pickups.wanted()) {
+            now.put("pickups", "1");
+        }
+        // A mod's mixin is in the rain's sound (CoolRain), for horizon-gaps rain-sounds (D-304).
+        if (net.minecraft.client.multiplayer.ClientLevel.kiln$rainWanted()) {
+            now.put("rain_sounds", "1");
+        }
         // Vanilla's HUD layers the mods' mixins or elements kept from drawing, for Horizon to hide (D-145).
         String hidden = net.minecraft.client.gui.Hud.kiln$hidden();
         if (hidden != null) {
             now.put("hud_hidden", hidden);
+            // What the mods' mixins made of the game's HUD choices (the mount's hearts, the air row, the bar above the
+            // hotbar), for Horizon to lay its own out by (D-304).
+            now.put("hud_answers", net.minecraft.client.gui.Hud.kiln$answers());
         }
         List<String> fields = new ArrayList<>();
         now.forEach((key, value) -> {
@@ -169,7 +233,10 @@ public final class Back {
      * order, for Kiln's Rust to do by its key ({@code debug}, {@code sprinting}, {@code remove_effect}, {@code title},
      * {@code subtitle}, {@code title_times}, {@code clear_titles}, {@code reset_title_times}, {@code stop_sound},
      * {@code use_item}, {@code selected}: the hotbar slot in hand, 0 to 8, D-211; {@code look}: the window's player's
-     * yaw and pitch in degrees; {@code leave_world}: the game leaves its world, as its pause menu's quit).
+     * yaw and pitch in degrees; {@code leave_world}: the game leaves its world, as its pause menu's quit; {@code
+ * container_input}: a click on the open menu, {@code <menu id> <slot> <button> <input>}; {@code creative_slot}: an
+ * inventory menu slot set in creative, {@code <slot> <stack's SNBT>}; {@code language}: the language the game shows,
+ * D-251).
      */
     public static void act(String key, String value) {
         synchronized (ACTS) {

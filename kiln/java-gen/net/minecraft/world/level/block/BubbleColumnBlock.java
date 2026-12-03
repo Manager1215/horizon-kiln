@@ -5,8 +5,11 @@ package net.minecraft.world.level.block;
 
 public class BubbleColumnBlock extends net.minecraft.world.level.block.Block implements net.minecraft.world.level.block.BucketPickup {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty DRAG_DOWN = net.minecraft.world.level.block.state.properties.BlockStateProperties.DRAG;
+    public static final int CHECK_PERIOD = 5;
     public BubbleColumnBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    public static void updateColumn(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2, net.minecraft.world.level.block.state.BlockState p3) { kiln.Missing.called("net.minecraft.world.level.block.BubbleColumnBlock.updateColumn"); }
     public net.minecraft.world.item.ItemStack pickupBlock(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2, net.minecraft.world.level.block.state.BlockState p3) { kiln.Missing.called("net.minecraft.world.level.block.BubbleColumnBlock.pickupBlock"); return null; }
     public java.util.Optional<net.minecraft.sounds.SoundEvent> getPickupSound() { kiln.Missing.called("net.minecraft.world.level.block.BubbleColumnBlock.getPickupSound"); return java.util.Optional.empty(); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.BubbleColumnBlock.DRAG_DOWN); }
     protected BubbleColumnBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

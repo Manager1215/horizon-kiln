@@ -5,5 +5,6 @@ package net.minecraft.world.level.block;
 
 public class WeightedPressurePlateBlock extends net.minecraft.world.level.block.BasePressurePlateBlock {
     public WeightedPressurePlateBlock(int p0, net.minecraft.world.level.block.state.properties.BlockSetType p1, net.minecraft.world.level.block.state.BlockBehaviour.Properties p2) { super(p2, p1); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER); }
     protected WeightedPressurePlateBlock() { super(); }
 }

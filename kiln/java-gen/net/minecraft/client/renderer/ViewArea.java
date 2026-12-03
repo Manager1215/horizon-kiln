@@ -6,6 +6,7 @@ package net.minecraft.client.renderer;
 public class ViewArea {
     public net.minecraft.client.RotatingSectionStorage<net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection> sections;
     public ViewArea(net.minecraft.client.renderer.chunk.SectionRenderDispatcher p0, int p1, int p2, int p3, int p4, int p5, net.minecraft.client.renderer.SectionOcclusionGraph p6) {  }
+    public net.minecraft.core.SectionPos getCameraSectionPos() { kiln.Missing.called("net.minecraft.client.renderer.ViewArea.getCameraSectionPos"); return null; }
     public net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection getRenderSection(long p0) { kiln.Missing.called("net.minecraft.client.renderer.ViewArea.getRenderSection"); return null; }
     protected ViewArea() {  }
 }

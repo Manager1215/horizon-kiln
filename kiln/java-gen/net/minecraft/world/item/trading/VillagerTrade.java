@@ -22,7 +22,7 @@ public class VillagerTrade implements net.minecraft.world.level.storage.loot.Val
         public Builder(net.minecraft.world.item.trading.TradeCost p0, net.minecraft.world.item.ItemStackTemplate p1, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider> p2, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider> p3, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider> p4) {  }
         public net.minecraft.world.item.trading.VillagerTrade.Builder merchantPredicate(net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition> p0) { kiln.Missing.called("net.minecraft.world.item.trading.VillagerTrade.Builder.merchantPredicate"); return this; }
         public net.minecraft.world.item.trading.VillagerTrade.Builder addModifier(net.minecraft.world.level.storage.loot.functions.LootItemFunction.Builder p0) { kiln.Missing.called("net.minecraft.world.item.trading.VillagerTrade.Builder.addModifier"); return this; }
-        public net.minecraft.world.item.trading.VillagerTrade build() { kiln.Missing.called("net.minecraft.world.item.trading.VillagerTrade.Builder.build"); return null; }
+        public net.minecraft.world.item.trading.VillagerTrade build() { kiln.Missing.called("net.minecraft.world.item.trading.VillagerTrade.Builder.build"); return new net.minecraft.world.item.trading.VillagerTrade(); }
         protected Builder() {  }
     }
 }

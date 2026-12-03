@@ -15,6 +15,13 @@ public class ClientboundAddEntityPacket implements net.minecraft.network.protoco
     public int getId() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getId"); return 0; }
     public java.util.UUID getUUID() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getUUID"); return null; }
     public net.minecraft.world.entity.EntityType<?> getType() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getType"); return null; }
+    public double getX() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getX"); return 0.0; }
+    public double getY() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getY"); return 0.0; }
+    public double getZ() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getZ"); return 0.0; }
+    public net.minecraft.world.phys.Vec3 getMovement() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getMovement"); return null; }
+    public float getXRot() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getXRot"); return 0.0F; }
+    public float getYRot() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getYRot"); return 0.0F; }
+    public float getYHeadRot() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getYHeadRot"); return 0.0F; }
     public int getData() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundAddEntityPacket.getData"); return 0; }
     protected ClientboundAddEntityPacket() {  }
 }

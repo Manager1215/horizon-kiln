@@ -3,7 +3,7 @@
 
 package net.minecraft.client.multiplayer;
 
-public class ClientHandshakePacketListenerImpl implements net.minecraft.network.protocol.login.ClientLoginPacketListener {
+public class ClientHandshakePacketListenerImpl implements net.minecraft.network.protocol.login.ClientLoginPacketListener, net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider {
     public ClientHandshakePacketListenerImpl(net.minecraft.network.Connection p0, net.minecraft.client.Minecraft p1, net.minecraft.client.multiplayer.ServerData p2, net.minecraft.client.gui.screens.Screen p3, boolean p4, java.time.Duration p5, java.util.function.Consumer<net.minecraft.network.chat.Component> p6, net.minecraft.client.multiplayer.LevelLoadTracker p7, net.minecraft.client.multiplayer.TransferState p8) {  }
     public void handleHello(net.minecraft.network.protocol.login.ClientboundHelloPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientHandshakePacketListenerImpl.handleHello"); }
     public void handleLoginFinished(net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientHandshakePacketListenerImpl.handleLoginFinished"); }

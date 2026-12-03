@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `status`: fields a native mod adds to its LAN world's status, and a field the server list compares in
+# the servers' status (a modpack's name and version), with a tooltip saying so. README.md says what Horizon lacks.
+[mod]
+id = "gap-status"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "status"
+file = "crates/horizon-client/src/multiplayer.rs"
+name = "gap_status"
+source = "gap_status.rs"
+visibility = "pub"
+
+[[injection]]
+id = "status-extra"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::lan::Shared::status_json"
+helper = "gap_status_extra_hook.rs"
+bindings = [{ name = "shared", ty = "&Shared", value = "&*self" }]
+
+[[injection]]
+id = "status-ping"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::net::ping"
+helper = "gap_status_ping_hook.rs"
+bindings = [
+  { name = "address", ty = "&str", value = "address" },
+  { name = "timeout", ty = "std::time::Duration", value = "timeout" },
+]
+
+[[injection]]
+id = "status-tooltip"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::multiplayer::Screen::draw_tooltip"
+helper = "gap_status_tooltip_hook.rs"
+bindings = [
+  { name = "screen", ty = "&Screen", value = "&*self" },
+  { name = "atlas", ty = "&HudAtlas", value = "atlas" },
+  { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+  { name = "cursor", ty = "(f32, f32)", value = "cursor" },
+]

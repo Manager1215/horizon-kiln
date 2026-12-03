@@ -4,7 +4,13 @@
 package net.minecraft.client.model.player;
 
 public class PlayerModel extends net.minecraft.client.model.HumanoidModel<net.minecraft.client.renderer.entity.state.AvatarRenderState> {
+    public net.minecraft.client.model.geom.ModelPart leftSleeve;
+    public net.minecraft.client.model.geom.ModelPart rightSleeve;
+    public net.minecraft.client.model.geom.ModelPart leftPants;
+    public net.minecraft.client.model.geom.ModelPart rightPants;
+    public net.minecraft.client.model.geom.ModelPart jacket;
     public boolean slim;
     public PlayerModel(net.minecraft.client.model.geom.ModelPart p0, boolean p1) { super(p0); }
+    public static net.minecraft.client.model.geom.builders.MeshDefinition createMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0, boolean p1) { kiln.Missing.called("net.minecraft.client.model.player.PlayerModel.createMesh"); return null; }
     protected PlayerModel() { super(); }
 }

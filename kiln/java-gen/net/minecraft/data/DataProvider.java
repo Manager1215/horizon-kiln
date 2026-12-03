@@ -4,6 +4,8 @@
 package net.minecraft.data;
 
 public interface DataProvider {
+    public static final java.util.Comparator<java.lang.String> KEY_COMPARATOR = null;
+    public static final org.slf4j.Logger LOGGER = null;
     java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.CachedOutput p0);
     java.lang.String getName();
     static <T> java.util.concurrent.CompletableFuture<?> saveAll(net.minecraft.data.CachedOutput p0, com.mojang.serialization.Codec<T> p1, net.minecraft.data.PackOutput.PathProvider p2, java.util.Map<net.minecraft.resources.Identifier, T> p3) { kiln.Missing.called("net.minecraft.data.DataProvider.saveAll"); return null; }

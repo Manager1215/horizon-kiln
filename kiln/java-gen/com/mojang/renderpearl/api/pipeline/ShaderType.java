@@ -5,4 +5,5 @@ package com.mojang.renderpearl.api.pipeline;
 
 public enum ShaderType {
     VERTEX, FRAGMENT;
+    public net.minecraft.resources.FileToIdConverter idConverter() { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.ShaderType.idConverter"); return new net.minecraft.resources.FileToIdConverter((java.lang.String) null, (java.lang.String) null); }
 }

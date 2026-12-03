@@ -6,10 +6,12 @@ package net.minecraft.client.resources.model.sprite;
 public class TextureSlots {
     public java.util.Map<java.lang.String, net.minecraft.client.resources.model.sprite.Material> resolvedValues;
     public TextureSlots(java.util.Map<java.lang.String, net.minecraft.client.resources.model.sprite.Material> p0) {  }
+    public net.minecraft.client.resources.model.sprite.Material getMaterial(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.resources.model.sprite.TextureSlots.getMaterial"); return new net.minecraft.client.resources.model.sprite.Material((net.minecraft.resources.Identifier) null, (boolean) false); }
     protected TextureSlots() {  }
     public static record Data(java.util.Map<java.lang.String, net.minecraft.client.resources.model.sprite.TextureSlots.SlotContents> values) {
         public static class Builder {
             public Builder() {  }
+            public net.minecraft.client.resources.model.sprite.TextureSlots.Data.Builder addReference(java.lang.String p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.client.resources.model.sprite.TextureSlots.Data.Builder.addReference"); return this; }
             public net.minecraft.client.resources.model.sprite.TextureSlots.Data.Builder addTexture(java.lang.String p0, net.minecraft.client.resources.model.sprite.Material p1) { kiln.Missing.called("net.minecraft.client.resources.model.sprite.TextureSlots.Data.Builder.addTexture"); return this; }
             public net.minecraft.client.resources.model.sprite.TextureSlots.Data build() { kiln.Missing.called("net.minecraft.client.resources.model.sprite.TextureSlots.Data.Builder.build"); return new net.minecraft.client.resources.model.sprite.TextureSlots.Data((java.util.Map) null); }
         }

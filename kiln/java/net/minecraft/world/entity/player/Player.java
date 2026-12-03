@@ -22,17 +22,19 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     }
 
     /** Survival 0, creative 1, adventure 2, spectator 3. */
-    protected int gameMode;
+    protected int kiln$gameMode;
 
     /** Kiln's own: a player the game's side fills in (the window's, a server call's). */
-    public Player() {}
+    public Player() {
+        super(null, null);
+    }
 
     /**
      * The game's constructor, as the mods' own players call it (a fake player, a body standing in for one): in the
      * level, with the profile's id.
      */
     public Player(net.minecraft.world.level.Level level, com.mojang.authlib.GameProfile profile) {
-        this.level = level;
+        super(null, level);
         if (profile != null && profile.id() != null) {
             this.uuid = profile.id();
         }
@@ -52,7 +54,7 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     }
 
     public boolean isCreative() {
-        return gameMode == 1;
+        return kiln$gameMode == 1;
     }
 
     /** Whether it may use the game master's blocks (command blocks, structure blocks): a creative player here. */
@@ -61,7 +63,12 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     }
 
     public boolean isSpectator() {
-        return gameMode == 3;
+        return kiln$gameMode == 3;
+    }
+
+    /** Their game mode (survival, creative, adventure, spectator), as the game last said. */
+    public net.minecraft.world.level.GameType gameMode() {
+        return net.minecraft.world.level.GameType.byId(kiln$gameMode);
     }
 
     /** The menu the player has open: the one {@code openMenu} last built. */
@@ -70,6 +77,13 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     private int lastContainerId;
 
     public Inventory getInventory() {
+        return kiln$inventory();
+    }
+
+    // Kiln's own: the inventory, made when first asked for. A mod's @Accessor("inventory") named getInventory (Better
+    // Combat's PlayerEntityAccessor) replaces getInventory with a plain read of the field, so the menu below must not
+    // build it through getInventory (D-315).
+    private Inventory kiln$inventory() {
         if (inventory == null) {
             inventory = new Inventory(this);
         }
@@ -77,13 +91,12 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     }
 
     /** The menu of the player's own inventory, which every player has: active on the server's side, as the game's. */
-    public final InventoryMenu inventoryMenu = new InventoryMenu(getInventory(), !kiln$client(), this);
+    public final InventoryMenu inventoryMenu = new InventoryMenu(kiln$inventory(), !kiln$client(), this);
 
     {
-        // The window's player has their own inventory's menu open until another opens, as the game's.
-        if (kiln$client()) {
-            containerMenu = inventoryMenu;
-        }
+        // Every player has their own inventory's menu open until another opens, as the game's (D-344: Enchanting
+        // Infuser tells the server player's menu its slots changed).
+        containerMenu = inventoryMenu;
     }
 
     /** Kiln's own: a client's player (the window's), whose inventory menu isn't active. */
@@ -108,6 +121,9 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     /** Kiln's own: the name of the menu {@code openMenu} last opened (its provider's), the title the game shows. */
     protected net.minecraft.network.chat.Component kiln$openedTitle;
 
+    /** Kiln's own: the opening data of the menu {@code openMenu} last opened (Fabric's extended provider's), or null. */
+    public Object kiln$openedData;
+
     public OptionalInt openMenu(MenuProvider provider) {
         if (provider == null) {
             return OptionalInt.empty();
@@ -119,6 +135,9 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
         }
         containerMenu = menu;
         kiln$openedTitle = provider.getDisplayName();
+        // Fabric's extended provider: the data its client menu is made with (D-330).
+        kiln$openedData = provider instanceof net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider<?> extended
+                && this instanceof net.minecraft.server.level.ServerPlayer server ? extended.getScreenOpeningData(server) : null;
         kiln$opened(menu);
         return OptionalInt.of(lastContainerId);
     }
@@ -211,6 +230,11 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
         return abilities.mayBuild;
     }
 
+    /** Whether eating is allowed: hungry, or the food can always be eaten (AppleSkin's preview of the hunger bar, D-267). */
+    public boolean canEat(boolean canAlwaysEat) {
+        return canAlwaysEat || foodData.needsFood();
+    }
+
     public net.minecraft.world.food.FoodData getFoodData() {
         return foodData;
     }
@@ -286,6 +310,33 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
      */
     public void awardStat(net.minecraft.stats.Stat<?> stat, int amount) {
     }
+    /** Whether it is the window's own player: a player of the server isn't (the window's, LocalPlayer, is). */
+    public boolean isLocalPlayer() {
+        return false;
+    }
+
+    /**
+     * The game's: a player's hit taken (LivingEntity's, D-325). Horizon takes the health; this reads it as the game's
+     * does before taking the hit, the call mods' mixins hook (EnhancedVisuals: at {@code getHealth}).
+     */
+    @Override
+    protected void actuallyHurt(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        this.getHealth();
+        super.actuallyHurt(level, source, amount);
+    }
+
+    /**
+     * How charged the next attack is, 0 to 1. The cooldown between attacks is Horizon's (its player's own), which
+     * Kiln doesn't read: a full charge, as when the player waits (Better Combat's attack, D-354).
+     */
+    public float getAttackStrengthScale(float partialTick) {
+        return 1.0F;
+    }
+
+    public void resetAttackStrengthTicker() {
+        attackStrengthTicker = 0;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public void awardStat(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.awardStat"); }
     public void awardStat(net.minecraft.stats.Stat<?> p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.awardStat"); }
@@ -301,7 +352,11 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     public boolean blockActionRestricted(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.GameType p2) { kiln.Missing.called("net.minecraft.world.entity.player.Player.blockActionRestricted"); return false; }
     public boolean isSecondaryUseActive() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isSecondaryUseActive"); return false; }
     protected void updatePlayerPose() { kiln.Missing.called("net.minecraft.world.entity.player.Player.updatePlayerPose"); }
-    public net.minecraft.sounds.SoundSource getSoundSource() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getSoundSource"); return null; }
+    /** A player's sounds go under the players' slider, as vanilla's. */
+    @Override
+    public net.minecraft.sounds.SoundSource getSoundSource() {
+        return net.minecraft.sounds.SoundSource.PLAYERS;
+    }
     public void closeContainer() { kiln.Missing.called("net.minecraft.world.entity.player.Player.closeContainer"); }
     public int getScore() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getScore"); return 0; }
     public void setScore(int p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.setScore"); }
@@ -312,7 +367,6 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     public net.minecraft.world.InteractionResult interactOn(net.minecraft.world.entity.Entity p0, net.minecraft.world.InteractionHand p1, net.minecraft.world.phys.Vec3 p2) { kiln.Missing.called("net.minecraft.world.entity.player.Player.interactOn"); return null; }
     public float getVoicePitch() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getVoicePitch"); return 0.0F; }
     public void remove(net.minecraft.world.entity.Entity.RemovalReason p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.remove"); }
-    public boolean isLocalPlayer() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isLocalPlayer"); return false; }
     public net.minecraft.server.players.NameAndId nameAndId() { kiln.Missing.called("net.minecraft.world.entity.player.Player.nameAndId"); return new net.minecraft.server.players.NameAndId((java.util.UUID) null, (java.lang.String) null); }
     public boolean preventsBlockDrops() { kiln.Missing.called("net.minecraft.world.entity.player.Player.preventsBlockDrops"); return false; }
     public com.mojang.datafixers.util.Either<net.minecraft.world.entity.player.Player.BedSleepingProblem, net.minecraft.util.Unit> startSleepInBed(net.minecraft.world.level.block.AbstractBedBlock p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.world.attribute.BedRule p2, net.minecraft.core.BlockPos p3) { kiln.Missing.called("net.minecraft.world.entity.player.Player.startSleepInBed"); return null; }
@@ -324,27 +378,35 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     public boolean tryToStartFallFlying() { kiln.Missing.called("net.minecraft.world.entity.player.Player.tryToStartFallFlying"); return false; }
     public void startFallFlying() { kiln.Missing.called("net.minecraft.world.entity.player.Player.startFallFlying"); }
     public void causeFoodExhaustion(float p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.causeFoodExhaustion"); }
-    public boolean canEat(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.canEat"); return false; }
     public boolean isHurt() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isHurt"); return false; }
     public boolean addItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.addItem"); return false; }
-    public net.minecraft.world.level.GameType gameMode() { kiln.Missing.called("net.minecraft.world.entity.player.Player.gameMode"); return null; }
     public float getAbsorptionAmount() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getAbsorptionAmount"); return 0.0F; }
     public boolean isReducedDebugInfo() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isReducedDebugInfo"); return false; }
     public void setRemainingFireTicks(int p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.setRemainingFireTicks"); }
     public java.util.Optional<net.minecraft.world.entity.animal.parrot.Parrot.Variant> getShoulderParrotLeft() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getShoulderParrotLeft"); return java.util.Optional.empty(); }
     public java.util.Optional<net.minecraft.world.entity.animal.parrot.Parrot.Variant> getShoulderParrotRight() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getShoulderParrotRight"); return java.util.Optional.empty(); }
     public float getCurrentItemAttackStrengthDelay() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getCurrentItemAttackStrengthDelay"); return 0.0F; }
-    public float getAttackStrengthScale(float p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.getAttackStrengthScale"); return 0.0F; }
-    public void resetAttackStrengthTicker() { kiln.Missing.called("net.minecraft.world.entity.player.Player.resetAttackStrengthTicker"); }
     public void onAttack() { kiln.Missing.called("net.minecraft.world.entity.player.Player.onAttack"); }
     public void resetOnlyAttackStrengthTicker() { kiln.Missing.called("net.minecraft.world.entity.player.Player.resetOnlyAttackStrengthTicker"); }
-    public net.minecraft.world.item.ItemCooldowns getCooldowns() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getCooldowns"); return null; }
+    /** The player's item cooldowns: what Java added (Horizon keeps its own, D-358). */
+    public net.minecraft.world.item.ItemCooldowns getCooldowns() {
+        return kiln$cooldowns;
+    }
+
+    private final net.minecraft.world.item.ItemCooldowns kiln$cooldowns = new net.minecraft.world.item.ItemCooldowns();
     public float getLuck() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getLuck"); return 0.0F; }
     public net.minecraft.server.permissions.PermissionSet permissions() { kiln.Missing.called("net.minecraft.world.entity.player.Player.permissions"); return null; }
     public net.minecraft.world.item.ItemStack getProjectile(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.getProjectile"); return null; }
     public boolean isScoping() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isScoping"); return false; }
-    public double blockInteractionRange() { kiln.Missing.called("net.minecraft.world.entity.player.Player.blockInteractionRange"); return 0.0; }
-    public double entityInteractionRange() { kiln.Missing.called("net.minecraft.world.entity.player.Player.entityInteractionRange"); return 0.0; }
+    /** How far the player reaches a block: the game's attribute's value, 4.5 and 5 in creative (D-324: Jade's ray). */
+    public double blockInteractionRange() {
+        return isCreative() ? 5.0 : 4.5;
+    }
+
+    /** How far the player reaches an entity: 3, and 5 in creative. */
+    public double entityInteractionRange() {
+        return isCreative() ? 5.0 : 3.0;
+    }
     public boolean isWithinBlockInteractionRange(net.minecraft.core.BlockPos p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.player.Player.isWithinBlockInteractionRange"); return false; }
     public boolean shouldRotateWithMinecart() { kiln.Missing.called("net.minecraft.world.entity.player.Player.shouldRotateWithMinecart"); return false; }
     public boolean onClimbable() { kiln.Missing.called("net.minecraft.world.entity.player.Player.onClimbable"); return false; }
@@ -359,6 +421,46 @@ public abstract class Player extends Avatar implements net.minecraft.world.entit
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    protected boolean wasUnderwater;
+    protected void removeEntitiesOnShoulder() { kiln.Missing.called("net.minecraft.world.entity.player.Player.removeEntitiesOnShoulder"); }
+    protected boolean hasEnoughFoodToDoExhaustiveManoeuvres() { kiln.Missing.called("net.minecraft.world.entity.player.Player.hasEnoughFoodToDoExhaustiveManoeuvres"); return false; }
+    public float getItemSwapScale(float p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.getItemSwapScale"); return 0.0F; }
+    protected float getBlockSpeedFactor() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getBlockSpeedFactor"); return 0.0F; }
+    public java.util.Optional<net.minecraft.core.GlobalPos> getLastDeathLocation() { kiln.Missing.called("net.minecraft.world.entity.player.Player.getLastDeathLocation"); return java.util.Optional.empty(); }
+    public boolean isMobilityRestricted() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isMobilityRestricted"); return false; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public boolean isSleepingLongEnough() { kiln.Missing.called("net.minecraft.world.entity.player.Player.isSleepingLongEnough"); return false; }
+    public void awardStat(net.minecraft.resources.Identifier p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.player.Player.awardStat"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public net.minecraft.world.entity.SlotAccess getSlot(int p0) { kiln.Missing.called("net.minecraft.world.entity.player.Player.getSlot"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public boolean isWithinEntityInteractionRange(net.minecraft.world.phys.AABB p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.player.Player.isWithinEntityInteractionRange"); return false; }
+    public boolean isWithinAttackRange(net.minecraft.world.item.ItemStack p0, net.minecraft.world.phys.AABB p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.player.Player.isWithinAttackRange"); return false; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

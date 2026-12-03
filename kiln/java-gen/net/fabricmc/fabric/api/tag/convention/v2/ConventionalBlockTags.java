@@ -12,8 +12,12 @@ public class ConventionalBlockTags {
     public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> FENCES = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
     public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> FENCE_GATES = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
     public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> STORAGE_BLOCKS = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> STRIPPED_LOGS = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> STRIPPED_WOODS = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
     public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PLAYER_WORKSTATIONS_CRAFTING_TABLES = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
     public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> PLAYER_WORKSTATIONS_FURNACES = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> RELOCATION_NOT_SUPPORTED = (net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("block")), net.minecraft.resources.Identifier.parse("relocation_not_supported"));
     public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> ROPES = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> CHAINS = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
     protected ConventionalBlockTags() {  }
 }

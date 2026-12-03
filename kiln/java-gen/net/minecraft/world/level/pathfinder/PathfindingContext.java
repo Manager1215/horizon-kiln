@@ -6,6 +6,7 @@ package net.minecraft.world.level.pathfinder;
 public class PathfindingContext {
     private net.minecraft.core.BlockPos.MutableBlockPos mutablePos;
     public PathfindingContext(net.minecraft.world.level.CollisionGetter p0, net.minecraft.world.entity.Mob p1) {  }
+    public net.minecraft.world.level.pathfinder.PathType getPathTypeFromState(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.pathfinder.PathfindingContext.getPathTypeFromState"); return null; }
     public net.minecraft.world.level.block.state.BlockState getBlockState(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.pathfinder.PathfindingContext.getBlockState"); return null; }
     public net.minecraft.world.level.CollisionGetter level() { kiln.Missing.called("net.minecraft.world.level.pathfinder.PathfindingContext.level"); return null; }
     protected PathfindingContext() {  }

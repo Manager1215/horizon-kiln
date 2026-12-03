@@ -4,11 +4,19 @@
 package net.minecraft.world.entity.ai.goal;
 
 public class RandomStrollGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.PathfinderMob mob;
+    protected double wantedX;
+    protected double wantedY;
+    protected double wantedZ;
+    protected double speedModifier;
+    protected int interval;
+    protected boolean forceTrigger;
     public RandomStrollGoal(net.minecraft.world.entity.PathfinderMob p0, double p1) { super(); }
     public RandomStrollGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, int p2) { super(); }
     public RandomStrollGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, int p2, boolean p3) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.RandomStrollGoal.canUse"); return false; }
     public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.RandomStrollGoal.canContinueToUse"); return false; }
     public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.RandomStrollGoal.start"); }
+    public void setInterval(int p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.RandomStrollGoal.setInterval"); }
     protected RandomStrollGoal() { super(); }
 }

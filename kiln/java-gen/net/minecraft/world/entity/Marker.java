@@ -5,5 +5,7 @@ package net.minecraft.world.entity;
 
 public class Marker extends net.minecraft.world.entity.Entity {
     public Marker(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.Marker.readAdditionalSaveData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.Marker.addAdditionalSaveData"); }
     protected Marker() { super(); }
 }

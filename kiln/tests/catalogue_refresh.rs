@@ -214,7 +214,7 @@ fn copy(generated: &str) -> Vec<u8> {
     serde_json::to_vec(&json!({
         "about": "a test copy",
         "generated": generated,
-        "rules": 1,
+        "rules": 2,
         "jars": {"00ff": {"mod": "testmod", "version": "1", "class": "safe", "why": "no content"}},
         "mods": {"testmod": {"name": "Test Mod", "version": "1", "tried": "works", "kiln": "9.9.9", "date": generated}},
     }))
@@ -475,7 +475,7 @@ fn a_mod_promoted_today_is_known_tomorrow() {
     let online = |release: &str| {
         serde_json::to_vec(&json!({
             "generated": "2099-01-01",
-            "rules": 1,
+            "rules": 2,
             "release": release,
             "jars": {},
             "mods": {"kilntestsoft": {"version": "0.0.1", "tried": "works", "kiln": "0.4.8"}},

@@ -18,7 +18,9 @@ import net.minecraft.server.level.ServerPlayer;
  * Server commands that reach the server's levels and move the player as home and warp mods do: {@code /tptest go
  * <dimension> <x> <y> <z>} moves the player to the level the server has by that name ({@code MinecraftServer.getLevel},
  * {@code ServerPlayer.teleportTo}) and says where they are then; {@code /tptest up} moves them 10 blocks up in their
- * level ({@code Entity.teleportTo}); {@code /tptest levels} lists the server's levels and its overworld.
+ * level ({@code Entity.teleportTo}); {@code /tptest levels} lists the server's levels and its overworld; {@code
+ * /tptest run <line>} runs a command line through {@code Commands.performPrefixedCommand}, silently and with every
+ * permission, as Standby runs its functions.
  */
 public class TestTeleports implements ModInitializer {
     @Override
@@ -46,6 +48,15 @@ public class TestTeleports implements ModInitializer {
                             player.teleportTo(player.getX(), player.getY() + 10, player.getZ());
                             return say(c.getSource(), where(player));
                         }))
+                        .then(Commands.literal("run").then(Commands.argument("line", StringArgumentType.greedyString())
+                                .executes(c -> {
+            // As Standby runs its data pack's functions (D-250): with every permission, its output suppressed.
+            c.getSource().getServer().getCommands().performPrefixedCommand(
+                    c.getSource().withPermission(net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS)
+                            .withSuppressedOutput(),
+                    StringArgumentType.getString(c, "line"));
+            return 1;
+        })))
                         .then(Commands.literal("levels").executes(c -> {
                             StringBuilder text = new StringBuilder();
                             for (ServerLevel level : c.getSource().getServer().getAllLevels()) {

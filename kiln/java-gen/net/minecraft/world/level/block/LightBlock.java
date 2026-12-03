@@ -5,6 +5,8 @@ package net.minecraft.world.level.block;
 
 public class LightBlock extends net.minecraft.world.level.block.Block implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty LEVEL = net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL;
+    public static final java.util.function.ToIntFunction<net.minecraft.world.level.block.state.BlockState> LIGHT_EMISSION = null;
     public LightBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.LightBlock.LEVEL, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected LightBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

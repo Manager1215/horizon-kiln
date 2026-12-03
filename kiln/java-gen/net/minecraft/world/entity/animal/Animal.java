@@ -8,9 +8,12 @@ public abstract class Animal extends net.minecraft.world.entity.AgeableMob {
     public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAnimalAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.createAnimalAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
     protected void customServerAiStep(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.customServerAiStep"); }
     public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.aiStep"); }
+    public float getWalkTargetValue(net.minecraft.core.BlockPos p0, net.minecraft.world.level.LevelReader p1) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.getWalkTargetValue"); return 0.0F; }
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.addAdditionalSaveData"); }
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.readAdditionalSaveData"); }
-    protected static boolean isBrightEnoughToSpawn(net.minecraft.world.level.BlockAndLightGetter p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.isBrightEnoughToSpawn"); return false; }
+    public static boolean checkAnimalSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.checkAnimalSpawnRules"); return false; }
+    public static boolean isBrightEnoughToSpawn(net.minecraft.world.level.BlockAndLightGetter p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.isBrightEnoughToSpawn"); return false; }
+    public int getAmbientSoundInterval() { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.getAmbientSoundInterval"); return 0; }
     public abstract boolean isFood(net.minecraft.world.item.ItemStack p0);
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player p0, net.minecraft.world.InteractionHand p1) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.mobInteract"); return null; }
     public boolean canFallInLove() { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.canFallInLove"); return false; }
@@ -20,5 +23,7 @@ public abstract class Animal extends net.minecraft.world.entity.AgeableMob {
     public boolean isInLove() { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.isInLove"); return false; }
     public void resetLove() { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.resetLove"); }
     public boolean canMate(net.minecraft.world.entity.animal.Animal p0) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.canMate"); return false; }
+    public void spawnChildFromBreeding(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.animal.Animal p1) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.spawnChildFromBreeding"); }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.animal.Animal.handleEntityEvent"); }
     protected Animal() { super(); }
 }

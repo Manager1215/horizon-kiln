@@ -4,6 +4,7 @@
 package net.minecraft.world.entity.ai.targeting;
 
 public class TargetingConditions {
+    public static final net.minecraft.world.entity.ai.targeting.TargetingConditions DEFAULT = new net.minecraft.world.entity.ai.targeting.TargetingConditions();
     public static net.minecraft.world.entity.ai.targeting.TargetingConditions forCombat() { kiln.Missing.called("net.minecraft.world.entity.ai.targeting.TargetingConditions.forCombat"); return new net.minecraft.world.entity.ai.targeting.TargetingConditions(); }
     public static net.minecraft.world.entity.ai.targeting.TargetingConditions forNonCombat() { kiln.Missing.called("net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat"); return new net.minecraft.world.entity.ai.targeting.TargetingConditions(); }
     public net.minecraft.world.entity.ai.targeting.TargetingConditions copy() { kiln.Missing.called("net.minecraft.world.entity.ai.targeting.TargetingConditions.copy"); return this; }

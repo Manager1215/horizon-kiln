@@ -5,6 +5,7 @@ package com.mojang.renderpearl.backend.vulkan;
 
 public abstract class VulkanGpuBuffer extends com.mojang.renderpearl.backend.common.BaseGpuBuffer implements com.mojang.renderpearl.backend.vulkan.Destroyable {
     public VulkanGpuBuffer(long p0, int p1, long p2) { super(p1, p0); }
+    public long vkBuffer() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer.vkBuffer"); return 0L; }
     protected VulkanGpuBuffer() { super(); }
     public static class Direct extends com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer {
         public long vmaAllocation;

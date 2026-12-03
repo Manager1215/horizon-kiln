@@ -4,9 +4,9 @@
 package net.fabricmc.fabric.api.tag.convention.v2;
 
 public class ConventionalEntityTypeTags {
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> BOSSES = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> MINECARTS = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> BOATS = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> TELEPORTING_NOT_SUPPORTED = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> BOSSES = (net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("entity_type")), net.minecraft.resources.Identifier.parse("bosses"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> MINECARTS = (net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("entity_type")), net.minecraft.resources.Identifier.parse("minecarts"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> BOATS = (net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("entity_type")), net.minecraft.resources.Identifier.parse("boats"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> TELEPORTING_NOT_SUPPORTED = (net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("entity_type")), net.minecraft.resources.Identifier.parse("teleporting_not_supported"));
     protected ConventionalEntityTypeTags() {  }
 }

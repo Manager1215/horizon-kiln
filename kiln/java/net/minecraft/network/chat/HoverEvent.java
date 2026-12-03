@@ -79,7 +79,7 @@ public interface HoverEvent {
         public java.util.Optional<net.minecraft.network.chat.Component> name;
         public EntityTooltipInfo(net.minecraft.world.entity.EntityType<?> p0, java.util.UUID p1, net.minecraft.network.chat.Component p2) {  }
         public EntityTooltipInfo(net.minecraft.world.entity.EntityType<?> p0, java.util.UUID p1, java.util.Optional<net.minecraft.network.chat.Component> p2) {  }
-        public java.util.List<net.minecraft.network.chat.Component> getTooltipLines() { kiln.Missing.called("net.minecraft.network.chat.HoverEvent.EntityTooltipInfo.getTooltipLines"); return null; }
+        public java.util.List<net.minecraft.network.chat.Component> getTooltipLines() { kiln.Missing.called("net.minecraft.network.chat.HoverEvent.EntityTooltipInfo.getTooltipLines"); return new java.util.ArrayList<>(); }
         protected EntityTooltipInfo() {  }
     }
     public static record ShowEntity(net.minecraft.network.chat.HoverEvent.EntityTooltipInfo entity) {

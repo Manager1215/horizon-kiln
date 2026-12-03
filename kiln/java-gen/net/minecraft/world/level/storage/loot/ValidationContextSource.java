@@ -5,5 +5,6 @@ package net.minecraft.world.level.storage.loot;
 
 public class ValidationContextSource {
     public ValidationContextSource(net.minecraft.util.ProblemReporter p0, net.minecraft.core.HolderGetter.Provider p1) {  }
+    public net.minecraft.world.level.storage.loot.ValidationContext context(net.minecraft.util.context.ContextKeySet p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.ValidationContextSource.context"); return null; }
     protected ValidationContextSource() {  }
 }

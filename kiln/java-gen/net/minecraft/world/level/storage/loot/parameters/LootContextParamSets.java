@@ -8,11 +8,20 @@ public class LootContextParamSets {
     public static final net.minecraft.util.context.ContextKeySet EMPTY = null;
     public static final net.minecraft.util.context.ContextKeySet ALL_PARAMS = null;
     public static final net.minecraft.util.context.ContextKeySet CHEST = null;
+    public static final net.minecraft.util.context.ContextKeySet COMMAND = null;
     public static final net.minecraft.util.context.ContextKeySet FISHING = null;
     public static final net.minecraft.util.context.ContextKeySet ENTITY = null;
     public static final net.minecraft.util.context.ContextKeySet GIFT = null;
+    public static final net.minecraft.util.context.ContextKeySet PIGLIN_BARTER = null;
+    public static final net.minecraft.util.context.ContextKeySet VAULT = null;
+    public static final net.minecraft.util.context.ContextKeySet ADVANCEMENT_ENTITY = null;
+    public static final net.minecraft.util.context.ContextKeySet ADVANCEMENT_LOCATION = null;
     public static final net.minecraft.util.context.ContextKeySet BLOCK = null;
+    public static final net.minecraft.util.context.ContextKeySet SHEARING = null;
     public static final net.minecraft.util.context.ContextKeySet BLOCK_INTERACT = null;
     public static final net.minecraft.util.context.ContextKeySet CONTAINER_PROCESS = null;
+    public static final net.minecraft.util.context.ContextKeySet ENCHANTED_DAMAGE = null;
+    public static final net.minecraft.util.context.ContextKeySet ENCHANTED_ITEM = null;
+    public static final net.minecraft.util.context.ContextKeySet ENCHANTED_ENTITY = null;
     public LootContextParamSets() {  }
 }

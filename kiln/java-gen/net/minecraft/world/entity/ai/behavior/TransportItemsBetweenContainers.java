@@ -4,8 +4,8 @@
 package net.minecraft.world.entity.ai.behavior;
 
 public class TransportItemsBetweenContainers extends net.minecraft.world.entity.ai.behavior.Behavior<net.minecraft.world.entity.PathfinderMob> {
-    private static java.util.Set<net.minecraft.core.GlobalPos> getVisitedPositions(net.minecraft.world.entity.PathfinderMob p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers.getVisitedPositions"); return null; }
-    private static java.util.Set<net.minecraft.core.GlobalPos> getUnreachablePositions(net.minecraft.world.entity.PathfinderMob p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers.getUnreachablePositions"); return null; }
+    private static java.util.Set<net.minecraft.core.GlobalPos> getVisitedPositions(net.minecraft.world.entity.PathfinderMob p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers.getVisitedPositions"); return new java.util.HashSet<>(); }
+    private static java.util.Set<net.minecraft.core.GlobalPos> getUnreachablePositions(net.minecraft.world.entity.PathfinderMob p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers.getUnreachablePositions"); return new java.util.HashSet<>(); }
     protected TransportItemsBetweenContainers() { super(); }
     public static record TransportItemTarget(net.minecraft.core.BlockPos pos, net.minecraft.world.Container container, net.minecraft.world.level.block.entity.BlockEntity blockEntity, net.minecraft.world.level.block.state.BlockState state) {
     }

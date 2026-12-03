@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class FlintAndSteelItem extends net.minecraft.world.item.Item {
     public FlintAndSteelItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
-    protected FlintAndSteelItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected FlintAndSteelItem() { super(kiln.Constants.itemProperties()); }
 }

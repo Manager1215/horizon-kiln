@@ -5,10 +5,10 @@ package net.minecraft.world.entity.decoration;
 
 public class Mannequin extends net.minecraft.world.entity.Avatar {
     public static final net.minecraft.network.chat.Component DEFAULT_DESCRIPTION = null;
-    public Mannequin(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.decoration.Mannequin> p0, net.minecraft.world.level.Level p1) { super(); }
-    protected Mannequin(net.minecraft.world.level.Level p0) { super(); }
+    public Mannequin(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.decoration.Mannequin> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected Mannequin(net.minecraft.world.level.Level p0) { super(null, p0); }
     public void setProfile(net.minecraft.world.item.component.ResolvableProfile p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.Mannequin.setProfile"); }
     public net.minecraft.network.chat.Component getDescription() { kiln.Missing.called("net.minecraft.world.entity.decoration.Mannequin.getDescription"); return null; }
     public void setHideDescription(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.Mannequin.setHideDescription"); }
-    protected Mannequin() { super(); }
+    protected Mannequin() { super(null, null); }
 }

@@ -5,6 +5,8 @@ package net.minecraft.world.entity.monster.illager;
 
 public class Evoker extends net.minecraft.world.entity.monster.illager.SpellcasterIllager {
     public Evoker(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.illager.Evoker> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Evoker.registerGoals"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Evoker.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
     public boolean considersEntityAsAlly(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Evoker.considersEntityAsAlly"); return false; }
     protected Evoker() { super(); }
     public class EvokerWololoSpellGoal extends net.minecraft.world.entity.monster.illager.SpellcasterIllager.SpellcasterUseSpellGoal {

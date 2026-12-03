@@ -6,5 +6,5 @@ package net.minecraft.data.recipes;
 public class RecipeUnlockAdvancementBuilder {
     public RecipeUnlockAdvancementBuilder() {  }
     public void unlockedBy(java.lang.String p0, net.minecraft.advancements.triggers.Criterion<?> p1) { kiln.Missing.called("net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder.unlockedBy"); }
-    public net.minecraft.advancements.AdvancementHolder build(net.minecraft.data.recipes.RecipeOutput p0, net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> p1, net.minecraft.data.recipes.RecipeCategory p2) { kiln.Missing.called("net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder.build"); return null; }
+    public net.minecraft.advancements.AdvancementHolder build(net.minecraft.data.recipes.RecipeOutput p0, net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> p1, net.minecraft.data.recipes.RecipeCategory p2) { kiln.Missing.called("net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder.build"); return new net.minecraft.advancements.AdvancementHolder((net.minecraft.resources.Identifier) null, (net.minecraft.advancements.Advancement) null); }
 }

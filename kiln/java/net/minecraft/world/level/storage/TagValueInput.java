@@ -95,6 +95,11 @@ public class TagValueInput implements ValueInput {
     }
 
     @Override
+    public boolean contains(String key) {
+        return in.contains(key);
+    }
+
+    @Override
     public int getIntOr(String key, int fallback) {
         return in.getIntOr(key, fallback);
     }

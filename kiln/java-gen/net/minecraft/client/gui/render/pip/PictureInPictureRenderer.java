@@ -12,4 +12,8 @@ public abstract class PictureInPictureRenderer<T extends net.minecraft.client.re
     public net.minecraft.client.renderer.ProjectionMatrixBuffer projectionMatrixBuffer;
     public net.minecraft.client.renderer.SubmitNodeStorage submitNodeStorage;
     public PictureInPictureRenderer() {  }
+    public void prepare(T p0, net.minecraft.client.renderer.state.gui.GuiRenderState p1, net.minecraft.client.renderer.feature.FeatureRenderDispatcher p2, int p3) { kiln.Missing.called("net.minecraft.client.gui.render.pip.PictureInPictureRenderer.prepare"); }
+    protected void blitTexture(T p0, net.minecraft.client.renderer.state.gui.GuiRenderState p1) { kiln.Missing.called("net.minecraft.client.gui.render.pip.PictureInPictureRenderer.blitTexture"); }
+    public void close() { kiln.Missing.called("net.minecraft.client.gui.render.pip.PictureInPictureRenderer.close"); }
+    public abstract java.lang.Class<T> getRenderStateClass();
 }

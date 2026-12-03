@@ -111,12 +111,12 @@ public final class ClientCommands {
     private static final class Source implements FabricClientCommandSource {
         @Override
         public void sendFeedback(Component message) {
-            Minecraft.getInstance().gui.hud.getChat().addMessage(message);
+            Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(message);
         }
 
         @Override
         public void sendError(Component message) {
-            Minecraft.getInstance().gui.hud.getChat().addMessage(
+            Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(
                     Component.empty().append(message).withStyle(ChatFormatting.RED));
         }
 

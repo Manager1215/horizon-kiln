@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class CauldronBlock extends net.minecraft.world.level.block.AbstractCauldronBlock {
     public CauldronBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0, (net.minecraft.core.cauldron.CauldronInteraction.Dispatcher) null); }
     public boolean isFull(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CauldronBlock.isFull"); return false; }
+    public boolean canReceiveStalactiteDrip(net.minecraft.world.level.material.Fluid p0) { kiln.Missing.called("net.minecraft.world.level.block.CauldronBlock.canReceiveStalactiteDrip"); return false; }
     protected CauldronBlock() { super(); }
 }

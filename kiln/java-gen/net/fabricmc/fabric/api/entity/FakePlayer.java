@@ -4,6 +4,7 @@
 package net.fabricmc.fabric.api.entity;
 
 public class FakePlayer extends net.minecraft.server.level.ServerPlayer {
-    protected FakePlayer(net.minecraft.server.level.ServerLevel p0, com.mojang.authlib.GameProfile p1) { super((java.util.UUID) null, (java.lang.String) null, p0, (double) 0.0, (double) 0.0, (double) 0.0, (int) 0, (float) 0.0F); }
-    protected FakePlayer() { super((java.util.UUID) null, (java.lang.String) null, (net.minecraft.server.level.ServerLevel) null, (double) 0.0, (double) 0.0, (double) 0.0, (int) 0, (float) 0.0F); }
+    public static net.fabricmc.fabric.api.entity.FakePlayer get(net.minecraft.server.level.ServerLevel p0, com.mojang.authlib.GameProfile p1) { kiln.Missing.called("net.fabricmc.fabric.api.entity.FakePlayer.get"); return new net.fabricmc.fabric.api.entity.FakePlayer(); }
+    protected FakePlayer(net.minecraft.server.level.ServerLevel p0, com.mojang.authlib.GameProfile p1) { super((net.minecraft.server.MinecraftServer) null, p0, p1, (net.minecraft.server.level.ClientInformation) null); }
+    protected FakePlayer() { super((net.minecraft.server.MinecraftServer) null, (net.minecraft.server.level.ServerLevel) null, (com.mojang.authlib.GameProfile) null, (net.minecraft.server.level.ClientInformation) null); }
 }

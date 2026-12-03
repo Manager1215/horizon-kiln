@@ -4,6 +4,7 @@
 package net.minecraft.world.entity.projectile.hurtingprojectile;
 
 public abstract class AbstractHurtingProjectile extends net.minecraft.world.entity.projectile.Projectile {
+    public double accelerationPower;
     protected AbstractHurtingProjectile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected AbstractHurtingProjectile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile> p0, double p1, double p2, double p3, net.minecraft.world.level.Level p4) { super(p0, p4); }
     public AbstractHurtingProjectile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile> p0, double p1, double p2, double p3, net.minecraft.world.phys.Vec3 p4, net.minecraft.world.level.Level p5) { super(p0, p5); }

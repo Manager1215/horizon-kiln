@@ -3,6 +3,10 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class BarrelBlockEntity {
-    protected BarrelBlockEntity() {}
+public class BarrelBlockEntity extends net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity {
+    private net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items;
+    public BarrelBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public int getContainerSize() { kiln.Missing.called("net.minecraft.world.level.block.entity.BarrelBlockEntity.getContainerSize"); return 0; }
+    protected net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.BarrelBlockEntity.getItems"); return null; }
+    protected BarrelBlockEntity() { super(); }
 }

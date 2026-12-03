@@ -4,5 +4,6 @@
 package net.minecraft.client.resources.model.geometry;
 
 public interface UnbakedGeometry {
+    public static final net.minecraft.client.resources.model.geometry.UnbakedGeometry EMPTY = null;
     net.minecraft.client.resources.model.geometry.QuadCollection bake(net.minecraft.client.resources.model.sprite.TextureSlots p0, net.minecraft.client.resources.model.ModelBaker p1, net.minecraft.client.renderer.block.dispatch.ModelState p2, net.minecraft.client.resources.model.ModelDebugName p3);
 }

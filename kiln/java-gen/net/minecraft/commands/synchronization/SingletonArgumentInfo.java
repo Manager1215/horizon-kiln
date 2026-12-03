@@ -3,8 +3,11 @@
 
 package net.minecraft.commands.synchronization;
 
-public class SingletonArgumentInfo<A extends com.mojang.brigadier.arguments.ArgumentType<?>> {
+public class SingletonArgumentInfo<A extends com.mojang.brigadier.arguments.ArgumentType<?>> implements net.minecraft.commands.synchronization.ArgumentTypeInfo<A, net.minecraft.commands.synchronization.SingletonArgumentInfo<A>.Template> {
     public static <T extends com.mojang.brigadier.arguments.ArgumentType<?>> net.minecraft.commands.synchronization.SingletonArgumentInfo<T> contextFree(java.util.function.Supplier<T> p0) { kiln.Missing.called("net.minecraft.commands.synchronization.SingletonArgumentInfo.contextFree"); return new net.minecraft.commands.synchronization.SingletonArgumentInfo<>(); }
+    public void serializeToNetwork(net.minecraft.commands.synchronization.SingletonArgumentInfo<A>.Template p0, net.minecraft.network.FriendlyByteBuf p1) { kiln.Missing.called("net.minecraft.commands.synchronization.SingletonArgumentInfo.serializeToNetwork"); }
+    public void serializeToJson(net.minecraft.commands.synchronization.SingletonArgumentInfo<A>.Template p0, com.google.gson.JsonObject p1) { kiln.Missing.called("net.minecraft.commands.synchronization.SingletonArgumentInfo.serializeToJson"); }
+    public net.minecraft.commands.synchronization.SingletonArgumentInfo<A>.Template deserializeFromNetwork(net.minecraft.network.FriendlyByteBuf p0) { kiln.Missing.called("net.minecraft.commands.synchronization.SingletonArgumentInfo.deserializeFromNetwork"); return null; }
     public net.minecraft.commands.synchronization.SingletonArgumentInfo<A>.Template unpack(A p0) { kiln.Missing.called("net.minecraft.commands.synchronization.SingletonArgumentInfo.unpack"); return null; }
     protected SingletonArgumentInfo() {  }
     public class Template implements net.minecraft.commands.synchronization.ArgumentTypeInfo.Template<A> {

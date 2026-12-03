@@ -6,6 +6,8 @@ package net.minecraft.world.level.pathfinder;
 public class Path {
     public Path(java.util.List<net.minecraft.world.level.pathfinder.Node> p0, net.minecraft.core.BlockPos p1, boolean p2) {  }
     public void advance() { kiln.Missing.called("net.minecraft.world.level.pathfinder.Path.advance"); }
+    public boolean isDone() { kiln.Missing.called("net.minecraft.world.level.pathfinder.Path.isDone"); return false; }
+    public net.minecraft.world.level.pathfinder.Node getEndNode() { kiln.Missing.called("net.minecraft.world.level.pathfinder.Path.getEndNode"); return null; }
     public net.minecraft.world.level.pathfinder.Node getNode(int p0) { kiln.Missing.called("net.minecraft.world.level.pathfinder.Path.getNode"); return null; }
     public int getNodeCount() { kiln.Missing.called("net.minecraft.world.level.pathfinder.Path.getNodeCount"); return 0; }
     public int getNextNodeIndex() { kiln.Missing.called("net.minecraft.world.level.pathfinder.Path.getNextNodeIndex"); return 0; }

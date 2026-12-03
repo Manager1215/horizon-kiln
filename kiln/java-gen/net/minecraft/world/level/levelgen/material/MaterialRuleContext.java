@@ -14,12 +14,23 @@ public class MaterialRuleContext {
     private int stoneDepthBelow;
     private int stoneDepthAbove;
     public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.getBiome"); return null; }
+    public java.util.function.DoubleSupplier getNoiseSampler(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise> p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.getNoiseSampler"); return null; }
+    public net.minecraft.world.level.levelgen.PositionalRandomFactory getOrCreateRandomFactory(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.getOrCreateRandomFactory"); return null; }
     public net.minecraft.world.level.levelgen.material.MaterialRules.DensityGetter getDensitiesInChunk(net.minecraft.world.level.levelgen.densityfunction.DensityFunction p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.getDensitiesInChunk"); return null; }
-    public java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> possibleBiomes() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.possibleBiomes"); return null; }
+    public java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> possibleBiomes() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.possibleBiomes"); return new java.util.HashSet<>(); }
+    public int blockX() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.blockX"); return 0; }
+    public int blockY() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.blockY"); return 0; }
+    public int blockZ() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.blockZ"); return 0; }
     public int surfaceGradientX() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.surfaceGradientX"); return 0; }
     public int surfaceGradientZ() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialRuleContext.surfaceGradientZ"); return 0; }
     protected MaterialRuleContext() {  }
+    public static abstract class LazyYCondition implements net.minecraft.world.level.levelgen.material.condition.ConditionEvaluator {
+        protected net.minecraft.world.level.levelgen.material.MaterialRuleContext context;
+        protected LazyYCondition(net.minecraft.world.level.levelgen.material.MaterialRuleContext p0) {  }
+        protected LazyYCondition() {  }
+    }
     public static abstract class LazyXZCondition implements net.minecraft.world.level.levelgen.material.condition.ConditionEvaluator {
+        protected net.minecraft.world.level.levelgen.material.MaterialRuleContext context;
         protected LazyXZCondition(net.minecraft.world.level.levelgen.material.MaterialRuleContext p0) {  }
         protected LazyXZCondition() {  }
     }

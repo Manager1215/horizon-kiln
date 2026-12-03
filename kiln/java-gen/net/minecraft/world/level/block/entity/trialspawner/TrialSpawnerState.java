@@ -6,4 +6,10 @@ package net.minecraft.world.level.block.entity.trialspawner;
 public enum TrialSpawnerState implements net.minecraft.util.StringRepresentable {
     INACTIVE, WAITING_FOR_PLAYERS, ACTIVE, WAITING_FOR_REWARD_EJECTION, EJECTING_REWARD, COOLDOWN;
     public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState.getSerializedName"); return null; }
+    public static interface ParticleEmission {
+        public static final net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState.ParticleEmission SMALL_FLAMES = null;
+        public static final net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState.ParticleEmission FLAMES_AND_SMOKE = null;
+        public static final net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState.ParticleEmission SMOKE_INSIDE_AND_TOP_FACE = null;
+        void emit(net.minecraft.world.level.Level p0, net.minecraft.util.RandomSource p1, net.minecraft.core.BlockPos p2, boolean p3);
+    }
 }

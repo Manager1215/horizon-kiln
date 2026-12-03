@@ -8,6 +8,7 @@ public class CustomHeadLayer<S extends net.minecraft.client.renderer.entity.stat
     public static final float SKULL_SCALE = 1.1875F;
     public CustomHeadLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M> p0, net.minecraft.client.model.geom.EntityModelSet p1, net.minecraft.client.renderer.PlayerSkinRenderCache p2) { super(p0); }
     public CustomHeadLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M> p0, net.minecraft.client.model.geom.EntityModelSet p1, net.minecraft.client.renderer.PlayerSkinRenderCache p2, net.minecraft.client.renderer.entity.layers.CustomHeadLayer.Transforms p3) { super(p0); }
+    public void submit(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.SubmitNodeCollector p1, int p2, S p3, float p4, float p5) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.CustomHeadLayer.submit"); }
     protected CustomHeadLayer() { super(); }
     public static record Transforms(float yOffset, float skullYOffset, float horizontalScale, float verticalScale, java.util.function.Function<net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo, net.minecraft.client.renderer.rendertype.RenderType> playerSkinRenderTypeResolver) {
         public Transforms(float p0, float p1, float p2, float p3) { this(p0, p1, p2, p3, (java.util.function.Function) null); }

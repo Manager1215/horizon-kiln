@@ -6,9 +6,10 @@ package net.minecraft.core.component;
 public class DataComponentInitializers {
     public DataComponentInitializers() {  }
     public <T> void add(net.minecraft.resources.ResourceKey<T> p0, net.minecraft.core.component.DataComponentInitializers.Initializer<T> p1) { kiln.Missing.called("net.minecraft.core.component.DataComponentInitializers.add"); }
-    public java.util.List<net.minecraft.core.component.DataComponentInitializers.PendingComponents<?>> build(net.minecraft.core.HolderLookup.Provider p0) { kiln.Missing.called("net.minecraft.core.component.DataComponentInitializers.build"); return null; }
+    public java.util.List<net.minecraft.core.component.DataComponentInitializers.PendingComponents<?>> build(net.minecraft.core.HolderLookup.Provider p0) { kiln.Missing.called("net.minecraft.core.component.DataComponentInitializers.build"); return new java.util.ArrayList<>(); }
     public static interface Initializer<T> {
         void run(net.minecraft.core.component.DataComponentMap.Builder p0, net.minecraft.core.HolderLookup.Provider p1, net.minecraft.resources.ResourceKey<T> p2);
+        default net.minecraft.core.component.DataComponentInitializers.Initializer<T> andThen(net.minecraft.core.component.DataComponentInitializers.Initializer<T> p0) { kiln.Missing.called("net.minecraft.core.component.DataComponentInitializers.Initializer.andThen"); return this; }
     }
     public static interface PendingComponents<T> {
         net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>> key();

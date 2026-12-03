@@ -5,6 +5,7 @@ package net.minecraft.world.entity.animal.equine;
 
 public class SkeletonHorse extends net.minecraft.world.entity.animal.equine.AbstractHorse {
     public SkeletonHorse(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.equine.SkeletonHorse> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkSkeletonHorseSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.SkeletonHorse.checkSkeletonHorseSpawnRules"); return false; }
     public void setTrap(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.SkeletonHorse.setTrap"); }
     protected SkeletonHorse() { super(); }
 }

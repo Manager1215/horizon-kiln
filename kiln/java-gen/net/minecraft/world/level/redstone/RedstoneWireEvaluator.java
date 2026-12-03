@@ -4,6 +4,7 @@
 package net.minecraft.world.level.redstone;
 
 public abstract class RedstoneWireEvaluator {
+    protected net.minecraft.world.level.block.RedstoneWireBlock wireBlock;
     protected RedstoneWireEvaluator(net.minecraft.world.level.block.RedstoneWireBlock p0) {  }
     public int getWireSignal(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.redstone.RedstoneWireEvaluator.getWireSignal"); return 0; }
     protected RedstoneWireEvaluator() {  }

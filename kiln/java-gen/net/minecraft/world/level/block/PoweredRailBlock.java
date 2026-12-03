@@ -8,5 +8,6 @@ public class PoweredRailBlock extends net.minecraft.world.level.block.BaseRailBl
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty POWERED = net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
     public PoweredRailBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super((boolean) false, p0); }
     public net.minecraft.world.level.block.state.properties.Property<net.minecraft.world.level.block.state.properties.RailShape> getShapeProperty() { kiln.Missing.called("net.minecraft.world.level.block.PoweredRailBlock.getShapeProperty"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.PoweredRailBlock.SHAPE, net.minecraft.world.level.block.PoweredRailBlock.POWERED, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected PoweredRailBlock() { super(); }
 }

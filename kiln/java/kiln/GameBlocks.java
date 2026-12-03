@@ -3,13 +3,20 @@ package kiln;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.BeetrootBlock;
 import net.minecraft.world.level.block.Block;
@@ -99,6 +106,111 @@ public final class GameBlocks {
     private static String text(JsonObject o, String key) {
         JsonElement value = o.get(key);
         return value == null || !value.isJsonPrimitive() ? null : value.getAsString();
+    }
+
+    private static Map<String, SortedMap<String, String>> defaults;
+
+    /**
+     * The game's block {@code id}'s default state, its property values by name ({@code facing=north} of a repeater),
+     * from the game's prepared resources ({@code facts.json}: each state's values, and each block's default state's
+     * number); none for a block without properties, one the game hasn't, or without the resources (D-247).
+     */
+    public static SortedMap<String, String> defaults(String id) {
+        SortedMap<String, String> values = defaultStates().get(id);
+        return values == null ? Collections.emptySortedMap() : values;
+    }
+
+    private static synchronized Map<String, SortedMap<String, String>> defaultStates() {
+        if (defaults != null) {
+            return defaults;
+        }
+        defaults = new HashMap<>();
+        String resources = System.getProperty("kiln.resources", "");
+        Path file = resources.isEmpty() ? null : Path.of(resources, "facts.json");
+        if (file == null || !Files.isRegularFile(file)) {
+            return defaults;
+        }
+        try (JsonReader in = new JsonReader(Files.newBufferedReader(file, StandardCharsets.UTF_8))) {
+            defaults = readDefaults(in);
+        } catch (IOException | RuntimeException e) {
+            System.err.println("Kiln: the game's default block states: " + e);
+        }
+        return defaults;
+    }
+
+    /**
+     * {@code facts.json} read as it streams (it is large): {@code states}, a list of {@code [id, ..., {"properties":
+     * {...}}]} by state number, and {@code defaults}, each block's default state's number.
+     */
+    static Map<String, SortedMap<String, String>> readDefaults(JsonReader in) throws IOException {
+        List<SortedMap<String, String>> states = new ArrayList<>();
+        Map<String, Integer> numbers = new HashMap<>();
+        in.beginObject();
+        while (in.hasNext()) {
+            switch (in.nextName()) {
+                case "states" -> {
+                    in.beginArray();
+                    while (in.hasNext()) {
+                        states.add(stateValues(in));
+                    }
+                    in.endArray();
+                }
+                case "defaults" -> {
+                    in.beginObject();
+                    while (in.hasNext()) {
+                        String id = in.nextName();
+                        if (in.peek() == JsonToken.NUMBER) {
+                            numbers.put(id, in.nextInt());
+                        } else {
+                            in.skipValue();
+                        }
+                    }
+                    in.endObject();
+                }
+                default -> in.skipValue();
+            }
+        }
+        in.endObject();
+        Map<String, SortedMap<String, String>> found = new HashMap<>();
+        numbers.forEach((id, number) -> {
+            if (number >= 0 && number < states.size() && !states.get(number).isEmpty()) {
+                found.put(id, Collections.unmodifiableSortedMap(states.get(number)));
+            }
+        });
+        return found;
+    }
+
+    /** One state's values: the {@code properties} of the object in its entry; none when it has none. */
+    private static SortedMap<String, String> stateValues(JsonReader in) throws IOException {
+        if (in.peek() != JsonToken.BEGIN_ARRAY) {
+            in.skipValue();
+            return Collections.emptySortedMap();
+        }
+        SortedMap<String, String> values = Collections.emptySortedMap();
+        in.beginArray();
+        while (in.hasNext()) {
+            if (in.peek() != JsonToken.BEGIN_OBJECT) {
+                in.skipValue();
+                continue;
+            }
+            in.beginObject();
+            while (in.hasNext()) {
+                if (in.nextName().equals("properties") && in.peek() == JsonToken.BEGIN_OBJECT) {
+                    values = new TreeMap<>();
+                    in.beginObject();
+                    while (in.hasNext()) {
+                        String name = in.nextName();
+                        values.put(name, in.nextString());
+                    }
+                    in.endObject();
+                } else {
+                    in.skipValue();
+                }
+            }
+            in.endObject();
+        }
+        in.endArray();
+        return values;
     }
 
     /** The game's blocks by id, from its prepared resources; none without them. */

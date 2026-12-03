@@ -5,9 +5,19 @@ package net.minecraft.world.entity.ai.goal;
 
 public abstract class Goal {
     public Goal() {  }
+    public abstract boolean canUse();
+    public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.canContinueToUse"); return false; }
+    public boolean isInterruptable() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.isInterruptable"); return false; }
     public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.start"); }
     public void stop() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.stop"); }
+    public boolean requiresUpdateEveryTick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.requiresUpdateEveryTick"); return false; }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.tick"); }
+    public void setFlags(java.util.EnumSet<net.minecraft.world.entity.ai.goal.Goal.Flag> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.setFlags"); }
+    public java.lang.String toString() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.toString"); return kiln.Constants.stringOf(this); }
+    public java.util.EnumSet<net.minecraft.world.entity.ai.goal.Goal.Flag> getFlags() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.getFlags"); return null; }
+    protected int adjustedTickDelay(int p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.adjustedTickDelay"); return 0; }
+    protected static int reducedTickDelay(int p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.reducedTickDelay"); return 0; }
+    protected static net.minecraft.server.level.ServerLevel getServerLevel(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.Goal.getServerLevel"); return null; }
     public static enum Flag {
         MOVE, LOOK, JUMP, TARGET;
     }

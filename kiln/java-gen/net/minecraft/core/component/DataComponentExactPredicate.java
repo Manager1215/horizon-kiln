@@ -5,12 +5,16 @@ package net.minecraft.core.component;
 
 public class DataComponentExactPredicate implements java.util.function.Predicate<net.minecraft.core.component.DataComponentGetter> {
     public static final com.mojang.serialization.Codec<net.minecraft.core.component.DataComponentExactPredicate> CODEC = kiln.Constants.codec("net.minecraft.core.component.DataComponentExactPredicate.CODEC");
+    public static final net.minecraft.core.component.DataComponentExactPredicate EMPTY = new net.minecraft.core.component.DataComponentExactPredicate();
     public java.util.List<net.minecraft.core.component.TypedDataComponent<?>> expectedComponents;
+    public static net.minecraft.core.component.DataComponentExactPredicate.Builder builder() { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.builder"); return new net.minecraft.core.component.DataComponentExactPredicate.Builder(); }
+    public static net.minecraft.core.component.DataComponentExactPredicate allOf(net.minecraft.core.component.DataComponentMap p0) { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.allOf"); return new net.minecraft.core.component.DataComponentExactPredicate(); }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.isEmpty"); return false; }
     public boolean test(net.minecraft.core.component.DataComponentGetter p0) { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.test"); return false; }
     protected DataComponentExactPredicate() {  }
     public static class Builder {
-        public net.minecraft.core.component.DataComponentExactPredicate build() { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.Builder.build"); return null; }
+        public <T> net.minecraft.core.component.DataComponentExactPredicate.Builder expect(net.minecraft.core.component.DataComponentType<? super T> p0, T p1) { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.Builder.expect"); return this; }
+        public net.minecraft.core.component.DataComponentExactPredicate build() { kiln.Missing.called("net.minecraft.core.component.DataComponentExactPredicate.Builder.build"); return new net.minecraft.core.component.DataComponentExactPredicate(); }
         protected Builder() {  }
     }
 }

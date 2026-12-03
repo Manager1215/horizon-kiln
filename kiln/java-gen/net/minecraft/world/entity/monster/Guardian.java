@@ -9,5 +9,6 @@ public class Guardian extends net.minecraft.world.entity.monster.Monster {
     public net.minecraft.world.entity.LivingEntity getActiveAttackTarget() { kiln.Missing.called("net.minecraft.world.entity.monster.Guardian.getActiveAttackTarget"); return null; }
     public float getAttackAnimationScale(float p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Guardian.getAttackAnimationScale"); return 0.0F; }
     public float getClientSideAttackTime() { kiln.Missing.called("net.minecraft.world.entity.monster.Guardian.getClientSideAttackTime"); return 0.0F; }
+    public static boolean checkGuardianSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Guardian> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.Guardian.checkGuardianSpawnRules"); return false; }
     protected Guardian() { super(); }
 }

@@ -5,8 +5,10 @@ package net.minecraft.world.entity.monster.illager;
 
 public abstract class SpellcasterIllager extends net.minecraft.world.entity.monster.illager.AbstractIllager {
     protected SpellcasterIllager(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.illager.SpellcasterIllager> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.defineSynchedData"); }
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.readAdditionalSaveData"); }
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.addAdditionalSaveData"); }
+    public net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose getArmPose() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.getArmPose"); return null; }
     public boolean isCastingSpell() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.isCastingSpell"); return false; }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.tick"); }
     protected SpellcasterIllager() { super(); }
@@ -22,5 +24,6 @@ public abstract class SpellcasterIllager extends net.minecraft.world.entity.mons
     }
     public class SpellcasterCastingSpellGoal extends net.minecraft.world.entity.ai.goal.Goal {
         public SpellcasterCastingSpellGoal() { super(); }
+        public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.SpellcasterIllager.SpellcasterCastingSpellGoal.canUse"); return false; }
     }
 }

@@ -4,8 +4,11 @@
 package net.minecraft.world.level.block;
 
 public abstract class AbstractCauldronBlock extends net.minecraft.world.level.block.Block {
+    protected static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.block();
     public AbstractCauldronBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0, net.minecraft.core.cauldron.CauldronInteraction.Dispatcher p1) { super(p0); }
     protected double getContentHeight(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.AbstractCauldronBlock.getContentHeight"); return 0.0; }
+    protected net.minecraft.world.InteractionResult useItemOn(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.world.level.Level p2, net.minecraft.core.BlockPos p3, net.minecraft.world.entity.player.Player p4, net.minecraft.world.InteractionHand p5, net.minecraft.world.phys.BlockHitResult p6) { kiln.Missing.called("net.minecraft.world.level.block.AbstractCauldronBlock.useItemOn"); return null; }
     public abstract boolean isFull(net.minecraft.world.level.block.state.BlockState p0);
+    public boolean canReceiveStalactiteDrip(net.minecraft.world.level.material.Fluid p0) { kiln.Missing.called("net.minecraft.world.level.block.AbstractCauldronBlock.canReceiveStalactiteDrip"); return false; }
     protected AbstractCauldronBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

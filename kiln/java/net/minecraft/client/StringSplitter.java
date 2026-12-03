@@ -22,29 +22,100 @@ public class StringSplitter {
                 FormattedText.of(new String(Character.toChars(codePoint)), style == null ? Style.EMPTY : style));
     }
 
+    /**
+     * A splitter of the mod's own widths (D-328: CreativeCore measures its GUI's text so): each character as wide as
+     * {@code widthProvider} says, with no font behind it.
+     */
+    public StringSplitter(WidthProvider widthProvider) {
+        this.font = null;
+        this.widthProvider = widthProvider;
+    }
+
     public float stringWidth(String text) {
+        if (font == null) {
+            return text == null ? 0 : width(text, Style.EMPTY);
+        }
         return text == null ? 0 : font.width(text);
     }
 
     public float stringWidth(FormattedText text) {
+        if (font == null) {
+            float[] sum = {0};
+            text.visit((style, part) -> {
+                sum[0] += width(part, style);
+                return java.util.Optional.empty();
+            }, Style.EMPTY);
+            return sum[0];
+        }
         return font.width(text);
     }
 
     public float stringWidth(net.minecraft.util.FormattedCharSequence text) {
+        if (font == null) {
+            float[] sum = {0};
+            text.accept((index, style, codePoint) -> {
+                sum[0] += widthProvider.getWidth(codePoint, style);
+                return true;
+            });
+            return sum[0];
+        }
         return font.width(text);
     }
 
     public String plainHeadByWidth(String text, int maxWidth, Style style) {
+        if (font == null) {
+            return text.substring(0, headLength(text, maxWidth, style));
+        }
         return font.plainSubstrByWidth(text, maxWidth);
     }
 
     public FormattedText headByWidth(FormattedText text, int maxWidth, Style style) {
+        if (font == null) {
+            String plain = text.getString();
+            return FormattedText.of(plain.substring(0, headLength(plain, maxWidth, style)), style);
+        }
         return font.substrByWidth(text, maxWidth);
+    }
+
+    /** By the mod's widths: the text's width in {@code style}. */
+    private float width(String text, Style style) {
+        float sum = 0;
+        for (int i = 0; i < text.length(); ) {
+            int codePoint = text.codePointAt(i);
+            sum += widthProvider.getWidth(codePoint, style);
+            i += Character.charCount(codePoint);
+        }
+        return sum;
+    }
+
+    /** By the mod's widths: how many chars of the text fit in {@code maxWidth}. */
+    private int headLength(String text, int maxWidth, Style style) {
+        float sum = 0;
+        int i = 0;
+        while (i < text.length()) {
+            int codePoint = text.codePointAt(i);
+            sum += widthProvider.getWidth(codePoint, style);
+            if (sum > maxWidth) {
+                break;
+            }
+            i += Character.charCount(codePoint);
+        }
+        return i;
     }
 
     /** {@code text} in lines no wider than {@code maxWidth}, on top of {@code style}, each piece keeping its own. */
     public List<FormattedText> splitLines(FormattedText text, int maxWidth, Style style) {
         List<FormattedText> out = new ArrayList<>();
+        if (font == null) {
+            // By the mod's widths: the plain text broken where the next char would pass the width, at least one a line.
+            String rest = text.getString();
+            while (!rest.isEmpty()) {
+                int n = Math.max(1, headLength(rest, maxWidth, style));
+                out.add(FormattedText.of(rest.substring(0, n), style));
+                rest = rest.substring(n);
+            }
+            return out;
+        }
         for (List<Object[]> line : font.kiln$styledLines(text, maxWidth, style)) {
             List<FormattedText> parts = new ArrayList<>();
             for (Object[] run : line) {

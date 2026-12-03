@@ -3,7 +3,7 @@
 
 package net.minecraft.client.renderer;
 
-public interface OrderedSubmitNodeCollector {
+public interface OrderedSubmitNodeCollector extends net.fabricmc.fabric.api.client.renderer.v1.render.FabricOrderedSubmitNodeCollector, net.fabricmc.fabric.api.client.rendering.v1.FabricOrderedSubmitNodeCollector {
     void submitShadow(com.mojang.blaze3d.vertex.PoseStack p0, float p1, java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState.ShadowPiece> p2);
     void submitNameTag(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.world.phys.Vec3 p1, int p2, net.minecraft.network.chat.Component p3, boolean p4, int p5, net.minecraft.client.renderer.state.level.CameraRenderState p6);
     void submitText(com.mojang.blaze3d.vertex.PoseStack p0, float p1, float p2, net.minecraft.util.FormattedCharSequence p3, boolean p4, net.minecraft.client.gui.Font.DisplayMode p5, int p6, int p7, int p8, int p9);
@@ -12,7 +12,12 @@ public interface OrderedSubmitNodeCollector {
     void submitLeash(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.entity.state.EntityRenderState.LeashState p1);
     <S> void submitModel(net.minecraft.client.model.Model<? super S> p0, S p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.rendertype.RenderType p3, int p4, int p5, int p6, net.minecraft.client.renderer.texture.UvMapping p7, int p8);
     default <S> void submitModel(net.minecraft.client.model.Model<? super S> p0, S p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.rendertype.RenderType p3, int p4, int p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.OrderedSubmitNodeCollector.submitModel"); }
+    default <S> void submitModel(net.minecraft.client.model.Model<? super S> p0, S p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.resources.Identifier p3, int p4, int p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.OrderedSubmitNodeCollector.submitModel"); }
+    default <S> void submitModel(net.minecraft.client.model.Model<S> p0, S p1, com.mojang.blaze3d.vertex.PoseStack p2, int p3, int p4, int p5, net.minecraft.client.resources.model.sprite.SpriteId p6, net.minecraft.client.resources.model.sprite.SpriteGetter p7, int p8) { kiln.Missing.called("net.minecraft.client.renderer.OrderedSubmitNodeCollector.submitModel"); }
     <S> void submitCrumblingOverlay(net.minecraft.client.model.Model<? super S> p0, S p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.rendertype.RenderType p3, int p4, int p5, int p6, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay p7);
+    default void submitCrumblingOverlay(net.minecraft.client.model.geom.ModelPart p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.rendertype.RenderType p2, int p3, int p4, int p5, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay p6) { kiln.Missing.called("net.minecraft.client.renderer.OrderedSubmitNodeCollector.submitCrumblingOverlay"); }
+    default void submitModelPart(net.minecraft.client.model.geom.ModelPart p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.rendertype.RenderType p2, int p3, int p4, net.minecraft.client.renderer.texture.UvMapping p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.OrderedSubmitNodeCollector.submitModelPart"); }
+    default void submitModelPart(net.minecraft.client.model.geom.ModelPart p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.rendertype.RenderType p2, int p3, int p4, net.minecraft.client.renderer.texture.UvMapping p5, int p6, int p7) { kiln.Missing.called("net.minecraft.client.renderer.OrderedSubmitNodeCollector.submitModelPart"); }
     void submitMovingBlock(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.block.MovingBlockRenderState p1, int p2);
     void submitBlockModel(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.rendertype.RenderType p1, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p2, int[] p3, int p4, int p5, int p6);
     void submitBreakingBlockModel(com.mojang.blaze3d.vertex.PoseStack p0, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p1, int p2, boolean p3);

@@ -28,19 +28,43 @@ import net.minecraft.world.item.enchantment.Enchantment;
 /**
  * The game's enchantments in {@code BuiltInRegistries.kiln$ENCHANTMENT} (the level's {@code Registries.ENCHANTMENT}),
  * read once from the prepared resources ({@code data/<namespace>/enchantment/**.json}): name, items, levels, costs and
- * the exclusive set, and which effect components they have (D-208); what the effects do stays the game's. A mod's own
- * enchantments from its data aren't read yet.
+ * the exclusive set, and which effect components they have (D-208); what the effects do stays the game's. The mods'
+ * own enchantments ({@code data/<namespace>/enchantment/**.json} in a mod's jar, or in a data pack a mod adds to every
+ * world: VeinMiner's generated {@code veinminer_enchantment:veinminer}) are read after them, once the world runs
+ * ({@link #registerMods}, D-313); one the game has already is the game's.
  */
 public final class GameEnchantments {
     private static boolean registered;
 
     private GameEnchantments() {}
 
-    /** The game's enchantment {@code id}'s holder, or null for one it hasn't. */
-    public static Holder<Enchantment> holder(String id) {
+    /**
+     * The enchantment {@code id}'s holder; null for an id that isn't one. An id Kiln has no data of (a mod's
+     * enchantment from a data pack Kiln didn't read, which the game's server knows) gets an enchantment of its name
+     * only, so a stack keeps it and a mod finds it by its key (VeinMiner's {@code Holder.is}, D-313).
+     */
+    public static synchronized Holder<Enchantment> holder(String id) {
         register();
         Identifier key = Identifier.tryParse(id);
-        return key == null ? null : BuiltInRegistries.kiln$ENCHANTMENT.get(key).<Holder<Enchantment>>map(h -> h).orElse(null);
+        if (key == null) {
+            return null;
+        }
+        Optional<? extends Holder<Enchantment>> known = BuiltInRegistries.kiln$ENCHANTMENT.get(key);
+        if (known.isPresent()) {
+            return known.get();
+        }
+        JsonObject named = new JsonObject();
+        JsonObject description = new JsonObject();
+        description.addProperty("translate", "enchantment." + key.getNamespace() + "." + key.getPath());
+        named.add("description", description);
+        try {
+            Registry.register(BuiltInRegistries.kiln$ENCHANTMENT, key, enchantment(named));
+        } catch (RuntimeException e) {
+            Native.log("the enchantment " + key + " can't be made from its name: " + e);
+            return null;
+        }
+        Native.log("Kiln has only the name of the enchantment " + key + " (none of its data)");
+        return BuiltInRegistries.kiln$ENCHANTMENT.get(key).<Holder<Enchantment>>map(h -> h).orElse(null);
     }
 
     /** The enchantments of the game's tag {@code id} ({@code minecraft:curse}), in the tag's order; empty without it. */
@@ -96,6 +120,69 @@ public final class GameEnchantments {
         if (data == null || !Files.isDirectory(data)) {
             return;
         }
+        int count = read(data, "the game's");
+        Native.log("Kiln has the game's " + count + " enchantments");
+    }
+
+    private static boolean modsRead;
+
+    /**
+     * Registers the mods' own enchantments, once, after the game's: from their jars' {@code data} and from the data
+     * packs they add to every world. Called once the world runs (Host, with the recipes), when every mod has started:
+     * a pack a mod makes in code may depend on another's start (VeinMiner's Veinmine pack, only with VeinMiner
+     * Enchantment, D-313).
+     */
+    public static synchronized void registerMods() {
+        register();
+        if (modsRead) {
+            return;
+        }
+        modsRead = true;
+        int mods = 0;
+        try {
+            for (net.fabricmc.loader.api.ModContainer mod
+                    : net.fabricmc.loader.api.FabricLoader.getInstance().getAllMods()) {
+                for (Path root : mod.getRootPaths()) {
+                    Path modData = root.resolve("data");
+                    if (Files.isDirectory(modData)) {
+                        mods += read(modData, mod.getMetadata().getId() + "'s");
+                    }
+                }
+            }
+            // And the data packs the mods add to every world (VeinMiner's generated one, D-305's packs).
+            List<net.minecraft.server.packs.repository.Pack> packs = Gaps.modPacks();
+            Native.log("Kiln reads the mods' enchantments: " + (packs == null ? "no" : packs.size())
+                    + " data packs of theirs");
+            for (net.minecraft.server.packs.repository.Pack pack : packs == null ? List.<net.minecraft.server.packs.repository.Pack>of() : packs) {
+                Path path = net.minecraft.server.packs.repository.Pack.kiln$path(pack.resources);
+                if (path == null) {
+                    continue;
+                }
+                if (Files.isDirectory(path)) {
+                    if (Files.isDirectory(path.resolve("data"))) {
+                        mods += read(path.resolve("data"), "the data pack " + pack.getId() + "'s");
+                    }
+                } else if (Files.isRegularFile(path)) {
+                    try (java.nio.file.FileSystem zip = java.nio.file.FileSystems.newFileSystem(path)) {
+                        Path inside = zip.getPath("/data");
+                        if (Files.isDirectory(inside)) {
+                            mods += read(inside, "the data pack " + pack.getId() + "'s");
+                        }
+                    } catch (IOException e) {
+                        Native.log("the data pack " + pack.getId() + " can't be opened: " + e);
+                    }
+                }
+            }
+        } catch (RuntimeException | LinkageError e) {
+            Native.log("the mods' enchantments can't be listed: " + e);
+        }
+        if (mods > 0) {
+            Native.log("Kiln has the mods' " + mods + " enchantments");
+        }
+    }
+
+    /** Registers the enchantments of one {@code data} folder (the game's or a mod's): how many were new. */
+    private static int read(Path data, String whose) {
         int count = 0;
         try (Stream<Path> namespaces = Files.list(data)) {
             for (Path namespace : namespaces.sorted().toList()) {
@@ -106,22 +193,25 @@ public final class GameEnchantments {
                 try (Stream<Path> files = Files.walk(dir, java.nio.file.FileVisitOption.FOLLOW_LINKS)) {
                     for (Path file : files.filter(f -> f.toString().endsWith(".json")).sorted().toList()) {
                         String path = dir.relativize(file).toString().replace('\\', '/');
-                        Identifier id = Identifier.fromNamespaceAndPath(namespace.getFileName().toString(),
-                                path.substring(0, path.length() - 5));
+                        String space = namespace.getFileName().toString().replace("/", "");
+                        Identifier id = Identifier.fromNamespaceAndPath(space, path.substring(0, path.length() - 5));
+                        if (BuiltInRegistries.kiln$ENCHANTMENT.get(id).isPresent()) {
+                            continue;
+                        }
                         try (Reader in = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                             Registry.register(BuiltInRegistries.kiln$ENCHANTMENT, id,
                                     enchantment(JsonParser.parseReader(in).getAsJsonObject()));
                             count++;
                         } catch (IOException | RuntimeException e) {
-                            Native.log("the game's enchantment " + id + " can't be read: " + e);
+                            Native.log(whose + " enchantment " + id + " can't be read: " + e);
                         }
                     }
                 }
             }
         } catch (IOException e) {
-            Native.log("the game's enchantments can't be listed: " + e);
+            Native.log(whose + " enchantments can't be listed: " + e);
         }
-        Native.log("Kiln has the game's " + count + " enchantments");
+        return count;
     }
 
     private static Enchantment enchantment(JsonObject o) {

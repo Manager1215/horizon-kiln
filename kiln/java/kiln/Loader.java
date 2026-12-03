@@ -24,6 +24,7 @@ public final class Loader {
      */
     static String load(String className, String kind) {
         Mixins.started();
+        net.minecraft.core.registries.BuiltInRegistries.kiln$fillRoot();
         // The game's creative tabs are in their registry before any mod's, as vanilla's registry has them: a mod's tab
         // comes after them, in the order a recipe viewer lists them (D-168).
         GameTabs.register();
@@ -58,6 +59,14 @@ public final class Loader {
             failed = describe(t);
         } finally {
             Breadcrumb.leave(depth);
+        }
+        // The registries the entrypoint made fill, as the game fills its own once their classes are made (D-272).
+        try {
+            net.minecraft.core.registries.BuiltInRegistries.kiln$runBootstraps();
+        } catch (Throwable t) {
+            if (failed == null) {
+                failed = describe(t);
+            }
         }
         started(mod, failed);
         return failed;
@@ -152,7 +161,7 @@ public final class Loader {
      * {@code INSTANCE}, Fabric Language Kotlin's adapter), else a new one, its constructor reached even when it isn't
      * public (D-098).
      */
-    private static Object instance(Class<?> c) throws ReflectiveOperationException {
+    static Object instance(Class<?> c) throws ReflectiveOperationException {
         try {
             java.lang.reflect.Field field = c.getDeclaredField("INSTANCE");
             if (java.lang.reflect.Modifier.isStatic(field.getModifiers()) && field.getType() == c) {
@@ -199,7 +208,11 @@ public final class Loader {
     }
 
     /** What went wrong, and where in the mod's code (the first frame outside Java's own classes). */
-    private static String describe(Throwable t) {
+    public static String describe(Throwable t) {
+        // KILN_TRACE: the whole stack on stderr, for finding what a stand-in lacks (the line below names one frame).
+        if (System.getenv("KILN_TRACE") != null) {
+            t.printStackTrace();
+        }
         // A static initializer's failure, or a reflective call's: what went wrong inside.
         while ((t instanceof ExceptionInInitializerError || t instanceof InvocationTargetException) && t.getCause() != null) {
             t = t.getCause();

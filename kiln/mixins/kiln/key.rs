@@ -11,11 +11,10 @@ fn kiln_key(game: &mut crate::game::Game<'_>, key: &str, pressed: bool) {
     if !pressed {
         m::mod_screen(|s| s.released(key));
     }
-    // Held or not, for KeyMapping.isDown; a press while playing, for consumeClick. The modifier keys count over a
-    // screen too, as the game's own `hasShiftDown` reads the keyboard: a shift-click or a ctrl-click on a mod's screen
-    // (a recipe viewer's "+" moving as many as it can, its cheat mode's toggle; D-167).
-    let modifier = ["shift", "control", "alt", "win"].iter().any(|m| key.ends_with(&format!("left.{m}")) || key.ends_with(&format!("right.{m}")));
-    m::key_held(key, pressed && (game.native_playing() || modifier));
+    // Held or not, as the keyboard holds it (InputConstants.isKeyDown; the modifiers for `hasShiftDown` over a
+    // screen, D-167); a press while playing, for consumeClick. A screen open keeps the mappings from taking a press
+    // in Java, as vanilla's (D-351).
+    m::key_held(key, pressed);
     if pressed && game.native_playing() {
         // Kiln's overlay's key (D-113): F7 unless bound otherwise on Kiln's page in Options > Mods. Over the overlay,
         // the overlay itself takes it, and closes.

@@ -59,6 +59,63 @@ public final class Items {
                 Item.kiln$game(id, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     }
 
+    /**
+     * The game's registering of an item (a mod reaches it through Fabric's access widener): the item {@code make}
+     * gives from the properties with their id set, registered under {@code key}.
+     */
+    public static Item registerItem(ResourceKey<Item> key, java.util.function.Function<Item.Properties, Item> make,
+            Item.Properties properties) {
+        return Registry.register(BuiltInRegistries.ITEM, key, make.apply(properties.setId(key)));
+    }
+
+    public static Item registerItem(ResourceKey<Item> key, java.util.function.Function<Item.Properties, Item> make) {
+        return registerItem(key, make, new Item.Properties());
+    }
+
+    public static Item registerItem(ResourceKey<Item> key, Item.Properties properties) {
+        return registerItem(key, Item::new, properties);
+    }
+
+    public static Item registerItem(ResourceKey<Item> key) {
+        return registerItem(key, Item::new, new Item.Properties());
+    }
+
+    public static Item registerItem(net.minecraft.references.BlockItemId id,
+            java.util.function.Function<Item.Properties, Item> make, Item.Properties properties) {
+        return registerItem(id.item(), make, properties);
+    }
+
+    public static Item registerItem(net.minecraft.references.BlockItemId id,
+            java.util.function.Function<Item.Properties, Item> make) {
+        return registerItem(id.item(), make, new Item.Properties());
+    }
+
+    /** A block's item: {@code make} from the block and the properties, named as the block. */
+    public static Item registerBlock(net.minecraft.references.BlockItemId id, net.minecraft.world.level.block.Block block,
+            java.util.function.BiFunction<net.minecraft.world.level.block.Block, Item.Properties, Item> make,
+            Item.Properties properties) {
+        return registerItem(id.item(), p -> make.apply(block, p), properties.useBlockDescriptionPrefix());
+    }
+
+    public static Item registerBlock(net.minecraft.references.BlockItemId id, net.minecraft.world.level.block.Block block,
+            java.util.function.BiFunction<net.minecraft.world.level.block.Block, Item.Properties, Item> make) {
+        return registerBlock(id, block, make, new Item.Properties());
+    }
+
+    public static Item registerBlock(net.minecraft.references.BlockItemId id, net.minecraft.world.level.block.Block block,
+            Item.Properties properties) {
+        return registerBlock(id, block, BlockItem::new, properties);
+    }
+
+    public static Item registerBlock(net.minecraft.references.BlockItemId id, net.minecraft.world.level.block.Block block,
+            java.util.function.UnaryOperator<Item.Properties> properties) {
+        return registerBlock(id, block, BlockItem::new, properties.apply(new Item.Properties()));
+    }
+
+    public static Item registerBlock(net.minecraft.references.BlockItemId id, net.minecraft.world.level.block.Block block) {
+        return registerBlock(id, block, BlockItem::new, new Item.Properties());
+    }
+
     /** The game's sixteen items {@code <colour>_<suffix>}, in DyeColor's order. */
     private static net.minecraft.world.level.block.ColorCollection<Item> colors(String suffix) {
         return net.minecraft.world.level.block.ColorCollection.kiln$of(color -> game(color + "_" + suffix));
@@ -330,7 +387,7 @@ public final class Items {
     public static final Item CHIPPED_ANVIL = game("chipped_anvil");
     public static final Item CHISELED_BOOKSHELF = game("chiseled_bookshelf");
     public static final Item CHISELED_CINNABAR = game("chiseled_cinnabar");
-    public static final Item CHISELED_COPPER = game("chiseled_copper");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> CHISELED_COPPER = kiln.Constants.copperItems("chiseled_copper");
     public static final Item CHISELED_DEEPSLATE = game("chiseled_deepslate");
     public static final Item CHISELED_NETHER_BRICKS = game("chiseled_nether_bricks");
     public static final Item CHISELED_POLISHED_BLACKSTONE = game("chiseled_polished_blackstone");
@@ -385,20 +442,20 @@ public final class Items {
     public static final Item COOKED_SALMON = game("cooked_salmon");
     public static final Item COOKIE = game("cookie");
     public static final Item COPPER_AXE = game("copper_axe");
-    public static final Item COPPER_BARS = game("copper_bars");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_BARS = kiln.Constants.copperItems("copper_bars");
     public static final Item COPPER_BOOTS = game("copper_boots");
-    public static final Item COPPER_BULB = game("copper_bulb");
-    public static final Item COPPER_CHAIN = game("copper_chain");
-    public static final Item COPPER_CHEST = game("copper_chest");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_BULB = kiln.Constants.copperItems("copper_bulb");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_CHAIN = kiln.Constants.copperItems("copper_chain");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_CHEST = kiln.Constants.copperItems("copper_chest");
     public static final Item COPPER_CHESTPLATE = game("copper_chestplate");
-    public static final Item COPPER_DOOR = game("copper_door");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_DOOR = kiln.Constants.copperItems("copper_door");
     public static final Item COPPER_GOLEM_SPAWN_EGG = game("copper_golem_spawn_egg");
-    public static final Item COPPER_GOLEM_STATUE = game("copper_golem_statue");
-    public static final Item COPPER_GRATE = game("copper_grate");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_GOLEM_STATUE = kiln.Constants.copperItems("copper_golem_statue");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_GRATE = kiln.Constants.copperItems("copper_grate");
     public static final Item COPPER_HELMET = game("copper_helmet");
     public static final Item COPPER_HOE = game("copper_hoe");
     public static final Item COPPER_HORSE_ARMOR = game("copper_horse_armor");
-    public static final Item COPPER_LANTERN = game("copper_lantern");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_LANTERN = kiln.Constants.copperItems("copper_lantern");
     public static final Item COPPER_LEGGINGS = game("copper_leggings");
     public static final Item COPPER_NAUTILUS_ARMOR = game("copper_nautilus_armor");
     public static final Item COPPER_ORE = game("copper_ore");
@@ -407,7 +464,7 @@ public final class Items {
     public static final Item COPPER_SPEAR = game("copper_spear");
     public static final Item COPPER_SWORD = game("copper_sword");
     public static final Item COPPER_TORCH = game("copper_torch");
-    public static final Item COPPER_TRAPDOOR = game("copper_trapdoor");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> COPPER_TRAPDOOR = kiln.Constants.copperItems("copper_trapdoor");
     public static final Item CORNFLOWER = game("cornflower");
     public static final Item COW_SPAWN_EGG = game("cow_spawn_egg");
     public static final Item CRACKED_DEEPSLATE_BRICKS = game("cracked_deepslate_bricks");
@@ -439,8 +496,8 @@ public final class Items {
     public static final Item CRIMSON_STEM = game("crimson_stem");
     public static final Item CRIMSON_TRAPDOOR = game("crimson_trapdoor");
     public static final Item CROSSBOW = game("crossbow");
-    public static final Item CUT_COPPER = game("cut_copper");
-    public static final Item CUT_COPPER_STAIRS = game("cut_copper_stairs");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> CUT_COPPER = kiln.Constants.copperItems("cut_copper");
+    public static final net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.item.Item> CUT_COPPER_STAIRS = kiln.Constants.copperItems("cut_copper_stairs");
     public static final Item CUT_RED_SANDSTONE = game("cut_red_sandstone");
     public static final Item CUT_RED_SANDSTONE_SLAB = game("cut_red_sandstone_slab");
     public static final Item CUT_SANDSTONE = game("cut_sandstone");
@@ -1741,5 +1798,20 @@ public final class Items {
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public static java.util.function.Function<net.minecraft.world.item.Item.Properties, net.minecraft.world.item.Item> createBlockItemWithCustomItemName(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.world.item.Items.createBlockItemWithCustomItemName"); return kiln.Constants.nothing(java.util.function.Function.class); }
+    public static net.minecraft.world.item.Item registerSpawnEgg(net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> p0, net.minecraft.world.entity.EntityType<?> p1) { kiln.Missing.called("net.minecraft.world.item.Items.registerSpawnEgg"); return null; }
+    public static net.minecraft.world.item.Item registerBlock(net.minecraft.references.BlockItemId p0, net.minecraft.world.level.block.Block p1, net.minecraft.world.level.block.Block... p2) { kiln.Missing.called("net.minecraft.world.item.Items.registerBlock"); return null; }
     // End of what tools/kiln-stubs.py generated.
 }

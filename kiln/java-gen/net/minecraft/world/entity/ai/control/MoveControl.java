@@ -4,11 +4,19 @@
 package net.minecraft.world.entity.ai.control;
 
 public class MoveControl<T extends net.minecraft.world.entity.Mob> implements net.minecraft.world.entity.ai.control.Control {
+    protected T mob;
+    protected double wantedX;
+    protected double wantedY;
+    protected double wantedZ;
+    protected double speedModifier;
+    protected net.minecraft.world.entity.ai.control.MoveControl.Operation operation;
     public MoveControl(T p0) {  }
     public boolean hasWanted() { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.hasWanted"); return false; }
     public double getSpeedModifier() { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.getSpeedModifier"); return 0.0; }
     public void setWantedPosition(double p0, double p1, double p2, double p3) { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.setWantedPosition"); }
+    public void strafe(float p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.strafe"); }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.tick"); }
+    protected float rotlerp(float p0, float p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.rotlerp"); return 0.0F; }
     public double getWantedX() { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.getWantedX"); return 0.0; }
     public double getWantedY() { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.getWantedY"); return 0.0; }
     public double getWantedZ() { kiln.Missing.called("net.minecraft.world.entity.ai.control.MoveControl.getWantedZ"); return 0.0; }

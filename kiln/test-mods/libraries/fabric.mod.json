@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "kiln_test_libraries",
+  "version": "0.0.1",
+  "name": "Kiln Test Libraries",
+  "description": "A mod for Kiln's tests: it uses what library mods (Bookshelf, Puzzles Lib, Open Parties and Claims, The Lost Cities) need of Kiln's stand-ins; its entrypoint fails unless each links and behaves as the game's.",
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["kiln.test.libraries.Checks"]
+  }
+}

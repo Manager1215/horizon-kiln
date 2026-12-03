@@ -4,13 +4,26 @@
 package net.minecraft.client.model;
 
 public class HumanoidModel<T extends net.minecraft.client.renderer.entity.state.HumanoidRenderState> extends net.minecraft.client.model.EntityModel<T> implements net.minecraft.client.model.ArmedModel<T>, net.minecraft.client.model.HeadedModel {
-    public static final java.util.Map<net.minecraft.world.entity.EquipmentSlot, java.util.Set<java.lang.String>> ADULT_ARMOR_PARTS_PER_SLOT = null;
-    public static final java.util.Map<net.minecraft.world.entity.EquipmentSlot, java.util.Set<java.lang.String>> BABY_ARMOR_PARTS_PER_SLOT = null;
+    public static final java.util.Map<net.minecraft.world.entity.EquipmentSlot, java.util.Set<java.lang.String>> ADULT_ARMOR_PARTS_PER_SLOT = new java.util.HashMap<>();
+    public static final java.util.Map<net.minecraft.world.entity.EquipmentSlot, java.util.Set<java.lang.String>> BABY_ARMOR_PARTS_PER_SLOT = new java.util.HashMap<>();
+    public net.minecraft.client.model.geom.ModelPart head;
+    public net.minecraft.client.model.geom.ModelPart hat;
+    public net.minecraft.client.model.geom.ModelPart body;
+    public net.minecraft.client.model.geom.ModelPart rightArm;
+    public net.minecraft.client.model.geom.ModelPart leftArm;
+    public net.minecraft.client.model.geom.ModelPart rightLeg;
+    public net.minecraft.client.model.geom.ModelPart leftLeg;
     public HumanoidModel(net.minecraft.client.model.geom.ModelPart p0) { super(p0); }
     public HumanoidModel(net.minecraft.client.model.geom.ModelPart p0, java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> p1) { super(p0, p1); }
-    public static net.minecraft.client.model.geom.builders.MeshDefinition createBaseArmorMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.createBaseArmorMesh"); return new net.minecraft.client.model.geom.builders.MeshDefinition(); }
-    public static net.minecraft.client.model.geom.builders.MeshDefinition createBabyArmorMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0, net.minecraft.client.model.geom.PartPose p1) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.createBabyArmorMesh"); return new net.minecraft.client.model.geom.builders.MeshDefinition(); }
+    public static net.minecraft.client.model.geom.builders.MeshDefinition createMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0, float p1) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.createMesh"); return null; }
+    public static net.minecraft.client.model.geom.builders.MeshDefinition createBaseArmorMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.createBaseArmorMesh"); return null; }
+    public static net.minecraft.client.model.geom.builders.MeshDefinition createBabyArmorMesh(net.minecraft.client.model.geom.builders.CubeDeformation p0, net.minecraft.client.model.geom.PartPose p1) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.createBabyArmorMesh"); return null; }
+    public void setupAnim(T p0) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.setupAnim"); }
     public void translateToHand(net.minecraft.client.renderer.entity.state.HumanoidRenderState p0, net.minecraft.world.entity.HumanoidArm p1, com.mojang.blaze3d.vertex.PoseStack p2) { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.translateToHand"); }
     public net.minecraft.client.model.geom.ModelPart getHead() { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.getHead"); return null; }
     protected HumanoidModel() { super(); }
+    public static enum ArmPose {
+        EMPTY, ITEM, BLOCK, BOW_AND_ARROW, THROW_TRIDENT, CROSSBOW_CHARGE, CROSSBOW_HOLD, SPYGLASS, TOOT_HORN, BRUSH, SPEAR;
+        public boolean isTwoHanded() { kiln.Missing.called("net.minecraft.client.model.HumanoidModel.ArmPose.isTwoHanded"); return false; }
+    }
 }

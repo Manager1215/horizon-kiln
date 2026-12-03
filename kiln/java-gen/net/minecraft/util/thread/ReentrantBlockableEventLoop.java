@@ -5,5 +5,7 @@ package net.minecraft.util.thread;
 
 public abstract class ReentrantBlockableEventLoop<R extends java.lang.Runnable> extends net.minecraft.util.thread.BlockableEventLoop<R> {
     public ReentrantBlockableEventLoop(java.lang.String p0, boolean p1) { super(p0, p1); }
+    protected boolean scheduleExecutables() { kiln.Missing.called("net.minecraft.util.thread.ReentrantBlockableEventLoop.scheduleExecutables"); return false; }
+    protected boolean runningTask() { kiln.Missing.called("net.minecraft.util.thread.ReentrantBlockableEventLoop.runningTask"); return false; }
     protected ReentrantBlockableEventLoop() { super(); }
 }

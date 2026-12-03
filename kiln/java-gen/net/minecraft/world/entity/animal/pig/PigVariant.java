@@ -4,7 +4,7 @@
 package net.minecraft.world.entity.animal.pig;
 
 public record PigVariant(net.minecraft.world.entity.variant.ModelAndTexture<net.minecraft.world.entity.animal.pig.PigVariant.ModelType> modelAndTexture, net.minecraft.core.ClientAsset.ResourceTexture babyTexture, net.minecraft.world.entity.variant.SpawnPrioritySelectors spawnConditions) implements net.minecraft.world.entity.variant.PriorityProvider<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition> {
-    public java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors() { kiln.Missing.called("net.minecraft.world.entity.animal.pig.PigVariant.selectors"); return null; }
+    public java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors() { kiln.Missing.called("net.minecraft.world.entity.animal.pig.PigVariant.selectors"); return new java.util.ArrayList<>(); }
     public static enum ModelType implements net.minecraft.util.StringRepresentable {
         NORMAL, COLD;
         public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.world.entity.animal.pig.PigVariant.ModelType.getSerializedName"); return null; }

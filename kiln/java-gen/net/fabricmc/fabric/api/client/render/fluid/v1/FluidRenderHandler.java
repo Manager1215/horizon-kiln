@@ -4,5 +4,5 @@
 package net.fabricmc.fabric.api.client.render.fluid.v1;
 
 public interface FluidRenderHandler {
-    default void renderFluid(net.minecraft.client.renderer.block.FluidRenderer p0, net.minecraft.core.BlockPos p1, net.minecraft.client.renderer.block.BlockAndTintGetter p2, java.lang.Object p3, net.minecraft.world.level.block.state.BlockState p4, net.minecraft.world.level.material.FluidState p5) { kiln.Missing.called("net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler.renderFluid"); }
+    default void renderFluid(net.minecraft.client.renderer.block.FluidRenderer p0, net.minecraft.core.BlockPos p1, net.minecraft.client.renderer.block.BlockAndTintGetter p2, net.minecraft.client.renderer.block.FluidRenderer.Output p3, net.minecraft.world.level.block.state.BlockState p4, net.minecraft.world.level.material.FluidState p5) { kiln.Missing.called("net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler.renderFluid"); }
 }

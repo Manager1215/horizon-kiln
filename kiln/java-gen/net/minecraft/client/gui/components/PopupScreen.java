@@ -4,7 +4,14 @@
 package net.minecraft.client.gui.components;
 
 public class PopupScreen extends net.minecraft.client.gui.screens.Screen {
-    public static final net.minecraft.resources.Identifier BACKGROUND_SPRITE = null;
+    public static final net.minecraft.resources.Identifier BACKGROUND_SPRITE = net.minecraft.resources.Identifier.withDefaultNamespace("popup/background");
     public static final int BG_BORDER_WITH_SPACING = 18;
     protected PopupScreen() { super((net.minecraft.network.chat.Component) null); }
+    public static class Builder {
+        public Builder(net.minecraft.client.gui.screens.Screen p0, net.minecraft.network.chat.Component p1) {  }
+        public net.minecraft.client.gui.components.PopupScreen.Builder addMessage(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.components.PopupScreen.Builder.addMessage"); return this; }
+        public net.minecraft.client.gui.components.PopupScreen.Builder addButton(net.minecraft.network.chat.Component p0, java.util.function.Consumer<net.minecraft.client.gui.components.PopupScreen> p1) { kiln.Missing.called("net.minecraft.client.gui.components.PopupScreen.Builder.addButton"); return this; }
+        public net.minecraft.client.gui.components.PopupScreen build() { kiln.Missing.called("net.minecraft.client.gui.components.PopupScreen.Builder.build"); return new net.minecraft.client.gui.components.PopupScreen(); }
+        protected Builder() {  }
+    }
 }

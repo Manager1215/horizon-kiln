@@ -7,12 +7,16 @@ public abstract class EnchantmentsPredicate implements net.minecraft.advancement
     public java.util.List<net.minecraft.advancements.predicates.EnchantmentPredicate> enchantments;
     protected EnchantmentsPredicate(java.util.List<net.minecraft.advancements.predicates.EnchantmentPredicate> p0) {  }
     public boolean matches(net.minecraft.world.item.enchantment.ItemEnchantments p0) { kiln.Missing.called("net.minecraft.core.component.predicates.EnchantmentsPredicate.matches"); return false; }
-    public static net.minecraft.core.component.predicates.EnchantmentsPredicate.Enchantments enchantments(java.util.List<net.minecraft.advancements.predicates.EnchantmentPredicate> p0) { kiln.Missing.called("net.minecraft.core.component.predicates.EnchantmentsPredicate.enchantments"); return null; }
+    public static net.minecraft.core.component.predicates.EnchantmentsPredicate.Enchantments enchantments(java.util.List<net.minecraft.advancements.predicates.EnchantmentPredicate> p0) { kiln.Missing.called("net.minecraft.core.component.predicates.EnchantmentsPredicate.enchantments"); return new net.minecraft.core.component.predicates.EnchantmentsPredicate.Enchantments(); }
     protected EnchantmentsPredicate() {  }
-    public static class Enchantments {
-        protected Enchantments() {}
+    public static class Enchantments extends net.minecraft.core.component.predicates.EnchantmentsPredicate {
+        protected Enchantments(java.util.List<net.minecraft.advancements.predicates.EnchantmentPredicate> p0) { super(p0); }
+        public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.enchantment.ItemEnchantments> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.EnchantmentsPredicate.Enchantments.componentType"); return null; }
+        protected Enchantments() { super(); }
     }
-    public static class StoredEnchantments {
-        protected StoredEnchantments() {}
+    public static class StoredEnchantments extends net.minecraft.core.component.predicates.EnchantmentsPredicate {
+        protected StoredEnchantments(java.util.List<net.minecraft.advancements.predicates.EnchantmentPredicate> p0) { super(p0); }
+        public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.enchantment.ItemEnchantments> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.EnchantmentsPredicate.StoredEnchantments.componentType"); return null; }
+        protected StoredEnchantments() { super(); }
     }
 }

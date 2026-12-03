@@ -9,6 +9,12 @@ public abstract class BrewingProvider {
     public java.util.Set<net.minecraft.core.Holder<net.minecraft.world.item.alchemy.Potion>> potions;
     public net.minecraft.data.recipes.RecipeOutput output;
     protected BrewingProvider(net.minecraft.data.recipes.RecipeOutput p0) {  }
+    protected void addContainerTransformation(net.minecraft.world.item.Item p0, net.minecraft.world.item.Item p1, net.minecraft.world.item.Item p2) { kiln.Missing.called("net.minecraft.data.recipes.BrewingProvider.addContainerTransformation"); }
+    protected void addContainer(net.minecraft.world.item.Item p0) { kiln.Missing.called("net.minecraft.data.recipes.BrewingProvider.addContainer"); }
+    protected void buildMix(net.minecraft.core.Holder<net.minecraft.world.item.alchemy.Potion> p0, net.minecraft.world.item.Item p1, net.minecraft.core.Holder<net.minecraft.world.item.alchemy.Potion> p2) { kiln.Missing.called("net.minecraft.data.recipes.BrewingProvider.buildMix"); }
+    protected void buildStartMix(net.minecraft.world.item.Item p0, net.minecraft.core.Holder<net.minecraft.world.item.alchemy.Potion> p1) { kiln.Missing.called("net.minecraft.data.recipes.BrewingProvider.buildStartMix"); }
+    protected void save(net.minecraft.data.recipes.BrewingRecipeBuilder p0) { kiln.Missing.called("net.minecraft.data.recipes.BrewingProvider.save"); }
+    public void buildRecipes() { kiln.Missing.called("net.minecraft.data.recipes.BrewingProvider.buildRecipes"); }
     protected BrewingProvider() {  }
     public static record ContainerTransformation(net.minecraft.world.item.Item container, net.minecraft.world.item.Item reagent, net.minecraft.world.item.Item output) {
     }

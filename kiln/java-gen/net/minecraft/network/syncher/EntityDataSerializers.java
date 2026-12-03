@@ -7,11 +7,19 @@ public class EntityDataSerializers {
     public static final net.minecraft.network.syncher.EntityDataSerializer<java.lang.Byte> BYTE = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<java.lang.Integer> INT = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<java.lang.Long> LONG = null;
+    public static final net.minecraft.network.syncher.EntityDataSerializer<java.lang.Float> FLOAT = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<java.lang.String> STRING = null;
+    public static final net.minecraft.network.syncher.EntityDataSerializer<java.util.Optional<net.minecraft.network.chat.Component>> OPTIONAL_COMPONENT = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<net.minecraft.world.item.ItemStack> ITEM_STACK = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<java.lang.Boolean> BOOLEAN = null;
+    public static final net.minecraft.network.syncher.EntityDataSerializer<net.minecraft.core.BlockPos> BLOCK_POS = null;
+    public static final net.minecraft.network.syncher.EntityDataSerializer<net.minecraft.core.Direction> DIRECTION = null;
+    public static final net.minecraft.network.syncher.EntityDataSerializer<java.util.Optional<net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity>>> OPTIONAL_LIVING_ENTITY_REFERENCE = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<java.util.OptionalInt> OPTIONAL_UNSIGNED_INT = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<net.minecraft.world.entity.Pose> POSE = null;
     public static final net.minecraft.network.syncher.EntityDataSerializer<org.joml.Vector3fc> VECTOR3 = null;
+    public static void registerSerializer(net.minecraft.network.syncher.EntityDataSerializer<?> p0) { kiln.Missing.called("net.minecraft.network.syncher.EntityDataSerializers.registerSerializer"); }
+    public static net.minecraft.network.syncher.EntityDataSerializer<?> getSerializer(int p0) { kiln.Missing.called("net.minecraft.network.syncher.EntityDataSerializers.getSerializer"); return kiln.Constants.nothing(net.minecraft.network.syncher.EntityDataSerializer.class); }
+    public static int getSerializedId(net.minecraft.network.syncher.EntityDataSerializer<?> p0) { kiln.Missing.called("net.minecraft.network.syncher.EntityDataSerializers.getSerializedId"); return 0; }
     protected EntityDataSerializers() {  }
 }

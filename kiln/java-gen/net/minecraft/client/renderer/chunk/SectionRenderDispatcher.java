@@ -5,11 +5,24 @@ package net.minecraft.client.renderer.chunk;
 
 public class SectionRenderDispatcher {
     public SectionRenderDispatcher(net.minecraft.TracingExecutor p0, net.minecraft.client.renderer.RenderBuffers p1, net.minecraft.client.renderer.chunk.SectionCompiler p2, java.util.function.Consumer<net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection> p3) {  }
+    public net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSectionBufferSlice getRenderSectionSlice(net.minecraft.client.renderer.chunk.SectionMesh p0, net.minecraft.client.renderer.chunk.ChunkSectionLayer p1) { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.getRenderSectionSlice"); return new net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSectionBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L); }
+    public void lock() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.lock"); }
+    public void unlock() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.unlock"); }
+    public void dispose() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.dispose"); }
+    public int getCompileQueueSize() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.getCompileQueueSize"); return 0; }
+    public int getFreeBufferCount() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.getFreeBufferCount"); return 0; }
     protected SectionRenderDispatcher() {  }
     public class RenderSection implements net.minecraft.client.RotatingSectionStorage.Value {
+        public java.util.concurrent.atomic.AtomicReference<net.minecraft.client.renderer.chunk.SectionMesh> sectionMesh;
         public RenderSection(int p0, long p1) {  }
+        public float getVisibility(long p0, long p1) { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.getVisibility"); return 0.0F; }
         public void setSectionNode(long p0) { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.setSectionNode"); }
+        public net.minecraft.client.renderer.chunk.SectionMesh getSectionMesh() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.getSectionMesh"); return null; }
+        public net.minecraft.core.BlockPos getRenderOrigin() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.getRenderOrigin"); return null; }
         public long getSectionNode() { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.getSectionNode"); return 0L; }
+        public void compileAsync(net.minecraft.client.renderer.chunk.RenderSectionRegion p0) { kiln.Missing.called("net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.compileAsync"); }
         protected RenderSection() {  }
+    }
+    public static record RenderSectionBufferSlice(com.mojang.renderpearl.api.buffers.GpuBuffer vertexBuffer, long vertexBufferOffset, com.mojang.renderpearl.api.buffers.GpuBuffer indexBuffer, long indexBufferOffset) {
     }
 }

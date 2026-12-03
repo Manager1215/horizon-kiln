@@ -4,6 +4,7 @@
 package net.minecraft.world.entity.ai.navigation;
 
 public class WallClimberNavigation extends net.minecraft.world.entity.ai.navigation.GroundPathNavigation {
+    public net.minecraft.core.BlockPos pathToPosition;
     public WallClimberNavigation(net.minecraft.world.entity.Mob p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected WallClimberNavigation() { super(); }
 }

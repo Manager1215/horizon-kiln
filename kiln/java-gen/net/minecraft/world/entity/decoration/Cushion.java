@@ -6,5 +6,6 @@ package net.minecraft.world.entity.decoration;
 public class Cushion extends net.minecraft.world.entity.decoration.BlockAttachedEntity {
     public Cushion(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.decoration.Cushion> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public net.minecraft.world.item.DyeColor getColor() { kiln.Missing.called("net.minecraft.world.entity.decoration.Cushion.getColor"); return null; }
+    public void setColor(net.minecraft.world.item.DyeColor p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.Cushion.setColor"); }
     protected Cushion() { super(); }
 }

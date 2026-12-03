@@ -3,14 +3,16 @@
 
 package net.minecraft.client.renderer.blockentity;
 
-public class DecoratedPotRenderer {
+public class DecoratedPotRenderer implements net.minecraft.client.renderer.blockentity.BlockEntityRenderer<net.minecraft.world.level.block.entity.DecoratedPotBlockEntity, net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState> {
     public DecoratedPotRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context p0) {  }
     public DecoratedPotRenderer(net.minecraft.client.renderer.special.SpecialModelRenderer.BakingContext p0) {  }
     public DecoratedPotRenderer(net.minecraft.client.model.geom.EntityModelSet p0, net.minecraft.client.resources.model.sprite.SpriteGetter p1) {  }
     private net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.SideSprite getSideSprite(java.util.Optional<? extends net.minecraft.world.item.ItemInstance> p0) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.getSideSprite"); return new net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.SideSprite((net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.texture.TextureAtlasSprite) null); }
+    public net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.createRenderState"); return null; }
     public void submit(net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.submit"); }
-    public void submit(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.SubmitNodeCollector p1, int p2, int p3, net.minecraft.world.level.block.entity.PotDecorations p4, int p5) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.submit"); }
+    public static com.mojang.math.Transformation modelTransformation(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.modelTransformation"); return null; }
     protected DecoratedPotRenderer() {  }
     public static record SideSprite(net.minecraft.client.renderer.rendertype.RenderType renderType, net.minecraft.client.renderer.texture.TextureAtlasSprite sprite) {
+        public static net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.SideSprite create(net.minecraft.client.resources.model.sprite.SpriteGetter p0, net.minecraft.client.resources.model.sprite.SpriteId p1) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.SideSprite.create"); return new net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.SideSprite((net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.texture.TextureAtlasSprite) null); }
     }
 }

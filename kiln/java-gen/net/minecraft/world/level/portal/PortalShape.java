@@ -4,6 +4,7 @@
 package net.minecraft.world.level.portal;
 
 public class PortalShape {
+    public static java.util.Optional<net.minecraft.world.level.portal.PortalShape> findEmptyPortalShape(net.minecraft.world.level.LevelAccessor p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Direction.Axis p2) { kiln.Missing.called("net.minecraft.world.level.portal.PortalShape.findEmptyPortalShape"); return java.util.Optional.empty(); }
     public static net.minecraft.world.phys.Vec3 findCollisionFreePosition(net.minecraft.world.phys.Vec3 p0, net.minecraft.server.level.ServerLevel p1, net.minecraft.world.entity.Entity p2, net.minecraft.world.entity.EntityDimensions p3) { kiln.Missing.called("net.minecraft.world.level.portal.PortalShape.findCollisionFreePosition"); return null; }
     protected PortalShape() {  }
 }

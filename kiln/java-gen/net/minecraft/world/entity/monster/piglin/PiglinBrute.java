@@ -5,5 +5,10 @@ package net.minecraft.world.entity.monster.piglin;
 
 public class PiglinBrute extends net.minecraft.world.entity.monster.piglin.AbstractPiglin {
     public PiglinBrute(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.piglin.PiglinBrute> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.PiglinBrute.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.PiglinBrute.finalizeSpawn"); return null; }
+    public net.minecraft.world.entity.ai.Brain<net.minecraft.world.entity.monster.piglin.PiglinBrute> getBrain() { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.PiglinBrute.getBrain"); return null; }
+    public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.PiglinBrute.wantsToPickUp"); return false; }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.PiglinBrute.hurtServer"); return false; }
     protected PiglinBrute() { super(); }
 }

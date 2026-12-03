@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "kiln.test.questions",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["VarIntMixin", "AddressResolverMixin", "ServerPacksSourceMixin"],
+  "client": ["WorldOpenFlowsMixin", "CreateWorldScreenMixin", "PackEntryMixin"],
+  "injectors": {"defaultRequire": 1}
+}

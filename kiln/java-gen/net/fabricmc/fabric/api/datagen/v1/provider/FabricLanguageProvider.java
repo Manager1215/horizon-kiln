@@ -4,13 +4,19 @@
 package net.fabricmc.fabric.api.datagen.v1.provider;
 
 public abstract class FabricLanguageProvider implements net.minecraft.data.DataProvider {
+    protected net.fabricmc.fabric.api.datagen.v1.FabricPackOutput packOutput;
     protected FabricLanguageProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) {  }
     protected FabricLanguageProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.lang.String p1, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p2) {  }
+    public abstract void generateTranslations(net.minecraft.core.HolderLookup.Provider p0, net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder p1);
+    protected java.nio.file.Path getLangFilePath(java.lang.String p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.getLangFilePath"); return null; }
     protected FabricLanguageProvider() {  }
     public static interface TranslationBuilder {
         boolean has(java.lang.String p0);
         java.lang.String overwrite(java.lang.String p0, java.lang.String p1);
         default void add(java.lang.String p0, java.lang.String p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder.add"); }
+        default void add(net.minecraft.world.item.Item p0, java.lang.String p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder.add"); }
+        default void add(net.minecraft.world.level.block.Block p0, java.lang.String p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder.add"); }
+        default void add(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> p0, java.lang.String p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder.add"); }
         default void add(net.minecraft.tags.TagKey<?> p0, java.lang.String p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder.add"); }
         default void add(java.nio.file.Path p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder.add"); }
     }

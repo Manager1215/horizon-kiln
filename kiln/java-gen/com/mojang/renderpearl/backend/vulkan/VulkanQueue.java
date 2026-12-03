@@ -5,4 +5,5 @@ package com.mojang.renderpearl.backend.vulkan;
 
 public record VulkanQueue(java.lang.Object vkQueue, int queueFamilyIndex) {
     public VulkanQueue(com.mojang.renderpearl.backend.vulkan.VulkanDevice p0, int p1, int p2) { this((java.lang.Object) null, p1); }
+    public void waitIdle() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanQueue.waitIdle"); }
 }

@@ -16,11 +16,15 @@ fn kiln_tick(game: &mut crate::game::Game<'_>) {
         return;
     }
     let data_dir = game.native_data_dir(m::ID);
+    // D-340: whether this game's Horizon is the commit Kiln was tested on (logged once; chat and overlay say it).
+    m::set_horizon_build(h::horizon_build);
     crate::game::kiln_jvm::set_resources(&game.options.resources);
     // D-112: the game's Java starts with its crash window.
     m::set_crash_watch(true);
     // D-180: the game's baby sizes, which Java's entities of a game type take when loaded as babies.
     m::set_babies(h::babies_field);
+    // The game's effects' colours (Status Effect Bars' bars take them, D-291).
+    m::set_effect_colors(h::effect_colors_field);
     let snapshot = h::snapshot(game);
     let lines = m::tick(
         &data_dir,

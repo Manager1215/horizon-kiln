@@ -4,7 +4,11 @@
 package net.minecraft.world.entity.monster.skeleton;
 
 public class Bogged extends net.minecraft.world.entity.monster.skeleton.AbstractSkeleton implements net.minecraft.world.entity.Shearable {
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
     public Bogged(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.Bogged> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.readAdditionalSaveData"); }
     public boolean isSheared() { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.isSheared"); return false; }
     public void shear(net.minecraft.server.level.ServerLevel p0, net.minecraft.sounds.SoundSource p1, net.minecraft.world.item.ItemStack p2) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.shear"); }
     public boolean readyForShearing() { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Bogged.readyForShearing"); return false; }

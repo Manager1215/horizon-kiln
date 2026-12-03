@@ -5,7 +5,7 @@ package net.minecraft.data;
 
 public class BlockFamilies {
     public BlockFamilies() {  }
-    public static net.minecraft.data.BlockFamily.Builder familyBuilder(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.BlockFamilies.familyBuilder"); return new net.minecraft.data.BlockFamily.Builder(); }
+    public static net.minecraft.data.BlockFamily.Builder familyBuilder(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.BlockFamilies.familyBuilder"); return null; }
     public static java.util.stream.Stream<net.minecraft.data.BlockFamily> getAllFamilies() { kiln.Missing.called("net.minecraft.data.BlockFamilies.getAllFamilies"); return null; }
-    public static net.minecraft.data.BlockFamily getFamily(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.BlockFamilies.getFamily"); return new net.minecraft.data.BlockFamily(); }
+    public static net.minecraft.data.BlockFamily getFamily(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.BlockFamilies.getFamily"); return null; }
 }

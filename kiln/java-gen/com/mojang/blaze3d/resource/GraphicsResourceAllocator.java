@@ -4,6 +4,7 @@
 package com.mojang.blaze3d.resource;
 
 public interface GraphicsResourceAllocator {
+    public static final com.mojang.blaze3d.resource.GraphicsResourceAllocator UNPOOLED = null;
     <T> T acquire(com.mojang.blaze3d.resource.ResourceDescriptor<T> p0);
     <T> void release(com.mojang.blaze3d.resource.ResourceDescriptor<T> p0, T p1);
 }

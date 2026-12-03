@@ -6,6 +6,7 @@ package net.minecraft.world.entity.boss.wither;
 public class WitherBoss extends net.minecraft.world.entity.monster.Monster implements net.minecraft.world.entity.monster.RangedAttackMob {
     public WitherBoss(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.boss.wither.WitherBoss> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.boss.wither.WitherBoss.performRangedAttack"); }
+    public int getInvulnerableTicks() { kiln.Missing.called("net.minecraft.world.entity.boss.wither.WitherBoss.getInvulnerableTicks"); return 0; }
     public boolean isPowered() { kiln.Missing.called("net.minecraft.world.entity.boss.wither.WitherBoss.isPowered"); return false; }
     protected WitherBoss() { super(); }
 }

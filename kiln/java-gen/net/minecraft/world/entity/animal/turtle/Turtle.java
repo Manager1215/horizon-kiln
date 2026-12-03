@@ -5,6 +5,7 @@ package net.minecraft.world.entity.animal.turtle;
 
 public class Turtle extends net.minecraft.world.entity.animal.Animal {
     public Turtle(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.turtle.Turtle> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkTurtleSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.turtle.Turtle> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.turtle.Turtle.checkTurtleSpawnRules"); return false; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.turtle.Turtle.isFood"); return false; }
     protected Turtle() { super(); }
 }

@@ -5,6 +5,7 @@ package net.minecraft.world.entity.monster;
 
 public class Strider extends net.minecraft.world.entity.animal.Animal implements net.minecraft.world.entity.ItemSteerable {
     public Strider(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Strider> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkStriderSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.Strider> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.Strider.checkStriderSpawnRules"); return false; }
     public boolean boost() { kiln.Missing.called("net.minecraft.world.entity.monster.Strider.boost"); return false; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Strider.isFood"); return false; }
     protected Strider() { super(); }

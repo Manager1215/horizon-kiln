@@ -4,7 +4,8 @@
 package net.minecraft.world.level.levelgen.structure;
 
 public interface BuiltinStructures {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> DESERT_PYRAMID = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> END_CITY = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> BASTION_REMNANT = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> DESERT_PYRAMID = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure")), net.minecraft.resources.Identifier.withDefaultNamespace("desert_pyramid"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> STRONGHOLD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure")), net.minecraft.resources.Identifier.withDefaultNamespace("stronghold"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> END_CITY = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure")), net.minecraft.resources.Identifier.withDefaultNamespace("end_city"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> BASTION_REMNANT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure")), net.minecraft.resources.Identifier.withDefaultNamespace("bastion_remnant"));
 }

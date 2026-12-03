@@ -4,10 +4,18 @@
 package net.minecraft.client.renderer;
 
 public class PlayerSkinRenderCache {
+    public static final java.time.Duration CACHE_DURATION = null;
     public PlayerSkinRenderCache(net.minecraft.client.renderer.texture.TextureManager p0, net.minecraft.client.resources.SkinManager p1, net.minecraft.server.players.ProfileResolver p2) {  }
+    public net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo getOrDefault(net.minecraft.world.item.component.ResolvableProfile p0) { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.getOrDefault"); return null; }
+    public java.util.function.Supplier<net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo> createLookup(net.minecraft.world.item.component.ResolvableProfile p0) { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.createLookup"); return null; }
     protected PlayerSkinRenderCache() {  }
     public class RenderInfo {
         public RenderInfo(com.mojang.authlib.GameProfile p0, net.minecraft.world.entity.player.PlayerSkin p1, net.minecraft.world.entity.player.PlayerSkin.Patch p2) {  }
+        public com.mojang.authlib.GameProfile gameProfile() { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo.gameProfile"); return new com.mojang.authlib.GameProfile((java.util.UUID) null, (java.lang.String) null, (com.mojang.authlib.properties.PropertyMap) null); }
+        public net.minecraft.world.entity.player.PlayerSkin playerSkin() { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo.playerSkin"); return new net.minecraft.world.entity.player.PlayerSkin((net.minecraft.core.ClientAsset.Texture) null, (net.minecraft.core.ClientAsset.Texture) null, (net.minecraft.core.ClientAsset.Texture) null, (net.minecraft.world.entity.player.PlayerModelType) null, (boolean) false); }
+        public net.minecraft.client.renderer.rendertype.RenderType renderType() { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo.renderType"); return null; }
+        public com.mojang.renderpearl.api.textures.GpuTextureView textureView() { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo.textureView"); return null; }
+        public net.minecraft.client.gui.font.GlyphRenderTypes glyphRenderTypes() { kiln.Missing.called("net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo.glyphRenderTypes"); return new net.minecraft.client.gui.font.GlyphRenderTypes((net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (com.mojang.renderpearl.api.pipeline.RenderPipeline) null); }
         protected RenderInfo() {  }
     }
 }

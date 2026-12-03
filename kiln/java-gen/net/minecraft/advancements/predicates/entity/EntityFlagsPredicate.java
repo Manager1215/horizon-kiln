@@ -10,7 +10,10 @@ public record EntityFlagsPredicate(java.util.Optional<java.lang.Boolean> isOnGro
     public static class Builder {
         public Builder() {  }
         public static net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder flags() { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder.flags"); return new net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder(); }
+        public net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder setOnGround(java.lang.Boolean p0) { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder.setOnGround"); return this; }
         public net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder setOnFire(java.lang.Boolean p0) { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder.setOnFire"); return this; }
+        public net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder setSwimming(java.lang.Boolean p0) { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder.setSwimming"); return this; }
+        public net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder setIsFlying(java.lang.Boolean p0) { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder.setIsFlying"); return this; }
         public net.minecraft.advancements.predicates.entity.EntityFlagsPredicate build() { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityFlagsPredicate.Builder.build"); return new net.minecraft.advancements.predicates.entity.EntityFlagsPredicate((java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null); }
     }
 }

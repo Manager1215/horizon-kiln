@@ -8,6 +8,7 @@ public class SimpleFeatureRenderPhase implements net.minecraft.client.renderer.f
     public SimpleFeatureRenderPhase() {  }
     public void submit(net.minecraft.client.renderer.feature.submit.SubmitNode p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase.submit"); }
     public void sortInto(net.minecraft.client.renderer.feature.phase.FeatureRenderPhase.Output p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase.sortInto"); }
+    public void clear() { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase.clear"); }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase.isEmpty"); return false; }
     public static class FeatureSubmits<Submit extends net.minecraft.client.renderer.feature.submit.SubmitNode> {
         protected FeatureSubmits() {  }

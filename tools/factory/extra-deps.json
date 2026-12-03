@@ -1,0 +1,15 @@
+{
+  "_note": "Libraries a mod depends on that the scan and Modrinth's public list do not give for the game version: a mod id -> a pinned release file (sha512 checked). Read by tools/factory/sweep.py (D-270).",
+  "pandorical": {
+    "slug": "pandorical",
+    "title": "Pandorical",
+    "why": "Modrinth's project BZKb1vgP is not public (a 404); the library is MIT and releases its jar on GitHub (fatlard1993/pandorical); the ten JustFatlard mods list it as a required dependency.",
+    "number": "15.35.3",
+    "file": {
+      "name": "pandorical-15.35.3.jar",
+      "url": "https://github.com/fatlard1993/pandorical/releases/download/v15.35.3/pandorical-15.35.3.jar",
+      "size": 1468434,
+      "sha512": "400d1e3f1009a75e886dcd7dc49c680e237a27773a9197fdff2c65b208f3f0a8714870f93692bbd1421a26a2a83be349d338547be779655ee552e4b9b8ace1fa"
+    }
+  }
+}

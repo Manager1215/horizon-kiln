@@ -78,11 +78,22 @@ fn game() -> &'static (PathBuf, PathBuf) {
     GAME.get_or_init(|| {
         STARTING.store(true, Ordering::SeqCst);
         let _ = log::set_logger(&Said).map(|()| log::set_max_level(log::LevelFilter::Info));
+        // The game's prepared resources, when KILN_RESOURCES names them, as the window gives them to Java in the game
+        // (D-320): without them a game block has only the properties Kiln's stand-in of its class declares, and a
+        // mod's `Blocks.STICKY_PISTON.defaultBlockState().setValue(EXTENDED, ...)` fails here though not in the game.
+        if let Some(resources) = std::env::var_os("KILN_RESOURCES") {
+            horizon_kiln_mod::game::kiln_jvm::set_resources(Path::new(&resources));
+        }
         let built = Path::new(env!("CARGO_MANIFEST_DIR")).join("../target/kiln");
         assert!(
             built.join("kiln-runtime.jar").is_file(),
             "run sh tools/build-java.sh first"
         );
+        // The game's prepared resources, when KILN_RESOURCES names them, as in the game (D-314): Java reads the
+        // game's own data from them (its structure sets, its blocks' states), which some mods need to start.
+        if let Some(resources) = std::env::var_os("KILN_RESOURCES") {
+            horizon_kiln_mod::game::kiln_jvm::set_resources(Path::new(&resources));
+        }
         let game = std::env::temp_dir().join(format!("kiln-coverage-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&game);
         let kiln = game.join("kiln");

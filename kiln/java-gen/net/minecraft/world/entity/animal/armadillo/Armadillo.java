@@ -10,6 +10,7 @@ public class Armadillo extends net.minecraft.world.entity.animal.Animal {
     public boolean shouldHideInShell() { kiln.Missing.called("net.minecraft.world.entity.animal.armadillo.Armadillo.shouldHideInShell"); return false; }
     public net.minecraft.world.entity.animal.armadillo.Armadillo.ArmadilloState getState() { kiln.Missing.called("net.minecraft.world.entity.animal.armadillo.Armadillo.getState"); return null; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.armadillo.Armadillo.isFood"); return false; }
+    public static boolean checkArmadilloSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.armadillo.Armadillo> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.armadillo.Armadillo.checkArmadilloSpawnRules"); return false; }
     protected Armadillo() { super(); }
     public static enum ArmadilloState implements net.minecraft.util.StringRepresentable {
         IDLE, ROLLING, SCARED, UNROLLING;

@@ -5,7 +5,7 @@ package net.minecraft.server;
 
 public class ServerAdvancementManager {
     public ServerAdvancementManager(net.minecraft.core.HolderLookup.Provider p0) {  }
-    public net.minecraft.advancements.AdvancementHolder get(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.ServerAdvancementManager.get"); return null; }
-    public java.util.Collection<net.minecraft.advancements.AdvancementHolder> getAllAdvancements() { kiln.Missing.called("net.minecraft.server.ServerAdvancementManager.getAllAdvancements"); return null; }
+    public net.minecraft.advancements.AdvancementHolder get(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.ServerAdvancementManager.get"); return new net.minecraft.advancements.AdvancementHolder((net.minecraft.resources.Identifier) null, (net.minecraft.advancements.Advancement) null); }
+    public java.util.Collection<net.minecraft.advancements.AdvancementHolder> getAllAdvancements() { kiln.Missing.called("net.minecraft.server.ServerAdvancementManager.getAllAdvancements"); return new java.util.ArrayList<>(); }
     protected ServerAdvancementManager() {  }
 }

@@ -4,6 +4,8 @@
 package net.minecraft.world.level.block;
 
 public class RedStoneOreBlock extends net.minecraft.world.level.block.Block {
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = net.minecraft.world.level.block.RedstoneTorchBlock.LIT;
     public RedStoneOreBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.RedStoneOreBlock.LIT); }
     protected RedStoneOreBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

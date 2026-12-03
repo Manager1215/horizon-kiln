@@ -5,5 +5,8 @@ package net.minecraft.data.recipes.packs;
 
 public class VanillaBrewingProvider extends net.minecraft.data.recipes.BrewingProvider {
     protected VanillaBrewingProvider(net.minecraft.data.recipes.RecipeOutput p0) { super(p0); }
+    protected void addContainers() { kiln.Missing.called("net.minecraft.data.recipes.packs.VanillaBrewingProvider.addContainers"); }
+    protected void addContainerTransformations() { kiln.Missing.called("net.minecraft.data.recipes.packs.VanillaBrewingProvider.addContainerTransformations"); }
+    protected void buildMixes() { kiln.Missing.called("net.minecraft.data.recipes.packs.VanillaBrewingProvider.buildMixes"); }
     protected VanillaBrewingProvider() { super(); }
 }

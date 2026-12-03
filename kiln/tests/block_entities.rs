@@ -146,6 +146,7 @@ fn a_mods_block_entity_ticks_and_keeps_its_data() {
         &now,
         "up",
         m::Hand::Main,
+        false,
         &player(),
         &mut game_answers,
     )

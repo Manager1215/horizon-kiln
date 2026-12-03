@@ -12,5 +12,7 @@ public interface RandomizableContainer extends net.minecraft.world.Container {
     net.minecraft.core.BlockPos getBlockPos();
     net.minecraft.world.level.Level getLevel();
     static void setBlockEntityLootTable(net.minecraft.world.level.BlockGetter p0, net.minecraft.util.RandomSource p1, net.minecraft.core.BlockPos p2, net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> p3) { kiln.Missing.called("net.minecraft.world.RandomizableContainer.setBlockEntityLootTable"); }
+    default boolean tryLoadLootTable(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.RandomizableContainer.tryLoadLootTable"); return false; }
+    default boolean trySaveLootTable(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.RandomizableContainer.trySaveLootTable"); return false; }
     default void unpackLootTable(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.RandomizableContainer.unpackLootTable"); }
 }

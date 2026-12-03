@@ -3,8 +3,9 @@
 
 package net.minecraft.core.component.predicates;
 
-public class FireworkExplosionPredicate {
-    protected FireworkExplosionPredicate() {}
+public record FireworkExplosionPredicate(net.minecraft.core.component.predicates.FireworkExplosionPredicate.FireworkPredicate predicate) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.component.FireworkExplosion> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.FireworkExplosion> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.FireworkExplosionPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.component.FireworkExplosion p0) { kiln.Missing.called("net.minecraft.core.component.predicates.FireworkExplosionPredicate.matches"); return false; }
     public static record FireworkPredicate(java.util.Optional<net.minecraft.world.item.component.FireworkExplosion.Shape> shape, java.util.Optional<java.lang.Boolean> twinkle, java.util.Optional<java.lang.Boolean> trail) implements java.util.function.Predicate<net.minecraft.world.item.component.FireworkExplosion> {
         public boolean test(net.minecraft.world.item.component.FireworkExplosion p0) { kiln.Missing.called("net.minecraft.core.component.predicates.FireworkExplosionPredicate.FireworkPredicate.test"); return false; }
     }

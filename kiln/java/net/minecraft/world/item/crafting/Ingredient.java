@@ -41,6 +41,10 @@ public final class Ingredient implements Predicate<ItemStack> {
                     : ingredient.items.size() == 1 ? Either.left(ingredient.items.get(0).kiln$id().toString())
                     : Either.right(ingredient.items.stream().map(i -> i.kiln$id().toString()).toList()));
 
+    /** An ingredient read as the items it holds (Item Interactions' holders of items, D-270); Kiln writes none back. */
+    public static final Codec<net.minecraft.core.HolderSet<Item>> NON_AIR_HOLDER_SET_CODEC = CODEC.flatComapMap(
+            ingredient -> ingredient.values, set -> DataResult.error(() -> "Kiln writes no set of items"));
+
     private final List<Item> items;
     /** An item tag's id, or null for listed items. */
     private final Identifier tag;

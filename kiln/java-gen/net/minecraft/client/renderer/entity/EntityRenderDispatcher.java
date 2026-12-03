@@ -6,9 +6,21 @@ package net.minecraft.client.renderer.entity;
 public class EntityRenderDispatcher implements net.minecraft.server.packs.resources.ResourceManagerReloadListener {
     public java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>> renderers;
     private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer>> playerRenderers;
+    public net.minecraft.client.renderer.texture.TextureManager textureManager;
+    public net.minecraft.client.Camera camera;
+    public net.minecraft.world.entity.Entity crosshairPickEntity;
     public net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
     private net.minecraft.client.resources.model.EquipmentAssetManager equipmentAssets;
+    public <E extends net.minecraft.world.entity.Entity> int getPackedLightCoords(E p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getPackedLightCoords"); return 0; }
     public EntityRenderDispatcher(net.minecraft.client.renderer.texture.TextureManager p0, net.minecraft.client.renderer.block.BlockModelResolver p1, net.minecraft.client.renderer.item.ItemModelResolver p2, net.minecraft.client.renderer.MapRenderer p3, net.minecraft.client.resources.model.sprite.AtlasManager p4, net.minecraft.client.gui.Font p5, net.minecraft.client.Options p6, java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet> p7, net.minecraft.client.resources.model.EquipmentAssetManager p8, net.minecraft.client.renderer.PlayerSkinRenderCache p9, net.minecraft.client.resources.palette.PalettedTextureManager p10) {  }
+    public <T extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.EntityRenderer<? super T, ?> getRenderer(T p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getRenderer"); return null; }
+    public net.minecraft.client.renderer.entity.player.AvatarRenderer<?> getRenderer(net.minecraft.client.renderer.entity.state.AvatarRenderState p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getRenderer"); return null; }
+    public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.client.renderer.entity.EntityRenderer<?, ? super S> getRenderer(S p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getRenderer"); return null; }
+    public void prepare(net.minecraft.client.Camera p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.prepare"); }
+    public <E extends net.minecraft.world.entity.Entity> boolean shouldRender(E p0, net.minecraft.client.renderer.culling.Frustum p1, double p2, double p3, double p4, float p5) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.shouldRender"); return false; }
+    public <E extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(E p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.extractEntity"); return null; }
+    public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(S p0, net.minecraft.client.renderer.state.level.CameraRenderState p1, double p2, double p3, double p4, com.mojang.blaze3d.vertex.PoseStack p5, net.minecraft.client.renderer.SubmitNodeCollector p6) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.submit"); }
+    public double distanceToSqr(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.distanceToSqr"); return 0.0; }
     public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderDispatcher.onResourceManagerReload"); }
     protected EntityRenderDispatcher() {  }
 }

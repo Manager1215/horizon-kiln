@@ -3,13 +3,39 @@
 
 package net.minecraft.client.renderer.entity.state;
 
-public class EntityRenderState {
+public class EntityRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public net.minecraft.world.entity.EntityType<?> entityType;
+    public double x;
+    public double y;
+    public double z;
+    public float ageInTicks;
+    public float boundingBoxWidth;
+    public float boundingBoxHeight;
+    public float eyeHeight;
+    public double distanceToCameraSq;
+    public boolean isInvisible;
+    public boolean isDiscrete;
+    public boolean displayFireAnimation;
     public int lightCoords;
     public int outlineColor;
+    public net.minecraft.network.chat.Component nameTag;
+    public net.minecraft.network.chat.Component scoreText;
+    public net.minecraft.world.phys.Vec3 nameTagAttachment;
+    public java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState.LeashState> leashStates;
+    public float shadowRadius;
+    public java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState.ShadowPiece> shadowPieces;
     public EntityRenderState() {  }
+    public boolean appearsGlowing() { kiln.Missing.called("net.minecraft.client.renderer.entity.state.EntityRenderState.appearsGlowing"); return false; }
     public static record ShadowPiece(float relativeX, float relativeY, float relativeZ, net.minecraft.world.phys.shapes.VoxelShape shapeBelow, float alpha) {
     }
-    public static class LeashState {
+    public static class LeashState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+        public net.minecraft.world.phys.Vec3 start;
+        public net.minecraft.world.phys.Vec3 end;
+        public int startBlockLight;
+        public int endBlockLight;
+        public int startSkyLight;
+        public int endSkyLight;
+        public boolean slack;
         public LeashState() {  }
     }
 }

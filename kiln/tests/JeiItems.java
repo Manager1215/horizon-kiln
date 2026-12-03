@@ -160,6 +160,21 @@ public class JeiItems {
         print(out, "suit_hidden", suit.getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL));
         out.println("check suit_saved " + suit.kiln$saved("minecraft:attribute_modifiers"));
 
+        // The game's lines Kiln writes of a stack are told apart as it writes them (D-281): the book's two enchantment
+        // lines are game lines, collected; a line a mod's Mixin adds among them would not be.
+        java.util.List<net.minecraft.network.chat.Component> all = new java.util.ArrayList<>();
+        java.util.List<net.minecraft.network.chat.Component> game = new java.util.ArrayList<>();
+        ItemStack enchanted = stack("book");
+        Object outer = kiln.ItemTooltips.collect(enchanted, game);
+        enchanted.addDetailsToTooltip(Item.TooltipContext.EMPTY, null, null, TooltipFlag.NORMAL, all::add);
+        kiln.ItemTooltips.collected(outer);
+        // Another stack's lines meanwhile (a mod's code asking for one) are not this one's game lines.
+        java.util.List<net.minecraft.network.chat.Component> other = new java.util.ArrayList<>();
+        outer = kiln.ItemTooltips.collect(enchanted, other);
+        stack("book").addDetailsToTooltip(Item.TooltipContext.EMPTY, null, null, TooltipFlag.NORMAL, all::add);
+        kiln.ItemTooltips.collected(outer);
+        out.println("check book_details " + all.size() + "/" + game.size() + "/" + other.size() + "/" + outer);
+
         // A bundle's picture: its contents in slots and its bar, as the game draws them; an empty one's description.
         var image = stack("bundle").getTooltipImage();
         out.println("check bundle_image " + image.map(i -> i.getClass().getSimpleName()).orElse("none"));

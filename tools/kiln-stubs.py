@@ -5,6 +5,8 @@ kiln/java-gen/. It reads class files only and runs nothing.
     python3 -I tools/kiln-stubs.py MOD.jar [MOD.jar ...]
     python3 -I tools/kiln-stubs.py --game JAR:JAR:... MOD.jar ...
     python3 -I tools/kiln-stubs.py MOD.jar ... --census MOD.jar ...   (what the jars after --census use of rendering is skipped)
+    python3 -I tools/kiln-stubs.py --check [--game ...] MOD.jar ...    (a whole run, then the files put back: check.sh's
+                                                                       `stubs` step, so a stand-in a run would break is seen)
 
 --game names Minecraft 26.3's and the Fabric API's jars (and Fabric Loader's and authlib's); by default, the ones
 Gradle downloaded for mods/kiln-testbench. Jars a mod carries inside it are read too. Each generated class has what
@@ -43,11 +45,13 @@ HAND = ROOT / "kiln" / "java"
 OUT = ROOT / "kiln" / "java-gen"
 BUILT = ROOT / "target" / "kiln"
 WATCHED = ("net/minecraft/", "com/mojang/", "net/fabricmc/")
+# (The game's GUI, net/minecraft/client/gui/, is no longer in this list (D-274): the screens, widgets and layouts the
+# census jars use are made too, as the generator makes them for any mod; only what they name from rendering is left out.)
 # Rendering (D-205): classes under these are never generated, and members of them are never added to a hand-written
 # stand-in. Kiln draws nothing of a mod's own through them yet, and a no-op stand-in would hide that a mod's drawing
 # is missing; a type named only from here is dropped from a signature as a class the game doesn't have is.
 SKIP = ("com/mojang/blaze3d/", "com/mojang/renderpearl/", "net/minecraft/client/renderer/",
-        "net/minecraft/client/gui/", "net/minecraft/client/model/", "net/minecraft/client/particle/",
+        "net/minecraft/client/model/", "net/minecraft/client/particle/",
         "net/minecraft/client/resources/model/", "net/fabricmc/fabric/api/client/rendering/",
         "net/fabricmc/fabric/api/client/particle/", "net/fabricmc/fabric/impl/client/rendering/")
 # Rendering classes made anyway, for loading only (D-224): the most-named ones of the census, so a mod that names them
@@ -59,7 +63,107 @@ LOADS = {"com/mojang/blaze3d/Blaze3D", "com/mojang/blaze3d/vertex/DefaultVertexF
          "net/minecraft/client/renderer/rendertype/RenderSetup$RenderSetupBuilder", "net/minecraft/client/model/EntityModel",
          "net/minecraft/client/renderer/entity/LivingEntityRenderer",
          "net/minecraft/client/renderer/entity/state/LivingEntityRenderState",
-         "net/minecraft/client/renderer/entity/state/AvatarRenderState"}
+         "net/minecraft/client/renderer/entity/state/AvatarRenderState",
+         # D-265: what a mod names at start (a screen class in a static field, a particle's or a renderer's parent, a
+         # pipeline's layouts), and nothing of the drawing.
+         "net/minecraft/client/gui/screens/AlertScreen", "net/minecraft/client/gui/screens/achievement/StatsScreen",
+         "net/minecraft/client/gui/screens/advancements/AdvancementsScreen",
+         "net/minecraft/client/gui/screens/inventory/HangingSignEditScreen",
+         "net/minecraft/client/gui/components/debug/DebugEntryNoop",
+         "net/minecraft/client/particle/RisingParticle", "net/minecraft/client/particle/SingleQuadParticle",
+         "net/minecraft/client/model/geom/builders/UVPair", "net/minecraft/client/renderer/BindGroupLayouts",
+         "net/minecraft/client/renderer/entity/ThrownItemRenderer",
+         "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+         "net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher",
+         "net/minecraft/client/renderer/blockentity/state/EnchantTableRenderState",
+         "net/minecraft/client/resources/model/sprite/Material",
+         # What the mods of the census that didn't start named next (their rendering and screens, loaded only).
+         "com/mojang/blaze3d/platform/Transparency",
+         "net/minecraft/client/gui/components/ScrollableLayout",
+         "net/minecraft/client/gui/components/StringWidget$TextOverflow",
+         "net/minecraft/client/gui/screens/LevelLoadingScreen",
+         "net/minecraft/client/gui/screens/ProgressScreen",
+         "net/minecraft/client/gui/screens/WinScreen",
+         "net/minecraft/client/gui/screens/advancements/AdvancementTab",
+         "net/minecraft/client/gui/screens/advancements/AdvancementWidgetType",
+         "net/minecraft/client/gui/screens/inventory/BeaconScreen",
+         "net/minecraft/client/gui/screens/inventory/CartographyTableScreen",
+         "net/minecraft/client/gui/screens/inventory/CommandBlockEditScreen",
+         "net/minecraft/client/gui/screens/inventory/DispenserScreen",
+         "net/minecraft/client/gui/screens/inventory/EnchantmentNames",
+         "net/minecraft/client/gui/screens/inventory/HopperScreen",
+         "net/minecraft/client/gui/screens/inventory/HorseInventoryScreen",
+         "net/minecraft/client/gui/screens/inventory/JigsawBlockEditScreen",
+         "net/minecraft/client/gui/screens/inventory/LecternScreen",
+         "net/minecraft/client/gui/screens/inventory/LoomScreen",
+         "net/minecraft/client/gui/screens/inventory/MinecartCommandBlockEditScreen",
+         "net/minecraft/client/gui/screens/inventory/ShulkerBoxScreen",
+         "net/minecraft/client/gui/screens/inventory/StonecutterScreen",
+         "net/minecraft/client/gui/screens/inventory/StructureBlockEditScreen",
+         "net/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo",
+         "net/minecraft/client/gui/screens/recipebook/SearchRecipeBookCategory",
+         "net/minecraft/client/model/HumanoidModel$ArmPose",
+         "net/minecraft/client/model/Model$Simple",
+         "net/minecraft/client/model/animal/parrot/ParrotModel",
+         "net/minecraft/client/model/animal/parrot/ParrotModel$Pose",
+         "net/minecraft/client/model/geom/builders/CubeListBuilder",
+         "net/minecraft/client/model/object/book/BookModel",
+         "net/minecraft/client/model/object/book/BookModel$State",
+         "net/minecraft/client/renderer/blockentity/BannerRenderer",
+         "net/minecraft/client/renderer/blockentity/EnchantTableRenderer",
+         "net/minecraft/client/renderer/entity/EntityRenderers",
+         "net/minecraft/client/renderer/entity/ItemEntityRenderer",
+         "net/minecraft/client/renderer/entity/layers/LivingEntityEmissiveLayer",
+         "net/minecraft/client/renderer/entity/layers/LivingEntityEmissiveLayer$AlphaFunction",
+         "net/minecraft/client/renderer/entity/state/ItemEntityRenderState",
+         "net/minecraft/client/renderer/entity/state/ParrotRenderState",
+         "net/minecraft/client/renderer/entity/state/WolfRenderState",
+         "net/minecraft/client/renderer/item/CuboidItemModelWrapper$Unbaked",
+         "net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties",
+         "net/minecraft/client/renderer/oit/OitPipelineSet$Builder",
+         "net/minecraft/client/renderer/state/level/BlockBreakingRenderState",
+         "net/minecraft/client/resources/model/geometry/BakedQuad$MaterialFlags",
+         "com/mojang/renderpearl/api/pipeline/BlendFunction"}
+# Census mods whose rendering is made all the same (D-277): the census's "rendering core" family, which start but name
+# rendering classes and members. A census jar with one of these mod ids is treated as a jar before `--census`: what it
+# names of rendering is made for loading only, as LOADS is (each method logs its first call and draws nothing).
+RENDERS = {"immediatelyfast", "xaeroworldmap", "continuity", "placeholder-api", "moreculling", "puzzleslib", "balm",
+           "melody", "bookshelf", "iceberg", "resourcefullib", "cwb", "naturescompass", "freecam", "bobby", "fabrishot",
+           "tcdcommons", "shatterlib", "bettercombat", "fusion", "ixeris", "skyboxify", "pingwheel", "gammautils",
+           "resourcify", "explorerscompass", "do_a_barrel_roll", "legendarytooltips", "unilib", "noxesium",
+           "forcecloseworldloadingscreen", "dsurround",
+           # The census's "entity/block-entity models and renderers" family (D-316, census 2026-11-27): their render
+           # states, models, model layers and block-entity renderers, for loading only as the rest.
+           "entityculling", "xaerominimap", "notenoughanimations", "skinlayers3d", "geckolib", "carryon", "capes",
+           "lootr", "journeymap", "betterblockentities", "viafabricplus", "tslatentitystatus", "crawl", "jeresources",
+           # The census of 2026-11-27's "rendering core" family, its first 20 by rank (D-325): the renderer mods
+           # (Sodium and its add-ons, Iris, Distant Horizons, Athena), Litematica, FancyMenu, Better F3, Puzzle,
+           # EnhancedVisuals, Replay Mod; for loading only as the rest.
+           "sodium", "iris", "sodium-extra", "fancymenu", "distanthorizons", "betterf3", "litematica", "puzzle",
+           "sspb", "athena", "enhancedvisuals", "replaymod",
+           # D-318 wrote one rendering member each for these by hand, in the generator's form; a full run without
+           # them in RENDERS drops those members (MOJANG_LOGO, getModelBoundingBox, CapeLayer.submit,
+           # isPlayerUpsideDown, FireworkParticles$Starter's users).
+           "drippyloadingscreen", "visualworkbench", "waveycapes", "chat_heads", "particle_core",
+           # Polytone, Subtle Effects, Friends & Foes (D-314): their rendering, for loading only as the rest.
+           "polytone", "subtle_effects", "friendsandfoes",
+           # The census 2026-11-27's "rendering core" family, second half by rank (render-b): loading only, as the rest.
+           "notenoughcrashes", "firstperson", "imblocker", "nuit", "make_bubbles_pop", "flashback", "shouldersurfing",
+           "xaeroplus", "modernfix", "naturalist", "justzoom", "nuit_interop", "enchantinginfuser", "snowrealmagic",
+           "tweakeroo", "fpsreducer", "voxy", "nvidium",
+           # The census of 2026-11-28's 11-and-more family (D-345): Physics Mod, Flashback, Axiom, Euphoria Patches,
+           # Emotecraft, AsyncParticles, Entity Model Features, ModernFix, BetterNether; for loading only as the rest.
+           "physicsmod", "flashback", "axiom", "euphoria_patcher", "emotecraft", "asyncparticles",
+           "entity_model_features", "modernfix", "betternether"}
+
+
+def mod_id(jar):
+    """The mod id in a jar's fabric.mod.json, or None."""
+    try:
+        with zipfile.ZipFile(jar) as z:
+            return json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False).get("id")
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+        return None
 
 
 def skipped(name):
@@ -80,6 +184,7 @@ HEADER = ("// Generated by tools/kiln-stubs.py from Minecraft 26.3's and the Fab
 
 SCAN = None  # tools/kiln-scan.py, loaded by main
 MODS = []  # the jars the stand-ins are made for
+OWN = set()  # Kiln's own mods among them: its test, proof and hello mods (D-323)
 CENSUS = set()  # of them, the jars after `--census`: what they use of rendering is left out (SKIP)
 PUBLIC, PRIVATE, PROTECTED, STATIC, FINAL = 0x1, 0x2, 0x4, 0x8, 0x10
 BRIDGE, VARARGS, INTERFACE, ABSTRACT, SYNTHETIC, ANNOTATION, ENUM = 0x40, 0x80, 0x200, 0x400, 0x1000, 0x2000, 0x4000
@@ -88,12 +193,25 @@ CONSTANTS = {"Lnet/minecraft/core/component/DataComponentType;": "kiln.Constants
              "Lnet/minecraft/sounds/SoundEvent;": "kiln.Constants.sound",
              "Lnet/minecraft/world/item/Item;": "kiln.Constants.item",
              "Lnet/minecraft/world/level/block/Block;": "kiln.Constants.block",
+             "Lnet/minecraft/world/level/block/entity/BlockEntityType;": "kiln.Constants.blockEntityType",
              "Lnet/minecraft/world/level/block/state/properties/BooleanProperty;":
                  "net.minecraft.world.level.block.state.properties.BooleanProperty.create"}
+# Records of keys a stand-in's static field holds, made from the field's id by a factory of the record (D-272).
+BY_ID = {"Lnet/minecraft/references/BlockItemId;": "net.minecraft.references.BlockItemId.create",
+         "Lnet/minecraft/tags/BlockItemTagId;": "net.minecraft.tags.BlockItemTagId.create"}
 # Codecs a stand-in names, by type: one that a mod can build on and that fails only when it reads or writes a value.
 CODECS = {"Lcom/mojang/serialization/Codec;": "kiln.Constants.codec",
           "Lcom/mojang/serialization/MapCodec;": "kiln.Constants.mapCodec",
           "Lnet/minecraft/network/codec/StreamCodec;": "kiln.Constants.streamCodec"}
+# Collections a stand-in gives (D-254): empty, never null, so a mod can walk one or put in it at start (the game's own
+# registries of this kind, `VillagerType.BY_BIOME`, are mutable maps mods fill). Guava's immutable ones stay immutable.
+COLLECTIONS = {"java.util.List": "new java.util.ArrayList<>()", "java.util.Collection": "new java.util.ArrayList<>()",
+               "java.util.Map": "new java.util.HashMap<>()", "java.util.Set": "new java.util.HashSet<>()",
+               "com.google.common.collect.ImmutableList": "com.google.common.collect.ImmutableList.of()",
+               "com.google.common.collect.ImmutableMap": "com.google.common.collect.ImmutableMap.of()",
+               "com.google.common.collect.ImmutableSet": "com.google.common.collect.ImmutableSet.of()",
+               # An id mapper mods put their kinds in at start (D-271: Thai Alphabet Blocks' tint source, `ItemTintSources`).
+               "net.minecraft.util.ExtraCodecs.LateBoundIdMapper": "new net.minecraft.util.ExtraCodecs.LateBoundIdMapper<>()"}
 PRIMITIVES = {"B": "byte", "C": "char", "D": "double", "F": "float", "I": "int", "J": "long", "S": "short",
               "Z": "boolean", "V": "void"}
 DEFAULTS = {"byte": "0", "char": "'\\0'", "double": "0.0", "float": "0.0F", "int": "0", "long": "0L", "short": "0",
@@ -164,7 +282,7 @@ def parse(data):
     pos += 8
     interfaces = [cls(u2(pos + 2 * j)) for j in range(n)]
     pos += 2 * n
-    members, ids = [], {}
+    members, ids, states = [], {}, None
     for kind in ("field", "method"):
         n = u2(pos)
         pos += 2
@@ -175,6 +293,11 @@ def parse(data):
                 start = attrs["Code"][0]
                 length = struct.unpack(">I", data[start + 4:start + 8])[0]
                 ids = clinit_ids(data[start + 8:start + 8 + length], pool, cls(this))
+            if kind == "method" and utf8(name) == "createBlockStateDefinition" and utf8(desc) == STATE_BUILDER \
+                    and "Code" in attrs:
+                start = attrs["Code"][0]
+                length = struct.unpack(">I", data[start + 4:start + 8])[0]
+                states = state_properties(data[start + 8:start + 8 + length], pool)
             signature = utf8(u2(attrs["Signature"][0])) if "Signature" in attrs else None
             constant = None
             if "ConstantValue" in attrs:
@@ -200,7 +323,17 @@ def parse(data):
             record.append({"name": name, "desc": desc,
                            "signature": utf8(u2(sub["Signature"][0])) if "Signature" in sub else None})
     return {"name": cls(this), "access": access, "super": cls(sup), "interfaces": interfaces,
-            "signature": signature, "members": members, "inner": inner, "record": record, "ids": ids}
+            "signature": signature, "members": members, "inner": inner, "record": record, "ids": ids,
+            "states": states}
+
+
+# The game's factories of an `Identifier` from strings, with how many strings each takes (D-348).
+IDENTIFIER_MAKERS = {
+    ("net/minecraft/resources/Identifier", "withDefaultNamespace", "(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;"): 1,
+    ("net/minecraft/resources/Identifier", "parse", "(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;"): 1,
+    ("net/minecraft/resources/Identifier", "fromNamespaceAndPath",
+     "(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/Identifier;"): 2,
+}
 
 
 def clinit_ids(code, pool, owner):
@@ -209,28 +342,74 @@ def clinit_ids(code, pool, owner):
     loaded (an enum property's values), and the static field it copies, when it sets the field straight from another
     (`RotatedPillarBlock.AXIS` is `BlockStateProperties.AXIS`). Names only: the code isn't kept."""
     found, last, klass, copied, i = {}, None, None, None, 0
+    strings, made = [], None
     while i < len(code):
         op = code[i]
-        just_copied = None
+        just_copied = just_made = None
         if op in (0x12, 0x13):  # ldc, ldc_w
             k = code[i + 1] if op == 0x12 else struct.unpack(">H", code[i + 1:i + 3])[0]
             entry = pool[k]
             if entry and entry[0] == 8:
                 last = pool[entry[1]][1]
+                strings.append(last)
             elif entry and entry[0] == 7:
                 klass = pool[entry[1]][1]
         elif op == 0xB2:  # getstatic
             ref = pool[struct.unpack(">H", code[i + 1:i + 3])[0]]
             nat = pool[ref[2]]
             just_copied = (pool[pool[ref[1]][1]][1], pool[nat[1]][1], pool[nat[2]][1])
+        elif op == 0xB8:  # invokestatic
+            ref = pool[struct.unpack(">H", code[i + 1:i + 3])[0]]
+            nat = pool[ref[2]]
+            call = (pool[pool[ref[1]][1]][1], pool[nat[1]][1], pool[nat[2]][1])
+            # An id made of strings loaded just before (`PostChain.MAIN_TARGET_ID` is
+            # `Identifier.withDefaultNamespace("main")`): the call and its strings, so the stand-in makes the same id.
+            n = IDENTIFIER_MAKERS.get(call)
+            if n and len(strings) >= n:
+                just_made = (call[1], tuple(strings[-n:]))
         elif op == 0xB3:  # putstatic
             ref = pool[struct.unpack(">H", code[i + 1:i + 3])[0]]
             if pool[pool[ref[1]][1]][1] == owner:
-                found[pool[pool[ref[2]][1]][1]] = {"id": last, "class": klass, "copies": copied}
+                found[pool[pool[ref[2]][1]][1]] = {"id": last, "class": klass, "copies": copied, "identifier": made}
             last = klass = None
+            strings = []
         copied = just_copied
+        made = just_made
         i += op_length(code, i)
     return found
+
+
+STATE_BUILDER = "(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V"
+
+
+def state_properties(code, pool):
+    """The properties a block's `createBlockStateDefinition` gives its states (D-281): the static `Property` fields
+    it loads, in order, and whether it calls its parent's first; None when it does anything else (a loop over a map of
+    properties, a call of its own), so no list is guessed. Names only: the code isn't kept."""
+    props, parent, i = [], False, 0
+    while i < len(code):
+        op = code[i]
+        if op == 0xB2:  # getstatic
+            ref = pool[struct.unpack(">H", code[i + 1:i + 3])[0]]
+            nat = pool[ref[2]]
+            field = (pool[pool[ref[1]][1]][1], pool[nat[1]][1], pool[nat[2]][1])
+            if not (field[2].startswith("Lnet/minecraft/world/level/block/state/properties/")
+                    and field[2].endswith("Property;")):
+                return None
+            if field not in props:
+                props.append(field)
+        elif 0xB6 <= op <= 0xB9:  # invokevirtual, invokespecial, invokestatic, invokeinterface
+            ref = pool[struct.unpack(">H", code[i + 1:i + 3])[0]]
+            nat = pool[ref[2]]
+            owner, called = pool[pool[ref[1]][1]][1], pool[nat[1]][1]
+            if called == "createBlockStateDefinition" and op == 0xB7:
+                parent = True
+            elif not (owner == "net/minecraft/world/level/block/state/StateDefinition$Builder" and called == "add"):
+                return None
+        elif op in (0xBA, 0xBB, 0xC5):  # invokedynamic, new, multianewarray: more than a list
+            return None
+        i += op_length(code, i)
+    return {"properties": props, "parent": parent} if props or parent else None
 
 
 def op_length(code, i):
@@ -262,14 +441,24 @@ class Jars:
     def __init__(self, jars, mods=False):
         self.where, self.cache, self.zips = {}, {}, []
         self.origin = {}  # class name -> the jar it came from (the top-level one, not one inside it)
+        # The other copies of a class two jars both carry, (name, zip, origin): two versions of one library nested in
+        # two mods (Wover 26.3.4 in worldweaver-neoforge, 26.302.2 in worldweaver) name different members of the game,
+        # and what each names is made (D-275: the first copy alone dropped the other's).
+        self.copies = []
         self.mods = mods  # the mods' jars: the Fabric API modules some carry are the game's, not the mod's (D-205)
         for jar in jars:
             self._index(zipfile.ZipFile(jar), str(jar))
+        # The interfaces the Fabric API injects into the game's classes (its class tweakers' `inject-interface`
+        # lines, D-346): a mod built with Loom calls `Item.allowComponentsUpdateAnimation` and
+        # `BlockStateModel.emitQuads` on the game's class, so the stand-in implements the Fabric interface that has them.
+        self.inject = {} if mods else dict(injected_interfaces(self.zips))
 
     def _index(self, z, origin):
         self.zips.append(z)
         for name in z.namelist():
             if name.endswith(".class") and not name.startswith("META-INF/"):
+                if name[:-6] in self.where:
+                    self.copies.append((name[:-6], z, origin))
                 self.where.setdefault(name[:-6], z)
                 self.origin.setdefault(name[:-6], origin)
             elif name.startswith("META-INF/jars/") and name.endswith(".jar"):
@@ -287,10 +476,39 @@ class Jars:
                 self.cache[name] = parse(z.read(name + ".class")) if z else None
             except (ValueError, IndexError, struct.error):
                 self.cache[name] = None
+            info = self.cache[name]
+            faces = [f for f in self.inject.get(name, ()) if info and f not in info["interfaces"] and f in self.where]
+            if faces:
+                info = self.cache[name] = dict(info, interfaces=info["interfaces"] + faces)
+                if info["signature"]:
+                    info["signature"] += "".join("L" + f + ";" for f in faces)
         return self.cache[name]
 
     def names(self):
         return list(self.where)
+
+    def every_copy(self):
+        """(name, zip, origin) of every class file, the copies of a class several jars carry included."""
+        return [(n, self.where[n], self.origin.get(n)) for n in self.where] + self.copies
+
+    def inherited(self, scan, owner, name, desc):
+        """The game's classes above the jars' own `owner` where a member it names may be declared (kiln-scan's
+        `inherited`): none when a class of the jars declares it."""
+        jars = self
+
+        class Parsed(dict):
+            def get(self, key, default=None):
+                if key not in self:
+                    z = jars.where.get(key)
+                    try:
+                        self[key] = scan.parse_class(z.read(key + ".class")) if z else None
+                    except (ValueError, IndexError, struct.error):
+                        self[key] = None
+                return dict.get(self, key) or default
+
+        if not hasattr(self, "_parsed"):
+            self._parsed = Parsed()
+        return scan.inherited(self._parsed, owner, name, desc)
 
 
 # --- signatures ----------------------------------------------------------------------------------------------------
@@ -513,6 +731,11 @@ class Plan:
         if info["signature"]:
             s = Sig(info["signature"], used)
             s.type_params()
+            # The parents as the signature writes them: their type arguments too (`OptionsList extends
+            # ContainerObjectSelectionList<OptionsList.AbstractEntry>`). Without them the writer puts Object in an
+            # argument's place, out of the parent's bounds, and the class is made bare.
+            while s.peek() == "L":
+                s.class_type()
         for c in info["record"] or []:
             Sig(c["signature"] or c["desc"], used).java()
         return used
@@ -561,6 +784,16 @@ class Plan:
                 self.extra(where, (kind, name, desc))
             return
         self.want(where, [(kind, name, desc)])
+
+    def reach(self, owner, kind, name, desc):
+        """Kiln's own code names this member (a hand-written stand-in, or one of Kiln's test and proof mods, D-323): one
+        the game keeps private (`GameRule.defaultValue`, which `KilnGameRules` sets) is public in the stand-in, as an
+        access widener makes it. A private member isn't made at all, and then Kiln's class that names it doesn't
+        compile, whichever mods the run is for."""
+        where = self.declaring(owner, kind, name, desc)
+        found = self.member(where, kind, name, desc) if where and not is_hand(where) else None
+        if found and found["access"] & PRIVATE:
+            self.widened.add((where, kind, name, desc))
 
     def mixin(self, owner, kind, name, desc):
         """A mod's Mixin accessor or invoker names this member of its target (D-075). Mixin, and Kiln's Mixin, look
@@ -662,6 +895,9 @@ class Writer:
                     continue
                 buf, lines = [], {}
                 self.write_region(h, buf, lines, depth)
+                if len(buf) == 2:
+                    # Nothing new for it: no empty marked part (they piled up, one a run, before D-345).
+                    continue
                 region = "\n".join(buf) + "\n"
                 if (self.game.get(h) or {}).get("access", 0) & ENUM and not enum_has_body(text, top, h):
                     # A hand-written enum of constants only: its members need the `;` that ends them.
@@ -800,8 +1036,12 @@ class Writer:
         if is_annotation:
             members = []
         has_no_arg = False
+        states = None if is_interface or is_enum or is_record or is_annotation else self.block_states(name, info)
         for m in members:
             if m["access"] & (SYNTHETIC | BRIDGE) or m["name"] == "<clinit>":
+                continue
+            if states and m["kind"] == "method" and m["name"] == "createBlockStateDefinition" \
+                    and m["desc"] == STATE_BUILDER:
                 continue
             key = (name, m["kind"], m["name"], m["desc"])
             if key not in self.plan.widened and key not in self.plan.mixed and (
@@ -826,11 +1066,56 @@ class Writer:
                 if is_enum and m["name"] in ("values", "valueOf"):
                     continue
                 self.emit(buf, lines, ind + "    " + self.method(name, m, is_interface, is_enum), (name, m))
+        if states:
+            self.emit(buf, lines, ind + "    " + states[1], (name, states[0]))
         if not (is_interface or is_enum or is_record or is_annotation or has_no_arg):
             self.emit(buf, lines, ind + "    " + self.no_arg(name, simple), (name, None))
         for ic in self.nested_of(name):
             self.write_class(ic["inner"], buf, lines, depth + 1)
         self.emit(buf, lines, ind + "}", (name, None))
+
+    def block_states(self, name, info):
+        """A game block's `createBlockStateDefinition` with the properties the game's gives its states (D-281), so a
+        mod's block made on it (Lootr's shulker box, a mod's stem on `StemBlock`) can set them: (the method, its
+        source); None when the game's adds properties the stand-ins can't name."""
+        found = info.get("states")
+        method = next((m for m in info["members"] if m["kind"] == "method"
+                       and m["name"] == "createBlockStateDefinition" and m["desc"] == STATE_BUILDER), None)
+        if not found or not method:
+            return None
+        refs = []
+        for owner, field, desc in found["properties"]:
+            ref = self.property_ref(owner, field, desc)
+            if not ref:
+                return None
+            refs.append(ref)
+        body = "super.createBlockStateDefinition(p0); " if found["parent"] else ""
+        if refs:
+            body += "p0.add(" + ", ".join(refs) + "); "
+        return method, ("protected void createBlockStateDefinition(net.minecraft.world.level.block.state."
+                        "StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level."
+                        "block.state.BlockState> p0) { " + body + "}")
+
+    def property_ref(self, owner, field, desc):
+        """A static property field as source: the field itself when the stand-ins have it, else the one the game sets
+        it from (`ShulkerBoxBlock.FACING` is `DirectionalBlock.FACING`, which is `BlockStateProperties.FACING`)."""
+        seen = set()
+        while owner and (owner, field) not in seen:
+            seen.add((owner, field))
+            if self.known(owner) and (
+                    owner in self.plan.kiln and kiln_has(self.plan.kiln, owner, "field", field, desc)
+                    or ("field", field, desc) in self.plan.classes.get(owner, set())
+                    or ("field", field, desc) in self.plan.hand_extra.get(owner, set())):
+                return f"{source_name(owner)}.{field}"
+            info = self.game.get(owner) or {}
+            if not any(m["kind"] == "field" and m["name"] == field for m in info.get("members", [])):
+                owner = info.get("super")  # inherited: `EndRodBlock.FACING` is declared in `DirectionalBlock`
+                continue
+            ref = info.get("ids", {}).get(field, {}).get("copies")
+            if not ref or ref[2] != desc:
+                return None
+            owner, field = ref[0], ref[1]
+        return None
 
     def emit(self, buf, lines, text, owner):
         start = sum(b.count("\n") + 1 for b in buf) + 1
@@ -860,6 +1145,12 @@ class Writer:
             value = factory
         elif static and m["constant"] is None and self.copies(owner, m):
             value = self.copies(owner, m)
+        elif static and m["constant"] is None and m["desc"] == "Lnet/minecraft/resources/Identifier;" \
+                and self.clinit(owner, m).get("identifier"):
+            # An id the game's static initializer makes from strings (`PostChain.MAIN_TARGET_ID`): the same call with
+            # the same strings, never null, so a mod's `Set.of` of it goes on (D-348).
+            call, parts = self.clinit(owner, m)["identifier"]
+            value = f'net.minecraft.resources.Identifier.{call}({", ".join(json.dumps(p) for p in parts)})'
         elif static and m["desc"] == "Lnet/minecraft/world/level/block/state/properties/EnumProperty;" \
                 and self.clinit(owner, m).get("class") and self.known(self.clinit(owner, m)["class"]):
             value = (f'net.minecraft.world.level.block.state.properties.EnumProperty.create("{self.constant_id(owner, m)}", '
@@ -880,11 +1171,36 @@ class Writer:
             rid = self.clinit(owner, m).get("id") or m["name"].lower()
             value = ('net.minecraft.resources.ResourceKey.createRegistryKey('
                      f'net.minecraft.resources.Identifier.withDefaultNamespace("{rid}"))')
+        elif static and m["constant"] is None and m["desc"] == "Lnet/minecraft/world/phys/shapes/VoxelShape;":
+            # A shape (`AbstractCauldronBlock.SHAPE`): the full block, never null, so a mod's `Shapes.or` of it goes on (D-272).
+            value = "net.minecraft.world.phys.shapes.Shapes.block()"
+        elif static and m["constant"] is None and m["desc"] == "Ljava/util/function/Predicate;":
+            # A predicate (`EntitySelector.NO_SPECTATORS`): one that lets everything through, so `and` goes on (D-272).
+            value = "x -> true"
+        elif static and m["constant"] is None and re.match(r"Lit/unimi/dsi/fastutil/\w+/\w+(OpenHashMap|OpenHashSet|ArrayList);", m["desc"]):
+            # A fastutil map or list a static field holds (`VibrationSystem.VIBRATION_FREQUENCY_FOR_EVENT`): an empty one
+            # a mod puts its entries in at start (D-272).
+            value = f"new {source_name(m['desc'][1:-1])}{'<>' if '<' in t else ''}()"
+        elif static and m["constant"] is None and m["desc"] in BY_ID:
+            # A record of keys made from one id (`BlockItemIds.PUMPKIN`, `BlockItemTags.BUTTONS`): D-272.
+            value = f'{BY_ID[m["desc"]]}("{self.constant_id(owner, m)}")'
+        elif static and m["constant"] is None and m["desc"] == "Lnet/minecraft/resources/ResourceKey;" and m["signature"] \
+                and self.registry_id(m["signature"]):
+            # A key of an entry of a registry (`Items.X`'s item key, `Biomes.PLAINS`): the registry's id from the game's
+            # `Registries`, the entry's from the static initializer (D-272). Keys are one a name, so it equals the game's.
+            value = ('net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey('
+                     f'net.minecraft.resources.Identifier.withDefaultNamespace("{self.registry_id(m["signature"])}")), '
+                     f'net.minecraft.resources.Identifier.withDefaultNamespace("{self.constant_id(owner, m)}"))')
+        elif static and m["constant"] is None and self.key_value(owner, m, t):
+            value = self.key_value(owner, m, t)
         elif static and m["constant"] is None and m["desc"] in CODECS:
             value = f'{CODECS[m["desc"]]}("{source_name(owner)}.{m["name"]}")'
         elif static and m["constant"] is None and m["desc"] in CONSTANTS:
             value = f'{CONSTANTS[m["desc"]]}("{self.constant_id(owner, m)}")'
-        if static and value == "null" and self.made_new(m["desc"], owner):
+        if static and value == "null" and m["constant"] is None and empty_collection(t):
+            # A collection (`ArgumentTypeInfos.BY_CLASS`, a mod's accessor puts in it): an empty one (D-254).
+            value = empty_collection(t)
+        elif static and value == "null" and self.made_new(m["desc"], owner):
             # A static field of a plain class anyone can make (`ItemModels.ID_MAPPER`): one, so calls on it go on.
             value = f"new {source_name(m['desc'][1:-1])}{'<>' if '<' in t else ''}()"
         elif static and value == "null" and self.empty_record(m["desc"]):
@@ -965,9 +1281,18 @@ class Writer:
         for c in info["record"]:
             t = Sig(c["desc"], set(), self.known).java()
             full = Sig(c["signature"] or c["desc"], set(), self.known).java()
-            k = next((i for i, a in enumerate(mine) if a == t and i not in used), None)
+            # A component of a type variable (`InclusiveRange<T>`'s): an argument of its bound or of the variable fits,
+            # cast to it, and is used again when there is no other (`InclusiveRange(T)` is the range of one value,
+            # D-317).
+            var = re.fullmatch(r"[A-Z][A-Za-z0-9_]*", full) is not None
+            k = next((i for i, a in enumerate(mine) if (a == t or var and a == full) and i not in used), None)
+            if k is None and var:
+                k = next((i for i, a in enumerate(mine) if a in (t, full)), None)
             if k is not None:
                 used.add(k)
+                if var:
+                    out.append(f"p{k}" if args[k] == full else f"({full}) p{k}")
+                    continue
                 # The same class with other type arguments (`MapCodec<P>` for `MapCodec<UnbakedSwitch<P, T>>`): raw.
                 out.append(f"p{k}" if args[k].replace("...", "[]") == full or "<" not in full else f"({t}) p{k}")
             elif c["desc"] in CODECS:
@@ -978,6 +1303,52 @@ class Writer:
 
     def clinit(self, owner, m):
         return (self.game.get(owner) or {}).get("ids", {}).get(m["name"], {})
+
+    def registry_id(self, signature):
+        """The id of the registry a `ResourceKey<X>` signature is for ("item", "worldgen/biome"), from the game's
+        `Registries`: the field there whose type is `ResourceKey<Registry<X>>`; None when no registry has X."""
+        if not hasattr(self, "_registry_ids"):
+            self._registry_ids = {}
+            info = self.game.get("net/minecraft/core/registries/Registries") or {}
+            for f in info.get("members", []):
+                sig = f.get("signature") or ""
+                hit = re.match(r"Lnet/minecraft/resources/ResourceKey<Lnet/minecraft/core/Registry<L([^;<]+)", sig)
+                rid = info.get("ids", {}).get(f["name"], {}).get("id")
+                if f["kind"] == "field" and hit and rid and hit.group(1) not in self._registry_ids:
+                    self._registry_ids[hit.group(1)] = rid
+        hit = re.match(r"Lnet/minecraft/resources/ResourceKey<L([^;<]+)", signature)
+        return self._registry_ids.get(hit.group(1)) if hit else None
+
+    def registry_ids(self):
+        """The game's registries by the class of what they hold (`net/minecraft/world/level/block/Block` is "block"):
+        the id the game's `Registries` class gives each of its keys."""
+        if getattr(self, "_registry_ids", None) is None:
+            info = self.game.get("net/minecraft/core/registries/Registries") or {}
+            found = {}
+            for x in info.get("members", []):
+                mm = x["kind"] == "field" and x["signature"] and re.match(
+                    r"Lnet/minecraft/resources/ResourceKey<Lnet/minecraft/core/Registry<L([^<;]+)", x["signature"])
+                rid = info.get("ids", {}).get(x["name"], {}).get("id")
+                if mm and rid:
+                    found.setdefault(mm.group(1), rid)
+            self._registry_ids = found
+        return self._registry_ids
+
+    def key_value(self, owner, m, t):
+        """A tag's key (`EntityTypeTags.UNDEAD`) or a registry entry's (`PoiTypes.ARMORER`), made by the id the game's
+        static initializer gives it, in the registry of what it names: never `new TagKey<>(null, null)`, one value
+        for every key, which a mod's map of them refuses (Apoli, D-275). None when the id or the registry isn't known."""
+        if m["desc"] not in ("Lnet/minecraft/tags/TagKey;", "Lnet/minecraft/resources/ResourceKey;") or not m["signature"]:
+            return None
+        mm = re.match(r"Lnet/minecraft/(?:tags/TagKey|resources/ResourceKey)<L([^<;]+)", m["signature"])
+        key = self.clinit(owner, m).get("id")
+        rid = self.registry_ids().get(mm.group(1)) if mm else None
+        if not rid or not key or mm.group(1) == "net/minecraft/core/Registry":
+            return None
+        registry = ("(net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey("
+                    f'net.minecraft.resources.Identifier.parse("{rid}"))')
+        make = "net.minecraft.tags.TagKey.create" if m["desc"].endswith("TagKey;") else "net.minecraft.resources.ResourceKey.create"
+        return f'({t}) {make}({registry}, net.minecraft.resources.Identifier.parse("{key}"))'
 
     def constant_id(self, owner, m):
         """A registered constant's id: the string the game's static initializer loaded last before setting it, if it
@@ -1045,6 +1416,10 @@ class Writer:
         if not static and result in (own, own + self.own_params(owner)):
             # A builder's method: itself, so the chain goes on (only when the type is its own, parameters and all).
             value = "this"
+        elif not static and m["name"] == "build" and not args_present(m) and self.made_new(m["desc"].split(")")[-1], owner):
+            # A builder's `build()` of a class it can make (`AttributeSupplier.Builder`): a new one, never null, so
+            # the mod's code that takes it (`ModEntityAttributes`) goes on (D-271).
+            value = f"new {result.split('<')[0]}{'<>' if '<' in result else ''}()"
         elif static and plain and result.split("<")[0] == own and (nested is None or nested & STATIC):
             # A static factory of its own class (a builder's start): a new one, so the chain goes on.
             value = f"new {own}{'<>' if '<' in result else ''}()"
@@ -1068,13 +1443,41 @@ class Writer:
         elif m["desc"].split(")")[-1] in CODECS:
             # A codec (`Codec.dispatch(...)`, `codec()`): one a mod can build on, failing only on a value.
             value = f'{CODECS[m["desc"].split(")")[-1]]}("{source_name(owner)}.{m["name"]}")'
+        elif empty_collection(result):
+            # A collection (`TagBuilder.build()`): an empty one, as the game gives for nothing, never null (D-254).
+            value = empty_collection(result)
         elif result.split("<")[0] == "java.util.Optional":
             # An Optional: empty, as the game gives one for what it hasn't, never null (a mod calls orElse on it).
             value = "java.util.Optional.empty()"
+        elif static and result.startswith("net.fabricmc.fabric.api.event.Event<") and "." in result[len("net.fabricmc.fabric.api.event.Event<"):] \
+                and "?" not in result:
+            # A Fabric event a static method gives (`RegistryEntryAddedCallback.event(registry)`): one that takes its
+            # listeners, never null (D-272); raw, as its type arguments are only the listener's own.
+            inner = result[len("net.fabricmc.fabric.api.event.Event<"):-1].split("<")[0]
+            value = f"(net.fabricmc.fabric.api.event.Event) kiln.Constants.event({inner}.class)"
+        elif not static and m["name"] == "toString" and not args_present(m) and result == "java.lang.String":
+            # A `toString` of the game's (`ExtraCodecs.TagOrElementLocation`): the object's own text, never null, so a mod
+            # that joins it into a config line doesn't fail (D-272).
+            value = "kiln.Constants.stringOf(this)"
+        elif static and result == "net.minecraft.world.phys.shapes.VoxelShape":
+            value = "net.minecraft.world.phys.shapes.Shapes.block()"
+        elif static and re.match(r"com\.mojang\.datafixers\.Products\.P\d+<", result) \
+                and any(a.startswith("com.mojang.serialization.codecs.RecordCodecBuilder.Instance<") for a in args):
+            # The fields of a codec built from an `Instance` (`TrunkPlacer.trunkPlacerParts`): that many, so a mod's codec
+            # can be built on them in a static field (D-272).
+            n = int(re.match(r"com\.mojang\.datafixers\.Products\.P(\d+)<", result).group(1))
+            k = next(i for i, a in enumerate(args) if a.startswith("com.mojang.serialization.codecs.RecordCodecBuilder.Instance<"))
+            value = f"p{k}.group(" + ", ".join(["kiln.Constants.field()"] * n) + ")"
+        elif result.endswith("[]") and "<" not in result and "?" not in result \
+                and ("." in result or result[:-2] in DEFAULTS):
+            # An array (`FabricLoader.getLaunchArguments`): an empty one, as for nothing, never null (D-272).
+            value = f"new {result[:-2]}[0]"
         else:
             value = default(result)
         if value not in ("this", "null") and value not in DEFAULTS.values() \
-                and not value.startswith(("new ", "kiln.", "java.util.Optional.")):
+                and not value.startswith(("new ", "kiln.", "java.util.Optional.", "com.google.common.collect.",
+                                          "net.minecraft.world.phys.shapes.Shapes.", "(net.fabricmc.fabric.api.event.Event) kiln.")) \
+                and not re.match(r"p\d+\.group\(", value):
             value = "null"
         return f"{mods}{tp}{result} {m['name']}({decl}) {{ {call} return {value}; }}"
 
@@ -1137,6 +1540,11 @@ class Writer:
                 used.add(k)
                 passed.append(f"p{k}")
             else:
+                if t == "net.minecraft.world.item.Item.Properties":
+                    # An item's properties with an id: Item's constructor refuses none (`new SmithingTemplateItem()` of a
+                    # generated factory, D-272).
+                    passed.append("kiln.Constants.itemProperties()")
+                    continue
                 passed.append(f"({t}) {default(t)}" if t in DEFAULTS else f"({t}) null")
         return f"super({', '.join(passed)});"
 
@@ -1216,6 +1624,16 @@ def default(t):
     return DEFAULTS.get(t, "null")
 
 
+def args_present(m):
+    """Whether a method takes arguments (its descriptor's parentheses aren't empty)."""
+    return not m["desc"].startswith("()")
+
+
+def empty_collection(t):
+    """An empty collection of the type a stand-in writes (`java.util.List<X>`), or None for any other type."""
+    return COLLECTIONS.get(t.split("<")[0].strip())
+
+
 def literal(value, desc):
     if desc == "Ljava/lang/String;":
         return '"' + value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
@@ -1259,15 +1677,36 @@ def wideners(zips):
                 yield transitive, parts[1], parts[2], parts[3], parts[4]
 
 
+def injected_interfaces(zips):
+    """The Fabric API's injected interfaces, (game class, [interface]): its modules' class tweakers' `inject-interface`
+    lines. Generic ones (`FabricModel<TS;>`) are left out: the stand-in would need the type argument the game's
+    class has."""
+    found = {}
+    for z in zips:
+        try:
+            manifest = json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False)
+            tweaker = z.read(manifest["accessWidener"]).decode("utf-8", "replace") if manifest.get("accessWidener") else ""
+        except (KeyError, ValueError):
+            continue
+        for line in tweaker.splitlines():
+            parts = line.split("#")[0].split()
+            if len(parts) == 3 and parts[0].removeprefix("transitive-") == "inject-interface" and "<" not in parts[2]:
+                found.setdefault(parts[1], [])
+                if parts[2] not in found[parts[1]]:
+                    found[parts[1]].append(parts[2])
+    return found.items()
+
+
 def mixin_named(jars):
     """What the mods' Mixin accessors and invokers name, member by member, as Mixin looks for it in their targets
     (its AccessorInfo; kiln/java/kiln/MixinStandIns.java too): (target, kind, name, descriptor). From the common and
     client lists of their mixin configs, read as the census reads them (kiln-scan.py --mixins); a dedicated server's
     never apply."""
-    seen, found = set(), set()
+    found = set()
     for jar in jars:
+        # Each jar's mods by themselves (`seen` per jar): two jars nesting one library's two versions both count (D-275).
         with zipfile.ZipFile(jar) as z:
-            mods = SCAN.read_jar_mixins(z, Path(jar).name, seen, [])
+            mods = SCAN.read_jar_mixins(z, Path(jar).name, set(), [])
         for x in (x for mod in mods for x in mod["mixins"]):
             if x.get("unreadable") or x["side"] == "server" or x["environment"] == "server":
                 continue
@@ -1334,14 +1773,24 @@ def gradle_jars():
 
 def main(args):
     game_jars = None
+    check = args[:1] == ["--check"]
+    if check:
+        args = args[1:]
     if args[:1] == ["--game"]:
         game_jars, args = args[1].split(os.pathsep), args[2:]
     if not args:
         sys.exit(__doc__)
     game_jars = game_jars or gradle_jars()
     if "--census" in args:
-        CENSUS.update(args[args.index("--census") + 1:])
+        CENSUS.update(jar for jar in args[args.index("--census") + 1:] if mod_id(jar) not in RENDERS)
         args = args[:args.index("--census")] + args[args.index("--census") + 1:]
+    # Kiln's own mods that tools/build-java.sh compiles against the stand-ins (its test mods, proof mods and the hello
+    # mod) are made for in every run (D-323): a run for some mods kept nothing of what they name that no mod did
+    # (Fabric Loader's `PreLaunchEntrypoint`), and the build broke after it.
+    given = {os.path.realpath(a) for a in args}
+    own = sorted(str(p) for d in ("test", "proof") for p in (BUILT / d).glob("*.jar")) + [str(BUILT / "mods" / "kiln-hello.jar")]
+    OWN.update(j for j in own if os.path.isfile(j))
+    args = args + [j for j in sorted(OWN) if os.path.realpath(j) not in given]
     MODS.extend(args)
     if not game_jars:
         sys.exit("no Minecraft 26.3 jars: build mods/kiln-testbench with Gradle first, or name them with --game")
@@ -1361,17 +1810,22 @@ def main(args):
     backup = Path(tempfile.mkdtemp(prefix="kiln-stubs-"))
     if OUT.is_dir():
         shutil.copytree(OUT, backup / "java-gen")
-    try:
-        generate(scan, game_jars, args, originals, kiln, hand_classes)
-    except BaseException:
-        # Whatever stopped it (an error, ^C): the files as they were.
-        print("stopped: kiln/java and kiln/java-gen put back as they were", file=sys.stderr)
+    def put_back():
         for path, text in originals.items():
             if path.read_text() != text:
                 path.write_text(text)
         shutil.rmtree(OUT, ignore_errors=True)
         if (backup / "java-gen").is_dir():
             shutil.copytree(backup / "java-gen", OUT)
+    try:
+        generate(scan, game_jars, args, originals, kiln, hand_classes)
+        if check:
+            put_back()
+            print("check: the generator ran through; kiln/java and kiln/java-gen put back as they were", file=sys.stderr)
+    except BaseException:
+        # Whatever stopped it (an error, ^C): the files as they were.
+        print("stopped: kiln/java and kiln/java-gen put back as they were", file=sys.stderr)
+        put_back()
         raise
     finally:
         shutil.rmtree(backup, ignore_errors=True)
@@ -1411,6 +1865,7 @@ def generate(scan, game_jars, args, originals, kiln, hand_classes):
         for owner, mname, desc, kind in refs["members"]:
             if owner.startswith(WATCHED):
                 plan.use(owner, kind, mname, desc)
+                plan.reach(owner, kind, mname, desc)
         # The types only its signatures and descriptors name (`Predicate<PacketContext>`, a field's type): they aren't classes in its pool.
         info = parse(data)
         named = plan.types_of_class(info)
@@ -1448,10 +1903,10 @@ def generate(scan, game_jars, args, originals, kiln, hand_classes):
                 plan.extra(owner, (kind, mname, desc))
         else:
             plan.want(owner, [(kind, mname, desc)])
-    for name in mods.names():
-        plan.skip = mods.origin.get(name) in CENSUS
+    for name, z, origin in mods.every_copy():
+        plan.skip = origin in CENSUS
         try:
-            refs = scan.parse_class(mods.where[name].read(name + ".class"))
+            refs = scan.parse_class(z.read(name + ".class"))
         except (ValueError, IndexError, struct.error):
             continue
         for c in refs["classes"]:
@@ -1460,6 +1915,15 @@ def generate(scan, game_jars, args, originals, kiln, hand_classes):
         for owner, mname, desc, kind in refs["members"]:
             if owner.startswith(WATCHED) and owner not in mods:
                 plan.use(owner, kind, mname, desc)
+                if origin in OWN:
+                    plan.reach(owner, kind, mname, desc)
+            elif owner in mods:
+                # Named on a mod's own class but declared in the game's above it (D-235: Bookshelf's
+                # `LootItemStack.uniformFields`): made where the game declares it, as if the mod had named it there.
+                for parent in mods.inherited(scan, owner, mname, desc):
+                    if plan.declaring(parent, kind, mname, desc):
+                        plan.use(parent, kind, mname, desc)
+                        break
         for parent in [refs["super"]] + refs["interfaces"]:
             if parent and parent.startswith(WATCHED) and parent not in mods:
                 plan.want(parent)
@@ -1492,14 +1956,14 @@ def generate(scan, game_jars, args, originals, kiln, hand_classes):
         for path, line, message in errors:
             entry = files.get(path)
             owner = entry[1].get(line) if entry else None
-            missing = re.search(r"(\w+) is not abstract and does not override abstract method (\w+)\(", message)
+            missing = re.search(r"(\w+) is not abstract and does not override abstract method (\w+)\(([^)]*)\)", message)
             if not owner and missing and HAND in path.parents:
                 # A hand-written class that extends a generated one lacks the game's implementation of an
                 # abstract method there (`ItemContainerContents.Mutable`, `modifySlots`): it goes into the parent.
                 top = path.relative_to(HAND).with_suffix("").as_posix()
                 for cls in [c for c in plan.kiln if c.split("$")[0] == top and
                             c.rsplit("/", 1)[-1].rsplit("$", 1)[-1] == missing[1]]:
-                    changed = add_vanilla_method(plan, writer, cls, missing[2]) or changed
+                    changed = add_vanilla_method(plan, writer, cls, missing[2], missing[3]) or changed
                 continue
             if not owner:
                 continue
@@ -1513,9 +1977,9 @@ def generate(scan, game_jars, args, originals, kiln, hand_classes):
                 plan.report["dropped"].append(((cls, None, None, None), "made bare: " + message))
                 changed = True
                 continue
-            missing = re.search(r"does not override abstract method (\w+)\(", message)
+            missing = re.search(r"does not override abstract method (\w+)\(([^)]*)\)", message)
             if m is None and missing:
-                added = add_vanilla_method(plan, writer, cls, missing[1])
+                added = add_vanilla_method(plan, writer, cls, missing[1], missing[2])
                 changed = changed or added
                 if not added and (cls, None, None, None) not in writer.drop:
                     writer.drop.add((cls, None, None, None))
@@ -1540,9 +2004,55 @@ def generate(scan, game_jars, args, originals, kiln, hand_classes):
     write_report(plan, writer)
 
 
-def add_vanilla_method(plan, writer, cls, name):
+def javac_params(text):
+    """The parameter types of javac's "does not override abstract method m(int,Inventory,Player)", as simple names
+    with their type arguments left out (`List<T>` is `List`)."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        if ch == "<":
+            depth += 1
+        elif ch == ">":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        elif depth == 0:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return [p.replace("...", "[]").rsplit(".", 1)[-1] for p in out]
+
+
+def same_params(desc, params):
+    """Whether a method descriptor takes the parameters javac names (`params`, from javac_params; None takes any).
+    A type variable javac names (`T`, `E`: no class of that simple name in the descriptor) matches any object type,
+    as the game's erased descriptor has its bound there."""
+    if params is None:
+        return True
+    args, _ = descriptor_types(desc)
+    if len(args) != len(params):
+        return False
+    for arg, want in zip(args, params):
+        dims = len(arg) - len(arg.lstrip("["))
+        base = arg[dims:]
+        prim = {"I": "int", "J": "long", "Z": "boolean", "B": "byte", "S": "short", "C": "char", "F": "float",
+                "D": "double"}.get(base)
+        simple = prim or base[1:-1].rsplit("/", 1)[-1].rsplit("$", 1)[-1]
+        if simple + "[]" * dims == want:
+            continue
+        variable = re.fullmatch(r"[A-Z][A-Z0-9]?((\[\])*)", want)
+        if variable and prim is None and len(variable[1]) // 2 <= dims:
+            continue
+        return False
+    return True
+
+
+def add_vanilla_method(plan, writer, cls, name, params=None):
     """The game's own implementation of `name` for `cls`: in the class, else in the nearest of what it extends or
-    implements that has one (an interface's default method, as a fence's waterlogging has `getPickupSound`)."""
+    implements that has one (an interface's default method, as a fence's waterlogging has `getPickupSound`). With the
+    parameters javac named, only a method that takes them: `ChestBlockEntity`'s own `createMenu(int, Inventory)` is
+    not the `createMenu(int, Inventory, Player)` its parent `BaseContainerBlockEntity` implements (D-264)."""
+    params = javac_params(params) if params is not None else None
     order, seen, added = [cls], set(), False
     while order and not added:
         c = order.pop(0)
@@ -1554,7 +2064,8 @@ def add_vanilla_method(plan, writer, cls, name):
             continue
         if not (plan.hand(c) and c in plan.kiln):
             for m in info["members"]:
-                if m["kind"] == "method" and m["name"] == name and not m["access"] & (ABSTRACT | SYNTHETIC | BRIDGE):
+                if m["kind"] == "method" and m["name"] == name and not m["access"] & (ABSTRACT | SYNTHETIC | BRIDGE) \
+                        and same_params(m["desc"], params):
                     key = ("method", m["name"], m["desc"])
                     if key not in plan.classes.get(c, set()):
                         plan.want(c, [key])

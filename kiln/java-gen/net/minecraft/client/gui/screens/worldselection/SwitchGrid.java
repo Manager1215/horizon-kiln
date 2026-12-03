@@ -4,5 +4,19 @@
 package net.minecraft.client.gui.screens.worldselection;
 
 public class SwitchGrid {
+    public net.minecraft.client.gui.layouts.Layout layout() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.layout"); return null; }
+    public static net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder builder(int p0) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.builder"); return new net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder(); }
     protected SwitchGrid() {  }
+    public static class Builder {
+        public Builder(int p0) {  }
+        public net.minecraft.client.gui.screens.worldselection.SwitchGrid.SwitchBuilder addSwitch(net.minecraft.network.chat.Component p0, java.util.function.BooleanSupplier p1, java.util.function.Consumer<java.lang.Boolean> p2) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder.addSwitch"); return null; }
+        public net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder withRowSpacing(int p0) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder.withRowSpacing"); return this; }
+        public net.minecraft.client.gui.screens.worldselection.SwitchGrid build() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder.build"); return new net.minecraft.client.gui.screens.worldselection.SwitchGrid(); }
+        public net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder withInfoUnderneath(int p0, boolean p1) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder.withInfoUnderneath"); return this; }
+        protected Builder() {  }
+    }
+    public static class SwitchBuilder {
+        public net.minecraft.client.gui.screens.worldselection.SwitchGrid.SwitchBuilder withInfo(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.SwitchGrid.SwitchBuilder.withInfo"); return this; }
+        protected SwitchBuilder() {  }
+    }
 }

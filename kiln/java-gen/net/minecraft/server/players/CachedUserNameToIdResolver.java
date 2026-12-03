@@ -4,6 +4,7 @@
 package net.minecraft.server.players;
 
 public class CachedUserNameToIdResolver implements net.minecraft.server.players.UserNameToIdResolver {
+    private java.util.Map<java.lang.String, net.minecraft.server.players.CachedUserNameToIdResolver.GameProfileInfo> profilesByName;
     public CachedUserNameToIdResolver(com.mojang.authlib.GameProfileRepository p0, java.io.File p1) {  }
     public void resolveOfflineUsers(boolean p0) { kiln.Missing.called("net.minecraft.server.players.CachedUserNameToIdResolver.resolveOfflineUsers"); }
     public void add(net.minecraft.server.players.NameAndId p0) { kiln.Missing.called("net.minecraft.server.players.CachedUserNameToIdResolver.add"); }
@@ -11,4 +12,7 @@ public class CachedUserNameToIdResolver implements net.minecraft.server.players.
     public java.util.Optional<net.minecraft.server.players.NameAndId> get(java.util.UUID p0) { kiln.Missing.called("net.minecraft.server.players.CachedUserNameToIdResolver.get"); return java.util.Optional.empty(); }
     public void save() { kiln.Missing.called("net.minecraft.server.players.CachedUserNameToIdResolver.save"); }
     protected CachedUserNameToIdResolver() {  }
+    static class GameProfileInfo {
+        protected GameProfileInfo() {  }
+    }
 }

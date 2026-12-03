@@ -7,6 +7,7 @@ public class Activity {
     public static final net.minecraft.world.entity.schedule.Activity CORE = new net.minecraft.world.entity.schedule.Activity();
     public static final net.minecraft.world.entity.schedule.Activity IDLE = new net.minecraft.world.entity.schedule.Activity();
     public static final net.minecraft.world.entity.schedule.Activity WORK = new net.minecraft.world.entity.schedule.Activity();
+    public static final net.minecraft.world.entity.schedule.Activity REST = new net.minecraft.world.entity.schedule.Activity();
     public static final net.minecraft.world.entity.schedule.Activity PANIC = new net.minecraft.world.entity.schedule.Activity();
     public static final net.minecraft.world.entity.schedule.Activity RAID = new net.minecraft.world.entity.schedule.Activity();
     public static final net.minecraft.world.entity.schedule.Activity PRE_RAID = new net.minecraft.world.entity.schedule.Activity();

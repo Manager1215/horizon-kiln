@@ -8,5 +8,6 @@ public class StandingSignBlock extends net.minecraft.world.level.block.SignBlock
     public StandingSignBlock(net.minecraft.world.level.block.state.properties.WoodType p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p0, p1); }
     public float getYRotationDegrees(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.StandingSignBlock.getYRotationDegrees"); return 0.0F; }
     public net.minecraft.world.level.block.PlainSignBlock.Attachment attachmentPoint(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.StandingSignBlock.attachmentPoint"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.StandingSignBlock.ROTATION, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected StandingSignBlock() { super(); }
 }

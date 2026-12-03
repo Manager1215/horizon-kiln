@@ -5,5 +5,6 @@ package net.minecraft.client.renderer;
 
 public class GlobalSettingsUniform implements java.lang.AutoCloseable {
     public GlobalSettingsUniform() {  }
+    public void update(int p0, int p1, double p2, long p3, float p4, int p5, net.minecraft.world.phys.Vec3 p6, boolean p7) { kiln.Missing.called("net.minecraft.client.renderer.GlobalSettingsUniform.update"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.GlobalSettingsUniform.close"); }
 }

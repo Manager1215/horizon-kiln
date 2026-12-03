@@ -5,5 +5,7 @@ package net.minecraft.client.renderer.blockentity;
 
 public interface BlockEntityRenderer<T extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> {
     S createRenderState();
+    default void extractRenderState(T p0, S p1, float p2, net.minecraft.world.phys.Vec3 p3, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay p4) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.BlockEntityRenderer.extractRenderState"); }
     void submit(S p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3);
+    default boolean shouldRenderOffScreen() { kiln.Missing.called("net.minecraft.client.renderer.blockentity.BlockEntityRenderer.shouldRenderOffScreen"); return false; }
 }

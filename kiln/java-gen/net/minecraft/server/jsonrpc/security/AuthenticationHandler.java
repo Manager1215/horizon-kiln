@@ -3,7 +3,7 @@
 
 package net.minecraft.server.jsonrpc.security;
 
-public class AuthenticationHandler {
+public class AuthenticationHandler extends io.netty.channel.ChannelDuplexHandler {
     public AuthenticationHandler(net.minecraft.server.jsonrpc.security.SecurityConfig p0, java.lang.String p1) {  }
     protected AuthenticationHandler() {  }
 }

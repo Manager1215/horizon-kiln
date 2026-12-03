@@ -6,6 +6,8 @@ package net.minecraft.world.level.block.state.pattern;
 public class BlockInWorld {
     public BlockInWorld(net.minecraft.world.level.LevelReader p0, net.minecraft.core.BlockPos p1, boolean p2) {  }
     public net.minecraft.world.level.block.state.BlockState getState() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockInWorld.getState"); return null; }
+    public net.minecraft.world.level.block.entity.BlockEntity getEntity() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockInWorld.getEntity"); return null; }
+    public net.minecraft.world.level.LevelReader getLevel() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockInWorld.getLevel"); return null; }
     public net.minecraft.core.BlockPos getPos() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockInWorld.getPos"); return null; }
     public static java.util.function.Predicate<net.minecraft.world.level.block.state.pattern.BlockInWorld> hasState(java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> p0) { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockInWorld.hasState"); return kiln.Constants.nothing(java.util.function.Predicate.class); }
     protected BlockInWorld() {  }

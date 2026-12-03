@@ -69,9 +69,11 @@ public class MouseHandler {
      * The wheel turned ({@code x} and {@code y} scaled steps). Over a screen Kiln hands the mods ({@link #kiln$scroll}),
      * the screen's {@code mouseScrolled} with Fabric's events, as vanilla's (D-215: Architectury wraps that call). While
      * playing, Horizon scrolls the hotbar; the mods' mixins in this run at Horizon's {@code mouse_scrolling} hook
-     * (Kiln's Mixin bridge, D-102), after the spectator's check where vanilla's turns a spectator's flying speed.
+     * (Kiln's Mixin bridge, D-102), after the spectator's check where vanilla's turns a spectator's flying speed. First,
+     * as vanilla's, the frame rate tracker hears of the input, for the mods' mixins at that call (D-350).
      */
     public void onScroll(long window, double x, double y) {
+        minecraft.getFramerateLimitTracker().onInputReceived();
         Screen screen = kiln$screen;
         double sensitivity = 1.0;
         double scrollX = x * sensitivity;
@@ -85,17 +87,60 @@ public class MouseHandler {
             }
             return;
         }
+        // The whole notches, as vanilla's handler counts them: Zoomify's mixin reads this local (D-304).
+        org.joml.Vector2i scroll = scrollWheelHandler.onMouseScroll(scrollX, scrollY);
         net.minecraft.client.player.LocalPlayer player = minecraft.player;
         boolean spectator = player != null && player.isSpectator();
         kiln.Bridge.body(null, window, x, y);
     }
 
+    /** The game's wheel arithmetic (its whole notches). */
+    private final ScrollWheelHandler scrollWheelHandler = new ScrollWheelHandler();
+    private final net.minecraft.util.SmoothDouble smoothTurnX = new net.minecraft.util.SmoothDouble();
+    private final net.minecraft.util.SmoothDouble smoothTurnY = new net.minecraft.util.SmoothDouble();
+
+    /**
+     * The camera turned by the pointer's movement, as vanilla's: Horizon turns its own camera, so Kiln never runs this;
+     * its calls are the game's for the mods' mixins in it to find (Zoomify's: the smooth camera and the sensitivity
+     * while zoomed, D-304), and nothing it gives reaches Horizon yet.
+     */
+    private void turnPlayer(double movementTime) {
+        double sensitivity = minecraft.options.sensitivity().get() * 0.6F + 0.2F;
+        double cubed = sensitivity * sensitivity * sensitivity;
+        double scale = cubed * 8.0;
+        double dx;
+        double dy;
+        if (minecraft.options.smoothCamera) {
+            dx = smoothTurnX.getNewDeltaValue(accumulatedDX * scale, movementTime * scale);
+            dy = smoothTurnY.getNewDeltaValue(accumulatedDY * scale, movementTime * scale);
+        } else if (minecraft.options.getCameraType().isFirstPerson() && minecraft.player != null
+                && minecraft.player.isScoping()) {
+            smoothTurnX.reset();
+            smoothTurnY.reset();
+            dx = accumulatedDX * cubed;
+            dy = accumulatedDY * cubed;
+        } else {
+            smoothTurnX.reset();
+            smoothTurnY.reset();
+            dx = accumulatedDX * scale;
+            dy = accumulatedDY * scale;
+        }
+        accumulatedDX = 0.0;
+        accumulatedDY = 0.0;
+        kiln$turned = new double[] {dx, dy};
+    }
+
+    /** What {@link #turnPlayer} last made of the movement (Kiln reads nothing of it yet). */
+    private double[] kiln$turned;
+
     /**
      * A button pressed (action 1) or released (0). Over a screen Kiln hands the mods ({@link #kiln$button}), the
      * screen's {@code mouseClicked} or {@code mouseReleased} with Fabric's events, as vanilla's (D-215); while playing,
-     * the mods' mixins in this run at {@code mouse_button_pre} (D-102).
+     * the mods' mixins in this run at {@code mouse_button_pre} (D-102). First, as vanilla's, the frame rate tracker
+     * hears of the input, for the mods' mixins at that call (D-350).
      */
     public void onButton(long window, net.minecraft.client.input.MouseButtonInfo button, int action) {
+        minecraft.getFramerateLimitTracker().onInputReceived();
         Screen screen = kiln$screen;
         if (screen == null) {
             kiln.Bridge.body(null, window, button, action);

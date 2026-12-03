@@ -6,5 +6,26 @@ package net.minecraft.client.gui.components;
 public class MultiLineEditBox extends net.minecraft.client.gui.components.AbstractTextAreaWidget {
     private net.minecraft.client.gui.components.MultilineTextField textField;
     public MultiLineEditBox(net.minecraft.client.gui.Font p0, int p1, int p2, int p3, int p4, net.minecraft.network.chat.Component p5, net.minecraft.network.chat.Component p6, int p7, boolean p8, int p9, boolean p10, boolean p11) { super(p1, p2, p3, p4, p5, (net.minecraft.client.gui.components.AbstractScrollArea.ScrollbarSettings) null, p8, p10); }
+    public void setCharacterLimit(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.setCharacterLimit"); }
+    public void setLineLimit(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.setLineLimit"); }
+    public void setValueListener(java.util.function.Consumer<java.lang.String> p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.setValueListener"); }
+    public void setValue(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.setValue"); }
+    public java.lang.String getValue() { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.getValue"); return null; }
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.keyPressed"); return false; }
+    public boolean charTyped(net.minecraft.client.input.CharacterEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.charTyped"); return false; }
+    public void setFocused(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.setFocused"); }
+    public static net.minecraft.client.gui.components.MultiLineEditBox.Builder builder() { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.builder"); return new net.minecraft.client.gui.components.MultiLineEditBox.Builder(); }
     protected MultiLineEditBox() { super(); }
+    public static class Builder {
+        public Builder() {  }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setX(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setX"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setY(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setY"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setPlaceholder(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setPlaceholder"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setTextColor(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setTextColor"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setTextShadow(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setTextShadow"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setCursorColor(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setCursorColor"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setShowBackground(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setShowBackground"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox.Builder setShowDecorations(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.setShowDecorations"); return this; }
+        public net.minecraft.client.gui.components.MultiLineEditBox build(net.minecraft.client.gui.Font p0, int p1, int p2, net.minecraft.network.chat.Component p3) { kiln.Missing.called("net.minecraft.client.gui.components.MultiLineEditBox.Builder.build"); return null; }
+    }
 }

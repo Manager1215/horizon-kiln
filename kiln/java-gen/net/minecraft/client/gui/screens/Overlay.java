@@ -5,4 +5,6 @@ package net.minecraft.client.gui.screens;
 
 public abstract class Overlay implements net.minecraft.client.gui.components.Renderable {
     public Overlay() {  }
+    public boolean isPausing() { kiln.Missing.called("net.minecraft.client.gui.screens.Overlay.isPausing"); return false; }
+    public void tick() { kiln.Missing.called("net.minecraft.client.gui.screens.Overlay.tick"); }
 }

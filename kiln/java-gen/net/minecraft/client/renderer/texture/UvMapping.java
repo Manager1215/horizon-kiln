@@ -6,4 +6,5 @@ package net.minecraft.client.renderer.texture;
 public interface UvMapping {
     float getU(float p0);
     float getV(float p0);
+    default com.mojang.blaze3d.vertex.VertexConsumer wrap(com.mojang.blaze3d.vertex.VertexConsumer p0) { kiln.Missing.called("net.minecraft.client.renderer.texture.UvMapping.wrap"); return null; }
 }

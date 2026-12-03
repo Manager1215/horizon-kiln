@@ -9,6 +9,10 @@ public interface FocusNavigationEvent {
         public ArrowNavigation(net.minecraft.client.gui.navigation.ScreenDirection p0) { this(p0, (net.minecraft.client.gui.navigation.ScreenRectangle) null); }
         public net.minecraft.client.gui.navigation.ScreenDirection getVerticalDirectionForInitialFocus() { kiln.Missing.called("net.minecraft.client.gui.navigation.FocusNavigationEvent.ArrowNavigation.getVerticalDirectionForInitialFocus"); return null; }
     }
+    public static class InitialFocus implements net.minecraft.client.gui.navigation.FocusNavigationEvent {
+        public InitialFocus() {  }
+        public net.minecraft.client.gui.navigation.ScreenDirection getVerticalDirectionForInitialFocus() { kiln.Missing.called("net.minecraft.client.gui.navigation.FocusNavigationEvent.InitialFocus.getVerticalDirectionForInitialFocus"); return null; }
+    }
     public static record TabNavigation(boolean forward) implements net.minecraft.client.gui.navigation.FocusNavigationEvent {
         public net.minecraft.client.gui.navigation.ScreenDirection getVerticalDirectionForInitialFocus() { kiln.Missing.called("net.minecraft.client.gui.navigation.FocusNavigationEvent.TabNavigation.getVerticalDirectionForInitialFocus"); return null; }
     }

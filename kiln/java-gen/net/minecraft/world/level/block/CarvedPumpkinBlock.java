@@ -8,5 +8,6 @@ public class CarvedPumpkinBlock extends net.minecraft.world.level.block.Horizont
     public CarvedPumpkinBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public static void clearPatternBlocks(net.minecraft.world.level.Level p0, net.minecraft.world.level.block.state.pattern.BlockPattern.BlockPatternMatch p1) { kiln.Missing.called("net.minecraft.world.level.block.CarvedPumpkinBlock.clearPatternBlocks"); }
     public static void updatePatternBlocks(net.minecraft.world.level.Level p0, net.minecraft.world.level.block.state.pattern.BlockPattern.BlockPatternMatch p1) { kiln.Missing.called("net.minecraft.world.level.block.CarvedPumpkinBlock.updatePatternBlocks"); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.CarvedPumpkinBlock.FACING); }
     protected CarvedPumpkinBlock() { super(); }
 }

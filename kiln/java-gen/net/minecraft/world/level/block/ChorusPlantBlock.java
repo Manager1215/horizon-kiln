@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class ChorusPlantBlock extends net.minecraft.world.level.block.PipeBlock {
     public ChorusPlantBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super((float) 0.0F, p0); }
     public static net.minecraft.world.level.block.state.BlockState getStateWithConnections(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.minecraft.world.level.block.ChorusPlantBlock.getStateWithConnections"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.PipeBlock.NORTH, net.minecraft.world.level.block.PipeBlock.EAST, net.minecraft.world.level.block.PipeBlock.SOUTH, net.minecraft.world.level.block.PipeBlock.WEST, net.minecraft.world.level.block.PipeBlock.UP, net.minecraft.world.level.block.PipeBlock.DOWN); }
     protected ChorusPlantBlock() { super(); }
 }

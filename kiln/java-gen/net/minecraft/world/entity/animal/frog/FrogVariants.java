@@ -4,6 +4,8 @@
 package net.minecraft.world.entity.animal.frog;
 
 public interface FrogVariants {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.frog.FrogVariant> TEMPERATE = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.frog.FrogVariant> TEMPERATE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("frog_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("temperate"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.frog.FrogVariant> WARM = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("frog_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("warm"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.frog.FrogVariant> COLD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("frog_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("cold"));
     static void bootstrap(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.entity.animal.frog.FrogVariant> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.frog.FrogVariants.bootstrap"); }
 }

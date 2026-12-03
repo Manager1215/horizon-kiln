@@ -7,5 +7,6 @@ public class GlyphStitcher implements java.lang.AutoCloseable {
     public net.minecraft.resources.Identifier texturePrefix;
     public GlyphStitcher(net.minecraft.client.renderer.texture.TextureManager p0, net.minecraft.resources.Identifier p1) {  }
     public void close() { kiln.Missing.called("net.minecraft.client.gui.font.GlyphStitcher.close"); }
+    public net.minecraft.client.gui.font.glyphs.BakedSheetGlyph stitch(com.mojang.blaze3d.font.GlyphInfo p0, com.mojang.blaze3d.font.GlyphBitmap p1) { kiln.Missing.called("net.minecraft.client.gui.font.GlyphStitcher.stitch"); return null; }
     protected GlyphStitcher() {  }
 }

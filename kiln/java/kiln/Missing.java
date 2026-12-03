@@ -18,7 +18,9 @@ public final class Missing {
             return;
         }
         if (SAID.add(what)) {
-            Host.send("log", "Kiln has only the name of " + what + " so far");
+            // By Kiln's Mixin's log, kept until Kiln's Java has started: a mixin config's plugin runs in the agent,
+            // before Kiln's channel to the game is there (Sodium's asks Fabric Loader's metadata, D-264).
+            Mixins.say("Kiln has only the name of " + what + " so far");
         }
     }
 }

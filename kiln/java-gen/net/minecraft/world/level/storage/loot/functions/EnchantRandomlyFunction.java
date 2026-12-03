@@ -14,6 +14,7 @@ public class EnchantRandomlyFunction extends net.minecraft.world.level.storage.l
         public Builder() { super(); }
         protected net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder getThis() { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder.getThis"); return this; }
         public net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder withEnchantment(net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder.withEnchantment"); return this; }
+        public net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder withOneOf(net.minecraft.core.HolderSet<net.minecraft.world.item.enchantment.Enchantment> p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder.withOneOf"); return this; }
         public net.minecraft.world.level.storage.loot.functions.LootItemFunction build() { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.Builder.build"); return null; }
     }
 }

@@ -7,4 +7,5 @@ public interface ConditionUserBuilder<T extends net.minecraft.world.level.storag
     default T when(net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder.when"); return null; }
     T when(net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition> p0);
     T unwrap();
+    static java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> buildCondition(java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder.buildCondition"); return java.util.Optional.empty(); }
 }

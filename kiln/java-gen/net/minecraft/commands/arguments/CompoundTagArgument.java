@@ -7,6 +7,6 @@ public class CompoundTagArgument implements com.mojang.brigadier.arguments.Argum
     public static net.minecraft.commands.arguments.CompoundTagArgument compoundTag() { kiln.Missing.called("net.minecraft.commands.arguments.CompoundTagArgument.compoundTag"); return new net.minecraft.commands.arguments.CompoundTagArgument(); }
     public static <S> net.minecraft.nbt.CompoundTag getCompoundTag(com.mojang.brigadier.context.CommandContext<S> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.CompoundTagArgument.getCompoundTag"); return null; }
     public net.minecraft.nbt.CompoundTag parse(com.mojang.brigadier.StringReader p0) { kiln.Missing.called("net.minecraft.commands.arguments.CompoundTagArgument.parse"); return null; }
-    public java.util.Collection<java.lang.String> getExamples() { kiln.Missing.called("net.minecraft.commands.arguments.CompoundTagArgument.getExamples"); return null; }
+    public java.util.Collection<java.lang.String> getExamples() { kiln.Missing.called("net.minecraft.commands.arguments.CompoundTagArgument.getExamples"); return new java.util.ArrayList<>(); }
     protected CompoundTagArgument() {  }
 }

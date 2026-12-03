@@ -10,11 +10,17 @@ public class MapItemSavedData extends net.minecraft.world.level.saveddata.SavedD
     public byte scale;
     public byte[] colors;
     public boolean locked;
+    public static net.minecraft.world.level.saveddata.SavedDataType<net.minecraft.world.level.saveddata.maps.MapItemSavedData> type(net.minecraft.world.level.saveddata.maps.MapId p0) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.type"); return new net.minecraft.world.level.saveddata.SavedDataType<>((net.minecraft.resources.Identifier) null, (java.util.function.Supplier) null, kiln.Constants.codec("net.minecraft.world.level.saveddata.SavedDataType.codec"), (net.minecraft.util.datafix.DataFixTypes) null); }
+    public static net.minecraft.world.level.saveddata.maps.MapItemSavedData createFresh(double p0, double p1, byte p2, boolean p3, boolean p4, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> p5) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.createFresh"); return new net.minecraft.world.level.saveddata.maps.MapItemSavedData(); }
     public static net.minecraft.world.level.saveddata.maps.MapItemSavedData createForClient(byte p0, boolean p1, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> p2) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.createForClient"); return new net.minecraft.world.level.saveddata.maps.MapItemSavedData(); }
+    public net.minecraft.world.level.saveddata.maps.MapItemSavedData locked() { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.locked"); return this; }
+    public static void addTargetDecoration(net.minecraft.world.item.ItemStack p0, net.minecraft.core.BlockPos p1, java.lang.String p2, net.minecraft.core.Holder<net.minecraft.world.level.saveddata.maps.MapDecorationType> p3) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.addTargetDecoration"); }
     public byte calculateRotation(net.minecraft.world.level.LevelAccessor p0, double p1) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.calculateRotation"); return 0; }
+    private void setColorsDirty(int p0, int p1) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.setColorsDirty"); }
     public net.minecraft.world.level.saveddata.maps.MapItemSavedData.HoldingPlayer getHoldingPlayer(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.getHoldingPlayer"); return null; }
     public void checkBanners(net.minecraft.world.level.BlockGetter p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.checkBanners"); }
     public boolean updateColor(int p0, int p1, byte p2) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.updateColor"); return false; }
+    public void setColor(int p0, int p1, byte p2) { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.setColor"); }
     public java.lang.Iterable<net.minecraft.world.level.saveddata.maps.MapDecoration> getDecorations() { kiln.Missing.called("net.minecraft.world.level.saveddata.maps.MapItemSavedData.getDecorations"); return null; }
     protected MapItemSavedData() { super(); }
     public class HoldingPlayer {

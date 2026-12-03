@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class DistanceTrigger {
-    public DistanceTrigger() {  }
+public class DistanceTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.DistanceTrigger.TriggerInstance> {
+    public DistanceTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.DistanceTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.DistanceTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.DistanceTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.LocationPredicate> startPosition, java.util.Optional<net.minecraft.advancements.predicates.DistancePredicate> distance) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

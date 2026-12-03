@@ -7,4 +7,9 @@ public class Blaze extends net.minecraft.world.entity.monster.Monster {
     public Blaze(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Blaze> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isOnFire() { kiln.Missing.called("net.minecraft.world.entity.monster.Blaze.isOnFire"); return false; }
     protected Blaze() { super(); }
+    public static class BlazeAttackGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        public BlazeAttackGoal(net.minecraft.world.entity.monster.Blaze p0) { super(); }
+        public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.monster.Blaze.BlazeAttackGoal.canUse"); return false; }
+        protected BlazeAttackGoal() { super(); }
+    }
 }

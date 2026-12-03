@@ -13,9 +13,10 @@ public class GlDevice implements com.mojang.renderpearl.backend.api.GpuDeviceBac
     public com.mojang.renderpearl.api.textures.GpuTextureView createTextureView(com.mojang.renderpearl.api.textures.GpuTexture p0, int p1, int p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.createTextureView"); return null; }
     public com.mojang.renderpearl.api.buffers.GpuBuffer createBuffer(java.util.function.Supplier<java.lang.String> p0, int p1, long p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.createBuffer"); return null; }
     public com.mojang.renderpearl.api.buffers.GpuBuffer createBuffer(java.util.function.Supplier<java.lang.String> p0, int p1, java.nio.ByteBuffer p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.createBuffer"); return null; }
-    public java.util.List<java.lang.String> getLastDebugMessages() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.getLastDebugMessages"); return null; }
+    public java.util.List<java.lang.String> getLastDebugMessages() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.getLastDebugMessages"); return new java.util.ArrayList<>(); }
     public boolean isDebuggingEnabled() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.isDebuggingEnabled"); return false; }
     public void close() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.close"); }
+    public com.mojang.renderpearl.backend.opengl.DirectStateAccess directStateAccess() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.directStateAccess"); return null; }
     public com.mojang.renderpearl.backend.api.BackendRenderPipeline.Pending compilePipeline(com.mojang.renderpearl.backend.api.BackendRenderPipeline.CreateInfo p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.compilePipeline"); return null; }
     public com.mojang.renderpearl.backend.opengl.FrameBufferCache frameBufferCache() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.frameBufferCache"); return null; }
     public com.mojang.renderpearl.api.commands.GpuQueryPool createTimestampQueryPool(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDevice.createTimestampQueryPool"); return null; }

@@ -7,4 +7,5 @@ public interface ReadOnlyScoreInfo {
     int value();
     boolean isLocked();
     net.minecraft.network.chat.numbers.NumberFormat numberFormat();
+    default net.minecraft.network.chat.MutableComponent formatValue(net.minecraft.network.chat.numbers.NumberFormat p0) { kiln.Missing.called("net.minecraft.world.scores.ReadOnlyScoreInfo.formatValue"); return null; }
 }

@@ -7,6 +7,8 @@ public enum AdvancementTabType {
     ABOVE, BELOW, LEFT, RIGHT;
     public net.minecraft.client.gui.screens.advancements.AdvancementTabType.Sprites selectedSprites;
     public net.minecraft.client.gui.screens.advancements.AdvancementTabType.Sprites unselectedSprites;
+    public int getMax() { kiln.Missing.called("net.minecraft.client.gui.screens.advancements.AdvancementTabType.getMax"); return 0; }
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, boolean p3, int p4) { kiln.Missing.called("net.minecraft.client.gui.screens.advancements.AdvancementTabType.extractRenderState"); }
     public static record Sprites(net.minecraft.resources.Identifier first, net.minecraft.resources.Identifier middle, net.minecraft.resources.Identifier last) {
     }
 }

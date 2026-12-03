@@ -7,5 +7,6 @@ public class Arrow extends net.minecraft.world.entity.projectile.arrow.AbstractA
     public Arrow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.arrow.Arrow> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public Arrow(net.minecraft.world.level.Level p0, double p1, double p2, double p3, net.minecraft.world.item.ItemStack p4, net.minecraft.world.item.ItemStack p5) { super((net.minecraft.world.entity.EntityType) null, p1, p2, p3, p0, p4, p5); }
     public Arrow(net.minecraft.world.level.Level p0, net.minecraft.world.entity.LivingEntity p1, net.minecraft.world.item.ItemStack p2, net.minecraft.world.item.ItemStack p3) { super((net.minecraft.world.entity.EntityType) null, p1, p0, p2, p3); }
+    public void addEffect(net.minecraft.world.effect.MobEffectInstance p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.Arrow.addEffect"); }
     protected Arrow() { super(); }
 }

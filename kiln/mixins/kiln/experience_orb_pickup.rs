@@ -5,8 +5,8 @@ fn kiln_experience_orb_pickup(
     player: u128,
     dimension: &str,
     orb: u32,
-    value: u32,
-    count: u32,
+    value: &mut u32,
+    count: &mut u32,
     canceled: &mut bool,
 ) {
     use crate::game::kiln as m;

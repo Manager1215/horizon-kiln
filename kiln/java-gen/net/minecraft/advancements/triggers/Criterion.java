@@ -4,4 +4,5 @@
 package net.minecraft.advancements.triggers;
 
 public record Criterion<T extends net.minecraft.advancements.CriterionTriggerInstance>(net.minecraft.advancements.triggers.CriterionTrigger<T> trigger, T triggerInstance) {
+    public static final com.mojang.serialization.Codec<net.minecraft.advancements.triggers.Criterion<?>> CODEC = kiln.Constants.codec("net.minecraft.advancements.triggers.Criterion.CODEC");
 }

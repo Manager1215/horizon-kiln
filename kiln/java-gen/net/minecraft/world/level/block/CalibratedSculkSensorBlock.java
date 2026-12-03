@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class CalibratedSculkSensorBlock extends net.minecraft.world.level.block.SculkSensorBlock {
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
     public CalibratedSculkSensorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { super.createBlockStateDefinition(p0); p0.add(net.minecraft.world.level.block.CalibratedSculkSensorBlock.FACING); }
     protected CalibratedSculkSensorBlock() { super(); }
 }

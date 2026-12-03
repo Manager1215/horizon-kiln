@@ -4,7 +4,7 @@
 package net.minecraft.world.level.block;
 
 public class EnchantingTableBlock extends net.minecraft.world.level.block.BaseEntityBlock {
-    public static final java.util.List<net.minecraft.core.BlockPos> BOOKSHELF_OFFSETS = null;
+    public static final java.util.List<net.minecraft.core.BlockPos> BOOKSHELF_OFFSETS = new java.util.ArrayList<>();
     public EnchantingTableBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public static boolean isValidBookShelf(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.EnchantingTableBlock.isValidBookShelf"); return false; }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.EnchantingTableBlock.newBlockEntity"); return null; }

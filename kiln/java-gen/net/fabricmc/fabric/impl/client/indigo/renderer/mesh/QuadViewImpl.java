@@ -4,6 +4,7 @@
 package net.fabricmc.fabric.impl.client.indigo.renderer.mesh;
 
 public class QuadViewImpl implements net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView {
+    protected int[] data;
     public QuadViewImpl() {  }
     public float x(int p0) { kiln.Missing.called("net.fabricmc.fabric.impl.client.indigo.renderer.mesh.QuadViewImpl.x"); return 0.0F; }
     public float y(int p0) { kiln.Missing.called("net.fabricmc.fabric.impl.client.indigo.renderer.mesh.QuadViewImpl.y"); return 0.0F; }

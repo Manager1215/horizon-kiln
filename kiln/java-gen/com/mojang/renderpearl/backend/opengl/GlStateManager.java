@@ -11,18 +11,86 @@ public class GlStateManager {
     private static final com.mojang.renderpearl.backend.opengl.GlStateManager.TextureState[] TEXTURES = null;
     private static final int[] COLOR_MASK = null;
     public GlStateManager() {  }
+    public static void _disableScissorTest() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._disableScissorTest"); }
+    public static void _enableScissorTest() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._enableScissorTest"); }
+    public static void _scissorBox(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._scissorBox"); }
+    public static void _disableDepthTest() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._disableDepthTest"); }
+    public static void _enableDepthTest() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._enableDepthTest"); }
+    public static void _depthFunc(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._depthFunc"); }
+    public static void _depthMask(boolean p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._depthMask"); }
+    public static void _disableBlend(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._disableBlend"); }
+    public static void _enableBlend(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._enableBlend"); }
+    public static void _blendFuncSeparate(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._blendFuncSeparate"); }
+    public static void _blendEquationSeparate(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._blendEquationSeparate"); }
+    public static int glGetProgrami(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glGetProgrami"); return 0; }
+    public static void glAttachShader(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glAttachShader"); }
+    public static void glDeleteShader(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glDeleteShader"); }
+    public static int glCreateShader(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glCreateShader"); return 0; }
+    public static void glShaderSource(int p0, java.lang.String p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glShaderSource"); }
+    public static void glCompileShader(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glCompileShader"); }
+    public static int glGetShaderi(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glGetShaderi"); return 0; }
+    public static void _glUseProgram(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glUseProgram"); }
+    public static int glCreateProgram() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glCreateProgram"); return 0; }
+    public static void glDeleteProgram(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glDeleteProgram"); }
+    public static void glLinkProgram(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glLinkProgram"); }
+    public static int _glGetUniformLocation(int p0, java.lang.CharSequence p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glGetUniformLocation"); return 0; }
+    public static void _glUniform1i(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glUniform1i"); }
+    public static void _glBindAttribLocation(int p0, int p1, java.lang.CharSequence p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glBindAttribLocation"); }
+    public static int _glGenBuffers() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glGenBuffers"); return 0; }
+    public static int _glGenVertexArrays() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glGenVertexArrays"); return 0; }
+    public static void _glBindBuffer(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glBindBuffer"); }
+    public static void _glBindVertexArray(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glBindVertexArray"); }
+    public static void _glBufferSubData(int p0, long p1, java.nio.ByteBuffer p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glBufferSubData"); }
+    public static void _glBindFramebuffer(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glBindFramebuffer"); }
+    public static void _glDeleteFramebuffers(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glDeleteFramebuffers"); }
+    public static int glGenFramebuffers() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glGenFramebuffers"); return 0; }
+    public static void _glFramebufferTexture2D(int p0, int p1, int p2, int p3, int p4) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._glFramebufferTexture2D"); }
+    public static void glBlendFuncSeparate(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glBlendFuncSeparate"); }
+    public static java.lang.String glGetShaderInfoLog(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glGetShaderInfoLog"); return null; }
+    public static java.lang.String glGetProgramInfoLog(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.glGetProgramInfoLog"); return null; }
+    public static void _enableCull() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._enableCull"); }
+    public static void _disableCull() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._disableCull"); }
+    public static void _polygonMode(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._polygonMode"); }
+    public static void _disablePolygonOffset() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._disablePolygonOffset"); }
+    public static void _polygonOffset(float p0, float p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._polygonOffset"); }
+    public static void _disableColorLogicOp() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._disableColorLogicOp"); }
+    public static void _activeTexture(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._activeTexture"); }
+    public static void _texParameter(int p0, int p1, int p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._texParameter"); }
+    public static int _getTexLevelParameter(int p0, int p1, int p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._getTexLevelParameter"); return 0; }
+    public static int _genTexture() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._genTexture"); return 0; }
+    public static void _deleteTexture(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._deleteTexture"); }
+    public static void _bindTexture(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._bindTexture"); }
+    public static void _viewport(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._viewport"); }
+    public static void _colorMask(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._colorMask"); }
+    public static void _colorMask(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._colorMask"); }
+    public static void _clear(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._clear"); }
+    public static void _vertexAttribPointer(int p0, int p1, int p2, boolean p3, int p4, long p5) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._vertexAttribPointer"); }
+    public static void _vertexAttribIPointer(int p0, int p1, int p2, int p3, long p4) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._vertexAttribIPointer"); }
+    public static void _enableVertexAttribArray(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._enableVertexAttribArray"); }
+    public static void _drawElements(int p0, int p1, int p2, long p3) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._drawElements"); }
+    public static void _pixelStore(int p0, int p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._pixelStore"); }
+    public static int _getError() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._getError"); return 0; }
+    public static void clearGlErrors() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager.clearGlErrors"); }
+    public static java.lang.String _getString(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._getString"); return null; }
+    public static int _getInteger(int p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlStateManager._getInteger"); return 0; }
     public static class BooleanState {
         public boolean enabled;
         public BooleanState(int p0) {  }
         protected BooleanState() {  }
     }
     public static class DepthState {
+        public boolean mask;
         protected DepthState() {  }
     }
     public static class BlendState {
+        public int srcRgb;
+        public int dstRgb;
+        public int srcAlpha;
+        public int dstAlpha;
         protected BlendState() {  }
     }
     public static class TextureState {
+        public int binding;
         protected TextureState() {  }
     }
 }

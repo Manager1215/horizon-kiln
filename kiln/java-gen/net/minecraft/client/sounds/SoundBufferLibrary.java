@@ -6,6 +6,6 @@ package net.minecraft.client.sounds;
 public class SoundBufferLibrary {
     private net.minecraft.server.packs.resources.ResourceProvider resourceManager;
     public SoundBufferLibrary(net.minecraft.server.packs.resources.ResourceProvider p0) {  }
-    public java.util.concurrent.CompletableFuture<java.lang.Object> getCompleteBuffer(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.client.sounds.SoundBufferLibrary.getCompleteBuffer"); return null; }
+    public java.util.concurrent.CompletableFuture<com.mojang.blaze3d.audio.SoundBuffer> getCompleteBuffer(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.client.sounds.SoundBufferLibrary.getCompleteBuffer"); return null; }
     protected SoundBufferLibrary() {  }
 }

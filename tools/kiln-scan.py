@@ -242,12 +242,139 @@ def name_only(kiln, owner, name, desc, seen=None):
     return any(name_only(kiln, p, name, desc, seen) for p in parents)
 
 
+OBJECT_MEMBERS = {"equals", "hashCode", "toString", "getClass", "clone", "finalize", "notify", "notifyAll", "wait"}
+
+
+def inherited(own, owner, name, desc):
+    """Where a member a mod names on one of its own classes comes from, when none of its own classes declares it: the
+    game's, Mojang's or the Fabric API's classes that class extends or implements, nearest first. javac names the
+    member on the class it was called through, so `this.setChanged()` in a mod's block entity, or Bookshelf's
+    `uniformFields(i)` (a static of the game's UniformContainerBase) in its own loot entry, are the mod's own class's
+    in its constant pool (D-235). Empty when a class of the mod declares it, or nothing watched is above it."""
+    found, seen, queue = [], set(), [owner]
+    while queue:
+        current = queue.pop(0)
+        if not current or current in seen:
+            continue
+        seen.add(current)
+        c = own.get(current)
+        if c is None:
+            if current.startswith(WATCHED):
+                found.append(current)
+            elif current == "java/lang/Object":
+                if name in OBJECT_MEMBERS:
+                    return []
+            elif not found:
+                # A JDK or library class above it (java/lang/Enum's `ordinal()`, a Record's) may declare it: unknown.
+                return []
+            continue
+        if (name, desc) in c["declared"]:
+            return []
+        queue += ([c["super"]] if c["super"] else []) + c["interfaces"]
+    return found
+
+
+def mixin_added(jar, by_name):
+    """The members the mod's own mixins add to the game's classes (D-328): declared in a mixin class of its configs, with
+    a `$` in the name, as Mixin's convention for an added member has it (Noxesium's `noxesium$getComponent` on Entity,
+    which its code calls through the game's class). The game's own names have no `$`, so a @Shadow is never one.
+    The methods of the mod's own interfaces a mixin class implements count too (D-349): Mixin adds the interface to
+    its target, so Emotecraft's `isPlayingEmote` on LocalPlayer, GeckoLib's `addGeckolibData` on EntityRenderState are
+    there once its mixins apply. Those interfaces may be in a jar the mod carries (Noxesium's API).
+    The result: the `$` members (any class), and the interfaces' methods by the mixin's target classes.
+    """
+    found, by_target = set(), collections.defaultdict(set)
+    interfaces = {}
+
+    def add_interface(name, targets, seen):
+        if name in seen or name.startswith(WATCHED) or name.startswith("java/"):
+            return
+        seen.add(name)
+        c = by_name.get(name) or interfaces.get(name)
+        if c is None:
+            return
+        for t in targets:
+            by_target[t].update(c["declared"])
+        for parent in c["interfaces"]:
+            add_interface(parent, targets, seen)
+
+    with zipfile.ZipFile(jar) as z:
+        for inner in (n for n in z.namelist() if n.startswith("META-INF/jars/") and n.endswith(".jar")):
+            try:
+                with zipfile.ZipFile(io.BytesIO(z.read(inner))) as nz:
+                    for n in nz.namelist():
+                        if n.endswith(".class") and not n.startswith("META-INF/versions/"):
+                            try:
+                                c = parse_class(nz.read(n))
+                            except (ValueError, IndexError, struct.error):
+                                continue
+                            interfaces[c["name"]] = c
+            except zipfile.BadZipFile:
+                continue
+        try:
+            manifest = json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False)
+        except KeyError:
+            return found, by_target
+        names = set(z.namelist())
+        for entry in as_list(manifest.get("mixins")):
+            config = entry if isinstance(entry, str) else (entry or {}).get("config")
+            if config not in names:
+                continue
+            try:
+                cfg = json.loads(z.read(config).decode("utf-8", "replace"), strict=False)
+            except ValueError:
+                continue
+            package = cfg.get("package", "")
+            for side in ("mixins", "client", "server"):
+                for name in as_list(cfg.get(side)):
+                    path = (package + "." + name).replace(".", "/") if isinstance(name, str) else None
+                    c = by_name.get(path)
+                    if c is not None:
+                        found.update((n, d) for n, d in c["declared"] if "$" in n)
+                        if c["interfaces"]:
+                            targets = mixin_targets(z.read(path + ".class"))
+                            for parent in c["interfaces"]:
+                                add_interface(parent, targets, set())
+    return found, by_target
+
+
+def mixin_targets(data):
+    """The classes a mixin class's @Mixin names (by class or by name)."""
+    try:
+        c = read_annotated(data)
+    except (ValueError, IndexError, struct.error):
+        return []
+    targets = []
+    for a in c["annotations"]:
+        if a["@"] == MIXIN + "Mixin;":
+            targets += [v[1][1:-1] for v in as_list(a.get("value")) if isinstance(v, tuple)]
+            targets += [t.replace(".", "/") for t in as_list(a.get("targets")) if isinstance(t, str)]
+    return targets
+
+
+def added_on(kiln, by_target, owner, name, desc, seen=None):
+    """Whether a mixin of the mod adds the method to `owner` or to a class it extends or implements in Kiln."""
+    seen = seen if seen is not None else set()
+    if owner in seen:
+        return False
+    seen.add(owner)
+    if (name, desc) in by_target.get(owner, ()):
+        return True
+    c = kiln.get(owner)
+    if c is None:
+        return False
+    parents = ([c["super"]] if c["super"] else []) + c["interfaces"]
+    return any(added_on(kiln, by_target, p, name, desc, seen) for p in parents)
+
+
 def scan(jar, kiln):
     with zipfile.ZipFile(jar) as z:
         manifest = json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False)
     own = list(classes_in(jar))
     own_names = {c["name"] for c in own}
+    by_name = {c["name"]: c for c in own}
     missing_classes, missing_members, used, names_only = set(), set(), set(), set()
+    added, by_target = mixin_added(jar, by_name)
     for c in own:
         for name in c["classes"]:
             if name.startswith(WATCHED) and name not in own_names:
@@ -255,7 +382,16 @@ def scan(jar, kiln):
                 if name not in kiln:
                     missing_classes.add(name)
         for owner, name, desc, kind in c["members"]:
-            if owner.startswith(WATCHED) and owner not in own_names and owner in kiln:
+            if owner in own_names:
+                # Named on the mod's own class, declared above it (inherited): checked on the nearest of the game's
+                # classes there that Kiln has, as if the mod had named it there.
+                parents = [p for p in inherited(by_name, owner, name, desc) if p in kiln]
+                if parents and not any(has_member(kiln, p, name, desc, kind) for p in parents):
+                    missing_members.add(f"{parents[0].replace('/', '.')}.{name} {desc}")
+                continue
+            if owner.startswith(WATCHED) and owner in kiln:
+                if (name, desc) in added or (by_target and added_on(kiln, by_target, owner, name, desc)):
+                    continue
                 if not has_member(kiln, owner, name, desc, kind):
                     missing_members.add(f"{owner.replace('/', '.')}.{name} {desc}")
                 elif kind == "method" and name_only(kiln, owner, name, desc):

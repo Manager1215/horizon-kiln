@@ -1,19 +1,59 @@
 # Changelog
 
-## 0.4.9 — 2026-11-22
+## 0.5.0 — Major release — 2026-12-01
 
-Kiln 0.4.9, on Horizon Nightly 2026-11-04 · 3fb4c31, as 0.4.8: one stability fix, and nothing new for mods. The
-testbench: 156 of 156 probes in the game (`kiln/proof.py`), and the same 156 in Minecraft 26.3 with Fabric (as 0.4.8).
-The catalogue still says 264 mods work in the game. Tested on Linux only: Java in the game's process, the overlay and
-the crash window have not run on macOS or Windows yet.
+Kiln 0.5.0, a major release, on Horizon Nightly 2026-11-04 · 3fb4c31, as 0.4.9: the release where most small Fabric mods start, and the
+catalogue grows from 264 mods that work in the game to 1236. The testbench: 156 of 156 probes in the game
+(`kiln/proof.py`), and the same 156 in Minecraft 26.3 with Fabric (as 0.4.9). Tested on Linux only: Java in the game's
+process, the overlay and the crash window have not run on macOS or Windows yet.
 
-- **A slow Java is no longer taken for a stuck one.** On a busy computer Kiln could stop the Java side for the rest of
-  the session with "Kiln: Java stopped" (the chat said a mod was stuck), when Java was only slow: the game's client
-  ticks had piled up in front of it. Now the game's ticks run at most ten ahead of Java. If Java falls behind, the
-  game goes on without it, and Java takes the next tick it can, with the chat lines and the chunk data it missed;
-  a Java that is really stuck is still stopped. The log says when Java fell behind and by how many ticks.
-- **Behind the scenes (not part of the zip).** Kiln's own tests that start Java wait for Java's answers instead of a
-  fixed time, so they stop failing by chance on a loaded machine.
+**Some of these mods work in part.** A mod counts as working when it starts and its main feature is seen in the game,
+even if other parts of it are missing or behave differently: some of Kiln's stand-ins are stubs that log a call and
+answer with a default. Every mod's page on [horizon-kiln.cc](https://horizon-kiln.cc/mods.html) says what was seen and
+what is missing. 0.5.1 goes deeper: it fixes the missing parts of the mods counted here (D-278).
+
+- **1236 mods work, up from 264.** Fabric mods for 26.3 that were tried in the game, one by one, with the mod's own
+  feature found and seen: HUD and key mods, tooltips, anvil and enchanting changes, commands, library mods, data-only
+  mods (recipes, loot, tags, structures) and mods with a screen of their own. A mod that starts but shows nothing is
+  not counted. A mod's recipes now reach the game whatever their namespace (D-280), which brought in the recipe mods
+  that were held back.
+- **Most of the top 300 start.** At the census of 2026-11-30 (on main a9f46b9f, a development number, not this
+  release's), 296 of the 300 most downloaded Fabric mods for 26.3 started under Kiln, 143 of them showing their main
+  feature in the game (70 in full, 73 in part); at 0.4.6, 11 of the 285 that carry code started with no missing piece.
+  The causes were worked off in order: game values that were null at start are real (D-254), the Mixin library prepares
+  mods' configs where Kiln's Java starts, so mods whose mixin plugins load game classes (Sodium's, C2ME's,
+  ModernFix's) start (D-264, D-310), Kiln's Fabric API is the one every mod gets and the Fabric API modules a mod
+  carries stay loaded mods (D-252, D-312), Fabric Loader's metadata and versions are in full (D-253, D-313), and the
+  loader's version predicate is real (D-276). FerriteCore, Crash Assistant and Right Click Harvest work; Lithium and Async Particles start.
+- **Stand-ins for what mods name.** A sweep of 3,771 candidates found what stops each mod at start; Kiln generated
+  stand-ins for the Fabric API's and the game's classes that mods named and Kiln lacked (D-276, D-263, D-265),
+  restored the game's class hierarchies and constructors where a mod relied on them (D-282, D-318, D-319), and wrote by
+  hand the ones that need behaviour: GUI layouts, tabs, multi-line text, sprite buttons (D-274, D-324), model layers
+  (D-309, D-316) and block states and shaped blocks. MidnightLib, YACL, UkuLib and Puzzles Lib work, so mods built on
+  them can open their settings.
+- **Rendering stand-ins, for loading only (D-277, D-325).** The game's rendering classes that mods name exist, so those
+  mods start. They draw nothing of their own: a mod whose feature is the game's Java renderer (Sodium-style,
+  culling, connected textures), which Horizon replaces with its own, starts and changes nothing on screen, and is not
+  counted as working.
+- **What Horizon has no hook for, Kiln fills (D-290).** HUD tints, tooltip frames, drip and ambient sounds, the chat's
+  caps and indicator, screens' widgets and keys, the title screen's and server list's questions, world generation of
+  mods' code, portals and the server's tick (D-296 to D-308, D-332), each as its own small module with the mod it
+  serves: Ambient Environment, Drip Sounds, Legendary Tooltips, More Chat History, Mouse Tweaks, NetherPortalFix,
+  Repurposed Structures, Zoomify and others work in part.
+- **A mod's game mode and effects (D-273), block breaks (D-291), positions (D-311).** A mod that sets a player's game
+  mode or gives an effect reaches the game as its own `/gamemode` and `/effect`; Fabric's block-break events and a
+  mod's own block break reach the game; the client's surroundings are answered, not null. Flight stays Horizon's.
+- **More families that work.** Function data packs (Standby, Bounce, Tower Game), mods that add enchantments (they
+  exist and `/enchant` applies them; their effects wait on Horizon), mods' tooltips, clicks and keys, mods' crafting
+  and stations (Sherd Duplication, Painting Cutter, Old Netherite Crafts, Iron Door Key), Jade's panel, Easy Anvils,
+  Carry On, Trading Post, Serene Seasons, and the HUD's bars and hotbar at the game's positions (D-267).
+- **One Horizon build.** Kiln and the fixes it carries for what Horizon lacks (`gaps/`) are tested on Horizon Nightly 2026-11-04 · 3fb4c31 only. Build with `--version nightly-2026-11-04-3fb4c31` (INSTALL.md): on another Nightly the build can fail, or a fix can quietly do nothing; Kiln says in chat, once per world, when it can tell that the game is not that Horizon (D-340). The public `horizon-gaps` repository is a copy of those fixes for Horizon's developers, not something to install.
+- **Known gaps.** Mods that need Horizon to change (the effects of a mod's enchantments, some menus a command opens,
+  a Java renderer, a dedicated server) are recorded with their cause and not promised; the mod's page on the site
+  says which, and Kiln does not count them as working.
+- **Behind the scenes (not part of the zip).** The daily proofs run at night (D-268); one gate on the Linux PC for builds and games, a pool of game builds and
+  `pc.sh` for sessions (D-260); a merge queue (D-258); a mod is tried once and the verdict kept (D-269); the
+  try factory's sweep (D-262); checks by what changed (D-256).
 
 ## 0.4.8 — 2026-11-20
 

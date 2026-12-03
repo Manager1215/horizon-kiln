@@ -5,5 +5,8 @@ package net.minecraft.world.entity.monster.skeleton;
 
 public class Skeleton extends net.minecraft.world.entity.monster.skeleton.AbstractSkeleton {
     public Skeleton(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.Skeleton> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Skeleton.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Skeleton.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Skeleton.readAdditionalSaveData"); }
     protected Skeleton() { super(); }
 }

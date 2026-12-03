@@ -7,4 +7,5 @@ public class ResourceConditionsImpl implements net.fabricmc.api.ModInitializer {
     public static final org.slf4j.Logger LOGGER = null;
     public ResourceConditionsImpl() {  }
     public void onInitialize() { kiln.Missing.called("net.fabricmc.fabric.impl.resource.conditions.ResourceConditionsImpl.onInitialize"); }
+    public static boolean conditionsMet(java.util.List<net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition> p0, net.minecraft.resources.RegistryOps.RegistryInfoLookup p1, boolean p2) { kiln.Missing.called("net.fabricmc.fabric.impl.resource.conditions.ResourceConditionsImpl.conditionsMet"); return false; }
 }

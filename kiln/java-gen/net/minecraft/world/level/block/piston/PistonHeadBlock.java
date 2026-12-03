@@ -6,5 +6,6 @@ package net.minecraft.world.level.block.piston;
 public class PistonHeadBlock extends net.minecraft.world.level.block.DirectionalBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty SHORT = net.minecraft.world.level.block.state.properties.BlockStateProperties.SHORT;
     public PistonHeadBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.DirectionalBlock.FACING, net.minecraft.world.level.block.state.properties.BlockStateProperties.PISTON_TYPE, net.minecraft.world.level.block.piston.PistonHeadBlock.SHORT); }
     protected PistonHeadBlock() { super(); }
 }

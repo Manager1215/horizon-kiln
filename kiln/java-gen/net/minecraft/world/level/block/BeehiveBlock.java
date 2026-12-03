@@ -9,5 +9,6 @@ public class BeehiveBlock extends net.minecraft.world.level.block.BaseEntityBloc
     public BeehiveBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public static void dropHoneycomb(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.world.level.block.entity.BlockEntity p3, net.minecraft.world.entity.Entity p4, net.minecraft.core.BlockPos p5) { kiln.Missing.called("net.minecraft.world.level.block.BeehiveBlock.dropHoneycomb"); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.BeehiveBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL, net.minecraft.world.level.block.BeehiveBlock.FACING); }
     protected BeehiveBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

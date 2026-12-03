@@ -12,14 +12,10 @@ public class NullOps {
     public com.mojang.serialization.DataResult<java.lang.Boolean> getBooleanValue(net.minecraft.util.Unit p0) { kiln.Missing.called("net.minecraft.util.NullOps.getBooleanValue"); return null; }
     public com.mojang.serialization.DataResult<java.lang.String> getStringValue(net.minecraft.util.Unit p0) { kiln.Missing.called("net.minecraft.util.NullOps.getStringValue"); return null; }
     public com.mojang.serialization.DataResult<net.minecraft.util.Unit> mergeToList(net.minecraft.util.Unit p0, net.minecraft.util.Unit p1) { kiln.Missing.called("net.minecraft.util.NullOps.mergeToList"); return null; }
-    public com.mojang.serialization.DataResult<net.minecraft.util.Unit> mergeToList(net.minecraft.util.Unit p0, java.util.List<net.minecraft.util.Unit> p1) { kiln.Missing.called("net.minecraft.util.NullOps.mergeToList"); return null; }
     public com.mojang.serialization.DataResult<net.minecraft.util.Unit> mergeToMap(net.minecraft.util.Unit p0, net.minecraft.util.Unit p1, net.minecraft.util.Unit p2) { kiln.Missing.called("net.minecraft.util.NullOps.mergeToMap"); return null; }
-    public com.mojang.serialization.DataResult<net.minecraft.util.Unit> mergeToMap(net.minecraft.util.Unit p0, java.util.Map<net.minecraft.util.Unit, net.minecraft.util.Unit> p1) { kiln.Missing.called("net.minecraft.util.NullOps.mergeToMap"); return null; }
-    public com.mojang.serialization.DataResult<net.minecraft.util.Unit> mergeToMap(net.minecraft.util.Unit p0, com.mojang.serialization.MapLike<net.minecraft.util.Unit> p1) { kiln.Missing.called("net.minecraft.util.NullOps.mergeToMap"); return null; }
     public com.mojang.serialization.DataResult<java.util.stream.Stream<com.mojang.datafixers.util.Pair<net.minecraft.util.Unit, net.minecraft.util.Unit>>> getMapValues(net.minecraft.util.Unit p0) { kiln.Missing.called("net.minecraft.util.NullOps.getMapValues"); return null; }
     public com.mojang.serialization.DataResult<java.util.stream.Stream<net.minecraft.util.Unit>> getStream(net.minecraft.util.Unit p0) { kiln.Missing.called("net.minecraft.util.NullOps.getStream"); return null; }
     public net.minecraft.util.Unit createMap(java.util.stream.Stream<com.mojang.datafixers.util.Pair<net.minecraft.util.Unit, net.minecraft.util.Unit>> p0) { kiln.Missing.called("net.minecraft.util.NullOps.createMap"); return null; }
-    public net.minecraft.util.Unit createMap(java.util.Map<net.minecraft.util.Unit, net.minecraft.util.Unit> p0) { kiln.Missing.called("net.minecraft.util.NullOps.createMap"); return null; }
     public net.minecraft.util.Unit createList(java.util.stream.Stream<net.minecraft.util.Unit> p0) { kiln.Missing.called("net.minecraft.util.NullOps.createList"); return null; }
     public net.minecraft.util.Unit remove(net.minecraft.util.Unit p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.util.NullOps.remove"); return null; }
     protected NullOps() {  }

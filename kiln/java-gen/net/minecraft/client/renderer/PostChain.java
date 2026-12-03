@@ -4,7 +4,15 @@
 package net.minecraft.client.renderer;
 
 public class PostChain implements java.lang.AutoCloseable {
+    public static final net.minecraft.resources.Identifier MAIN_TARGET_ID = net.minecraft.resources.Identifier.withDefaultNamespace("main");
     public java.util.List<net.minecraft.client.renderer.PostPass> passes;
+    public void addToFrame(com.mojang.blaze3d.framegraph.FrameGraphBuilder p0, int p1, int p2, net.minecraft.client.renderer.PostChain.TargetBundle p3) { kiln.Missing.called("net.minecraft.client.renderer.PostChain.addToFrame"); }
+    public void process(com.mojang.blaze3d.pipeline.RenderTarget p0, com.mojang.blaze3d.resource.GraphicsResourceAllocator p1) { kiln.Missing.called("net.minecraft.client.renderer.PostChain.process"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.PostChain.close"); }
     protected PostChain() {  }
+    public static interface TargetBundle {
+        static net.minecraft.client.renderer.PostChain.TargetBundle of(net.minecraft.resources.Identifier p0, com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> p1) { kiln.Missing.called("net.minecraft.client.renderer.PostChain.TargetBundle.of"); return kiln.Constants.nothing(net.minecraft.client.renderer.PostChain.TargetBundle.class); }
+        void replace(net.minecraft.resources.Identifier p0, com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> p1);
+        com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget> get(net.minecraft.resources.Identifier p0);
+    }
 }

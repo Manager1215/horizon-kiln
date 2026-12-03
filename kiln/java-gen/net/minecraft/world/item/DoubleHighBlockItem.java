@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class DoubleHighBlockItem extends net.minecraft.world.item.BlockItem {
     public DoubleHighBlockItem(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item.Properties p1) { super(p0, p1); }
-    protected DoubleHighBlockItem() { super((net.minecraft.world.level.block.Block) null, (net.minecraft.world.item.Item.Properties) null); }
+    protected DoubleHighBlockItem() { super((net.minecraft.world.level.block.Block) null, kiln.Constants.itemProperties()); }
 }

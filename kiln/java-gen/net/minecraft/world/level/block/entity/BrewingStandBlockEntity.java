@@ -3,6 +3,14 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class BrewingStandBlockEntity {
-    protected BrewingStandBlockEntity() {}
+public class BrewingStandBlockEntity extends net.minecraft.world.level.block.entity.BaseContainerBlockEntity implements net.minecraft.world.WorldlyContainer {
+    private net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items;
+    public int brewTime;
+    public int fuel;
+    public BrewingStandBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    protected net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.getItems"); return null; }
+    public int[] getSlotsForFace(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.getSlotsForFace"); return new int[0]; }
+    public boolean canPlaceItemThroughFace(int p0, net.minecraft.world.item.ItemStack p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.canPlaceItemThroughFace"); return false; }
+    public boolean canTakeItemThroughFace(int p0, net.minecraft.world.item.ItemStack p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.canTakeItemThroughFace"); return false; }
+    protected BrewingStandBlockEntity() { super(); }
 }

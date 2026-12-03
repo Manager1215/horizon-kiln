@@ -9,6 +9,9 @@ public interface ClientAsset {
         public net.minecraft.resources.Identifier id() { kiln.Missing.called("net.minecraft.core.ClientAsset.DownloadedTexture.id"); return null; }
     }
     public static record ResourceTexture(net.minecraft.resources.Identifier id, net.minecraft.resources.Identifier texturePath) implements net.minecraft.core.ClientAsset.Texture {
+        public static final com.mojang.serialization.Codec<net.minecraft.core.ClientAsset.ResourceTexture> CODEC = kiln.Constants.codec("net.minecraft.core.ClientAsset.ResourceTexture.CODEC");
+        public static final com.mojang.serialization.MapCodec<net.minecraft.core.ClientAsset.ResourceTexture> DEFAULT_FIELD_CODEC = kiln.Constants.mapCodec("net.minecraft.core.ClientAsset.ResourceTexture.DEFAULT_FIELD_CODEC");
+        public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.core.ClientAsset.ResourceTexture> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.core.ClientAsset.ResourceTexture.STREAM_CODEC");
         public ResourceTexture(net.minecraft.resources.Identifier p0) { this(p0, (net.minecraft.resources.Identifier) null); }
     }
     public static interface Texture extends net.minecraft.core.ClientAsset {

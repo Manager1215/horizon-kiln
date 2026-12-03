@@ -3,6 +3,7 @@
 
 package net.minecraft.core.component.predicates;
 
-public class TrimPredicate {
-    protected TrimPredicate() {}
+public record TrimPredicate(java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.item.equipment.trim.TrimMaterial>> material, java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.item.equipment.trim.TrimPattern>> pattern) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.equipment.trim.ArmorTrim> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.equipment.trim.ArmorTrim> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.TrimPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.equipment.trim.ArmorTrim p0) { kiln.Missing.called("net.minecraft.core.component.predicates.TrimPredicate.matches"); return false; }
 }

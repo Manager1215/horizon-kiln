@@ -14,7 +14,6 @@ public interface IntRangePredicate extends net.minecraft.world.level.storage.loo
         public java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>> max;
         public void validate(net.minecraft.world.level.storage.loot.ValidationContext p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.IntRangePredicate.Line.validate"); }
         public boolean test(net.minecraft.world.level.storage.loot.LootContext p0, int p1) { kiln.Missing.called("net.minecraft.world.level.storage.loot.IntRangePredicate.Line.test"); return false; }
-        public boolean test(net.minecraft.world.level.storage.loot.LootContext p0, net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider p1) { kiln.Missing.called("net.minecraft.world.level.storage.loot.IntRangePredicate.Line.test"); return false; }
         protected Line() {  }
     }
 }

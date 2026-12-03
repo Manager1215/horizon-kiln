@@ -17,6 +17,7 @@ public class AvatarRenderState extends net.minecraft.client.renderer.entity.stat
     public boolean showRightSleeve;
     public boolean showCape;
     public int id;
+    public boolean showExtraEars;
     public net.minecraft.client.renderer.item.ItemStackRenderState heldOnHead;
     public AvatarRenderState() { super(); }
 }

@@ -4,7 +4,7 @@
 package net.minecraft.world.entity.animal.wolf;
 
 public class WolfSoundVariants {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.wolf.WolfSoundVariant> CLASSIC = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.wolf.WolfSoundVariant> CLASSIC = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("wolf_sound_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("classic"));
     public WolfSoundVariants() {  }
     public static void bootstrap(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.entity.animal.wolf.WolfSoundVariant> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.WolfSoundVariants.bootstrap"); }
 }

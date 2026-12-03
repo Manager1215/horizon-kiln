@@ -5,5 +5,13 @@ package net.minecraft.client.renderer;
 
 public class Projection {
     public Projection() {  }
+    public void setupPerspective(float p0, float p1, float p2, float p3, float p4) { kiln.Missing.called("net.minecraft.client.renderer.Projection.setupPerspective"); }
     public void setupOrtho(float p0, float p1, float p2, float p3, boolean p4) { kiln.Missing.called("net.minecraft.client.renderer.Projection.setupOrtho"); }
+    public void setSize(float p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.Projection.setSize"); }
+    public org.joml.Matrix4f getMatrix(org.joml.Matrix4f p0) { kiln.Missing.called("net.minecraft.client.renderer.Projection.getMatrix"); return null; }
+    public float zNear() { kiln.Missing.called("net.minecraft.client.renderer.Projection.zNear"); return 0.0F; }
+    public float zFar() { kiln.Missing.called("net.minecraft.client.renderer.Projection.zFar"); return 0.0F; }
+    public float width() { kiln.Missing.called("net.minecraft.client.renderer.Projection.width"); return 0.0F; }
+    public float height() { kiln.Missing.called("net.minecraft.client.renderer.Projection.height"); return 0.0F; }
+    public boolean invertY() { kiln.Missing.called("net.minecraft.client.renderer.Projection.invertY"); return false; }
 }

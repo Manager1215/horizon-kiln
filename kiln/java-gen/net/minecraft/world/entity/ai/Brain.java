@@ -19,6 +19,7 @@ public class Brain<E extends net.minecraft.world.entity.LivingEntity> {
     public <U> java.util.Optional<U> getMemoryInternal(net.minecraft.world.entity.ai.memory.MemoryModuleType<U> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.getMemoryInternal"); return java.util.Optional.empty(); }
     public <U> long getTimeUntilExpiry(net.minecraft.world.entity.ai.memory.MemoryModuleType<U> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.getTimeUntilExpiry"); return 0L; }
     public boolean checkMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType<?> p0, net.minecraft.world.entity.ai.memory.MemoryStatus p1) { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.checkMemory"); return false; }
+    public java.util.Optional<net.minecraft.world.entity.schedule.Activity> getActiveNonCoreActivity() { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.getActiveNonCoreActivity"); return java.util.Optional.empty(); }
     public void setActiveActivityToFirstValid(java.util.List<net.minecraft.world.entity.schedule.Activity> p0) { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.setActiveActivityToFirstValid"); }
     public boolean isActive(net.minecraft.world.entity.schedule.Activity p0) { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.isActive"); return false; }
     public void tick(net.minecraft.server.level.ServerLevel p0, E p1) { kiln.Missing.called("net.minecraft.world.entity.ai.Brain.tick"); }

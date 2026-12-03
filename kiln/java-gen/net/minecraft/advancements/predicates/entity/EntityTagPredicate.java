@@ -4,6 +4,5 @@
 package net.minecraft.advancements.predicates.entity;
 
 public record EntityTagPredicate(java.util.Optional<java.util.List<java.lang.String>> anyOf, java.util.Optional<java.util.List<java.lang.String>> allOf, java.util.Optional<java.util.List<java.lang.String>> noneOf) implements net.minecraft.advancements.predicates.entity.EntitySubPredicate {
-    public boolean matches(java.util.Set<java.lang.String> p0) { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityTagPredicate.matches"); return false; }
     public boolean matches(net.minecraft.world.entity.Entity p0, net.minecraft.server.level.ServerLevel p1, net.minecraft.world.phys.Vec3 p2) { kiln.Missing.called("net.minecraft.advancements.predicates.entity.EntityTagPredicate.matches"); return false; }
 }

@@ -864,7 +864,7 @@ fn the_status_filter_and_the_version_line() {
     std::fs::create_dir_all(kiln.join("cache")).unwrap();
     std::fs::write(
         kiln.join("cache/catalogue.json"),
-        r#"{"generated":"2099-01-01","rules":1,"release":"99.0.0","jars":{},"mods":{"kilntestsoft":{"version":"0.0.1","tried":"works","kiln":"0.4.8"}}}"#,
+        r#"{"generated":"2099-01-01","rules":2,"release":"99.0.0","jars":{},"mods":{"kilntestsoft":{"version":"0.0.1","tried":"works","kiln":"0.4.8"}}}"#,
     )
     .unwrap();
     let chat = tick(&data, 400, |c| {

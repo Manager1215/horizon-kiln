@@ -4,16 +4,19 @@
 package net.minecraft.client.resources.model.cuboid;
 
 public class ItemModelGenerator implements net.minecraft.client.resources.model.UnbakedModel {
+    public static final net.minecraft.resources.Identifier GENERATED_ITEM_MODEL_ID = net.minecraft.resources.Identifier.withDefaultNamespace("builtin/generated");
     public static final float MIN_Z = 7.5F;
     public static final float MAX_Z = 8.5F;
     public static final float UV_SHRINK = 0.10000000149011612F;
     public ItemModelGenerator() {  }
+    public static void bakeSideFaces(net.minecraft.client.resources.model.geometry.QuadCollection.Builder p0, net.minecraft.client.resources.model.ModelBaker.Interner p1, net.minecraft.client.renderer.block.dispatch.ModelState p2, net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo p3) { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.ItemModelGenerator.bakeSideFaces"); }
     public static boolean isTransparent(net.minecraft.client.renderer.texture.SpriteContents p0, int p1, int p2, int p3, int p4, int p5) { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.ItemModelGenerator.isTransparent"); return false; }
     public static record ItemLayerKey(net.minecraft.client.resources.model.sprite.Material.Baked material, net.minecraft.client.renderer.block.dispatch.ModelState modelState, int layerIndex) implements net.minecraft.client.resources.model.ModelBaker.SharedOperationKey<net.minecraft.client.resources.model.geometry.QuadCollection> {
         public net.minecraft.client.resources.model.geometry.QuadCollection compute(net.minecraft.client.resources.model.ModelBaker p0) { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.ItemModelGenerator.ItemLayerKey.compute"); return null; }
     }
     public static enum SideDirection {
         UP, DOWN, LEFT, RIGHT;
+        public net.minecraft.core.Direction getDirection() { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.ItemModelGenerator.SideDirection.getDirection"); return null; }
         public boolean isHorizontal() { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.ItemModelGenerator.SideDirection.isHorizontal"); return false; }
     }
 }

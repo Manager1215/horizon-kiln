@@ -191,15 +191,7 @@ public final class GameContainers {
                 Map<String, Object> saved = Snbt.compound(answer.substring(space + 1));
                 BlockEntityType<?> type = TYPES.computeIfAbsent(state.getBlock().kiln$id().toString(),
                         id -> new BlockEntityType<BlockEntity>((p, s) -> null, Set.of(state.getBlock())));
-                half = switch (kind) {
-                    case SHULKER -> new Shulker(type, pos, state, size, saved);
-                    case FURNACE -> new Furnace(type, pos, state, size, saved);
-                    case BREWING -> new Brewing(type, pos, state, size, saved);
-                    case CRAFTER -> new Crafter(type, pos, state, size, saved);
-                    case BOOKSHELF -> new Bookshelf(type, pos, state, size, saved);
-                    case COMPOSTER -> new Composter(type, pos, state, size, saved);
-                    default -> new Half(type, pos, state, size, saved);
-                };
+                half = make(kind, pos, state, size, saved);
                 half.setLevel(level);
             } catch (RuntimeException e) {
                 Host.send("log", "the game answered a container with " + answer + ": " + e);
@@ -207,6 +199,71 @@ public final class GameContainers {
         }
         reached.put(key, half);
         return half;
+    }
+
+    private static Half make(Kind kind, BlockPos pos, BlockState state, int size, Map<String, Object> saved) {
+        BlockEntityType<?> type = TYPES.computeIfAbsent(state.getBlock().kiln$id().toString(),
+                id -> new BlockEntityType<BlockEntity>((p, s) -> null, Set.of(state.getBlock())));
+        return switch (kind) {
+            case SHULKER -> new Shulker(type, pos, state, size, saved);
+            case FURNACE -> new Furnace(type, pos, state, size, saved);
+            case BREWING -> new Brewing(type, pos, state, size, saved);
+            case CRAFTER -> new Crafter(type, pos, state, size, saved);
+            case BOOKSHELF -> new Bookshelf(type, pos, state, size, saved);
+            case COMPOSTER -> new Composter(type, pos, state, size, saved);
+            default -> new Half(type, pos, state, size, saved);
+        };
+    }
+
+    /** The slots of each of the game's containers that has other than 27 ({@code getContainerSize}). */
+    private static final Map<String, Integer> SIZES = Map.of("minecraft:hopper", 5, "minecraft:dispenser", 9,
+            "minecraft:dropper", 9, "minecraft:furnace", 3, "minecraft:smoker", 3, "minecraft:blast_furnace", 3,
+            "minecraft:brewing_stand", 5, "minecraft:crafter", 9, "minecraft:chiseled_bookshelf", 6);
+
+    /**
+     * Kiln's own (D-321): the game's container of {@code state}, made from what a mod saved of one ({@code
+     * BlockEntity.loadStatic}: Carry On puts a carried chest down), or null for any other block. It starts empty, so
+     * once the mod sets it in the level ({@link #placed}) its slots go to the game's new block when the call ends.
+     */
+    public static BlockEntity loaded(BlockPos pos, BlockState state, net.minecraft.nbt.CompoundTag tag) {
+        Kind kind = kind(state);
+        if (kind == null || kind == Kind.COMPOSTER) {
+            return null;
+        }
+        int size = SIZES.getOrDefault(state.getBlock().kiln$id().toString(), 27);
+        Half half = make(kind, pos.immutable(), state, size, new TreeMap<>());
+        Map<String, Object> saved = Snbt.compound(kiln.NbtTags.text(tag));
+        ContainerHelper.loadAllItems(TagValues.input(saved), half.slots);
+        return half;
+    }
+
+    /** Kiln's own: a container {@link #loaded} that a mod set in {@code level} ({@code Level.setBlockEntity}). */
+    public static boolean placed(Level level, BlockEntity entity) {
+        if (!(entity instanceof Half half) || !(level instanceof ServerLevel server) || !Server.inCall()) {
+            return false;
+        }
+        half.setLevel(server);
+        BlockPos pos = half.getBlockPos();
+        reached.put(server.dimension().identifier() + " " + pos.getX() + " " + pos.getY() + " " + pos.getZ(), half);
+        return true;
+    }
+
+    /**
+     * Kiln's own: the game's container at {@code pos} emptied now, before a mod removes its block ({@code
+     * Level.removeBlockEntity}, as Carry On does before it lifts a chest whose items it saved): the game would drop the
+     * items of a container whose block goes, as vanilla's {@code preRemoveSideEffects}, which removing the block
+     * entity first skips.
+     */
+    public static void removed(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel server) || !(entity(server, pos) instanceof Half half)) {
+            return;
+        }
+        for (int slot = 0; slot < half.slots.size(); slot++) {
+            half.slots.set(slot, ItemStack.EMPTY);
+        }
+        half.save();
+        half.setRemoved();
+        reached.put(server.dimension().identifier() + " " + pos.getX() + " " + pos.getY() + " " + pos.getZ(), null);
     }
 
     /**
@@ -238,6 +295,18 @@ public final class GameContainers {
 
         /** What goes back to the game besides the slots. */
         void extra(Map<String, Object> saved) {}
+
+        /** What it saves, as vanilla's container: its slots ({@code Items}), for a mod that saves it (Carry On). */
+        @Override
+        protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+            ContainerHelper.saveAllItems(output, slots);
+        }
+
+        /** Its type as the game names it: the block's id, as each of the game's containers has its own type. */
+        @Override
+        public String kiln$typeId() {
+            return getBlockState().getBlock().kiln$id().toString();
+        }
 
         void save() {
             Map<String, Object> saved = new TreeMap<>();

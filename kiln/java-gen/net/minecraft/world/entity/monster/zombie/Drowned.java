@@ -5,7 +5,13 @@ package net.minecraft.world.entity.monster.zombie;
 
 public class Drowned extends net.minecraft.world.entity.monster.zombie.Zombie implements net.minecraft.world.entity.monster.RangedAttackMob {
     public Drowned(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.Drowned> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.createNavigation"); return null; }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.finalizeSpawn"); return null; }
+    public static boolean checkDrownedSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.zombie.Drowned> p0, net.minecraft.world.level.ServerLevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.checkDrownedSpawnRules"); return false; }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    protected net.minecraft.sounds.SoundEvent getSwimSound() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.getSwimSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.performRangedAttack"); }
+    public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Drowned.wantsToPickUp"); return false; }
     protected Drowned() { super(); }
 }

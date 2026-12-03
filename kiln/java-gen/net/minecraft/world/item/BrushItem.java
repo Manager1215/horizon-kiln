@@ -6,5 +6,5 @@ package net.minecraft.world.item;
 public class BrushItem extends net.minecraft.world.item.Item {
     public BrushItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
     public int getUseDuration(net.minecraft.world.item.ItemStack p0, net.minecraft.world.entity.LivingEntity p1) { kiln.Missing.called("net.minecraft.world.item.BrushItem.getUseDuration"); return 0; }
-    protected BrushItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected BrushItem() { super(kiln.Constants.itemProperties()); }
 }

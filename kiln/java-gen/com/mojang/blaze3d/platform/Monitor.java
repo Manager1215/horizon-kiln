@@ -4,4 +4,8 @@
 package com.mojang.blaze3d.platform;
 
 public record Monitor(java.lang.String name, int id, java.util.List<com.mojang.blaze3d.platform.VideoMode> videoModes, com.mojang.blaze3d.platform.VideoMode currentMode, int x, int y, int w, int h) {
+    public com.mojang.blaze3d.platform.VideoMode getPreferredVideoMode(java.util.Optional<com.mojang.blaze3d.platform.VideoMode> p0) { kiln.Missing.called("com.mojang.blaze3d.platform.Monitor.getPreferredVideoMode"); return null; }
+    public int indexOfMode(com.mojang.blaze3d.platform.VideoMode p0) { kiln.Missing.called("com.mojang.blaze3d.platform.Monitor.indexOfMode"); return 0; }
+    public com.mojang.blaze3d.platform.VideoMode mode(int p0) { kiln.Missing.called("com.mojang.blaze3d.platform.Monitor.mode"); return null; }
+    public int modeCount() { kiln.Missing.called("com.mojang.blaze3d.platform.Monitor.modeCount"); return 0; }
 }

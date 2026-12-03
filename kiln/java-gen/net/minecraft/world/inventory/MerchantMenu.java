@@ -8,10 +8,12 @@ public class MerchantMenu extends net.minecraft.world.inventory.AbstractContaine
     public net.minecraft.world.inventory.MerchantContainer tradeContainer;
     public MerchantMenu(int p0, net.minecraft.world.entity.player.Inventory p1) { super((net.minecraft.world.inventory.MenuType) null, p0); }
     public MerchantMenu(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.item.trading.Merchant p2) { super((net.minecraft.world.inventory.MenuType) null, p0); }
+    public void setSelectionHint(int p0) { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.setSelectionHint"); }
     public boolean stillValid(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.stillValid"); return false; }
     public int getTraderLevel() { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.getTraderLevel"); return 0; }
     public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p0, int p1) { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.quickMoveStack"); return null; }
     public void playTradeSound() { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.playTradeSound"); }
+    public void tryMoveItems(int p0) { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.tryMoveItems"); }
     public net.minecraft.world.item.trading.MerchantOffers getOffers() { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.getOffers"); return null; }
     public boolean showProgressBar() { kiln.Missing.called("net.minecraft.world.inventory.MerchantMenu.showProgressBar"); return false; }
     protected MerchantMenu() { super((net.minecraft.world.inventory.MenuType) null, (int) 0); }

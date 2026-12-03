@@ -3,8 +3,9 @@
 
 package net.minecraft.client.renderer.feature;
 
-public class QuadParticleFeatureRenderer {
+public class QuadParticleFeatureRenderer implements net.minecraft.client.renderer.feature.FeatureRenderer<net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit> {
     public QuadParticleFeatureRenderer() {  }
+    public void prepareGroup(net.minecraft.client.renderer.feature.FeatureFrameContext p0, java.util.List<net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit> p1, boolean p2) { kiln.Missing.called("net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.prepareGroup"); }
     public void executeGroup(net.minecraft.client.renderer.feature.FeatureFrameContext p0, net.minecraft.client.renderer.oit.OitStage p1, com.mojang.renderpearl.api.commands.RenderPass p2, int p3, java.util.List<net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit> p4, boolean p5) { kiln.Missing.called("net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.executeGroup"); }
     public static record Submit(net.minecraft.client.renderer.state.level.QuadParticleRenderState particles, boolean translucent) implements net.minecraft.client.renderer.feature.submit.SubmitNode {
         public net.minecraft.client.renderer.feature.FeatureRendererType<net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit> featureType() { kiln.Missing.called("net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit.featureType"); return new net.minecraft.client.renderer.feature.FeatureRendererType<>((int) 0, (java.lang.String) null); }

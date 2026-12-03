@@ -4,4 +4,5 @@
 package net.minecraft.server.level;
 
 public record ColumnPos(int x, int z) {
+    public net.minecraft.world.level.ChunkPos toChunkPos() { kiln.Missing.called("net.minecraft.server.level.ColumnPos.toChunkPos"); return new net.minecraft.world.level.ChunkPos((int) 0, (int) 0); }
 }

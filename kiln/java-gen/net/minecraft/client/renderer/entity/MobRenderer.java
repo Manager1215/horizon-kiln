@@ -4,5 +4,7 @@
 package net.minecraft.client.renderer.entity;
 
 public abstract class MobRenderer<T extends net.minecraft.world.entity.Mob, S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel<? super S>> extends net.minecraft.client.renderer.entity.LivingEntityRenderer<T, S, M> {
+    protected float getShadowRadius(S p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.MobRenderer.getShadowRadius"); return 0.0F; }
+    public MobRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0, M p1, float p2) { super(p0, p1, p2); }
     protected MobRenderer() { super(); }
 }

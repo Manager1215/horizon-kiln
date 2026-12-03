@@ -5,7 +5,7 @@ package net.minecraft.world.level;
 
 public class DataPackConfig {
     public DataPackConfig(java.util.List<java.lang.String> p0, java.util.List<java.lang.String> p1) {  }
-    public java.util.List<java.lang.String> getEnabled() { kiln.Missing.called("net.minecraft.world.level.DataPackConfig.getEnabled"); return null; }
-    public java.util.List<java.lang.String> getDisabled() { kiln.Missing.called("net.minecraft.world.level.DataPackConfig.getDisabled"); return null; }
+    public java.util.List<java.lang.String> getEnabled() { kiln.Missing.called("net.minecraft.world.level.DataPackConfig.getEnabled"); return new java.util.ArrayList<>(); }
+    public java.util.List<java.lang.String> getDisabled() { kiln.Missing.called("net.minecraft.world.level.DataPackConfig.getDisabled"); return new java.util.ArrayList<>(); }
     protected DataPackConfig() {  }
 }

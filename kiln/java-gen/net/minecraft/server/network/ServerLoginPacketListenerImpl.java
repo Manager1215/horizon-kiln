@@ -3,7 +3,7 @@
 
 package net.minecraft.server.network;
 
-public class ServerLoginPacketListenerImpl implements net.minecraft.network.protocol.login.ServerLoginPacketListener, net.minecraft.network.TickablePacketListener {
+public class ServerLoginPacketListenerImpl implements net.minecraft.network.protocol.login.ServerLoginPacketListener, net.minecraft.network.TickablePacketListener, net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider {
     public ServerLoginPacketListenerImpl(net.minecraft.server.MinecraftServer p0, net.minecraft.network.Connection p1, boolean p2) {  }
     public void tick() { kiln.Missing.called("net.minecraft.server.network.ServerLoginPacketListenerImpl.tick"); }
     public boolean isAcceptingMessages() { kiln.Missing.called("net.minecraft.server.network.ServerLoginPacketListenerImpl.isAcceptingMessages"); return false; }

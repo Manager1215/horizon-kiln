@@ -180,6 +180,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         shelf,
         "north",
         m::Hand::Main,
+        false,
         &sneaking,
         &mut level,
     )
@@ -198,6 +199,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         shelf,
         "north",
         m::Hand::Main,
+        false,
         &player(20.0, None),
         &mut level,
     )
@@ -228,6 +230,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         wheat,
         "north",
         m::Hand::Main,
+        false,
         &farmer,
         &mut field,
     )
@@ -279,6 +282,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         wheat,
         "north",
         m::Hand::Main,
+        false,
         &visitor,
         &mut field,
     )
@@ -305,6 +309,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         door,
         "north",
         m::Hand::Main,
+        false,
         &player(20.0, None),
         &mut doors,
     )
@@ -344,6 +349,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         cane,
         "north",
         m::Hand::Main,
+        false,
         &player(20.0, None),
         &mut shore,
     )
@@ -368,6 +374,7 @@ fn a_mods_player_events_and_its_items_use_answer() {
         cane,
         "north",
         m::Hand::Main,
+        false,
         &meal,
         &mut shore,
     )

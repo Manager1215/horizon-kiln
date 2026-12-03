@@ -8,7 +8,8 @@ public class SynchedEntityData {
     public static <T> net.minecraft.network.syncher.EntityDataAccessor<T> defineId(java.lang.Class<? extends net.minecraft.network.syncher.SyncedDataHolder> p0, net.minecraft.network.syncher.EntityDataSerializer<T> p1) { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.defineId"); return new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null); }
     public <T> T get(net.minecraft.network.syncher.EntityDataAccessor<T> p0) { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.get"); return null; }
     public <T> void set(net.minecraft.network.syncher.EntityDataAccessor<T> p0, T p1) { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.set"); }
-    public java.util.List<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>> getNonDefaultValues() { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.getNonDefaultValues"); return null; }
+    public <T> void set(net.minecraft.network.syncher.EntityDataAccessor<T> p0, T p1, boolean p2) { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.set"); }
+    public java.util.List<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>> getNonDefaultValues() { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.getNonDefaultValues"); return new java.util.ArrayList<>(); }
     public void assignValues(java.util.List<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>> p0) { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.assignValues"); }
     protected SynchedEntityData() {  }
     public static class DataItem<T> {
@@ -21,6 +22,7 @@ public class SynchedEntityData {
     public static record DataValue<T>(int id, net.minecraft.network.syncher.EntityDataSerializer<T> serializer, T value) {
     }
     public static class Builder {
+        private net.minecraft.network.syncher.SynchedEntityData.DataItem<?>[] itemsById;
         public Builder(net.minecraft.network.syncher.SyncedDataHolder p0) {  }
         public <T> net.minecraft.network.syncher.SynchedEntityData.Builder define(net.minecraft.network.syncher.EntityDataAccessor<T> p0, T p1) { kiln.Missing.called("net.minecraft.network.syncher.SynchedEntityData.Builder.define"); return this; }
         protected Builder() {  }

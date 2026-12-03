@@ -6,4 +6,5 @@ package net.minecraft.world.entity;
 public interface SlotAccess {
     net.minecraft.world.item.ItemStack get();
     boolean set(net.minecraft.world.item.ItemStack p0);
+    static net.minecraft.world.entity.SlotAccess forListElement(java.util.List<net.minecraft.world.item.ItemStack> p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.SlotAccess.forListElement"); return kiln.Constants.nothing(net.minecraft.world.entity.SlotAccess.class); }
 }

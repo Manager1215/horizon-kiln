@@ -3,9 +3,9 @@
 
 package net.minecraft.server.dedicated;
 
-public class DedicatedServer {
+public class DedicatedServer extends net.minecraft.server.MinecraftServer implements net.minecraft.server.ServerInterface {
     private net.minecraft.server.dedicated.DedicatedServerSettings settings;
-    public DedicatedServer(java.lang.Thread p0, net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess p1, net.minecraft.server.packs.repository.PackRepository p2, net.minecraft.server.WorldStem p3, java.util.Optional<net.minecraft.world.level.gamerules.GameRules> p4, net.minecraft.server.dedicated.DedicatedServerSettings p5, com.mojang.datafixers.DataFixer p6, net.minecraft.server.Services p7, net.minecraft.server.jsonrpc.ManagementServer p8, net.minecraft.server.notifications.NotificationManager p9) {  }
+    public DedicatedServer(java.lang.Thread p0, net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess p1, net.minecraft.server.packs.repository.PackRepository p2, net.minecraft.server.WorldStem p3, java.util.Optional<net.minecraft.world.level.gamerules.GameRules> p4, net.minecraft.server.dedicated.DedicatedServerSettings p5, com.mojang.datafixers.DataFixer p6, net.minecraft.server.Services p7, net.minecraft.server.jsonrpc.ManagementServer p8, net.minecraft.server.notifications.NotificationManager p9) { super(); }
     public boolean isEnforceWhitelist() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.isEnforceWhitelist"); return false; }
     public void setEnforceWhitelist(boolean p0) { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.setEnforceWhitelist"); }
     public boolean isUsingWhitelist() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.isUsingWhitelist"); return false; }
@@ -15,10 +15,13 @@ public class DedicatedServer {
     public net.minecraft.server.dedicated.DedicatedServerProperties getProperties() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getProperties"); return null; }
     public int getMaxPlayers() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getMaxPlayers"); return 0; }
     public void setMaxPlayers(int p0) { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.setMaxPlayers"); }
+    public java.lang.String getServerIp() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getServerIp"); return null; }
+    public int getServerPort() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getServerPort"); return 0; }
+    public java.lang.String getServerName() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getServerName"); return null; }
     public java.lang.String getMotd() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getMotd"); return null; }
     public void setMotd(java.lang.String p0) { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.setMotd"); }
     public java.lang.String getPluginNames() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getPluginNames"); return null; }
     public java.lang.String runCommand(java.lang.String p0) { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.runCommand"); return null; }
     public java.lang.String getLevelIdName() { kiln.Missing.called("net.minecraft.server.dedicated.DedicatedServer.getLevelIdName"); return null; }
-    protected DedicatedServer() {  }
+    protected DedicatedServer() { super(); }
 }

@@ -4,6 +4,7 @@
 package net.minecraft.server.dedicated;
 
 public abstract class Settings<T extends net.minecraft.server.dedicated.Settings<T>> {
+    protected java.util.Properties properties;
     public Settings(java.util.Properties p0) {  }
     public static java.util.Properties loadFromFile(java.nio.file.Path p0) { kiln.Missing.called("net.minecraft.server.dedicated.Settings.loadFromFile"); return null; }
     protected Settings() {  }

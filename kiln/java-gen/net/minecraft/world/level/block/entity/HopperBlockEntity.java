@@ -3,6 +3,18 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class HopperBlockEntity {
-    protected HopperBlockEntity() {}
+public class HopperBlockEntity extends net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity implements net.minecraft.world.level.block.entity.Hopper {
+    private net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items;
+    public HopperBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public int getContainerSize() { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getContainerSize"); return 0; }
+    public void setItem(int p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.setItem"); }
+    public static net.minecraft.world.item.ItemStack addItem(net.minecraft.world.Container p0, net.minecraft.world.Container p1, net.minecraft.world.item.ItemStack p2, net.minecraft.core.Direction p3) { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.addItem"); return null; }
+    public static java.util.List<net.minecraft.world.entity.item.ItemEntity> getItemsAtAndAbove(net.minecraft.world.level.Level p0, net.minecraft.world.level.block.entity.Hopper p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getItemsAtAndAbove"); return new java.util.ArrayList<>(); }
+    public static net.minecraft.world.Container getContainerAt(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getContainerAt"); return kiln.Constants.nothing(net.minecraft.world.Container.class); }
+    public double getLevelX() { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getLevelX"); return 0.0; }
+    public double getLevelY() { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getLevelY"); return 0.0; }
+    public double getLevelZ() { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getLevelZ"); return 0.0; }
+    public boolean isGridAligned() { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.isGridAligned"); return false; }
+    protected net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.HopperBlockEntity.getItems"); return null; }
+    protected HopperBlockEntity() { super(); }
 }

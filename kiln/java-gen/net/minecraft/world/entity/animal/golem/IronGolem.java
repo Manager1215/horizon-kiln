@@ -5,12 +5,24 @@ package net.minecraft.world.entity.animal.golem;
 
 public class IronGolem extends net.minecraft.world.entity.animal.golem.AbstractGolem implements net.minecraft.world.entity.NeutralMob {
     public IronGolem(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.golem.IronGolem> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.defineSynchedData"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.aiStep"); }
+    public boolean canAttack(net.minecraft.world.entity.LivingEntity p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.canAttack"); return false; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.readAdditionalSaveData"); }
     public void startPersistentAngerTimer() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.startPersistentAngerTimer"); }
     public void setPersistentAngerEndTime(long p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.setPersistentAngerEndTime"); }
     public long getPersistentAngerEndTime() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.getPersistentAngerEndTime"); return 0L; }
+    public void setPersistentAngerTarget(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.setPersistentAngerTarget"); }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getPersistentAngerTarget() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.getPersistentAngerTarget"); return null; }
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.doHurtTarget"); return false; }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.hurtServer"); return false; }
     public net.minecraft.world.entity.Crackiness.Level getCrackiness() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.getCrackiness"); return null; }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.handleEntityEvent"); }
     public void offerFlower(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.offerFlower"); }
     public int getOfferFlowerTick() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.getOfferFlowerTick"); return 0; }
     public boolean isPlayerCreated() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.isPlayerCreated"); return false; }
+    public void die(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.IronGolem.die"); }
     protected IronGolem() { super(); }
 }

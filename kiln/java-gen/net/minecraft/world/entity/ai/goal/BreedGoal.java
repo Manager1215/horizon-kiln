@@ -4,6 +4,9 @@
 package net.minecraft.world.entity.ai.goal;
 
 public class BreedGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.animal.Animal animal;
+    protected net.minecraft.server.level.ServerLevel level;
+    protected net.minecraft.world.entity.animal.Animal partner;
     public BreedGoal(net.minecraft.world.entity.animal.Animal p0, double p1) { super(); }
     public BreedGoal(net.minecraft.world.entity.animal.Animal p0, double p1, java.lang.Class<? extends net.minecraft.world.entity.animal.Animal> p2) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.BreedGoal.canUse"); return false; }

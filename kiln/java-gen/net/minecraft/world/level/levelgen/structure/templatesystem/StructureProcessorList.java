@@ -6,6 +6,6 @@ package net.minecraft.world.level.levelgen.structure.templatesystem;
 public class StructureProcessorList {
     public java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor> list;
     public StructureProcessorList(java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor> p0) {  }
-    public java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor> list() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList.list"); return null; }
+    public java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor> list() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList.list"); return new java.util.ArrayList<>(); }
     protected StructureProcessorList() {  }
 }

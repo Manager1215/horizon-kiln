@@ -3,10 +3,11 @@
 
 package net.minecraft.world.level.block;
 
-public class ChestBlock {
+public class ChestBlock extends net.minecraft.world.level.block.AbstractChestBlock<net.minecraft.world.level.block.entity.ChestBlockEntity> implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.level.block.state.properties.ChestType> TYPE = net.minecraft.world.level.block.state.properties.BlockStateProperties.CHEST_TYPE;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+    public ChestBlock(java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<? extends net.minecraft.world.level.block.entity.ChestBlockEntity>> p0, net.minecraft.sounds.SoundEvent p1, net.minecraft.sounds.SoundEvent p2, net.minecraft.world.level.block.state.BlockBehaviour.Properties p3) { super(p3, p0); }
     public static net.minecraft.core.Direction getConnectedDirection(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.ChestBlock.getConnectedDirection"); return null; }
     public static net.minecraft.core.BlockPos getConnectedBlockPos(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.ChestBlock.getConnectedBlockPos"); return null; }
     protected net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.ChestBlock.getFluidState"); return null; }
@@ -15,5 +16,6 @@ public class ChestBlock {
     public static boolean isChestBlockedAt(net.minecraft.world.level.LevelAccessor p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.block.ChestBlock.isChestBlockedAt"); return false; }
     public net.minecraft.sounds.SoundEvent getOpenChestSound() { kiln.Missing.called("net.minecraft.world.level.block.ChestBlock.getOpenChestSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     public net.minecraft.sounds.SoundEvent getCloseChestSound() { kiln.Missing.called("net.minecraft.world.level.block.ChestBlock.getCloseChestSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
-    protected ChestBlock() {  }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.world.level.block.ChestBlock.TYPE, net.minecraft.world.level.block.ChestBlock.WATERLOGGED); }
+    protected ChestBlock() { super(); }
 }

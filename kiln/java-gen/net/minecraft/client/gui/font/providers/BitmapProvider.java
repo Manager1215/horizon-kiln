@@ -4,7 +4,6 @@
 package net.minecraft.client.gui.font.providers;
 
 public class BitmapProvider implements com.mojang.blaze3d.font.GlyphProvider {
-    public void close() { kiln.Missing.called("net.minecraft.client.gui.font.providers.BitmapProvider.close"); }
     public it.unimi.dsi.fastutil.ints.IntSet getSupportedGlyphs() { kiln.Missing.called("net.minecraft.client.gui.font.providers.BitmapProvider.getSupportedGlyphs"); return null; }
     protected BitmapProvider() {  }
     static class ImageDataHolder implements java.lang.AutoCloseable {

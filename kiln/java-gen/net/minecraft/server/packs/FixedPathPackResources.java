@@ -3,7 +3,7 @@
 
 package net.minecraft.server.packs;
 
-public class FixedPathPackResources {
+public class FixedPathPackResources implements net.minecraft.server.packs.PackResources {
     private java.util.Map<net.minecraft.server.packs.PackType, java.util.List<java.nio.file.Path>> pathsForType;
     protected FixedPathPackResources() {  }
 }

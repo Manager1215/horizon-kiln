@@ -4,6 +4,7 @@
 package net.minecraft.data.worldgen;
 
 public class ProcessorLists {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> BASTION_GENERIC_DEGRADATION = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> EMPTY = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/processor_list")), net.minecraft.resources.Identifier.withDefaultNamespace("empty"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> BASTION_GENERIC_DEGRADATION = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/processor_list")), net.minecraft.resources.Identifier.withDefaultNamespace("bastion_generic_degradation"));
     public ProcessorLists() {  }
 }

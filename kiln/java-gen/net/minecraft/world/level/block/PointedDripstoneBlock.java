@@ -5,6 +5,10 @@ package net.minecraft.world.level.block;
 
 public class PointedDripstoneBlock extends net.minecraft.world.level.block.SpeleothemBlock {
     public PointedDripstoneBlock(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p0, p1); }
+    public void animateTick(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2, net.minecraft.util.RandomSource p3) { kiln.Missing.called("net.minecraft.world.level.block.PointedDripstoneBlock.animateTick"); }
+    protected void randomTick(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.server.level.ServerLevel p1, net.minecraft.core.BlockPos p2, net.minecraft.util.RandomSource p3) { kiln.Missing.called("net.minecraft.world.level.block.PointedDripstoneBlock.randomTick"); }
+    public static net.minecraft.core.BlockPos findStalactiteTipAboveCauldron(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.block.PointedDripstoneBlock.findStalactiteTipAboveCauldron"); return null; }
+    public static net.minecraft.world.level.material.Fluid getCauldronFillFluidType(net.minecraft.server.level.ServerLevel p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.block.PointedDripstoneBlock.getCauldronFillFluidType"); return null; }
     protected PointedDripstoneBlock() { super(); }
     public static record FluidInfo(net.minecraft.core.BlockPos pos, net.minecraft.world.level.material.Fluid fluid, net.minecraft.world.level.block.state.BlockState sourceState) {
     }

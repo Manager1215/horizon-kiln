@@ -4,6 +4,8 @@
 package net.minecraft.world.level.block.entity;
 
 public interface Hopper extends net.minecraft.world.Container {
+    public static final net.minecraft.world.phys.AABB SUCK_AABB = null;
+    default net.minecraft.world.phys.AABB getSuckAabb() { kiln.Missing.called("net.minecraft.world.level.block.entity.Hopper.getSuckAabb"); return null; }
     double getLevelX();
     double getLevelY();
     double getLevelZ();

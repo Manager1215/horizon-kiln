@@ -3,6 +3,7 @@
 
 package net.minecraft.core.component.predicates;
 
-public class FireworksPredicate {
-    protected FireworksPredicate() {}
+public record FireworksPredicate(java.util.Optional<net.minecraft.advancements.predicates.CollectionPredicate<net.minecraft.world.item.component.FireworkExplosion, net.minecraft.core.component.predicates.FireworkExplosionPredicate.FireworkPredicate>> explosions, net.minecraft.advancements.predicates.MinMaxBounds.Ints flightDuration) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.component.Fireworks> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.Fireworks> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.FireworksPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.component.Fireworks p0) { kiln.Missing.called("net.minecraft.core.component.predicates.FireworksPredicate.matches"); return false; }
 }

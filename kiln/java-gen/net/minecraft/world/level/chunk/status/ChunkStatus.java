@@ -14,7 +14,7 @@ public class ChunkStatus {
     public static final net.minecraft.world.level.chunk.status.ChunkStatus LIGHT = new net.minecraft.world.level.chunk.status.ChunkStatus();
     public static final net.minecraft.world.level.chunk.status.ChunkStatus SPAWN = new net.minecraft.world.level.chunk.status.ChunkStatus();
     public static final net.minecraft.world.level.chunk.status.ChunkStatus FULL = new net.minecraft.world.level.chunk.status.ChunkStatus();
-    public static java.util.List<net.minecraft.world.level.chunk.status.ChunkStatus> getStatusList() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.getStatusList"); return null; }
+    public static java.util.List<net.minecraft.world.level.chunk.status.ChunkStatus> getStatusList() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.getStatusList"); return new java.util.ArrayList<>(); }
     protected ChunkStatus(net.minecraft.world.level.chunk.status.ChunkStatus p0, java.util.EnumSet<net.minecraft.world.level.levelgen.Heightmap.Types> p1, net.minecraft.world.level.chunk.status.ChunkType p2) {  }
     public int getIndex() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.getIndex"); return 0; }
     public net.minecraft.world.level.chunk.status.ChunkType getChunkType() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.getChunkType"); return null; }
@@ -22,6 +22,6 @@ public class ChunkStatus {
     public java.util.EnumSet<net.minecraft.world.level.levelgen.Heightmap.Types> heightmapsAfter() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.heightmapsAfter"); return null; }
     public boolean isOrAfter(net.minecraft.world.level.chunk.status.ChunkStatus p0) { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.isOrAfter"); return false; }
     public boolean isAfter(net.minecraft.world.level.chunk.status.ChunkStatus p0) { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.isAfter"); return false; }
-    public java.lang.String toString() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.toString"); return null; }
+    public java.lang.String toString() { kiln.Missing.called("net.minecraft.world.level.chunk.status.ChunkStatus.toString"); return kiln.Constants.stringOf(this); }
     protected ChunkStatus() {  }
 }

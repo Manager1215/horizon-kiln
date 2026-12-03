@@ -5,5 +5,12 @@ package net.minecraft.world.entity.monster;
 
 public class Ghast extends net.minecraft.world.entity.Mob implements net.minecraft.world.entity.monster.Enemy {
     public Ghast(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Ghast> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.isInvulnerableTo"); return false; }
+    public void travel(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.travel"); }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.hurtServer"); return false; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.defineSynchedData"); }
+    public static boolean checkGhastSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.Ghast> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.checkGhastSpawnRules"); return false; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Ghast.readAdditionalSaveData"); }
     protected Ghast() { super(); }
 }

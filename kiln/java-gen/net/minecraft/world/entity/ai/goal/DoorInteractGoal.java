@@ -4,6 +4,14 @@
 package net.minecraft.world.entity.ai.goal;
 
 public abstract class DoorInteractGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.Mob mob;
+    protected net.minecraft.core.BlockPos doorPos;
+    protected boolean hasDoor;
     public DoorInteractGoal(net.minecraft.world.entity.Mob p0) { super(); }
+    protected void setOpen(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.ai.goal.DoorInteractGoal.setOpen"); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.DoorInteractGoal.canUse"); return false; }
+    public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.DoorInteractGoal.canContinueToUse"); return false; }
+    public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.DoorInteractGoal.start"); }
+    public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.DoorInteractGoal.tick"); }
     protected DoorInteractGoal() { super(); }
 }

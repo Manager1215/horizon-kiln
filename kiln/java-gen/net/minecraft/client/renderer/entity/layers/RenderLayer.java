@@ -4,7 +4,10 @@
 package net.minecraft.client.renderer.entity.layers;
 
 public abstract class RenderLayer<S extends net.minecraft.client.renderer.entity.state.EntityRenderState, M extends net.minecraft.client.model.EntityModel<? super S>> {
-    private net.minecraft.client.renderer.entity.RenderLayerParent<S, M> renderer;
+    public net.minecraft.client.renderer.entity.RenderLayerParent<S, M> renderer;
     public RenderLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M> p0) {  }
+    protected static <S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState> void coloredCutoutModelCopyLayerRender(net.minecraft.client.model.Model<? super S> p0, net.minecraft.resources.Identifier p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.SubmitNodeCollector p3, int p4, S p5, int p6, int p7) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.RenderLayer.coloredCutoutModelCopyLayerRender"); }
+    protected static <S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState> void renderColoredCutoutModel(net.minecraft.client.model.Model<? super S> p0, net.minecraft.resources.Identifier p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.SubmitNodeCollector p3, int p4, S p5, int p6, int p7) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.RenderLayer.renderColoredCutoutModel"); }
+    public M getParentModel() { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.RenderLayer.getParentModel"); return null; }
     protected RenderLayer() {  }
 }

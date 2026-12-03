@@ -9,16 +9,16 @@ public class MinecraftGameProvider implements net.fabricmc.loader.impl.game.Game
     public java.lang.String getGameName() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getGameName"); return null; }
     public java.lang.String getRawGameVersion() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getRawGameVersion"); return null; }
     public java.lang.String getNormalizedGameVersion() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getNormalizedGameVersion"); return null; }
-    public java.util.Collection<net.fabricmc.loader.impl.game.GameProvider.BuiltinMod> getBuiltinMods() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getBuiltinMods"); return null; }
+    public java.util.Collection<net.fabricmc.loader.impl.game.GameProvider.BuiltinMod> getBuiltinMods() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getBuiltinMods"); return new java.util.ArrayList<>(); }
     public java.lang.String getEntrypoint() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getEntrypoint"); return null; }
     public java.nio.file.Path getLaunchDirectory() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getLaunchDirectory"); return null; }
     public boolean requiresUrlClassLoader() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.requiresUrlClassLoader"); return false; }
-    public java.util.Set<net.fabricmc.loader.impl.game.GameProvider.BuiltinTransform> getBuiltinTransforms(java.lang.String p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getBuiltinTransforms"); return null; }
+    public java.util.Set<net.fabricmc.loader.impl.game.GameProvider.BuiltinTransform> getBuiltinTransforms(java.lang.String p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getBuiltinTransforms"); return new java.util.HashSet<>(); }
     public boolean isEnabled() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.isEnabled"); return false; }
     public boolean locateGame(net.fabricmc.loader.impl.launch.FabricLauncher p0, java.lang.String[] p1) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.locateGame"); return false; }
     public void initialize(net.fabricmc.loader.impl.launch.FabricLauncher p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.initialize"); }
     public net.fabricmc.loader.impl.util.Arguments getArguments() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getArguments"); return null; }
-    public java.lang.String[] getLaunchArguments(boolean p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getLaunchArguments"); return null; }
+    public java.lang.String[] getLaunchArguments(boolean p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getLaunchArguments"); return new java.lang.String[0]; }
     public net.fabricmc.loader.impl.game.patch.GameTransformer getEntrypointTransformer() { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.getEntrypointTransformer"); return null; }
     public void unlockClassPath(net.fabricmc.loader.impl.launch.FabricLauncher p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.unlockClassPath"); }
     public void launch(java.lang.ClassLoader p0) { kiln.Missing.called("net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch"); }

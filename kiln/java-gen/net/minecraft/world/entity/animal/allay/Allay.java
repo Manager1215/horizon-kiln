@@ -6,8 +6,20 @@ package net.minecraft.world.entity.animal.allay;
 public class Allay extends net.minecraft.world.entity.PathfinderMob implements net.minecraft.world.entity.npc.InventoryCarrier, net.minecraft.world.level.gameevent.vibrations.VibrationSystem {
     public long duplicationCooldown;
     public Allay(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.allay.Allay> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.createNavigation"); return null; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.defineSynchedData"); }
+    public void travel(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.travel"); }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.hurtServer"); return false; }
     public boolean considersEntityAsAlly(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.considersEntityAsAlly"); return false; }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.aiStep"); }
     public net.minecraft.world.SimpleContainer getInventory() { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.getInventory"); return null; }
+    public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.wantsToPickUp"); return false; }
+    protected void pickUpItem(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.item.ItemEntity p1) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.pickUpItem"); }
+    protected void dropEquipment(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.dropEquipment"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.readAdditionalSaveData"); }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.handleEntityEvent"); }
     public net.minecraft.world.level.gameevent.vibrations.VibrationSystem.Data getVibrationData() { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.getVibrationData"); return null; }
     public net.minecraft.world.level.gameevent.vibrations.VibrationSystem.User getVibrationUser() { kiln.Missing.called("net.minecraft.world.entity.animal.allay.Allay.getVibrationUser"); return null; }
     protected Allay() { super(); }

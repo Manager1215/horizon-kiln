@@ -11,5 +11,6 @@ public class HugeMushroomBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty UP = net.minecraft.world.level.block.PipeBlock.UP;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty DOWN = net.minecraft.world.level.block.PipeBlock.DOWN;
     public HugeMushroomBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.HugeMushroomBlock.UP, net.minecraft.world.level.block.HugeMushroomBlock.DOWN, net.minecraft.world.level.block.HugeMushroomBlock.NORTH, net.minecraft.world.level.block.HugeMushroomBlock.EAST, net.minecraft.world.level.block.HugeMushroomBlock.SOUTH, net.minecraft.world.level.block.HugeMushroomBlock.WEST); }
     protected HugeMushroomBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

@@ -5,6 +5,10 @@ package net.minecraft.server;
 
 public class ServerFunctionManager {
     public ServerFunctionManager(net.minecraft.server.MinecraftServer p0, net.minecraft.server.ServerFunctionLibrary p1) {  }
+    public void execute(net.minecraft.commands.functions.CommandFunction<net.minecraft.commands.CommandSourceStack> p0, net.minecraft.commands.CommandSourceStack p1) { kiln.Missing.called("net.minecraft.server.ServerFunctionManager.execute"); }
     public void replaceLibrary(net.minecraft.server.ServerFunctionLibrary p0) { kiln.Missing.called("net.minecraft.server.ServerFunctionManager.replaceLibrary"); }
+    public net.minecraft.commands.CommandSourceStack getGameLoopSender() { kiln.Missing.called("net.minecraft.server.ServerFunctionManager.getGameLoopSender"); return null; }
+    public java.util.Optional<net.minecraft.commands.functions.CommandFunction<net.minecraft.commands.CommandSourceStack>> get(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.ServerFunctionManager.get"); return java.util.Optional.empty(); }
+    public java.util.List<net.minecraft.commands.functions.CommandFunction<net.minecraft.commands.CommandSourceStack>> getTag(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.ServerFunctionManager.getTag"); return new java.util.ArrayList<>(); }
     protected ServerFunctionManager() {  }
 }

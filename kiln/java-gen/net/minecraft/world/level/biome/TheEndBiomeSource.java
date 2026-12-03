@@ -9,6 +9,7 @@ public class TheEndBiomeSource extends net.minecraft.world.level.biome.BiomeSour
     public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> midlands;
     public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> islands;
     public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> barrens;
+    public static net.minecraft.world.level.biome.TheEndBiomeSource create(net.minecraft.core.HolderGetter<net.minecraft.world.level.biome.Biome> p0) { kiln.Missing.called("net.minecraft.world.level.biome.TheEndBiomeSource.create"); return new net.minecraft.world.level.biome.TheEndBiomeSource(); }
     protected com.mojang.serialization.MapCodec<net.minecraft.world.level.biome.TheEndBiomeSource> codec() { kiln.Missing.called("net.minecraft.world.level.biome.TheEndBiomeSource.codec"); return kiln.Constants.mapCodec("net.minecraft.world.level.biome.TheEndBiomeSource.codec"); }
     public net.minecraft.world.level.biome.BiomeResolver createResolver(net.minecraft.world.level.biome.Climate.Sampler p0) { kiln.Missing.called("net.minecraft.world.level.biome.TheEndBiomeSource.createResolver"); return null; }
     public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getNoiseBiome(int p0, int p1, int p2, net.minecraft.world.level.biome.Climate.Sampler p3) { kiln.Missing.called("net.minecraft.world.level.biome.TheEndBiomeSource.getNoiseBiome"); return null; }

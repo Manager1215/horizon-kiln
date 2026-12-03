@@ -4,8 +4,8 @@
 package net.minecraft.world;
 
 public class CompoundContainer implements net.minecraft.world.Container {
-    private net.minecraft.world.Container container1;
-    private net.minecraft.world.Container container2;
+    public net.minecraft.world.Container container1;
+    public net.minecraft.world.Container container2;
     public CompoundContainer(net.minecraft.world.Container p0, net.minecraft.world.Container p1) {  }
     public int getContainerSize() { kiln.Missing.called("net.minecraft.world.CompoundContainer.getContainerSize"); return 0; }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.world.CompoundContainer.isEmpty"); return false; }
@@ -13,6 +13,7 @@ public class CompoundContainer implements net.minecraft.world.Container {
     public net.minecraft.world.item.ItemStack removeItem(int p0, int p1) { kiln.Missing.called("net.minecraft.world.CompoundContainer.removeItem"); return null; }
     public net.minecraft.world.item.ItemStack removeItemNoUpdate(int p0) { kiln.Missing.called("net.minecraft.world.CompoundContainer.removeItemNoUpdate"); return null; }
     public void setItem(int p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.CompoundContainer.setItem"); }
+    public int getMaxStackSize() { kiln.Missing.called("net.minecraft.world.CompoundContainer.getMaxStackSize"); return 0; }
     public void setChanged() { kiln.Missing.called("net.minecraft.world.CompoundContainer.setChanged"); }
     public boolean stillValid(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.CompoundContainer.stillValid"); return false; }
     public void clearContent() { kiln.Missing.called("net.minecraft.world.CompoundContainer.clearContent"); }

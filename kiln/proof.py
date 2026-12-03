@@ -11,6 +11,9 @@ KILN_PROOF_MODS (jars, separated as in PATH) adds other mods: the proof checks t
 shows what they draw. For each structure they define, `/locate` must find it in the world and the blocks there must
 include those of its pieces (5-<structure>.png); what it holds around it (chests, barrels, spawners, and the mobs its
 pieces carry) is counted, and KILN_PROOF_STRUCTURE_HAS (`chest>=3,minecraft:pillager>=10`) names what it must hold.
+KILN_PROOF_STRUCTURES_MAX (with KILN_PROOF_ONLY=try) counts at most that many of them, spread evenly over the list;
+KILN_PROOF_STRUCTURES (ids, comma-separated) counts only those named, and the others veto nothing: a partial try
+(D-278), whose evidence says what the others are.
 
 Kiln's proof mods (kiln/proof-mods/, target/kiln/proof/) run too, with their data for Horizon (their horizon/): a
 mod's loot change puts a nether star in every simple dungeon chest, so five rolls of the table with `/loot` give five;
@@ -98,11 +101,14 @@ in (5-<structure>.png, at least `pieces` blocks of its pieces, 100 by default). 
 ["key", "ctrl+a"] or ["key", "ctrl+shift+left", 2] (with the modifiers held), ["key", "backspace", "repeat", 5] (held,
 auto-repeating), ["type", "/calc 2+2"] in the chat, ["use"], ["select", 1], ["look", 0, 90],
 ["wait", 1.5], ["play"] back in the world from any screen, ["shot", "name"], ["hud", "name"] with the chat hidden, ["mark", "name"] where the chat is now,
-["hover", x, y] the pointer to GUI pixel x y, ["click", x, y] a left click there (["click", x, y, "right"] a right one),
+["hover", x, y] the pointer to GUI pixel x y, ["click", x, y] a left click there (["click", x, y, "right"] a right one,
+["click", x, y, "left", 0.1] with 0.1 s after it instead of 0.7),
 ["scroll", x, y, steps] the wheel turned there (positive scrolls up),
 ["drag", x1, y1, x2, y2, ...] the left button pressed at the first point, moved through the others, released at the last,
 ["text", "planks"] typed into the open screen's focused field (not the chat), ["restart"] the game quit and started again in the same folders and world (what a mod saved must come back),
 ["ui", "name"] the open screen's widgets read (and kept, try-<name>.json), ["clipboard", "name"] the text the game last copied read,
+["blocks", "name", x1, y1, z1, x2, y2, z2] the blocks in that box counted by name (kept, try-<name>.json; a name
+read again adds to it),
 ["ctl", "options", "keybinds"] any horizon-ctl command, ["play"] back to the world, ["labels", "name"] the open screen's labels, ["inventory", "name"]
 the player's slots, ["xkey", "ctrl+a"] or ["xkey", "shift+left", 2] or ["xkey", "backspace", "hold", 1.2] and
 ["xtext", "oak planks"] through the game's window as a real keyboard types (XTest on the try's X server, D-178),
@@ -121,14 +127,14 @@ station recipe of the mod's own type with {"station": "minecraft:smithing_table"
 `keys`, the keys bound on the mods' pages in Options > Mods before the game starts, by row ({"kiln_fovtoggle":
 {"key.fovtoggle": "key.keyboard.b"}}), as the player binds a mod's key there (D-096);
 `expect`, what must show: {"said": regex} in the chat or the action bar ({"unsaid": regex} not; either between two
-marks with "from" and "to"), {"logged": regex} in the game's log or Kiln's java.log (the mods' own loggers),
+marks with "from" and "to"), {"logged": regex} in the game's log or Kiln's java.log (the mods' own loggers; {"unlogged": regex} in neither),
 {"crafted": "ns:recipe"} its result in the result slot and then in the inventory, as many as it makes,
 {"changed": ["a", "b"],
 "box": [left, top, right, bottom], "over": n} between two screenshots (try-<name>.png), {"same": ...} for under n,
 {"labeled": regex, "in": "name"} a label a "labels" step read, {"hand": "ns:item", "in": "name"} the item in the hand
 when an "inventory" step read, {"holds": "ns:item", "count": n, "most": m, "in": "name"}
 in the slots and on the cursor an "inventory" step read (at least n, 1 by default, and at most m), {"file": "glob", "has": regex} a file the mods wrote in the game's folder (a glob) holding the text,
-{"read": regex, "in": "name"} in what a "ui", "clipboard" or "file" step read.
+{"read": regex, "in": "name"} in what a "ui", "clipboard", "file" or "blocks" step read.
 The proof's game has the tutorial turned off (options.txt's tutorialStep:none): its toast would cover the top right.
 """
 import collections
@@ -164,6 +170,8 @@ PROOF_CONTENT = sorted(p.parent for p in (BUILT.parent.parent / "kiln" / "proof-
 EXTRA = [Path(p) for p in os.environ.get("KILN_PROOF_MODS", "").split(os.pathsep) if p]
 CONTENT = [Path(p) for p in os.environ.get("KILN_PROOF_CONTENT", "").split(os.pathsep) if p]
 CONFIG = os.environ.get("KILN_PROOF_CONFIG")
+# Kiln carries the mods' terrain into the world (structures.rs, D-299): their own biomes generate.
+TERRAIN = os.environ.get("KILN_TERRAIN", "") not in ("", "0")
 # A proof never goes online: the game's Kiln refreshes the catalogue's copy only when this isn't "off" (D-128).
 os.environ.setdefault("KILN_CATALOGUE_REFRESH", "off")
 USE = [i for i in os.environ.get("KILN_PROOF_USE", "").split(",") if i]
@@ -174,6 +182,10 @@ USE_SAID = os.environ.get("KILN_PROOF_USE_SAID")
 STRUCTURE_HAS = dict((k, int(n)) for k, n in (i.split(">=") for i in
                      os.environ.get("KILN_PROOF_STRUCTURE_HAS", "").split(",") if i))
 CARRIED = [b for b in os.environ.get("KILN_PROOF_CARRIED", "").split(",") if b]
+STRUCTURES_MAX = int(os.environ.get("KILN_PROOF_STRUCTURES_MAX") or 0)
+# KILN_PROOF_STRUCTURES: the ids of the structures to count, comma-separated (the others said as left out), for a mod
+# whose sample must hold a kind of its structures (D-332).
+STRUCTURES_NAMED = {s for s in (os.environ.get("KILN_PROOF_STRUCTURES") or "").split(",") if s}
 ONLY = os.environ.get("KILN_PROOF_ONLY")
 SMELT = os.environ.get("KILN_PROOF_SMELT")
 POWER = [b for b in os.environ.get("KILN_PROOF_POWER", "").split(",") if b]
@@ -217,7 +229,7 @@ def java_mods(jars):
     ("jars": JEI's mezz_config), each id once, those that run Java (`runs_java`)."""
     ids = set()
 
-    def add(jar):
+    def add(jar, nested_in=False):
         with zipfile.ZipFile(jar) as z:
             if "fabric.mod.json" not in z.namelist():
                 return
@@ -225,8 +237,9 @@ def java_mods(jars):
             for nested in manifest.get("jars") or []:
                 name = nested.get("file") if isinstance(nested, dict) else None
                 if name and name in z.namelist():
-                    add(io.BytesIO(z.read(name)))
-        if runs_java(jar):
+                    add(io.BytesIO(z.read(name)), True)
+        # A Fabric API module a mod nests is not started: Kiln's own Fabric API wins over it (D-252).
+        if runs_java(jar) and not (nested_in and str(manifest.get("id")).startswith("fabric-")):
             ids.add(manifest.get("id"))
 
     for jar in jars:
@@ -568,7 +581,12 @@ def structure_plan(jar, resources=None):
         sets = data.placed(structure)
         placements = {namespaced(s.get("placement", {}).get("type", "")) for s in sets}
         biomes, others = data.biomes(definition.get("biomes", []))
-        library = [k for k in [kind, *placements] if not k.startswith("minecraft:")]
+        # horizon-gaps' `worldgen` (D-299) generates a library's type that is a jigsaw underneath (a `start_pool`) and
+        # places a library's spread (a `spacing` and `separation`) as the game's; other types of a mod's code stay.
+        library = [k for k in [kind] if not k.startswith("minecraft:") and not definition.get("start_pool")]
+        library += [namespaced(s.get("placement", {}).get("type", "")) for s in sets
+                    if not namespaced(s.get("placement", {}).get("type", "")).startswith("minecraft:")
+                    and not {"spacing", "separation"} <= set(s.get("placement", {}))]
         if not definition:
             entry.update(check="fail", why="its file isn't JSON the game reads")
         elif library:
@@ -578,6 +596,9 @@ def structure_plan(jar, resources=None):
             entry.update(check="skip", why="no structure set places it (another structure, a command or code does)")
         elif not biomes and not others:
             entry.update(check="off", why="the mod turns it off (no biome has it)")
+        elif not biomes and others & own_biomes and TERRAIN:
+            # The mod's terrain carried (KILN_TERRAIN, D-299): its biomes are in the world.
+            biomes = others & own_biomes
         elif not biomes and others & own_biomes:
             entry.update(check="fail", why=f"only in the mod's own biomes ({', '.join(sorted(others & own_biomes)[:3])}"
                          "), and Kiln doesn't bring biomes (D-050)")
@@ -2096,12 +2117,13 @@ def ingredient_item(ingredient, tags, chosen):
     if not isinstance(ingredient, str):
         return None
     if ingredient.startswith("#"):
-        tag = ingredient[1:]
-        if ingredient in chosen:
-            return chosen[ingredient]
+        tag = namespaced(ingredient[1:])
+        if ingredient in chosen or f"#{tag}" in chosen:
+            return chosen.get(ingredient) or chosen[f"#{tag}"]
         values = [v if isinstance(v, str) else v.get("id") for v in tags.get(tag, [])]
         return ingredient_item(values[0], tags, chosen) if values else None
-    return ingredient
+    # A bare id (`copper_ingot`) is the game's, as the screen's slots name it.
+    return namespaced(ingredient)
 
 
 def recipe_grid(recipe, tags, chosen):
@@ -2111,8 +2133,10 @@ def recipe_grid(recipe, tags, chosen):
     result = recipe.get("result") or {}
     made = (result if isinstance(result, str) else result.get("id") or result.get("item"),
             1 if isinstance(result, str) else result.get("count", 1))
+    made = (namespaced(made[0]) if isinstance(made[0], str) else made[0],) + made[1:]
     # A result the recipe names (Flashbangs' snowball "Flashbang"): it must have that name too.
-    name = ((result.get("components") or {}) if isinstance(result, dict) else {}).get("minecraft:custom_name")
+    named = (result.get("components") or {}) if isinstance(result, dict) else {}
+    name = named.get("minecraft:custom_name", named.get("custom_name"))
     made = made + (name,) if isinstance(name, str) else made
     if kind in STATIONS:
         return recipe_station(kind, recipe, tags, chosen, made)
@@ -2179,6 +2203,8 @@ def result_components(recipe):
     them too (a painting cut to a variant)."""
     result = recipe.get("result")
     components = (result.get("components") or {}) if isinstance(result, dict) else {}
+    # Bare names (`custom_data`) are the game's, as Kiln's pack writes them (D-280).
+    components = {"!" + namespaced(k[1:]) if k.startswith("!") else namespaced(k): v for k, v in components.items()}
     return {k: v for k, v in components.items() if k != "minecraft:custom_name"}
 
 
@@ -2636,7 +2662,8 @@ def tried(g):
             time.sleep(0.7)
         elif name == "click":
             g.run("click-at", *args[:3])
-            time.sleep(0.7)
+            # ["click", x, y, "left", 0.1]: a shorter wait after it, to see what moves at once (D-360).
+            time.sleep(float(args[3]) if len(args) > 3 else 0.7)
         elif name == "drag":
             # A press at the first GUI point, moves through the others, the release at the last (D-167).
             g.run("drag-at", *args)
@@ -2665,6 +2692,21 @@ def tried(g):
             ui = g.run("ui")
             read[args[0]] = json.dumps(ui.get("widgets", []))
             (g.out / f"try-{args[0]}.json").write_text(json.dumps(ui, indent=1, ensure_ascii=False))
+        elif name == "blocks":
+            # The blocks in a box (["blocks", "name", x1, y1, z1, x2, y2, z2]), counted by name, for a "read"
+            # expectation (D-342: a mod's house among a village's, found by its block): horizon-ctl counts at most
+            # 32768 blocks a request, so the box goes in columns of 16 by 16 and layers of 81.
+            x1, y1, z1, x2, y2, z2 = (int(a) for a in args[1:7])
+            # A name read again adds to what it read (four villages' boxes read as one).
+            census = collections.Counter(json.loads(read[args[0]]) if args[0] in read else {})
+            for bx in range(min(x1, x2), max(x1, x2) + 1, 16):
+                for bz in range(min(z1, z2), max(z1, z2) + 1, 16):
+                    for low in range(min(y1, y2), max(y1, y2) + 1, 81):
+                        counts = g.run("blocks", str(bx), str(low), str(bz), str(min(bx + 15, max(x1, x2))),
+                                       str(min(low + 80, max(y1, y2))), str(min(bz + 15, max(z1, z2))))
+                        census.update({k.split("[")[0]: n for k, n in (counts.get("counts") or {}).items()})
+            read[args[0]] = json.dumps(dict(census), sort_keys=True)
+            (g.out / f"try-{args[0]}.json").write_text(json.dumps(dict(census), indent=1, sort_keys=True))
         elif name == "clipboard":
             # The text the game last put on the system's clipboard, for a "read" expectation (D-174).
             read[args[0]] = str((g.run("status").get("debug") or {}).get("clipboard"))
@@ -2776,6 +2818,8 @@ def tried(g):
                                         "chat": text[-6:] if not ok else None})
         elif "logged" in e:
             results["expected"].append({"logged": e["logged"], "ok": bool(re.search(e["logged"], log))})
+        elif "unlogged" in e:
+            results["expected"].append({"unlogged": e["unlogged"], "ok": not re.search(e["unlogged"], log)})
         elif "read" in e:
             # What a "ui" or "clipboard" step read.
             found = read.get(e["in"], "")
@@ -3011,6 +3055,21 @@ def run(ctl, resources, out):
             # Each structure as its plan says (structure_plan): counted where /locate finds it, not located when the mod
             # turns it off; the others' reasons beside them.
             plans = [p for j in EXTRA for p in structure_plan(j, resources)]
+            # KILN_PROOF_STRUCTURES_MAX: a mod of a hundred structures takes hours to fly to each; a sample of them,
+            # spread evenly over its list, is counted instead (the others said as sampled out, D-267).
+            counted = [p for p in plans if p["check"] == "count"]
+            if STRUCTURES_NAMED:
+                for p in counted:
+                    if p["id"] not in STRUCTURES_NAMED:
+                        p["check"] = "sampled"
+                        p["why"] = "not named in this try's KILN_PROOF_STRUCTURES"
+                counted = [p for p in counted if p["check"] == "count"]
+            if STRUCTURES_MAX and len(counted) > STRUCTURES_MAX:
+                keep = {id(counted[i * len(counted) // STRUCTURES_MAX]) for i in range(STRUCTURES_MAX)}
+                for p in counted:
+                    if id(p) not in keep:
+                        p["check"] = "sampled"
+                        p["why"] = f"not in this try's sample of {STRUCTURES_MAX} of {len(counted)}"
             results["structures_not_counted"] = {p["id"]: {"check": p["check"], "why": p["why"]} for p in plans
                                                  if p["check"] not in ("count", "off")}
             if any(p["check"] in ("count", "off") for p in plans):
@@ -3036,10 +3095,18 @@ def run(ctl, resources, out):
             assert all(s["blocks_of_its_pieces"] >= s["least"] for s in results["structures"].values()), results
             assert not any(s["located"] for s in results.get("structures_off", {}).values()), results
             # A structure that can't be built here, or that the try can't tell from the land: not "works" (D-120).
-            assert not any(s["check"] in ("fail", "cannot") for s in results["structures_not_counted"].values()), \
+            # With a sample (D-267), a structure the try can't tell from the land is said and does not veto the mod:
+            # the sampled ones are what is shown; one that can't be built here still does.
+            # With the structures named (KILN_PROOF_STRUCTURES, D-332), the try claims only those: a partial (D-278)
+            # whose evidence names the rest, which are said in the results and veto nothing.
+            vetoes = () if STRUCTURES_NAMED else ("fail",) if STRUCTURES_MAX else ("fail", "cannot")
+            assert not any(s["check"] in vetoes for s in results["structures_not_counted"].values()), \
                 results
-            # A mod of structures none of which the try could check isn't shown to work by it.
-            assert results["structures"] or results.get("structures_off") or not plans, results
+            # A mod of structures none of which the try could check isn't shown to work by it. Pieces for another
+            # mod's structures ("skip") aren't this mod's structures: a mob's data pack with them (Bramble Mob's, for
+            # Lush Cave Bramble) is judged on its try's expectations (D-250).
+            assert results["structures"] or results.get("structures_off") or \
+                not [p for p in plans if p["check"] != "skip"] or TRY.get("expect"), results
             # A data-only mod with no structure the try counts and nothing it must show: nothing of it was seen (a
             # data pack of functions or enchantments, judged on what the try's steps and expectations show).
             assert java or results["structures"] or results.get("structures_off") or TRY.get("expect"), \

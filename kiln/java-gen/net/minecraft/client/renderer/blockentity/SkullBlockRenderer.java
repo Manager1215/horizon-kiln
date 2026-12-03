@@ -3,9 +3,13 @@
 
 package net.minecraft.client.renderer.blockentity;
 
-public class SkullBlockRenderer {
-    public static final java.util.Map<net.minecraft.world.level.block.SkullBlock.Type, net.minecraft.resources.Identifier> SKIN_BY_TYPE = null;
+public class SkullBlockRenderer implements net.minecraft.client.renderer.blockentity.BlockEntityRenderer<net.minecraft.world.level.block.entity.SkullBlockEntity, net.minecraft.client.renderer.blockentity.state.SkullBlockRenderState> {
+    public static final java.util.Map<net.minecraft.world.level.block.SkullBlock.Type, net.minecraft.resources.Identifier> SKIN_BY_TYPE = new java.util.HashMap<>();
+    public static net.minecraft.client.model.object.skull.SkullModelBase createModel(net.minecraft.client.model.geom.EntityModelSet p0, net.minecraft.world.level.block.SkullBlock.Type p1) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.createModel"); return null; }
     public SkullBlockRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context p0) {  }
+    public net.minecraft.client.renderer.blockentity.state.SkullBlockRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.createRenderState"); return null; }
     public void submit(net.minecraft.client.renderer.blockentity.state.SkullBlockRenderState p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.submit"); }
+    public static void submitSkull(float p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, int p3, net.minecraft.client.model.object.skull.SkullModelBase p4, net.minecraft.client.renderer.rendertype.RenderType p5, int p6, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay p7) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.submitSkull"); }
+    public static net.minecraft.client.renderer.rendertype.RenderType getSkullRenderType(net.minecraft.world.level.block.SkullBlock.Type p0, net.minecraft.resources.Identifier p1) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.getSkullRenderType"); return null; }
     protected SkullBlockRenderer() {  }
 }

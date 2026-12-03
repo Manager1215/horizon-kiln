@@ -6,6 +6,7 @@ package net.minecraft.network.chat;
 public interface OutgoingChatMessage {
     net.minecraft.network.chat.Component content();
     void sendToPlayer(net.minecraft.server.level.ServerPlayer p0, boolean p1, net.minecraft.network.chat.ChatType.Bound p2);
+    static net.minecraft.network.chat.OutgoingChatMessage create(net.minecraft.network.chat.PlayerChatMessage p0) { kiln.Missing.called("net.minecraft.network.chat.OutgoingChatMessage.create"); return kiln.Constants.nothing(net.minecraft.network.chat.OutgoingChatMessage.class); }
     public static record Disguised(net.minecraft.network.chat.Component content) implements net.minecraft.network.chat.OutgoingChatMessage {
         public void sendToPlayer(net.minecraft.server.level.ServerPlayer p0, boolean p1, net.minecraft.network.chat.ChatType.Bound p2) { kiln.Missing.called("net.minecraft.network.chat.OutgoingChatMessage.Disguised.sendToPlayer"); }
     }

@@ -5,6 +5,9 @@ package net.minecraft.data.loot;
 
 public interface LootTableSubProvider {
     void run();
+    public static interface Factory {
+        net.minecraft.data.loot.LootTableSubProvider create(net.minecraft.data.loot.LootTableSubProvider.Context p0);
+    }
     public static interface Context extends net.minecraft.data.worldgen.BootstrapContextAccess {
         net.minecraft.core.Holder.Reference<net.minecraft.world.level.storage.loot.LootTable> accept(net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> p0, net.minecraft.world.level.storage.loot.LootTable.Builder p1);
     }

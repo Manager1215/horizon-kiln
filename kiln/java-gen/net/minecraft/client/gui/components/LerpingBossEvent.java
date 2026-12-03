@@ -5,5 +5,7 @@ package net.minecraft.client.gui.components;
 
 public class LerpingBossEvent extends net.minecraft.world.BossEvent {
     public LerpingBossEvent(java.util.UUID p0, net.minecraft.network.chat.Component p1, float p2, net.minecraft.world.BossEvent.BossBarColor p3, net.minecraft.world.BossEvent.BossBarOverlay p4, boolean p5, boolean p6, boolean p7) { super(p0, p1, p3, p4); }
+    public void setProgress(float p0) { kiln.Missing.called("net.minecraft.client.gui.components.LerpingBossEvent.setProgress"); }
+    public float getProgress() { kiln.Missing.called("net.minecraft.client.gui.components.LerpingBossEvent.getProgress"); return 0.0F; }
     protected LerpingBossEvent() { super(); }
 }

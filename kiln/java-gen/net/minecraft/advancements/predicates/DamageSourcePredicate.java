@@ -9,5 +9,6 @@ public record DamageSourcePredicate(java.util.List<net.minecraft.advancements.pr
         public static net.minecraft.advancements.predicates.DamageSourcePredicate.Builder damageType() { kiln.Missing.called("net.minecraft.advancements.predicates.DamageSourcePredicate.Builder.damageType"); return new net.minecraft.advancements.predicates.DamageSourcePredicate.Builder(); }
         public net.minecraft.advancements.predicates.DamageSourcePredicate.Builder tag(net.minecraft.advancements.predicates.TagPredicate<net.minecraft.world.damagesource.DamageType> p0) { kiln.Missing.called("net.minecraft.advancements.predicates.DamageSourcePredicate.Builder.tag"); return this; }
         public net.minecraft.advancements.predicates.DamageSourcePredicate.Builder direct(net.minecraft.advancements.predicates.entity.EntityPredicate.Builder p0) { kiln.Missing.called("net.minecraft.advancements.predicates.DamageSourcePredicate.Builder.direct"); return this; }
+        public net.minecraft.advancements.predicates.DamageSourcePredicate.Builder isDirect(boolean p0) { kiln.Missing.called("net.minecraft.advancements.predicates.DamageSourcePredicate.Builder.isDirect"); return this; }
     }
 }

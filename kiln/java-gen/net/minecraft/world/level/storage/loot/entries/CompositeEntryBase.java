@@ -5,7 +5,8 @@ package net.minecraft.world.level.storage.loot.entries;
 
 public abstract class CompositeEntryBase extends net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer {
     public java.util.List<net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer> children;
-    protected CompositeEntryBase(java.util.List<net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer> p0, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p1, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.functions.LootItemFunction>> p2) { super(); }
+    public net.minecraft.world.level.storage.loot.entries.ComposableEntryContainer composedChildren;
+    protected CompositeEntryBase(java.util.List<net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer> p0, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p1, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.functions.LootItemFunction>> p2) { super(p1, p2); }
     protected CompositeEntryBase() { super(); }
     public static abstract class Builder<T extends net.minecraft.world.level.storage.loot.entries.CompositeEntryBase, B extends net.minecraft.world.level.storage.loot.entries.CompositeEntryBase.Builder<T, B>> extends net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder<B> {
         public Builder(net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder<?>... p0) { super(); }

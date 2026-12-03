@@ -5,6 +5,7 @@ package net.minecraft.network.chat.contents.objects;
 
 public record AtlasSprite(net.minecraft.resources.Identifier atlas, net.minecraft.resources.Identifier sprite) implements net.minecraft.network.chat.contents.objects.ObjectInfo {
     public static final net.minecraft.resources.Identifier DEFAULT_ATLAS = net.minecraft.data.AtlasIds.BLOCKS;
+    public static final com.mojang.serialization.MapCodec<net.minecraft.network.chat.contents.objects.AtlasSprite> MAP_CODEC = kiln.Constants.mapCodec("net.minecraft.network.chat.contents.objects.AtlasSprite.MAP_CODEC");
     public com.mojang.serialization.MapCodec<net.minecraft.network.chat.contents.objects.AtlasSprite> codec() { kiln.Missing.called("net.minecraft.network.chat.contents.objects.AtlasSprite.codec"); return kiln.Constants.mapCodec("net.minecraft.network.chat.contents.objects.AtlasSprite.codec"); }
     public net.minecraft.network.chat.FontDescription fontDescription() { kiln.Missing.called("net.minecraft.network.chat.contents.objects.AtlasSprite.fontDescription"); return null; }
     public java.lang.String defaultFallback() { kiln.Missing.called("net.minecraft.network.chat.contents.objects.AtlasSprite.defaultFallback"); return null; }

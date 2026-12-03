@@ -132,6 +132,7 @@ fn a_mods_blocks_do_what_their_code_says() {
         &off,
         "up",
         m::Hand::Main,
+        false,
         &player(),
         &mut stone,
     )

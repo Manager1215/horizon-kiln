@@ -159,6 +159,24 @@ pub fn base64(text: &str) -> Option<Vec<u8>> {
 
 thread_local! {
     static SHEET: RefCell<Sheet> = RefCell::new(Sheet::default());
+    /// The Java mods' own particle types' sprite sets (D-367), by type: each frame's picture and whether it is
+    /// translucent. Kept, so a new atlas (whose particle engine forgot them) gets them again.
+    static PARTICLE_SETS: RefCell<Vec<(String, Vec<(String, bool)>)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Java sent a mod particle type's sprite set (`particle_set`): kept for [`particle_sets`]; a type sent again
+/// replaces its set.
+pub fn add_particle_set(name: String, frames: Vec<(String, bool)>) {
+    PARTICLE_SETS.with(|s| {
+        let mut s = s.borrow_mut();
+        s.retain(|(n, _)| *n != name);
+        s.push((name, frames));
+    });
+}
+
+/// The sprite sets Java sent, in the order it sent them.
+pub fn particle_sets() -> Vec<(String, Vec<(String, bool)>)> {
+    PARTICLE_SETS.with(|s| s.borrow().clone())
 }
 
 /// Java sent picture `name` (`sprite`): into the game's sheet.

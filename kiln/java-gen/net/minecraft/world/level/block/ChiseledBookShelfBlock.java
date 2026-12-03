@@ -4,7 +4,7 @@
 package net.minecraft.world.level.block;
 
 public class ChiseledBookShelfBlock extends net.minecraft.world.level.block.BaseEntityBlock implements net.minecraft.world.level.block.SelectableSlotContainer {
-    public static final java.util.List<net.minecraft.world.level.block.state.properties.BooleanProperty> SLOT_OCCUPIED_PROPERTIES = null;
+    public static final java.util.List<net.minecraft.world.level.block.state.properties.BooleanProperty> SLOT_OCCUPIED_PROPERTIES = new java.util.ArrayList<>();
     public int getRows() { kiln.Missing.called("net.minecraft.world.level.block.ChiseledBookShelfBlock.getRows"); return 0; }
     public int getColumns() { kiln.Missing.called("net.minecraft.world.level.block.ChiseledBookShelfBlock.getColumns"); return 0; }
     public ChiseledBookShelfBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }

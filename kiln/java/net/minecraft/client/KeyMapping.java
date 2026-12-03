@@ -278,9 +278,88 @@ public class KeyMapping implements Comparable<KeyMapping> {
 
     /**
      * The game makes its table of mappings by key again after keys changed. Kiln has none to make: a press finds its
-     * mappings by the key's name each time.
+     * mappings by the key's name each time. It goes through every mapping as the game's does ({@code ALL.values()}),
+     * so a mod's mixin at that call applies (Jade's, D-324), and keeps what it is given.
      */
-    public static void resetMapping() {}
+    public static void resetMapping() {
+        java.util.List<KeyMapping> kept = new java.util.ArrayList<>();
+        synchronized (ALL) {
+            for (KeyMapping mapping : ALL.values()) {
+                kept.add(mapping);
+            }
+        }
+        kiln$mapped = kept;
+    }
+
+    /** Kiln's own: the mappings {@link #resetMapping} last went through. */
+    private static java.util.List<KeyMapping> kiln$mapped = java.util.List.of();
+
+    /**
+     * The game sets each mapping's state from the keys held down. Kiln's {@link #isDown()} follows Horizon's keys
+     * already; it goes through every mapping as the game's does ({@code ALL.values()}) and gives each its state with
+     * {@link #setDown}, for the mods' mixins there (Freecam wraps that call, D-336).
+     */
+    public static void setAll() {
+        for (KeyMapping mapping : kiln$all()) {
+            String key = mapping.kiln$key();
+            mapping.setDown(key != null && held.contains(key));
+        }
+    }
+
+    /** Kiln's own: every mapping made, as a list taken now (a mod's setDown may make mappings or look them up). */
+    private static java.util.List<KeyMapping> kiln$all() {
+        synchronized (ALL) {
+            return new java.util.ArrayList<>(ALL.values());
+        }
+    }
+
+    /**
+     * The state the game last gave the mapping ({@link #setDown}), as the game's field: mods' mixins and accessors
+     * read and set it, and {@link #isDown()} answers it. Kiln sets it from the keys Horizon says are held, with each
+     * press and each tick ({@link #kiln$press}, {@link #kiln$held}).
+     */
+    public boolean isDown;
+
+    /** The game says whether the mapping's key is down (D-336: its calls, for the mods' mixins on them). */
+    public void setDown(boolean down) {
+        this.isDown = down;
+    }
+
+    /** The game sets the mappings on {@code key} down or up. */
+    public static void set(InputConstants.Key key, boolean down) {
+        for (KeyMapping mapping : kiln$all()) {
+            if (mapping.key.equals(key)) {
+                mapping.setDown(down);
+            }
+        }
+    }
+
+    /** The game counts a press for the mappings on {@code key}. */
+    public static void click(InputConstants.Key key) {
+        for (KeyMapping mapping : kiln$all()) {
+            if (mapping.key.equals(key)) {
+                mapping.clickCount++;
+            }
+        }
+    }
+
+    /** Its presses dropped and its key up, as the game's when the player leaves the world or a screen opens. */
+    public void release() {
+        clickCount = 0;
+        setDown(false);
+    }
+
+    /** Every mapping released. */
+    public static void releaseAll() {
+        for (KeyMapping mapping : kiln$all()) {
+            mapping.release();
+        }
+    }
+
+    /** Whether it is bound to {@code key}. */
+    public boolean matches(InputConstants.Key key) {
+        return this.key.equals(key);
+    }
 
     /** Whether the key pressed ({@code KeyEvent}, by its code) is the one it is bound to. */
     public boolean matches(net.minecraft.client.input.KeyEvent event) {
@@ -296,7 +375,7 @@ public class KeyMapping implements Comparable<KeyMapping> {
 
     /** The key's name as the game shows it ({@code J}, {@code Left Shift}). */
     public net.minecraft.network.chat.Component getTranslatedKeyMessage() {
-        return net.minecraft.network.chat.Component.translatable(key.getName());
+        return key.getDisplayName();
     }
 
     /** Whether it has no key. */
@@ -329,18 +408,28 @@ public class KeyMapping implements Comparable<KeyMapping> {
         return key.equals(other.key);
     }
 
-    /** Kiln's own: the key went down. */
+    /**
+     * Kiln's own: the key went down, while playing. As the game's key press: the mapping is set down, then the press
+     * is counted. A tap shorter than a tick is released at the next tick's keys ({@link #kiln$held}), so a mapping that
+     * watches its key go down and up (Freecam's toggle, D-336) sees both, as with the game's own key events.
+     */
     public void kiln$press() {
+        if (!isDown) {
+            setDown(true);
+        }
         clickCount++;
     }
 
     /** The keys held down now, by name, as the game said with the tick. */
     private static volatile java.util.Set<String> held = java.util.Set.of();
 
-    /** Whether its key is held down now. */
+    /**
+     * Whether its key is held down now: the state the game gave it ({@link #setDown}), as the game's. Kiln gives it
+     * with each press and each tick's keys from Horizon, so it is the held key unless a mod's mixin kept it from
+     * changing (D-336).
+     */
     public boolean isDown() {
-        String key = kiln$key();
-        return key != null && held.contains(key);
+        return isDown;
     }
 
     /** Kiln's own: whether the key named so ({@code key.keyboard.left.shift}) is held down now. */
@@ -348,10 +437,29 @@ public class KeyMapping implements Comparable<KeyMapping> {
         return held.contains(key);
     }
 
-    /** Kiln's own: the keys the game says are held. */
-    public static void kiln$held(java.util.Set<String> keys) {
+    /** Kiln's own: the keys the game says are held, and whether a screen is open in it. */
+    public static void kiln$held(java.util.Set<String> keys, boolean screen) {
         held = java.util.Set.copyOf(keys);
+        // As vanilla's: a screen that opens releases every mapping (Minecraft.setScreen's releaseAll), and while one is
+        // open a key's press goes to the screen, not to the mappings, while its release still lets them go
+        // (KeyboardHandler.keyPress). A mod that moves the player in a screen (InvMove) sets them down itself (D-351).
+        if (screen && !kiln$screen) {
+            releaseAll();
+        }
+        kiln$screen = screen;
+        // Each mapping whose key went down or up since the last tick hears it through setDown, as with the game's key
+        // events (a mod's own mapping class or mixin may act there).
+        for (KeyMapping mapping : kiln$all()) {
+            String key = mapping.kiln$key();
+            boolean down = key != null && held.contains(key);
+            if (down != mapping.isDown && !(down && screen)) {
+                mapping.setDown(down);
+            }
+        }
     }
+
+    /** Whether a screen was open at the last tick's keys ({@link #kiln$held}). */
+    private static boolean kiln$screen;
 
     @Override
     public int compareTo(KeyMapping o) {
@@ -360,6 +468,8 @@ public class KeyMapping implements Comparable<KeyMapping> {
 
     /** A group of keys in Controls. */
     public record Category(Identifier id) {
+        /** The groups in the order Controls lists them: Fabric's key-mapping mixin sorts it after a register (D-267). */
+        private static final java.util.List<Category> SORT_ORDER = new java.util.ArrayList<>();
         public static final Category MOVEMENT = new Category(Identifier.withDefaultNamespace("movement"));
         public static final Category MISC = new Category(Identifier.withDefaultNamespace("misc"));
         public static final Category MULTIPLAYER = new Category(Identifier.withDefaultNamespace("multiplayer"));
@@ -380,16 +490,38 @@ public class KeyMapping implements Comparable<KeyMapping> {
         }
     }
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public boolean isDown;
-    public static void click(com.mojang.blaze3d.platform.InputConstants.Key p0) { kiln.Missing.called("net.minecraft.client.KeyMapping.click"); }
-    public static void set(com.mojang.blaze3d.platform.InputConstants.Key p0, boolean p1) { kiln.Missing.called("net.minecraft.client.KeyMapping.set"); }
-    public static void setAll() { kiln.Missing.called("net.minecraft.client.KeyMapping.setAll"); }
-    public static void releaseAll() { kiln.Missing.called("net.minecraft.client.KeyMapping.releaseAll"); }
     public static void resetToggleKeys() { kiln.Missing.called("net.minecraft.client.KeyMapping.resetToggleKeys"); }
-    public void release() { kiln.Missing.called("net.minecraft.client.KeyMapping.release"); }
     public static java.util.function.Supplier<net.minecraft.network.chat.Component> createNameSupplier(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.KeyMapping.createNameSupplier"); return kiln.Constants.nothing(java.util.function.Supplier.class); }
-    public boolean matches(com.mojang.blaze3d.platform.InputConstants.Key p0) { kiln.Missing.called("net.minecraft.client.KeyMapping.matches"); return false; }
-    public void setDown(boolean p0) { kiln.Missing.called("net.minecraft.client.KeyMapping.setDown"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

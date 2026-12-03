@@ -5,8 +5,10 @@ package net.minecraft.world.level.block;
 
 public class ShulkerBoxBlock extends net.minecraft.world.level.block.BaseEntityBlock {
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.DirectionalBlock.FACING;
+    public static final net.minecraft.resources.Identifier CONTENTS = net.minecraft.resources.Identifier.withDefaultNamespace("contents");
     public ShulkerBoxBlock(net.minecraft.world.item.DyeColor p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.ShulkerBoxBlock.newBlockEntity"); return null; }
     public net.minecraft.world.item.DyeColor getColor() { kiln.Missing.called("net.minecraft.world.level.block.ShulkerBoxBlock.getColor"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.ShulkerBoxBlock.FACING); }
     protected ShulkerBoxBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

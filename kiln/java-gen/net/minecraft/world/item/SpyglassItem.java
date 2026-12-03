@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class SpyglassItem extends net.minecraft.world.item.Item {
     public SpyglassItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
-    protected SpyglassItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected SpyglassItem() { super(kiln.Constants.itemProperties()); }
 }

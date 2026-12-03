@@ -4,5 +4,8 @@
 package com.mojang.renderpearl.backend.opengl;
 
 public abstract class VertexArray implements com.mojang.renderpearl.util.UncheckedAutoCloseable {
+    public static java.util.function.BiFunction<com.mojang.renderpearl.backend.opengl.GlProgram, com.mojang.renderpearl.backend.api.BackendRenderPipeline.CreateInfo, com.mojang.renderpearl.backend.opengl.VertexArray> createSource(java.lang.Object p0, java.util.Set<java.lang.String> p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.VertexArray.createSource"); return kiln.Constants.nothing(java.util.function.BiFunction.class); }
+    public void close() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.VertexArray.close"); }
+    public abstract void bind(com.mojang.renderpearl.api.buffers.GpuBufferSlice[] p0);
     protected VertexArray() {  }
 }

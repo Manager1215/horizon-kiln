@@ -7,4 +7,6 @@ public class VanillaRecipeProvider extends net.minecraft.data.recipes.RecipeProv
     public VanillaRecipeProvider(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.item.crafting.Recipe<?>> p0, net.minecraft.data.worldgen.BootstrapContext<net.minecraft.advancements.Advancement> p1) { super(p0, p1); }
     public void buildRecipes() { kiln.Missing.called("net.minecraft.data.recipes.packs.VanillaRecipeProvider.buildRecipes"); }
     protected VanillaRecipeProvider() { super(); }
+    public static record TrimTemplate(net.minecraft.world.item.Item template, net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.trim.TrimPattern> patternId, net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> recipeId) {
+    }
 }

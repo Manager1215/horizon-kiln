@@ -4,4 +4,5 @@
 package net.minecraft.client.renderer;
 
 public record SpriteMapper(net.minecraft.resources.Identifier sheet, java.lang.String prefix) {
+    public net.minecraft.client.resources.model.sprite.SpriteId apply(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.client.renderer.SpriteMapper.apply"); return new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null); }
 }

@@ -3,8 +3,8 @@
 
 package net.minecraft.network;
 
-public class CipherEncoder {
+public class CipherEncoder extends io.netty.handler.codec.MessageToByteEncoder<io.netty.buffer.ByteBuf> {
     public CipherEncoder(javax.crypto.Cipher p0) {  }
-    protected void encode(java.lang.Object p0, io.netty.buffer.ByteBuf p1, io.netty.buffer.ByteBuf p2) { kiln.Missing.called("net.minecraft.network.CipherEncoder.encode"); }
+    protected void encode(io.netty.channel.ChannelHandlerContext p0, io.netty.buffer.ByteBuf p1, io.netty.buffer.ByteBuf p2) { kiln.Missing.called("net.minecraft.network.CipherEncoder.encode"); }
     protected CipherEncoder() {  }
 }

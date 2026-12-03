@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `tints`: a block's grass, foliage, dry foliage or water tint by its position, answered from outside a
+# column at a time. README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-tints"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "tints"
+file = "crates/horizon-client-render/src/mesher.rs"
+name = "gap_tints"
+source = "gap_tints.rs"
+visibility = "pub"
+
+[[injection]]
+id = "tints-hook"
+kind = "RETURN"
+target = "horizon_client_render::mesher::Tints<'_>::get"
+helper = "gap_tints_hook.rs"
+bindings = [
+  { name = "resolver", ty = "Resolver", value = "resolver" },
+  { name = "tints", ty = "&Tints<'_>", value = "&*self" },
+  { name = "x", ty = "i32", value = "x" },
+  { name = "z", ty = "i32", value = "z" },
+  { name = "value", ty = "u32", value = "$value" },
+]

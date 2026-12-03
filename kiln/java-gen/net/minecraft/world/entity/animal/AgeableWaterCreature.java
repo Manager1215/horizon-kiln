@@ -5,5 +5,6 @@ package net.minecraft.world.entity.animal;
 
 public abstract class AgeableWaterCreature extends net.minecraft.world.entity.AgeableMob {
     protected AgeableWaterCreature(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.AgeableWaterCreature> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkSurfaceAgeableWaterCreatureSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.AgeableWaterCreature> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.AgeableWaterCreature.checkSurfaceAgeableWaterCreatureSpawnRules"); return false; }
     protected AgeableWaterCreature() { super(); }
 }

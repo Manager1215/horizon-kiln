@@ -97,6 +97,8 @@ fn kiln_frame(game: &mut crate::game::Game<'_>, elapsed: std::time::Duration) {
     h::play(game, m::take_played());
     // A mod's own screen opens or closes as Java asked (D-094).
     h::mod_screen(game);
+    // What the mods change of the game's own screens, through horizon-gaps' `screens` (D-306).
+    h::screens_gap();
     // The Java mods' GUI pictures (D-160), when one came or the game built a new atlas: into the game's mod image,
     // each named in the atlas (a name the game has already, a content mod's, stays the game's).
     if let Some(sheet) = crate::game::kiln_sprites::take_upload(game.gui.atlas.revision) {

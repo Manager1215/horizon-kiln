@@ -296,6 +296,7 @@ fn blocks(world: &Path, state: &str) {
             state,
             "up",
             m::Hand::Main,
+            false,
             &player(None),
             &mut grass,
         ),

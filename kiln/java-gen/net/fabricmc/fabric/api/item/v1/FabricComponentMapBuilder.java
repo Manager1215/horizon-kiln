@@ -5,4 +5,7 @@ package net.fabricmc.fabric.api.item.v1;
 
 public interface FabricComponentMapBuilder {
     default <T> T get(net.minecraft.core.component.DataComponentType<T> p0) { kiln.Missing.called("net.fabricmc.fabric.api.item.v1.FabricComponentMapBuilder.get"); return null; }
+    default <T> T getOrCreate(net.minecraft.core.component.DataComponentType<T> p0, java.util.function.Supplier<T> p1) { kiln.Missing.called("net.fabricmc.fabric.api.item.v1.FabricComponentMapBuilder.getOrCreate"); return null; }
+    default <T> T getOrDefault(net.minecraft.core.component.DataComponentType<T> p0, T p1) { kiln.Missing.called("net.fabricmc.fabric.api.item.v1.FabricComponentMapBuilder.getOrDefault"); return null; }
+    default boolean contains(net.minecraft.core.component.DataComponentType<?> p0) { kiln.Missing.called("net.fabricmc.fabric.api.item.v1.FabricComponentMapBuilder.contains"); return false; }
 }

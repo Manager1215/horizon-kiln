@@ -6,5 +6,6 @@ package net.minecraft.client.particle;
 public class TrackingEmitter extends net.minecraft.client.particle.NoRenderParticle {
     public TrackingEmitter(net.minecraft.client.multiplayer.ClientLevel p0, net.minecraft.world.entity.Entity p1, net.minecraft.core.particles.ParticleOptions p2) { super(p0, (double) 0.0, (double) 0.0, (double) 0.0); }
     public TrackingEmitter(net.minecraft.client.multiplayer.ClientLevel p0, net.minecraft.world.entity.Entity p1, net.minecraft.core.particles.ParticleOptions p2, int p3) { super(p0, (double) 0.0, (double) 0.0, (double) 0.0); }
+    public void tick() { kiln.Missing.called("net.minecraft.client.particle.TrackingEmitter.tick"); }
     protected TrackingEmitter() { super(); }
 }

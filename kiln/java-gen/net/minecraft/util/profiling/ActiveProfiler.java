@@ -18,7 +18,7 @@ public class ActiveProfiler implements net.minecraft.util.profiling.ProfileColle
     public void incrementCounter(java.util.function.Supplier<java.lang.String> p0, int p1) { kiln.Missing.called("net.minecraft.util.profiling.ActiveProfiler.incrementCounter"); }
     public net.minecraft.util.profiling.ProfileResults getResults() { kiln.Missing.called("net.minecraft.util.profiling.ActiveProfiler.getResults"); return null; }
     public net.minecraft.util.profiling.ActiveProfiler.PathEntry getEntry(java.lang.String p0) { kiln.Missing.called("net.minecraft.util.profiling.ActiveProfiler.getEntry"); return null; }
-    public java.util.Set<com.mojang.datafixers.util.Pair<java.lang.String, net.minecraft.util.profiling.metrics.MetricCategory>> getChartedPaths() { kiln.Missing.called("net.minecraft.util.profiling.ActiveProfiler.getChartedPaths"); return null; }
+    public java.util.Set<com.mojang.datafixers.util.Pair<java.lang.String, net.minecraft.util.profiling.metrics.MetricCategory>> getChartedPaths() { kiln.Missing.called("net.minecraft.util.profiling.ActiveProfiler.getChartedPaths"); return new java.util.HashSet<>(); }
     protected ActiveProfiler() {  }
     public static class PathEntry implements net.minecraft.util.profiling.ProfilerPathEntry {
         public PathEntry() {  }

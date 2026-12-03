@@ -5,6 +5,7 @@ package net.minecraft.world.waypoints;
 
 public interface Waypoint {
     public static class Icon {
+        public net.minecraft.resources.ResourceKey<net.minecraft.world.waypoints.WaypointStyleAsset> style;
         public java.util.Optional<java.lang.Integer> color;
         public Icon() {  }
     }

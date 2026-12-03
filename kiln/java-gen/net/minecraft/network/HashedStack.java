@@ -5,6 +5,7 @@ package net.minecraft.network;
 
 public interface HashedStack {
     boolean matches(net.minecraft.world.item.ItemStack p0, net.minecraft.network.HashedPatchMap.HashGenerator p1);
+    static net.minecraft.network.HashedStack create(net.minecraft.world.item.ItemStack p0, net.minecraft.network.HashedPatchMap.HashGenerator p1) { kiln.Missing.called("net.minecraft.network.HashedStack.create"); return kiln.Constants.nothing(net.minecraft.network.HashedStack.class); }
     public static record ActualItem(net.minecraft.core.Holder<net.minecraft.world.item.Item> item, int count, net.minecraft.network.HashedPatchMap components) implements net.minecraft.network.HashedStack {
         public boolean matches(net.minecraft.world.item.ItemStack p0, net.minecraft.network.HashedPatchMap.HashGenerator p1) { kiln.Missing.called("net.minecraft.network.HashedStack.ActualItem.matches"); return false; }
     }

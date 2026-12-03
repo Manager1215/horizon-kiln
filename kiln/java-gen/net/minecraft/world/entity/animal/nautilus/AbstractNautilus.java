@@ -7,6 +7,7 @@ public abstract class AbstractNautilus extends net.minecraft.world.entity.Tamabl
     protected net.minecraft.world.SimpleContainer inventory;
     protected AbstractNautilus(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.nautilus.AbstractNautilus> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.AbstractNautilus.isFood"); return false; }
+    public static boolean checkNautilusSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.nautilus.AbstractNautilus> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.AbstractNautilus.checkNautilusSpawnRules"); return false; }
     public boolean canJump() { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.AbstractNautilus.canJump"); return false; }
     public void onPlayerJump(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.AbstractNautilus.onPlayerJump"); }
     public void handleStartJump(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.AbstractNautilus.handleStartJump"); }

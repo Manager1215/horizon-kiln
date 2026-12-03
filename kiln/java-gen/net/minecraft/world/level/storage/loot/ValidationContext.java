@@ -6,5 +6,7 @@ package net.minecraft.world.level.storage.loot;
 public class ValidationContext {
     public ValidationContext(net.minecraft.util.ProblemReporter p0, net.minecraft.util.context.ContextKeySet p1, net.minecraft.core.HolderGetter.Provider p2) {  }
     public ValidationContext(net.minecraft.util.ProblemReporter p0, net.minecraft.util.context.ContextKeySet p1) {  }
+    public net.minecraft.world.level.storage.loot.ValidationContext forChild(net.minecraft.util.ProblemReporter.PathElement p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.ValidationContext.forChild"); return this; }
+    public void reportProblem(net.minecraft.util.ProblemReporter.Problem p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.ValidationContext.reportProblem"); }
     protected ValidationContext() {  }
 }

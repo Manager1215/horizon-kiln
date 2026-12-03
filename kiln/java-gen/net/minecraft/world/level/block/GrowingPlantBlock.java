@@ -4,6 +4,10 @@
 package net.minecraft.world.level.block;
 
 public abstract class GrowingPlantBlock extends net.minecraft.world.level.block.Block {
+    protected net.minecraft.core.Direction growthDirection;
     protected GrowingPlantBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0, net.minecraft.core.Direction p1, net.minecraft.world.phys.shapes.VoxelShape p2, boolean p3) { super(p0); }
+    public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.block.GrowingPlantBlock.getStateForPlacement"); return null; }
+    protected boolean canAttachTo(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.GrowingPlantBlock.canAttachTo"); return false; }
+    protected abstract net.minecraft.world.level.block.GrowingPlantHeadBlock getHeadBlock();
     protected GrowingPlantBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

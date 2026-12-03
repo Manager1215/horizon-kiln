@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `questions`: a native mod answers the questions Horizon's title screens ask before a world or a pack
+# (experimental settings, a pack for another version). README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-questions"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "questions"
+file = "crates/horizon-client-render/src/pack_screen.rs"
+name = "gap_questions"
+source = "gap_questions.rs"
+visibility = "pub"
+
+[[injection]]
+id = "unstable-world"
+kind = "RETURN"
+target = "horizon_client_lib::save::world_gen_unstable"
+helper = "gap_unstable_world_hook.rs"
+bindings = [{ name = "unstable", ty = "bool", value = "$value" }]
+
+[[injection]]
+id = "experimental-packs"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::title::Title::offer_data_packs"
+helper = "gap_experimental_packs_hook.rs"
+bindings = [
+  { name = "title", ty = "&mut Title", value = "&mut *self" },
+  { name = "ids", ty = "&[String]", value = "&ids" },
+]
+
+[[injection]]
+id = "incompatible-pack"
+kind = "HEAD"
+target = "horizon_client_render::pack_screen::PackScreen::populate"
+helper = "gap_incompatible_pack_hook.rs"
+bindings = [{ name = "screen", ty = "&mut PackScreen", value = "&mut *self" }]

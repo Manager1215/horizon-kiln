@@ -4,7 +4,12 @@
 package net.minecraft.network.chat;
 
 public record ChatType(net.minecraft.network.chat.ChatTypeDecoration chat, net.minecraft.network.chat.ChatTypeDecoration narration) {
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.network.chat.ChatType> CHAT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chat_type")), net.minecraft.resources.Identifier.withDefaultNamespace("chat"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.network.chat.ChatType> TEAM_MSG_COMMAND_INCOMING = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chat_type")), net.minecraft.resources.Identifier.withDefaultNamespace("team_msg_command_incoming"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.network.chat.ChatType> TEAM_MSG_COMMAND_OUTGOING = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chat_type")), net.minecraft.resources.Identifier.withDefaultNamespace("team_msg_command_outgoing"));
+    public static net.minecraft.network.chat.ChatType.Bound bind(net.minecraft.resources.ResourceKey<net.minecraft.network.chat.ChatType> p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.network.chat.ChatType.bind"); return new net.minecraft.network.chat.ChatType.Bound((net.minecraft.core.Holder) null, (net.minecraft.network.chat.Component) null, (java.util.Optional) null); }
     public static record Bound(net.minecraft.core.Holder<net.minecraft.network.chat.ChatType> chatType, net.minecraft.network.chat.Component name, java.util.Optional<net.minecraft.network.chat.Component> targetName) {
         public net.minecraft.network.chat.Component decorate(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.network.chat.ChatType.Bound.decorate"); return null; }
+        public net.minecraft.network.chat.ChatType.Bound withTargetName(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.network.chat.ChatType.Bound.withTargetName"); return this; }
     }
 }

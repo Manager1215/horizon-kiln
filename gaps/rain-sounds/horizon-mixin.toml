@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `rain-sounds`: the rain's sound near the camera, given to a native mod to play (or to replace). README.md
+# says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-rain-sounds"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "rain-sounds"
+file = "crates/horizon-client-render/src/audio.rs"
+name = "gap_rain_sounds"
+source = "gap_rain_sounds.rs"
+visibility = "pub"
+
+[[injection]]
+id = "rain-sounds-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::audio::Audio::play_unshared"
+helper = "gap_rain_sounds_hook.rs"
+bindings = [
+  { name = "event", ty = "&str", value = "event" },
+  { name = "at", ty = "Option<[f64; 3]>", value = "at" },
+  { name = "volume", ty = "f32", value = "volume" },
+  { name = "pitch", ty = "f32", value = "pitch" },
+]

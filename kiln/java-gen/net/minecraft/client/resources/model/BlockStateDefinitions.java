@@ -4,7 +4,8 @@
 package net.minecraft.client.resources.model;
 
 public class BlockStateDefinitions {
-    public static final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.world.level.block.state.StateDefinition<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>> STATIC_DEFINITIONS = null;
+    public static final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.world.level.block.state.StateDefinition<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>> STATIC_DEFINITIONS = new java.util.HashMap<>();
     public BlockStateDefinitions() {  }
+    public static net.minecraft.world.level.block.state.BlockState getItemFrameFakeState(boolean p0, boolean p1) { kiln.Missing.called("net.minecraft.client.resources.model.BlockStateDefinitions.getItemFrameFakeState"); return null; }
     public static java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.world.level.block.state.StateDefinition<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>> definitionLocationToBlockStateMapper() { kiln.Missing.called("net.minecraft.client.resources.model.BlockStateDefinitions.definitionLocationToBlockStateMapper"); return kiln.Constants.nothing(java.util.function.Function.class); }
 }

@@ -38,7 +38,10 @@ Two hooks and two support modules, no change to Horizon's source:
   replaced by Horizon's own load plus the resources' other namespaces and the overlay's files (the last pack's file
   for an id), each read as Horizon reads the game's own (costs, items, `exclusive_set` and its tag, slots, effects);
   a file replaces an entry of the same id, the registry stays sorted by id, and a mod's names come from its
-  `assets/<ns>/lang/en_us.json`. The functions that build the registry can't take a hook that changes their result on
+  `assets/<ns>/lang/en_us.json`. An id a mod writes bare (`"elytra"`, `"tick"`, `"attack_speed"`) is read as a
+  `minecraft:` one, as the game reads it. The same hook adds the registry's ids to the two lists the commands'
+  `enchantment` argument checks (the exported `by_registry` one, then the game's folder's), again whenever the game
+  builds them anew. The functions that build the registry can't take a hook that changes their result on
   this Nightly's mixin tool (they return `Self`, or use `?`, closures or logging macros), hence the tick.
 
 The registry is what `/enchant`, the enchanting table, the anvil, loot functions, tooltips and the effect code read,
@@ -59,12 +62,19 @@ own bundle; with Kiln in, don't add this one too (it would do the same work twic
 Unit tests inside the two modules, run by `cargo test -p horizon-items gap_enchantments` and
 `cargo test -p horizon-client gap_enchantment_files` in the game's workspace with the bundle applied. The first adds
 to a registry from a resources folder with a mod's namespace and its English file and an overlay with two packs' files
-for one id; the second goes through the `content_overlay` hook with a world of three packs, one disabled.
+for one id and one with bare ids, then the registry's ids to a command list; the second goes through the `content_overlay` hook with a world of three packs, one disabled.
 
 ## Still missing
 
-- **Commands.** `/enchant` checks its argument against the command layer's own list of enchantment ids, the
-  game's only, so it still refuses a mod's enchantment (seen in the game, 2026-11-19); the registry has it.
+- **Attribute modifiers of an enchantment.** Horizon reads `minecraft:attributes` only where its code asks for one
+  attribute by name (mining efficiency, submerged mining speed); the game adds every equipped item's enchantment
+  modifiers to the wearer's attributes, any attribute, any entity. A mod's `attack_speed` on a sword, or Happy Ghast
+  Overdrive's `flying_speed` on a happy ghast's harness, changes nothing (seen 2026-11-21).
+- **Tick effects.** `minecraft:tick` effects of an equipped item's enchantments aren't run at all (Enchanted
+  Elytra's six, Mine Treasure's armour ones).
+- **A second registry.** Some of Horizon's code (`/enchant`'s feedback name, the efficiency mining speed, crossbow,
+  mace, trading, advancements) reads the resources' registry, which a hook can't replace, not the world's tables':
+  there a mod's enchantment is unknown (the feedback shows its id).
 
 - **Effects Horizon doesn't evaluate.** The registry entry is complete, but an effect kind Horizon has no code for
   does nothing, for a game enchantment as for a mod's. Directional Lunge's `minecraft:lunge` uses

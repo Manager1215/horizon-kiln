@@ -5,6 +5,7 @@ package net.minecraft.world.level.levelgen;
 
 public record WorldDimensions(java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.LevelStem>, net.minecraft.world.level.dimension.LevelStem> dimensions) {
     public WorldDimensions(net.minecraft.core.Registry<net.minecraft.world.level.dimension.LevelStem> p0) { this((java.util.Map) null); }
+    public java.util.Optional<net.minecraft.world.level.dimension.LevelStem> get(net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.LevelStem> p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.WorldDimensions.get"); return java.util.Optional.empty(); }
     public net.minecraft.world.level.levelgen.WorldDimensions.Complete bake(net.minecraft.core.Registry<net.minecraft.world.level.dimension.LevelStem> p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.WorldDimensions.bake"); return new net.minecraft.world.level.levelgen.WorldDimensions.Complete((net.minecraft.core.Registry) null, (net.minecraft.world.level.storage.PrimaryLevelData.SpecialWorldProperty) null); }
     public static record Complete(net.minecraft.core.Registry<net.minecraft.world.level.dimension.LevelStem> dimensions, net.minecraft.world.level.storage.PrimaryLevelData.SpecialWorldProperty specialWorldProperty) {
         public com.mojang.serialization.Lifecycle lifecycle() { kiln.Missing.called("net.minecraft.world.level.levelgen.WorldDimensions.Complete.lifecycle"); return null; }

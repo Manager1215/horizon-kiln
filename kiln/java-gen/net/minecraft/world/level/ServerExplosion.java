@@ -15,12 +15,13 @@ public class ServerExplosion implements net.minecraft.world.level.Explosion {
     public static float getSeenPercent(net.minecraft.world.phys.Vec3 p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getSeenPercent"); return 0.0F; }
     public float radius() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.radius"); return 0.0F; }
     public net.minecraft.world.phys.Vec3 center() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.center"); return null; }
-    public java.util.List<net.minecraft.core.BlockPos> calculateExplodedPositions() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.calculateExplodedPositions"); return null; }
+    public java.util.List<net.minecraft.core.BlockPos> calculateExplodedPositions() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.calculateExplodedPositions"); return new java.util.ArrayList<>(); }
     public int explode() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.explode"); return 0; }
-    public java.util.Map<net.minecraft.world.entity.player.Player, net.minecraft.world.phys.Vec3> getHitPlayers() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getHitPlayers"); return null; }
+    public java.util.Map<net.minecraft.world.entity.player.Player, net.minecraft.world.phys.Vec3> getHitPlayers() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getHitPlayers"); return new java.util.HashMap<>(); }
     public net.minecraft.server.level.ServerLevel level() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.level"); return null; }
     public net.minecraft.world.entity.LivingEntity getIndirectSourceEntity() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getIndirectSourceEntity"); return null; }
     public net.minecraft.world.entity.Entity getDirectSourceEntity() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getDirectSourceEntity"); return null; }
+    public net.minecraft.world.damagesource.DamageSource getDamageSource() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getDamageSource"); return null; }
     public net.minecraft.world.level.Explosion.BlockInteraction getBlockInteraction() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.getBlockInteraction"); return null; }
     public boolean canTriggerBlocks() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.canTriggerBlocks"); return false; }
     public boolean shouldAffectBlocklikeEntities() { kiln.Missing.called("net.minecraft.world.level.ServerExplosion.shouldAffectBlocklikeEntities"); return false; }

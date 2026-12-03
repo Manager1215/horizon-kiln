@@ -5,6 +5,9 @@ package net.minecraft.client.renderer.block.dispatch;
 
 public class BlockModelRotation implements net.minecraft.client.renderer.block.dispatch.ModelState {
     public static final net.minecraft.client.renderer.block.dispatch.BlockModelRotation IDENTITY = new net.minecraft.client.renderer.block.dispatch.BlockModelRotation();
+    public com.mojang.math.Transformation transformation() { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.BlockModelRotation.transformation"); return null; }
+    public static net.minecraft.client.renderer.block.dispatch.BlockModelRotation get(com.mojang.math.OctahedralGroup p0) { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.BlockModelRotation.get"); return new net.minecraft.client.renderer.block.dispatch.BlockModelRotation(); }
+    public net.minecraft.client.renderer.block.dispatch.ModelState withUvLock() { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.BlockModelRotation.withUvLock"); return null; }
     protected BlockModelRotation() {  }
     public static record WithUvLock(net.minecraft.client.renderer.block.dispatch.BlockModelRotation parent) implements net.minecraft.client.renderer.block.dispatch.ModelState {
     }

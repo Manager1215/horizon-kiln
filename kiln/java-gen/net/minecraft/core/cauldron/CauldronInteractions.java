@@ -4,10 +4,12 @@
 package net.minecraft.core.cauldron;
 
 public class CauldronInteractions {
+    public static final com.mojang.serialization.Codec<net.minecraft.core.cauldron.CauldronInteraction.Dispatcher> CODEC = kiln.Constants.codec("net.minecraft.core.cauldron.CauldronInteractions.CODEC");
     public static final net.minecraft.core.cauldron.CauldronInteraction.Dispatcher EMPTY = new net.minecraft.core.cauldron.CauldronInteraction.Dispatcher();
     public static final net.minecraft.core.cauldron.CauldronInteraction.Dispatcher WATER = new net.minecraft.core.cauldron.CauldronInteraction.Dispatcher();
     public static final net.minecraft.core.cauldron.CauldronInteraction.Dispatcher LAVA = new net.minecraft.core.cauldron.CauldronInteraction.Dispatcher();
     public CauldronInteractions() {  }
+    public static net.minecraft.core.cauldron.CauldronInteraction.Dispatcher newDispatcher(java.lang.String p0) { kiln.Missing.called("net.minecraft.core.cauldron.CauldronInteractions.newDispatcher"); return new net.minecraft.core.cauldron.CauldronInteraction.Dispatcher(); }
     public static net.minecraft.world.InteractionResult fillWaterInteraction(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2, net.minecraft.world.entity.player.Player p3, net.minecraft.world.InteractionHand p4, net.minecraft.world.item.ItemStack p5) { kiln.Missing.called("net.minecraft.core.cauldron.CauldronInteractions.fillWaterInteraction"); return kiln.Constants.nothing(net.minecraft.world.InteractionResult.class); }
     public static net.minecraft.world.InteractionResult fillLavaInteraction(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2, net.minecraft.world.entity.player.Player p3, net.minecraft.world.InteractionHand p4, net.minecraft.world.item.ItemStack p5) { kiln.Missing.called("net.minecraft.core.cauldron.CauldronInteractions.fillLavaInteraction"); return kiln.Constants.nothing(net.minecraft.world.InteractionResult.class); }
     public static net.minecraft.world.InteractionResult fillPowderSnowInteraction(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2, net.minecraft.world.entity.player.Player p3, net.minecraft.world.InteractionHand p4, net.minecraft.world.item.ItemStack p5) { kiln.Missing.called("net.minecraft.core.cauldron.CauldronInteractions.fillPowderSnowInteraction"); return kiln.Constants.nothing(net.minecraft.world.InteractionResult.class); }

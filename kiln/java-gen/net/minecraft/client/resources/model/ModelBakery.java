@@ -4,6 +4,7 @@
 package net.minecraft.client.resources.model;
 
 public class ModelBakery {
+    public static final java.util.List<net.minecraft.client.renderer.rendertype.RenderType> DESTROY_TYPES = new java.util.ArrayList<>();
     public net.minecraft.client.model.geom.EntityModelSet entityModelSet;
     public net.minecraft.client.resources.model.sprite.SpriteGetter sprites;
     public net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
@@ -17,6 +18,7 @@ public class ModelBakery {
         public net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo materialInfo(net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo p0) { kiln.Missing.called("net.minecraft.client.resources.model.ModelBakery.InternerImpl.materialInfo"); return new net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo((net.minecraft.client.renderer.texture.TextureAtlasSprite) null, (net.minecraft.client.renderer.chunk.ChunkSectionLayer) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (int) 0, (net.minecraft.core.Direction) null, (int) 0); }
     }
     public static record MissingModels(net.minecraft.client.renderer.block.dispatch.BlockStateModelPart blockPart, net.minecraft.client.renderer.block.dispatch.BlockStateModel block, net.minecraft.client.renderer.item.MissingItemModel item, net.minecraft.client.renderer.block.FluidModel fluid) {
+        public static net.minecraft.client.resources.model.ModelBakery.MissingModels bake(net.minecraft.client.resources.model.ResolvedModel p0, net.minecraft.client.resources.model.sprite.MaterialBaker p1, net.minecraft.client.resources.model.ModelBaker.Interner p2) { kiln.Missing.called("net.minecraft.client.resources.model.ModelBakery.MissingModels.bake"); return new net.minecraft.client.resources.model.ModelBakery.MissingModels((net.minecraft.client.renderer.block.dispatch.BlockStateModelPart) null, (net.minecraft.client.renderer.block.dispatch.BlockStateModel) null, (net.minecraft.client.renderer.item.MissingItemModel) null, (net.minecraft.client.renderer.block.FluidModel) null); }
     }
     public class ModelBakerImpl {
         public ModelBakerImpl(net.minecraft.client.resources.model.sprite.MaterialBaker p0, net.minecraft.client.resources.model.ModelBaker.Interner p1, net.minecraft.client.resources.model.ModelBakery.MissingModels p2) {  }

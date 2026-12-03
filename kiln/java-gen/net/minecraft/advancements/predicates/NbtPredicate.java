@@ -4,5 +4,7 @@
 package net.minecraft.advancements.predicates;
 
 public record NbtPredicate(net.minecraft.nbt.CompoundTag tag) {
+    public boolean matches(net.minecraft.core.component.DataComponentGetter p0) { kiln.Missing.called("net.minecraft.advancements.predicates.NbtPredicate.matches"); return false; }
+    public boolean matches(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.advancements.predicates.NbtPredicate.matches"); return false; }
     public static net.minecraft.nbt.CompoundTag getEntityTagToCompare(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.advancements.predicates.NbtPredicate.getEntityTagToCompare"); return null; }
 }

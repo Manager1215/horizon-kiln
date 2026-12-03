@@ -5,6 +5,10 @@ package net.minecraft.client.renderer.item;
 
 public class ItemModelResolver {
     public ItemModelResolver(net.minecraft.client.resources.model.ModelManager p0) {  }
+    public void updateForLiving(net.minecraft.client.renderer.item.ItemStackRenderState p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.item.ItemDisplayContext p2, net.minecraft.world.entity.LivingEntity p3) { kiln.Missing.called("net.minecraft.client.renderer.item.ItemModelResolver.updateForLiving"); }
+    public void updateForNonLiving(net.minecraft.client.renderer.item.ItemStackRenderState p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.item.ItemDisplayContext p2, net.minecraft.world.entity.Entity p3) { kiln.Missing.called("net.minecraft.client.renderer.item.ItemModelResolver.updateForNonLiving"); }
     public void updateForTopItem(net.minecraft.client.renderer.item.ItemStackRenderState p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.item.ItemDisplayContext p2, net.minecraft.world.level.Level p3, net.minecraft.world.entity.ItemOwner p4, int p5) { kiln.Missing.called("net.minecraft.client.renderer.item.ItemModelResolver.updateForTopItem"); }
+    public boolean shouldPlaySwapAnimation(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.client.renderer.item.ItemModelResolver.shouldPlaySwapAnimation"); return false; }
+    public float swapAnimationScale(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.client.renderer.item.ItemModelResolver.swapAnimationScale"); return 0.0F; }
     protected ItemModelResolver() {  }
 }

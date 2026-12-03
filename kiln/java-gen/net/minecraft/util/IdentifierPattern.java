@@ -4,5 +4,6 @@
 package net.minecraft.util;
 
 public class IdentifierPattern {
+    public IdentifierPattern(java.util.Optional<java.util.regex.Pattern> p0, java.util.Optional<java.util.regex.Pattern> p1) {  }
     protected IdentifierPattern() {  }
 }

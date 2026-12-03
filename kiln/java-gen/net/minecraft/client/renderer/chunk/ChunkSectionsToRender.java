@@ -5,5 +5,6 @@ package net.minecraft.client.renderer.chunk;
 
 public abstract class ChunkSectionsToRender {
     public ChunkSectionsToRender(com.mojang.renderpearl.api.buffers.GpuBufferSlice p0, int p1) {  }
+    public void renderGroup(net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup p0, com.mojang.renderpearl.api.commands.RenderPass p1, com.mojang.renderpearl.api.textures.GpuSampler p2, com.mojang.renderpearl.api.textures.GpuTextureView p3, boolean p4) { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionsToRender.renderGroup"); }
     protected ChunkSectionsToRender() {  }
 }

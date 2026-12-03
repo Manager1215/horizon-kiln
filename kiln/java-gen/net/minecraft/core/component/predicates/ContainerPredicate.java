@@ -3,6 +3,7 @@
 
 package net.minecraft.core.component.predicates;
 
-public class ContainerPredicate {
-    protected ContainerPredicate() {}
+public record ContainerPredicate(java.util.Optional<net.minecraft.advancements.predicates.CollectionPredicate<net.minecraft.world.item.ItemInstance, net.minecraft.advancements.predicates.ItemPredicate>> items) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.component.ItemContainerContents> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.ItemContainerContents> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.ContainerPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.component.ItemContainerContents p0) { kiln.Missing.called("net.minecraft.core.component.predicates.ContainerPredicate.matches"); return false; }
 }

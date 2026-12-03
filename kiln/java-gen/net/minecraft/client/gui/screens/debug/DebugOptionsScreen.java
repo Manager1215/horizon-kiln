@@ -7,7 +7,7 @@ public class DebugOptionsScreen extends net.minecraft.client.gui.screens.Screen 
     public DebugOptionsScreen() { super((net.minecraft.network.chat.Component) null); }
     public class OptionEntry extends net.minecraft.client.gui.screens.debug.DebugOptionsScreen.AbstractOptionEntry {
         public OptionEntry(net.minecraft.resources.Identifier p0) { super(); }
-        public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children() { kiln.Missing.called("net.minecraft.client.gui.screens.debug.DebugOptionsScreen.OptionEntry.children"); return null; }
+        public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children() { kiln.Missing.called("net.minecraft.client.gui.screens.debug.DebugOptionsScreen.OptionEntry.children"); return new java.util.ArrayList<>(); }
         public void extractContent(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, boolean p3, float p4) { kiln.Missing.called("net.minecraft.client.gui.screens.debug.DebugOptionsScreen.OptionEntry.extractContent"); }
         protected OptionEntry() { super(); }
     }

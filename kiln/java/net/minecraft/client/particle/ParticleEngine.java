@@ -89,6 +89,13 @@ public class ParticleEngine {
 
     protected void updateCount(ParticleLimit limit, int by) {}
 
+    /** Kiln's own: the engine follows the client's level, as the game sets it on joining one (fallingleaves' Mixin reads it). */
+    public void kiln$follow(ClientLevel level) {
+        if (this.level != level) {
+            setLevel(level);
+        }
+    }
+
     public void setLevel(ClientLevel level) {
         this.level = level;
         clearParticles();

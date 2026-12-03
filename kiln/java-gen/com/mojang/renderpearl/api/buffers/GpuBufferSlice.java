@@ -4,6 +4,8 @@
 package com.mojang.renderpearl.api.buffers;
 
 public record GpuBufferSlice(com.mojang.renderpearl.api.buffers.GpuBuffer buffer, long offset, long length) {
+    public com.mojang.renderpearl.api.buffers.GpuBufferSlice slice(long p0, long p1) { kiln.Missing.called("com.mojang.renderpearl.api.buffers.GpuBufferSlice.slice"); return this; }
+    public com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView map(boolean p0, boolean p1) { kiln.Missing.called("com.mojang.renderpearl.api.buffers.GpuBufferSlice.map"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView((com.mojang.renderpearl.api.buffers.GpuBufferSlice) null, (java.nio.ByteBuffer) null, (java.lang.Runnable) null); }
     public static record MappedView(com.mojang.renderpearl.api.buffers.GpuBufferSlice slice, java.nio.ByteBuffer data, java.lang.Runnable onClose) implements com.mojang.renderpearl.util.UncheckedAutoCloseable {
         public void close() { kiln.Missing.called("com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView.close"); }
     }

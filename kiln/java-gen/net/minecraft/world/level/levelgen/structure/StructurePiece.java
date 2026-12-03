@@ -4,6 +4,7 @@
 package net.minecraft.world.level.levelgen.structure;
 
 public abstract class StructurePiece {
+    protected static final net.minecraft.world.level.block.state.BlockState CAVE_AIR = null;
     protected net.minecraft.world.level.levelgen.structure.BoundingBox boundingBox;
     private net.minecraft.core.Direction orientation;
     private net.minecraft.world.level.block.Mirror mirror;
@@ -15,6 +16,9 @@ public abstract class StructurePiece {
     public net.minecraft.nbt.CompoundTag createTag(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.createTag"); return null; }
     public net.minecraft.world.level.levelgen.structure.BoundingBox getBoundingBox() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.getBoundingBox"); return null; }
     public boolean isCloseToChunk(net.minecraft.world.level.ChunkPos p0, int p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.isCloseToChunk"); return false; }
+    public net.minecraft.core.BlockPos.MutableBlockPos getWorldPos(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.getWorldPos"); return null; }
+    public void placeBlock(net.minecraft.world.level.WorldGenLevel p0, net.minecraft.world.level.block.state.BlockState p1, int p2, int p3, int p4, net.minecraft.world.level.levelgen.structure.BoundingBox p5) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.placeBlock"); }
+    public void generateBox(net.minecraft.world.level.WorldGenLevel p0, net.minecraft.world.level.levelgen.structure.BoundingBox p1, int p2, int p3, int p4, int p5, int p6, int p7, net.minecraft.world.level.block.state.BlockState p8, net.minecraft.world.level.block.state.BlockState p9, boolean p10) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.generateBox"); }
     public static net.minecraft.world.level.block.state.BlockState reorient(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.reorient"); return null; }
     public void move(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.move"); }
     public net.minecraft.core.Direction getOrientation() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructurePiece.getOrientation"); return null; }

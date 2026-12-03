@@ -5,7 +5,9 @@ package com.mojang.renderpearl.backend.opengl;
 
 public class GlDebug {
     public GlDebug() {  }
+    public static com.mojang.renderpearl.backend.opengl.GlDebug enableDebugCallback(int p0, boolean p1, java.util.Set<java.lang.String> p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDebug.enableDebugCallback"); return new com.mojang.renderpearl.backend.opengl.GlDebug(); }
     public static class LogEntry {
+        public java.lang.String toString() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlDebug.LogEntry.toString"); return kiln.Constants.stringOf(this); }
         protected LogEntry() {  }
     }
 }

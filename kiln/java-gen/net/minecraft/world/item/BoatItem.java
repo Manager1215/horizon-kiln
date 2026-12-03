@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class BoatItem extends net.minecraft.world.item.Item {
     public BoatItem(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.vehicle.boat.AbstractBoat> p0, net.minecraft.world.item.Item.Properties p1) { super(p1); }
-    protected BoatItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected BoatItem() { super(kiln.Constants.itemProperties()); }
 }

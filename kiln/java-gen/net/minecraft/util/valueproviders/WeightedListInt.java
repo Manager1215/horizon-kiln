@@ -4,6 +4,7 @@
 package net.minecraft.util.valueproviders;
 
 public class WeightedListInt implements net.minecraft.util.valueproviders.IntProvider {
+    public net.minecraft.util.random.WeightedList<net.minecraft.util.valueproviders.IntProvider> distribution;
     public WeightedListInt(net.minecraft.util.random.WeightedList<net.minecraft.util.valueproviders.IntProvider> p0) {  }
     public int sample(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.util.valueproviders.WeightedListInt.sample"); return 0; }
     public int minInclusive() { kiln.Missing.called("net.minecraft.util.valueproviders.WeightedListInt.minInclusive"); return 0; }

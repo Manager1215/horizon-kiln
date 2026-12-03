@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class ShieldItem extends net.minecraft.world.item.Item {
     public ShieldItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
-    protected ShieldItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected ShieldItem() { super(kiln.Constants.itemProperties()); }
 }

@@ -10,5 +10,6 @@ public class TripWireBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty WEST = net.minecraft.world.level.block.PipeBlock.WEST;
     public TripWireBlock(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     public boolean shouldConnectTo(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.core.Direction p1) { kiln.Missing.called("net.minecraft.world.level.block.TripWireBlock.shouldConnectTo"); return false; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED, net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACHED, net.minecraft.world.level.block.state.properties.BlockStateProperties.DISARMED, net.minecraft.world.level.block.TripWireBlock.NORTH, net.minecraft.world.level.block.TripWireBlock.EAST, net.minecraft.world.level.block.TripWireBlock.WEST, net.minecraft.world.level.block.TripWireBlock.SOUTH); }
     protected TripWireBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

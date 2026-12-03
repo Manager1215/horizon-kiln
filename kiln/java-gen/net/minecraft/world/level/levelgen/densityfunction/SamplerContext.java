@@ -11,7 +11,7 @@ public class SamplerContext {
     public static class Builder {
         public net.minecraft.world.level.levelgen.densityfunction.SamplerContext.Builder setUserFields(net.minecraft.util.context.ContextMap p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.SamplerContext.Builder.setUserFields"); return this; }
         public net.minecraft.world.level.levelgen.densityfunction.SamplerContext.Builder enableCaches() { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.SamplerContext.Builder.enableCaches"); return this; }
-        public net.minecraft.world.level.levelgen.densityfunction.SamplerContext build() { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.SamplerContext.Builder.build"); return null; }
+        public net.minecraft.world.level.levelgen.densityfunction.SamplerContext build() { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.SamplerContext.Builder.build"); return new net.minecraft.world.level.levelgen.densityfunction.SamplerContext(); }
         protected Builder() {  }
     }
 }

@@ -6,4 +6,11 @@ package com.mojang.blaze3d.systems;
 public class ScissorState {
     public ScissorState() {  }
     public ScissorState(com.mojang.blaze3d.systems.ScissorState p0) {  }
+    public void enable(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.enable"); }
+    public void disable() { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.disable"); }
+    public boolean enabled() { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.enabled"); return false; }
+    public int x() { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.x"); return 0; }
+    public int y() { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.y"); return 0; }
+    public int width() { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.width"); return 0; }
+    public int height() { kiln.Missing.called("com.mojang.blaze3d.systems.ScissorState.height"); return 0; }
 }

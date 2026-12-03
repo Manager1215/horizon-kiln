@@ -4,6 +4,7 @@
 package net.minecraft.world.level.storage;
 
 public class DerivedLevelData implements net.minecraft.world.level.storage.ServerLevelData {
+    private net.minecraft.world.level.storage.ServerLevelData wrapped;
     public DerivedLevelData(net.minecraft.world.level.storage.WorldData p0, net.minecraft.world.level.storage.ServerLevelData p1) {  }
     public net.minecraft.world.level.storage.LevelData.RespawnData getRespawnData() { kiln.Missing.called("net.minecraft.world.level.storage.DerivedLevelData.getRespawnData"); return new net.minecraft.world.level.storage.LevelData.RespawnData((net.minecraft.core.GlobalPos) null, (float) 0.0F, (float) 0.0F); }
     public long getGameTime() { kiln.Missing.called("net.minecraft.world.level.storage.DerivedLevelData.getGameTime"); return 0L; }

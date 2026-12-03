@@ -5,4 +5,7 @@ package net.minecraft.world.entity.variant;
 
 public record SpawnPrioritySelectors(java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors) {
     public static final net.minecraft.world.entity.variant.SpawnPrioritySelectors EMPTY = new net.minecraft.world.entity.variant.SpawnPrioritySelectors((java.util.List) null);
+    public static final com.mojang.serialization.Codec<net.minecraft.world.entity.variant.SpawnPrioritySelectors> CODEC = kiln.Constants.codec("net.minecraft.world.entity.variant.SpawnPrioritySelectors.CODEC");
+    public static net.minecraft.world.entity.variant.SpawnPrioritySelectors single(net.minecraft.world.entity.variant.SpawnCondition p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.variant.SpawnPrioritySelectors.single"); return new net.minecraft.world.entity.variant.SpawnPrioritySelectors((java.util.List) null); }
+    public static net.minecraft.world.entity.variant.SpawnPrioritySelectors fallback(int p0) { kiln.Missing.called("net.minecraft.world.entity.variant.SpawnPrioritySelectors.fallback"); return new net.minecraft.world.entity.variant.SpawnPrioritySelectors((java.util.List) null); }
 }

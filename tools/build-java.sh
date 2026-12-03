@@ -12,17 +12,55 @@
 #   target/kiln/proof/kiln-proof-<name>.jar   Kiln's proof mods (kiln/proof-mods/), for kiln/proof.py
 #   target/kiln/test/kiln-test-<name>.jar     the mods Kiln's own tests run (kiln/test-mods/), never a game
 # Copy target/kiln/ to <game folder>/kiln/ to run them in Horizon.
+#
+# KILN_JAVA_CACHE=<dir> (the checks and tries on the Linux PC set it, tools/ci/build-env.sh; unset everywhere else, so a
+# release, the nightly and a player's build never use it): the finished target/kiln/ is kept in <dir>/<key>, the key a
+# hash of every input (the Java sources, the stand-ins, the proof and test mods, the two Gradle mods, the pinned
+# libraries and their data, this script, the JDK's version). A build whose inputs were built before copies the output
+# (seconds) and compiles nothing; any changed file of those makes another key, so a stale class is not possible. Only a
+# build that succeeded is stored. <dir> keeps the newest KILN_JAVA_CACHE_KEEP (12) keys.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 out="$root/target/kiln"
 classes="$root/target/java"
+if command -v shasum >/dev/null 2>&1; then sha256="shasum -a 256"; else sha256=sha256sum; fi
+cache_dir=${KILN_JAVA_CACHE:-}
+if [ -n "$cache_dir" ]; then
+    key=$(
+        {
+            (
+                cd "$root"
+                {
+                    for d in kiln/java kiln/java-gen kiln/lib kiln/proof-mods kiln/test-mods spike/hello-mod; do
+                        [ ! -e "$d" ] || find "$d" -type f
+                    done
+                    for d in mods/kiln-timer mods/kiln-testbench; do
+                        [ ! -e "$d" ] || find "$d" \( -path "mods/*/build" -o -path "mods/*/.gradle" \) -prune -o -type f -print
+                    done
+                    echo tools/build-java.sh
+                } | LC_ALL=C sort | tr '\n' '\0' | xargs -0 $sha256
+            )
+            javac -version 2>&1
+        } | $sha256 | cut -d ' ' -f 1
+    )
+    if [ -d "$cache_dir/$key/kiln" ]; then
+        rm -rf "$out" "$classes"
+        mkdir -p "$root/target"
+        if cp -R "$cache_dir/$key/kiln" "$out"; then
+            touch "$cache_dir/$key"
+            echo "java cache hit $key" >&2
+            echo "$out"
+            exit 0
+        fi
+        echo "java cache entry $key unreadable: building" >&2
+    fi
+fi
 rm -rf "$out" "$classes"
 mkdir -p "$out/mods" "$out/lib" "$out/testbench" "$classes/runtime" "$classes/hello"
 
 # Downloads are kept in target/libs-cache; a jar whose SHA-256 isn't the pinned one stops the build.
 cache="$root/target/libs-cache"
 mkdir -p "$cache"
-if command -v shasum >/dev/null 2>&1; then sha256="shasum -a 256"; else sha256=sha256sum; fi
 grep -v '^#' "$root/kiln/lib/libraries.txt" | while read -r coordinates sum license repository; do
     [ -n "$coordinates" ] || continue
     group=${coordinates%%:*}
@@ -81,13 +119,20 @@ windows_paths() {
 }
 find "$root/kiln/java" -name '*.java' | windows_paths > "$classes/sources.txt"
 [ ! -d "$root/kiln/java-gen" ] || find "$root/kiln/java-gen" -name '*.java' | windows_paths >> "$classes/sources.txt"
-javac --release 21 -nowarn -encoding UTF-8 -cp "$libs" -d "$classes/runtime" @"$classes/sources.txt"
+# -g: the stand-ins keep their locals' names, which mods' mixins select by (`@At("STORE")` with `name`, D-305, or
+# MixinExtras' @Local(name = "x"), as Status Effect Bars does in Hud.extractEffects, D-304).
+javac --release 21 -g -nowarn -encoding UTF-8 -cp "$libs" -d "$classes/runtime" @"$classes/sources.txt"
 # Its service files: Mixin's global properties, Kiln's (kiln/java/kiln/MixinService.java).
 cp -R "$root/kiln/java/META-INF" "$classes/runtime/"
+# Log4j's provider (D-252): the mods' Log4j lines go to SLF4J, with log4j-core on the class path too.
+cp "$root/kiln/java/log4j2.component.properties" "$classes/runtime/"
 # Kiln's Mixin bridge's table: where the game's methods the mods' mixins go into are called (kiln/java/kiln/Bridge.java).
 cp "$root/kiln/java/kiln/bridge.json" "$classes/runtime/kiln/"
 # The catalogue's copy the overlay reads (kiln.SoftOff; tools/catalogue-snapshot.py writes it).
 cp "$root/kiln/java/kiln/catalogue.json" "$classes/runtime/kiln/"
+# The game's version file as mods read it from the class path (Axiom's Lattice wants its world_version, D-253):
+# Kiln's own, the facts kiln/java/net/minecraft/SharedConstants.java states.
+cp "$root/kiln/java/version.json" "$classes/runtime/"
 # The runtime is a Java agent too (Kiln's Mixin, kiln/java/kiln/Mixins.java): Kiln starts Java with -javaagent on it.
 printf 'Premain-Class: kiln.Mixins\n' > "$classes/manifest.txt"
 jar cfm "$out/kiln-runtime.jar" "$classes/manifest.txt" -C "$classes/runtime" .
@@ -115,6 +160,12 @@ for mod in "$root"/kiln/test-mods/*/; do
   cp "$mod"/*.json "$classes/test-$name/"
   for tweaker in "$mod"/*.classtweaker; do [ ! -f "$tweaker" ] || cp "$tweaker" "$classes/test-$name/"; done
   [ ! -d "$mod/assets" ] || cp -R "$mod/assets" "$classes/test-$name/"
+  # The jars a test mod carries (Fabric's jar-in-jar): each folder of nested/ a jar in META-INF/jars.
+  for inner in "$mod"/nested/*/; do
+    [ -d "$inner" ] || continue
+    mkdir -p "$classes/test-$name/META-INF/jars"
+    jar cf "$classes/test-$name/META-INF/jars/$(basename "$inner").jar" -C "$inner" .
+  done
   jar cf "$out/test/kiln-test-$name.jar" -C "$classes/test-$name" .
 done
 
@@ -127,4 +178,13 @@ fi
 (cd "$root/mods/kiln-testbench" && ./gradlew build --quiet --console=plain)
 cp "$root"/mods/kiln-testbench/build/libs/kiln-testbench-*.jar "$out/testbench/"
 
+if [ -n "$cache_dir" ]; then
+    # Stored whole, then moved into place, so a reader never sees half of it; the oldest keys beyond the keep go.
+    mkdir -p "$cache_dir"
+    tmp=$(mktemp -d "$cache_dir/.tmp.XXXXXX")
+    if cp -R "$out" "$tmp/kiln" && [ ! -e "$cache_dir/$key" ]; then mv "$tmp" "$cache_dir/$key"; else rm -rf "$tmp"; fi
+    find "$cache_dir" -maxdepth 1 -name '.tmp.*' -mmin +120 -exec rm -rf {} + 2>/dev/null || true
+    ls -t "$cache_dir" | tail -n +$((${KILN_JAVA_CACHE_KEEP:-12} + 1)) | while read -r old; do rm -rf "${cache_dir:?}/$old"; done
+    echo "java cache stored $key" >&2
+fi
 echo "$out"

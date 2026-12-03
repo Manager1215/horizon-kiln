@@ -277,6 +277,14 @@ public final class Attachments {
                     : "chunk " + dimension + " " + chunk.getPos().x() + " " + chunk.getPos().z();
             return KEPT.computeIfAbsent(key, k -> new Holder());
         }
+        if (target instanceof net.minecraft.world.level.chunk.ChunkAccess chunk) {
+            // A chunk of a mod's own (a proto chunk, a region's): its values go with it, as a block entity's.
+            Holder h = (Holder) chunk.kiln$attachments;
+            if (h == null && create) {
+                chunk.kiln$attachments = h = new Holder();
+            }
+            return h;
+        }
         throw new UnsupportedOperationException("Kiln keeps no attachments on " + target.getClass().getName());
     }
 

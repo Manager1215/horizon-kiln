@@ -8,5 +8,5 @@ public class SlotArgument implements com.mojang.brigadier.arguments.ArgumentType
     public static net.minecraft.commands.arguments.SlotArgument slot() { kiln.Missing.called("net.minecraft.commands.arguments.SlotArgument.slot"); return new net.minecraft.commands.arguments.SlotArgument(); }
     public static int getSlot(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.SlotArgument.getSlot"); return 0; }
     public java.lang.Integer parse(com.mojang.brigadier.StringReader p0) { kiln.Missing.called("net.minecraft.commands.arguments.SlotArgument.parse"); return null; }
-    public java.util.Collection<java.lang.String> getExamples() { kiln.Missing.called("net.minecraft.commands.arguments.SlotArgument.getExamples"); return null; }
+    public java.util.Collection<java.lang.String> getExamples() { kiln.Missing.called("net.minecraft.commands.arguments.SlotArgument.getExamples"); return new java.util.ArrayList<>(); }
 }

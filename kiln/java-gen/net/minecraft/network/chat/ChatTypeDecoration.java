@@ -4,6 +4,7 @@
 package net.minecraft.network.chat;
 
 public record ChatTypeDecoration(java.lang.String translationKey, java.util.List<net.minecraft.network.chat.ChatTypeDecoration.Parameter> parameters, net.minecraft.network.chat.Style style) {
+    public net.minecraft.network.chat.Component decorate(net.minecraft.network.chat.Component p0, net.minecraft.network.chat.ChatType.Bound p1) { kiln.Missing.called("net.minecraft.network.chat.ChatTypeDecoration.decorate"); return null; }
     public static enum Parameter implements net.minecraft.util.StringRepresentable {
         SENDER, TARGET, CONTENT;
         public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.network.chat.ChatTypeDecoration.Parameter.getSerializedName"); return null; }

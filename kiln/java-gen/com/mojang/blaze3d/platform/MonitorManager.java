@@ -6,4 +6,5 @@ package com.mojang.blaze3d.platform;
 public class MonitorManager {
     public it.unimi.dsi.fastutil.ints.Int2ObjectMap<com.mojang.blaze3d.platform.Monitor> monitors;
     public MonitorManager() {  }
+    public com.mojang.blaze3d.platform.Monitor findBestMonitor(com.mojang.blaze3d.platform.Window p0) { kiln.Missing.called("com.mojang.blaze3d.platform.MonitorManager.findBestMonitor"); return new com.mojang.blaze3d.platform.Monitor((java.lang.String) null, (int) 0, (java.util.List) null, (com.mojang.blaze3d.platform.VideoMode) null, (int) 0, (int) 0, (int) 0, (int) 0); }
 }

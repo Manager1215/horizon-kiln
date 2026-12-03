@@ -9,7 +9,7 @@ public class DataLayer {
     public DataLayer(byte[] p0) {  }
     public int get(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.chunk.DataLayer.get"); return 0; }
     public void set(int p0, int p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.level.chunk.DataLayer.set"); }
-    public byte[] getData() { kiln.Missing.called("net.minecraft.world.level.chunk.DataLayer.getData"); return null; }
+    public byte[] getData() { kiln.Missing.called("net.minecraft.world.level.chunk.DataLayer.getData"); return new byte[0]; }
     public net.minecraft.world.level.chunk.DataLayer copy() { kiln.Missing.called("net.minecraft.world.level.chunk.DataLayer.copy"); return this; }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.world.level.chunk.DataLayer.isEmpty"); return false; }
 }

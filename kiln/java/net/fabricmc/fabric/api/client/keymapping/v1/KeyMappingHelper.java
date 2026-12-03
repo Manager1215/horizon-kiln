@@ -13,9 +13,18 @@ public final class KeyMappingHelper {
     public static KeyMapping registerKeyMapping(KeyMapping key) {
         KEYS.add(key);
         key.kiln$registered();
-        // And among the game's options' mappings, as Fabric adds it there.
-        net.minecraft.client.Minecraft.getInstance().options.kiln$add(key);
+        // And among the game's options' mappings, as Fabric adds it there: now, or as the options are made (a mod's
+        // client entrypoint registers its keys before them, as in the game, D-347).
+        net.minecraft.client.Options options = net.minecraft.client.Minecraft.getInstance().options;
+        if (options != null) {
+            options.kiln$add(key);
+        }
         return key;
+    }
+
+    /** Kiln's own: the keys registered so far, which the options add to their mappings as they are made (D-347). */
+    public static List<KeyMapping> kiln$registered() {
+        return List.copyOf(KEYS);
     }
 
     /** The key it is bound to now: the player's choice, else the mod's. */

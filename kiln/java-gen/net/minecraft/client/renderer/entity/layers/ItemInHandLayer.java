@@ -5,6 +5,7 @@ package net.minecraft.client.renderer.entity.layers;
 
 public class ItemInHandLayer<S extends net.minecraft.client.renderer.entity.state.ArmedEntityRenderState, M extends net.minecraft.client.model.EntityModel<S> & net.minecraft.client.model.ArmedModel<S>> extends net.minecraft.client.renderer.entity.layers.RenderLayer<S, M> {
     public ItemInHandLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M> p0) { super(p0); }
+    public void submit(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.SubmitNodeCollector p1, int p2, S p3, float p4, float p5) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.ItemInHandLayer.submit"); }
     public boolean useBabyOffset(S p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.layers.ItemInHandLayer.useBabyOffset"); return false; }
     protected ItemInHandLayer() { super(); }
 }

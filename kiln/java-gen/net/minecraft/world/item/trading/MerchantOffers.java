@@ -7,4 +7,5 @@ public class MerchantOffers extends java.util.ArrayList<net.minecraft.world.item
     public static final com.mojang.serialization.Codec<net.minecraft.world.item.trading.MerchantOffers> CODEC = kiln.Constants.codec("net.minecraft.world.item.trading.MerchantOffers.CODEC");
     public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.trading.MerchantOffers> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.world.item.trading.MerchantOffers.STREAM_CODEC");
     public MerchantOffers() {  }
+    public net.minecraft.world.item.trading.MerchantOffers copy() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffers.copy"); return this; }
 }

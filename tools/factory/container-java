@@ -1,0 +1,66 @@
+#!/usr/bin/python3 -I
+"""The `java` of the sweep's fake Java home (KILN_JAVA_HOME; README.md): runs the real `java kiln.Host` of Kiln's start
+check in the probe's Podman container (D-139), so an unknown mod's code never runs on the host.
+
+No network, a read-only root, no capabilities, no home folder; only the run's scratch folder (KILN_FACTORY_RUN, the
+test's TMPDIR: Kiln's copies of the jars and its game folder) is writable, and every other file Java is given (a jar on
+the class path, the agent) is mounted read-only where it is on the host. Needs KILN_FACTORY_IMAGE and KILN_FACTORY_RUN."""
+import os, sys, uuid
+
+image = os.environ["KILN_FACTORY_IMAGE"]
+run = os.path.realpath(os.environ["KILN_FACTORY_RUN"])
+seconds = int(os.environ.get("KILN_FACTORY_SECONDS", "330"))
+args = sys.argv[1:]
+
+
+def under(path):
+    return path == run or path.startswith(run + os.sep)
+
+
+readonly = set()
+
+
+def consider(token):
+    if token.startswith("/") and os.path.exists(token):
+        token = os.path.realpath(token)
+        if not under(token):
+            readonly.add(token)
+
+
+jars = 0
+out = []
+i = 0
+while i < len(args):
+    a = args[i]
+    if a in ("-cp", "-classpath", "--class-path") and i + 1 < len(args):
+        out += [a, args[i + 1]]
+        for entry in args[i + 1].split(os.pathsep):
+            consider(entry)
+            jars += entry.endswith(".jar")
+        i += 2
+        continue
+    if a.startswith("-javaagent:"):
+        consider(a.split(":", 1)[1])
+    elif "=" in a and a.startswith("-D"):
+        consider(a.split("=", 1)[1])
+    out.append(a)
+    i += 1
+# The game's heap for Java in its own process: 512 MiB and 32 a jar (kiln_jvm::heap), at most 1.5 GiB here.
+out = [("-Xmx%dm" % min(1536, 512 + 32 * jars)) if a.startswith("-Xmx") else a for a in out]
+for path in list(readonly):
+    if any(c in path for c in ":,") or os.path.isabs(path) is False:
+        sys.exit("container-java: cannot mount %r" % path)
+cwd = os.path.realpath(os.getcwd())
+name = "kiln-factory-" + uuid.uuid4().hex[:12]
+cmd = ["podman", "run", "--rm", "--interactive", "--pull=never", "--name", name, "--label", "kiln-factory=1",
+       "--label", "kiln-factory-run=" + os.path.basename(run),
+       "--network=none", "--read-only", "--tmpfs", "/tmp:rw,exec,nosuid,nodev,size=256m,mode=1777",
+       "--cap-drop=all", "--security-opt=no-new-privileges", "--userns=keep-id",
+       "--memory", "3g", "--memory-swap", "3g", "--cpus", "2", "--pids-limit", "512", "--timeout", str(seconds),
+       "--init", "--log-driver=none", "--hostname", "kiln-factory", "--env", "HOME=/tmp",
+       "--workdir", cwd if under(cwd) else run, "--volume", "%s:%s:rw" % (run, run)]
+for path in sorted(readonly):
+    cmd += ["--volume", "%s:%s:ro" % (path, path)]
+# The test runs with HOME in its scratch folder; podman needs the user's own storage (the image), nothing else of it.
+os.environ["HOME"] = os.environ.get("KILN_FACTORY_HOME", os.environ["HOME"])
+os.execvp("podman", cmd + [image, "java"] + out)

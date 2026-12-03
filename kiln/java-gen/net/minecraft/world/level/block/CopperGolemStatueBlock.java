@@ -7,6 +7,7 @@ public class CopperGolemStatueBlock extends net.minecraft.world.level.block.Base
     public CopperGolemStatueBlock(net.minecraft.world.level.block.WeatheringCopper.WeatherState p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     public net.minecraft.world.level.block.WeatheringCopper.WeatherState getWeatheringState() { kiln.Missing.called("net.minecraft.world.level.block.CopperGolemStatueBlock.getWeatheringState"); return null; }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.CopperGolemStatueBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { super.createBlockStateDefinition(p0); p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, net.minecraft.world.level.block.state.properties.BlockStateProperties.COPPER_GOLEM_POSE, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected CopperGolemStatueBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
     public static enum Pose implements net.minecraft.util.StringRepresentable {
         STANDING, SITTING, RUNNING, STAR;

@@ -2,7 +2,8 @@
 // beside it, kiln/test-mods/mixinonly, D-099): an entrypoint made as Fabric Language
 // Kotlin makes an object's (its static INSTANCE, a private constructor, a class that isn't public), the game, Java,
 // Fabric Loader and the Fabric API among Fabric Loader's mods, a registry's getOptional, Log4j's API as Minecraft gives
-// it. The mod throws with what went wrong; Kiln says in chat whether it started. Needs a JDK and the jars from
+// it, the rest of its fabric.mod.json (authors, provides, custom values, dependencies, a line break typed into a
+// string), Fabric's versions and the game's version.json (D-253). The mod throws with what went wrong; Kiln says in chat whether it started. Needs a JDK and the jars from
 // `sh tools/build-java.sh`.
 //
 //   sh tools/build-java.sh && cargo test -p horizon-kiln-mod --test loader -- --ignored --nocapture
@@ -63,11 +64,23 @@ fn a_mod_finds_what_fabric_loader_gives() {
             .any(|l| l.starts_with("Kiln: 2 of 2 Java mods running on Java ")),
         "{chat:?}"
     );
+    // The mixin-only mod's mixin is read once the client started (its options are made after the entrypoints, D-347).
+    let deadline = Instant::now() + Duration::from_secs(20);
+    let mixin_only = "Kiln Test Loader: the mixin-only mod's mixin ran as the options were made";
+    while !std::fs::read_to_string(kiln.join("java.log"))
+        .unwrap_or_default()
+        .contains(mixin_only)
+        && Instant::now() < deadline
+    {
+        chat.extend(m::tick(&data, || None, || vec![6; 128], snapshot.clone()));
+        std::thread::sleep(m::TICK);
+    }
     let java = std::fs::read_to_string(kiln.join("java.log")).unwrap_or_default();
     assert!(
         java.contains("Kiln Test Loader: its checks passed"),
         "{java}"
     );
+    assert!(java.contains(mixin_only), "{java}");
     // Its Log4j line, through SLF4J as the rest (Log4j alone would have no provider, and say only errors).
     assert!(
         java.contains("INFO kiln.test.loader.Checks - Kiln Test Loader: Log4j says hello"),

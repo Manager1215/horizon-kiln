@@ -3,7 +3,7 @@
 
 package net.minecraft.client.renderer.block.dispatch;
 
-public interface BlockStateModelPart {
+public interface BlockStateModelPart extends net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelPart {
     java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> getQuads(net.minecraft.core.Direction p0);
     boolean useAmbientOcclusion();
     net.minecraft.client.resources.model.sprite.Material.Baked particleMaterial();

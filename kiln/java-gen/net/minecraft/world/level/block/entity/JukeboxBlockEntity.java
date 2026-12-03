@@ -5,6 +5,7 @@ package net.minecraft.world.level.block.entity;
 
 public class JukeboxBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity implements net.minecraft.world.ticks.ContainerSingleItem.BlockContainerSingleItem {
     public JukeboxBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public net.minecraft.world.item.JukeboxSongPlayer getSongPlayer() { kiln.Missing.called("net.minecraft.world.level.block.entity.JukeboxBlockEntity.getSongPlayer"); return null; }
     public net.minecraft.world.item.ItemStack getTheItem() { kiln.Missing.called("net.minecraft.world.level.block.entity.JukeboxBlockEntity.getTheItem"); return null; }
     public void setTheItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.JukeboxBlockEntity.setTheItem"); }
     public net.minecraft.world.level.block.entity.BlockEntity getContainerBlockEntity() { kiln.Missing.called("net.minecraft.world.level.block.entity.JukeboxBlockEntity.getContainerBlockEntity"); return null; }

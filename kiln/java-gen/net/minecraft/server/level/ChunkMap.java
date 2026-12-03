@@ -35,13 +35,14 @@ public class ChunkMap extends net.minecraft.world.level.chunk.storage.SimpleRegi
     public static net.minecraft.nbt.CompoundTag getChunkDataFixContextTag(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> p0, java.util.Optional<net.minecraft.resources.Identifier> p1) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.getChunkDataFixContextTag"); return null; }
     public void forEachBlockTickingChunk(java.util.function.Consumer<net.minecraft.world.level.chunk.LevelChunk> p0) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.forEachBlockTickingChunk"); }
     public boolean anyPlayerCloseEnoughForSpawning(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.anyPlayerCloseEnoughForSpawning"); return false; }
-    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayersCloseForSpawning(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.getPlayersCloseForSpawning"); return null; }
-    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayers(net.minecraft.world.level.ChunkPos p0, boolean p1) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.getPlayers"); return null; }
+    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayersCloseForSpawning(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.getPlayersCloseForSpawning"); return new java.util.ArrayList<>(); }
+    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayers(net.minecraft.world.level.ChunkPos p0, boolean p1) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.getPlayers"); return new java.util.ArrayList<>(); }
     public void resendBiomesForChunks(java.util.List<net.minecraft.world.level.chunk.ChunkAccess> p0) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.resendBiomesForChunks"); }
     void onFullChunkStatusChange(net.minecraft.world.level.ChunkPos p0, net.minecraft.server.level.FullChunkStatus p1) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.onFullChunkStatusChange"); }
     protected ChunkMap() { super(); }
     public class DistanceManager extends net.minecraft.server.level.DistanceManager {
         protected DistanceManager(net.minecraft.world.level.TicketStorage p0, java.util.concurrent.Executor p1, java.util.concurrent.Executor p2) { super(p0, p1, p2); }
+        protected net.minecraft.server.level.ChunkHolder getChunk(long p0) { kiln.Missing.called("net.minecraft.server.level.ChunkMap.DistanceManager.getChunk"); return null; }
         protected DistanceManager() { super(); }
     }
     public class TrackedEntity implements net.minecraft.server.level.ServerEntity.Synchronizer {

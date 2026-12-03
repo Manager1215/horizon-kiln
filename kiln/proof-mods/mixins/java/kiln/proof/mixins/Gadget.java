@@ -76,6 +76,11 @@ public class Gadget {
         touched++;
     }
 
+    /** "named NAME". */
+    public String named() {
+        return "named " + name;
+    }
+
     /** {@code a + b}. */
     public int sum(int a, int b) {
         return a + b;

@@ -12,6 +12,8 @@ public class NaturalSpawner {
         public net.minecraft.world.level.LocalMobCapCalculator localMobCapCalculator;
         public int getSpawnableChunkCount() { kiln.Missing.called("net.minecraft.world.level.NaturalSpawner.SpawnState.getSpawnableChunkCount"); return 0; }
         public it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.world.entity.MobCategory> getMobCategoryCounts() { kiln.Missing.called("net.minecraft.world.level.NaturalSpawner.SpawnState.getMobCategoryCounts"); return null; }
+        private boolean canSpawnForCategoryGlobal(net.minecraft.world.entity.MobCategory p0) { kiln.Missing.called("net.minecraft.world.level.NaturalSpawner.SpawnState.canSpawnForCategoryGlobal"); return false; }
+        private boolean canSpawnForCategoryLocal(net.minecraft.world.entity.MobCategory p0, net.minecraft.world.level.ChunkPos p1) { kiln.Missing.called("net.minecraft.world.level.NaturalSpawner.SpawnState.canSpawnForCategoryLocal"); return false; }
         protected SpawnState() {  }
     }
     public static interface SpawnPredicate {

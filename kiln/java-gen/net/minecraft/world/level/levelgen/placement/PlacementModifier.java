@@ -4,6 +4,7 @@
 package net.minecraft.world.level.levelgen.placement;
 
 public interface PlacementModifier {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.level.levelgen.placement.PlacementModifier> CODEC = kiln.Constants.codec("net.minecraft.world.level.levelgen.placement.PlacementModifier.CODEC");
     void modify(net.minecraft.world.level.levelgen.placement.PlacementContext p0, net.minecraft.util.RandomSource p1, net.minecraft.core.BlockPos p2, java.util.function.Consumer<net.minecraft.core.BlockPos> p3);
     com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.placement.PlacementModifier> codec();
 }

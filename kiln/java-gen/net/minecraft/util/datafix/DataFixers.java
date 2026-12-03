@@ -5,5 +5,7 @@ package net.minecraft.util.datafix;
 
 public class DataFixers {
     public static com.mojang.datafixers.DataFixer getDataFixer() { kiln.Missing.called("net.minecraft.util.datafix.DataFixers.getDataFixer"); return null; }
+    public static java.util.function.UnaryOperator<java.lang.String> createRenamer(java.util.Map<java.lang.String, java.lang.String> p0) { kiln.Missing.called("net.minecraft.util.datafix.DataFixers.createRenamer"); return kiln.Constants.nothing(java.util.function.UnaryOperator.class); }
+    public static java.util.function.UnaryOperator<java.lang.String> createRenamer(java.lang.String p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.util.datafix.DataFixers.createRenamer"); return kiln.Constants.nothing(java.util.function.UnaryOperator.class); }
     protected DataFixers() {  }
 }

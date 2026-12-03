@@ -10,5 +10,6 @@ public class FolderRepositorySource implements net.minecraft.server.packs.reposi
     public FolderRepositorySource(java.nio.file.Path p0, net.minecraft.server.packs.PackType p1, net.minecraft.server.packs.repository.PackSource p2, net.minecraft.world.level.validation.DirectoryValidator p3) {  }
     public void loadPacks(java.util.function.Consumer<net.minecraft.server.packs.repository.Pack> p0) { kiln.Missing.called("net.minecraft.server.packs.repository.FolderRepositorySource.loadPacks"); }
     public net.minecraft.server.packs.PackLocationInfo createDiscoveredFilePackInfo(java.nio.file.Path p0) { kiln.Missing.called("net.minecraft.server.packs.repository.FolderRepositorySource.createDiscoveredFilePackInfo"); return new net.minecraft.server.packs.PackLocationInfo((java.lang.String) null, (net.minecraft.network.chat.Component) null, (net.minecraft.server.packs.repository.PackSource) null, (java.util.Optional) null); }
+    public static void discoverPacks(java.nio.file.Path p0, net.minecraft.world.level.validation.DirectoryValidator p1, java.util.function.BiConsumer<java.nio.file.Path, net.minecraft.server.packs.repository.Pack.ResourcesSupplier> p2) { kiln.Missing.called("net.minecraft.server.packs.repository.FolderRepositorySource.discoverPacks"); }
     protected FolderRepositorySource() {  }
 }

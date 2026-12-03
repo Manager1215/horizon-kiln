@@ -261,6 +261,7 @@ public final class Sprites {
     /** Forgets what the game was sent: a new game (Java started again for it) hears it all again. For tests. */
     static synchronized void kiln$forget() {
         SENT.clear();
+        PARTICLE_SETS.clear();
         DYNAMIC_SENT.clear();
         PICTURES.clear();
         SIZES.clear();
@@ -650,6 +651,73 @@ public final class Sprites {
     }
 
     private static final Map<String, Optional<String>> MOD_ATLAS_FILES = new ConcurrentHashMap<>();
+
+    /** The mods' particle types whose sprite set was looked for (D-367): true when one was sent. */
+    private static final Map<Identifier, Boolean> PARTICLE_SETS = new HashMap<>();
+
+    /**
+     * Whether the game draws particle type {@code type}, a mod's own ({@code visuality:sparkle}): the first time, its
+     * sprite set ({@code assets/<ns>/particles/<path>.json}, as the game's {@code ParticleResources} reads it) is read
+     * from the mod's jar, each frame's picture ({@code <ns>:<name>} is {@code textures/particle/<name>.png}) sent as
+     * {@code <ns>:particle/<name>}, and the set as {@code particle_set}: Horizon's particle engine draws the type with
+     * it from the next frame (horizon-gaps {@code particles}). False when no jar has the set or a picture.
+     */
+    public static synchronized boolean particleSet(Identifier type) {
+        if (type == null || type.getNamespace().equals("minecraft")) {
+            return false;
+        }
+        Boolean known = PARTICLE_SETS.get(type);
+        if (known != null) {
+            return known;
+        }
+        boolean sent = false;
+        byte[] json = bytes("assets/" + type.getNamespace() + "/particles/" + type.getPath() + ".json");
+        try {
+            JsonElement textures = json == null ? null
+                    : JsonParser.parseString(new String(json, StandardCharsets.UTF_8)).getAsJsonObject().get("textures");
+            if (textures != null && textures.isJsonArray() && !textures.getAsJsonArray().isEmpty()) {
+                StringBuilder frames = new StringBuilder();
+                for (JsonElement t : textures.getAsJsonArray()) {
+                    Identifier texture = Identifier.tryParse(t.getAsString());
+                    if (texture == null) {
+                        frames.setLength(0);
+                        break;
+                    }
+                    String file = "assets/" + texture.getNamespace() + "/textures/particle/" + texture.getPath() + ".png";
+                    String name = send(texture.getNamespace() + ":particle/" + texture.getPath(), file, null);
+                    if (name == null) {
+                        frames.setLength(0);
+                        break;
+                    }
+                    frames.append(frames.isEmpty() ? "" : ",").append(name).append('=')
+                            .append(translucent(picture(file)) ? '1' : '0');
+                }
+                if (!frames.isEmpty()) {
+                    Host.send("particle_set", type.toString(), frames.toString());
+                    sent = true;
+                }
+            }
+        } catch (RuntimeException e) {
+            Host.send("log", "Kiln can't read the particle set of " + type + ": " + e.getMessage());
+        }
+        PARTICLE_SETS.put(type, sent);
+        return sent;
+    }
+
+    /** Whether a texel of {@code picture} is neither clear nor opaque (the game's {@code Layer.bySprite}). */
+    private static boolean translucent(Picture picture) {
+        if (picture == null) {
+            return false;
+        }
+        byte[] rgba = picture.rgba();
+        for (int i = 3; i < rgba.length; i += 4) {
+            int a = rgba[i] & 0xff;
+            if (a != 0 && a != 255) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     private static String text(JsonObject o, String key) {
         return o.has(key) && o.get(key).isJsonPrimitive() ? o.get(key).getAsString() : "";

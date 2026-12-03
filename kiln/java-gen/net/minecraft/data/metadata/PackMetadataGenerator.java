@@ -8,5 +8,6 @@ public class PackMetadataGenerator implements net.minecraft.data.DataProvider {
     public <T> net.minecraft.data.metadata.PackMetadataGenerator add(net.minecraft.server.packs.metadata.MetadataSectionType<T> p0, T p1) { kiln.Missing.called("net.minecraft.data.metadata.PackMetadataGenerator.add"); return this; }
     public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.CachedOutput p0) { kiln.Missing.called("net.minecraft.data.metadata.PackMetadataGenerator.run"); return null; }
     public java.lang.String getName() { kiln.Missing.called("net.minecraft.data.metadata.PackMetadataGenerator.getName"); return null; }
+    public static net.minecraft.data.metadata.PackMetadataGenerator forFeaturePack(net.minecraft.data.PackOutput p0, net.minecraft.network.chat.Component p1) { kiln.Missing.called("net.minecraft.data.metadata.PackMetadataGenerator.forFeaturePack"); return new net.minecraft.data.metadata.PackMetadataGenerator(); }
     protected PackMetadataGenerator() {  }
 }

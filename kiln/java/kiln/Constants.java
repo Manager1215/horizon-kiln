@@ -22,6 +22,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
  * The game's registered constants a generated stand-in names (kiln/java-gen): each made by its id, as the game's
@@ -84,6 +86,59 @@ public final class Constants {
     }
 
     /**
+     * A field of a codec built from an {@code Instance} (D-272): what a generated static method gives for each of the
+     * fields the game's one returns ({@code TrunkPlacer.trunkPlacerParts}, {@code FoliagePlacer.foliagePlacerParts}), so a
+     * mod's codec can be built on it in a static field. The codec fails when it reads or writes a value.
+     */
+    public static <P, A> com.mojang.serialization.codecs.RecordCodecBuilder<P, A> field() {
+        return Constants.<A>mapCodec("a codec's field Kiln has only the name of").forGetter(p -> null);
+    }
+
+    /**
+     * What {@code toString} says when a generated stand-in has no text of the game's (D-272): a record as Java writes one
+     * ({@code Name[a=1, b=2]}), any other object as {@code Name@hash}.
+     */
+    public static String stringOf(Object object) {
+        Class<?> type = object.getClass();
+        if (type.isRecord()) {
+            StringBuilder text = new StringBuilder(type.getSimpleName()).append('[');
+            boolean first = true;
+            for (java.lang.reflect.RecordComponent component : type.getRecordComponents()) {
+                try {
+                    java.lang.reflect.Method accessor = component.getAccessor();
+                    accessor.setAccessible(true);
+                    text.append(first ? "" : ", ").append(component.getName()).append('=').append(accessor.invoke(object));
+                } catch (ReflectiveOperationException | RuntimeException e) {
+                    text.append(first ? "" : ", ").append(component.getName()).append("=?");
+                }
+                first = false;
+            }
+            return text.append(']').toString();
+        }
+        return type.getName() + "@" + Integer.toHexString(System.identityHashCode(object));
+    }
+
+    /** Properties of an item with an id, for the constructor of a generated stand-in that has none to give (D-272). */
+    public static Item.Properties itemProperties() {
+        return new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM,
+                Identifier.fromNamespaceAndPath("kiln", "stand_in")));
+    }
+
+    private static final java.util.Map<String, BlockEntityType<?>> BLOCK_ENTITY_TYPES = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * One of the game's block entity types ({@code BlockEntityTypes.SIGN}) by its id (D-272): a type mods add their blocks
+     * to ({@code addValidBlock}) at start, and test blocks against. Kiln has no code for the game's own block entities,
+     * so it makes none.
+     */
+    @SuppressWarnings("unchecked")
+    public static <T extends BlockEntity> BlockEntityType<T> blockEntityType(String id) {
+        return (BlockEntityType<T>) BLOCK_ENTITY_TYPES.computeIfAbsent(id, k -> new BlockEntityType<T>((pos, state) -> {
+            throw new UnsupportedOperationException("Kiln has no code for the game's block entity minecraft:" + k);
+        }, java.util.Set.of()));
+    }
+
+    /**
      * A Fabric event a generated stand-in names: its listeners are kept, and its invoker calls them in order as
      * Fabric's callbacks do (the first result that isn't PASS for those that answer with an {@code InteractionResult},
      * else the last result). Kiln fires only the events it knows; this one at least takes its listeners.
@@ -110,6 +165,11 @@ public final class Constants {
                                 return ir;
                             }
                         } else if (r != null) {
+                            // Fabric's allow* and before* events (ALLOW_DEATH, ALLOW_DAMAGE, BEFORE): one false is false.
+                            if (Boolean.FALSE.equals(r) && (method.getName().startsWith("allow")
+                                    || method.getName().startsWith("before"))) {
+                                return r;
+                            }
                             result = r;
                         }
                     }

@@ -5,5 +5,6 @@ package net.minecraft.world.entity.vehicle.minecart;
 
 public class MinecartFurnace extends net.minecraft.world.entity.vehicle.minecart.AbstractMinecart {
     public MinecartFurnace(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.vehicle.minecart.MinecartFurnace> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.item.ItemStack getPickResult() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartFurnace.getPickResult"); return null; }
     protected MinecartFurnace() { super(); }
 }

@@ -7,5 +7,6 @@ public abstract class AbstractSkullBlock extends net.minecraft.world.level.block
     public AbstractSkullBlock(net.minecraft.world.level.block.SkullBlock.Type p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.AbstractSkullBlock.newBlockEntity"); return null; }
     public net.minecraft.world.level.block.SkullBlock.Type getType() { kiln.Missing.called("net.minecraft.world.level.block.AbstractSkullBlock.getType"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED); }
     protected AbstractSkullBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

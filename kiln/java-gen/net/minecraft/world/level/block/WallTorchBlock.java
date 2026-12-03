@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class WallTorchBlock extends net.minecraft.world.level.block.TorchBlock {
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
     public WallTorchBlock(net.minecraft.core.particles.SimpleParticleType p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p0, p1); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.WallTorchBlock.FACING); }
     protected WallTorchBlock() { super(); }
 }

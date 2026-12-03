@@ -6,6 +6,12 @@ import net.minecraft.util.StringRepresentable;
 public enum PermissionLevel implements StringRepresentable {
     ALL("all"), MODERATORS("moderators"), GAMEMASTERS("gamemasters"), ADMINS("admins"), OWNERS("owners");
 
+    public static final com.mojang.serialization.Codec<PermissionLevel> CODEC =
+            StringRepresentable.fromEnum(PermissionLevel::values);
+    /** The level by its number, as a data pack writes it. */
+    public static final com.mojang.serialization.Codec<PermissionLevel> INT_CODEC =
+            com.mojang.serialization.Codec.INT.xmap(PermissionLevel::byId, PermissionLevel::id);
+
     private final String name;
 
     PermissionLevel(String name) {

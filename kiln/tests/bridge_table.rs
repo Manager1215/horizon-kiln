@@ -73,6 +73,33 @@ fn every_row_names_a_method_kiln_has_and_a_hook_kiln_forwards() {
         );
         let hook = text(row, "hook");
         match text(row, "by") {
+            // A hook of a horizon-gaps module's (D-296): Kiln listens to the module, which Kiln's bundle carries.
+            "hook" if row["gap"].is_string() => {
+                let gap = text(row, "gap");
+                assert!(
+                    hook.starts_with("gap_"),
+                    "{id}: a gap's hook is named gap_*"
+                );
+                assert!(
+                    toml.contains(&format!("id = \"gap-{gap}\"")),
+                    "{id}: Kiln's bundle doesn't carry horizon-gaps' {gap} (horizon-mixin.toml)"
+                );
+                assert!(
+                    root().join("gaps").join(gap).join("README.md").exists(),
+                    "{id}: no gaps/{gap}"
+                );
+                assert_eq!(
+                    row["args"].as_array().unwrap().len(),
+                    arguments(desc),
+                    "{id}: its arguments"
+                );
+                // The server's, or the window's with a late answer (a tooltip's box, D-304).
+                assert!(
+                    text(row, "side") == "server" || row["late"].is_string(),
+                    "{id}: a gap's client row answers late"
+                );
+                continue;
+            }
             "hook" => {
                 assert!(
                     toml.contains(&format!("::native_{hook}\"")),

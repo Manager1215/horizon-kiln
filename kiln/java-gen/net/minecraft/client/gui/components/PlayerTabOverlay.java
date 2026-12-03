@@ -8,5 +8,11 @@ public class PlayerTabOverlay {
     public net.minecraft.network.chat.Component header;
     public boolean visible;
     public PlayerTabOverlay(net.minecraft.client.Minecraft p0, net.minecraft.client.gui.Hud p1) {  }
+    public net.minecraft.network.chat.Component getNameForDisplay(net.minecraft.client.multiplayer.PlayerInfo p0) { kiln.Missing.called("net.minecraft.client.gui.components.PlayerTabOverlay.getNameForDisplay"); return null; }
+    public void setVisible(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.PlayerTabOverlay.setVisible"); }
+    public java.util.List<net.minecraft.client.multiplayer.PlayerInfo> getPlayerInfos() { kiln.Missing.called("net.minecraft.client.gui.components.PlayerTabOverlay.getPlayerInfos"); return new java.util.ArrayList<>(); }
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, net.minecraft.world.scores.Scoreboard p2, net.minecraft.world.scores.Objective p3) { kiln.Missing.called("net.minecraft.client.gui.components.PlayerTabOverlay.extractRenderState"); }
+    public void setFooter(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.components.PlayerTabOverlay.setFooter"); }
+    public void setHeader(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.components.PlayerTabOverlay.setHeader"); }
     protected PlayerTabOverlay() {  }
 }

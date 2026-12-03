@@ -4,6 +4,26 @@ package net.minecraft.client;
 public interface DeltaTracker {
     DeltaTracker ZERO = new DefaultValue(0F);
     DeltaTracker ONE = new DefaultValue(1F);
+    /**
+     * Kiln's own: what a frame of Kiln's sees. Kiln draws once a tick, so one tick of time passed since the last frame
+     * (a mod's fade-in, as Jade's panel, grows by it), and the partial tick is 0, the frame drawn at the tick (D-324).
+     */
+    DeltaTracker KILN_FRAME = new DeltaTracker() {
+        @Override
+        public float getGameTimeDeltaTicks() {
+            return 1F;
+        }
+
+        @Override
+        public float getGameTimeDeltaPartialTick(boolean ignoreFrozenGame) {
+            return 0F;
+        }
+
+        @Override
+        public float getRealtimeDeltaTicks() {
+            return 1F;
+        }
+    };
 
     float getGameTimeDeltaTicks();
 

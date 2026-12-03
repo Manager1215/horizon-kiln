@@ -8,5 +8,5 @@ public class CustomBossEvents extends net.minecraft.world.level.saveddata.SavedD
     public net.minecraft.server.bossevents.CustomBossEvent get(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvents.get"); return null; }
     public net.minecraft.server.bossevents.CustomBossEvent create(net.minecraft.util.RandomSource p0, net.minecraft.resources.Identifier p1, net.minecraft.network.chat.Component p2) { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvents.create"); return null; }
     public void remove(net.minecraft.server.bossevents.CustomBossEvent p0) { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvents.remove"); }
-    public java.util.Collection<net.minecraft.server.bossevents.CustomBossEvent> getEvents() { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvents.getEvents"); return null; }
+    public java.util.Collection<net.minecraft.server.bossevents.CustomBossEvent> getEvents() { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvents.getEvents"); return new java.util.ArrayList<>(); }
 }

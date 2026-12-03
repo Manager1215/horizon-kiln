@@ -15,7 +15,10 @@ public class BiomeDefaultFeatures {
     public static void addSwampClayDisk(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addSwampClayDisk"); }
     public static void addMossyStoneBlock(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addMossyStoneBlock"); }
     public static void addRareBerryBushes(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addRareBerryBushes"); }
+    public static void addLightBambooVegetation(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addLightBambooVegetation"); }
     public static void addPlainVegetation(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addPlainVegetation"); }
+    public static void addDefaultFlowers(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addDefaultFlowers"); }
+    public static void addDefaultGrass(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addDefaultGrass"); }
     public static void addPlainGrass(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addPlainGrass"); }
     public static void addDefaultMushrooms(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addDefaultMushrooms"); }
     public static void addDefaultExtraVegetation(net.minecraft.world.level.biome.BiomeGenerationSettings.Builder p0, boolean p1) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.addDefaultExtraVegetation"); }
@@ -34,4 +37,5 @@ public class BiomeDefaultFeatures {
     public static void plainsSpawns(net.minecraft.world.level.biome.MobSpawnSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.plainsSpawns"); }
     public static void snowySpawns(net.minecraft.world.level.biome.MobSpawnSettings.Builder p0, boolean p1) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.snowySpawns"); }
     public static void desertSpawns(net.minecraft.world.level.biome.MobSpawnSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.desertSpawns"); }
+    public static void endSpawns(net.minecraft.world.level.biome.MobSpawnSettings.Builder p0) { kiln.Missing.called("net.minecraft.data.worldgen.BiomeDefaultFeatures.endSpawns"); }
 }

@@ -4,5 +4,6 @@
 package net.minecraft.client.renderer.texture.atlas;
 
 public interface SpriteResourceLoader {
+    static net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader create(java.util.Set<net.minecraft.server.packs.metadata.MetadataSectionType<?>> p0) { kiln.Missing.called("net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader.create"); return kiln.Constants.nothing(net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader.class); }
     net.minecraft.client.renderer.texture.SpriteContents loadSprite(net.minecraft.resources.Identifier p0, net.minecraft.server.packs.resources.Resource p1);
 }

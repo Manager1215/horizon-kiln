@@ -7,6 +7,7 @@ public class Parrot extends net.minecraft.world.entity.animal.parrot.ShoulderRid
     public Parrot(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.parrot.Parrot> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isPartyParrot() { kiln.Missing.called("net.minecraft.world.entity.animal.parrot.Parrot.isPartyParrot"); return false; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.parrot.Parrot.isFood"); return false; }
+    public static boolean checkParrotSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.parrot.Parrot> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.parrot.Parrot.checkParrotSpawnRules"); return false; }
     public net.minecraft.world.entity.animal.parrot.Parrot.Variant getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.parrot.Parrot.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.parrot.Parrot.get"); return null; }
     protected Parrot() { super(); }

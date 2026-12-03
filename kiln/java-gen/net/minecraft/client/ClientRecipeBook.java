@@ -6,5 +6,5 @@ package net.minecraft.client;
 public class ClientRecipeBook extends net.minecraft.stats.RecipeBook {
     private java.util.Map<net.minecraft.world.item.crafting.display.RecipeDisplayId, net.minecraft.world.item.crafting.display.RecipeDisplayEntry> known;
     public ClientRecipeBook() { super(); }
-    public java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeCollection> getCollections() { kiln.Missing.called("net.minecraft.client.ClientRecipeBook.getCollections"); return null; }
+    public java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeCollection> getCollections() { kiln.Missing.called("net.minecraft.client.ClientRecipeBook.getCollections"); return new java.util.ArrayList<>(); }
 }

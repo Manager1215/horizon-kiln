@@ -236,7 +236,7 @@ fn hit_fresher_and_stale() {
     };
 
     // A hit in a fresher copy (a refresh online): its class (on purpose not the jar's), its word.
-    write_copy(&kiln, &copy("9999-12-31", 1));
+    write_copy(&kiln, &copy("9999-12-31", 2));
     let (head, a) = answers(&kiln, std::slice::from_ref(&soft));
     println!("fresher {head}\n{}", a[0]);
     assert_eq!(head["generated"], "9999-12-31");
@@ -249,7 +249,7 @@ fn hit_fresher_and_stale() {
     assert_eq!(a[0]["kiln"], "0.4.1");
 
     // A stale copy, older than the shipped one: the shipped one is read, which hasn't the jar.
-    write_copy(&kiln, &copy("2000-01-01", 1));
+    write_copy(&kiln, &copy("2000-01-01", 2));
     let (head, a) = answers(&kiln, std::slice::from_ref(&soft));
     println!("older {head}\n{}", a[0]);
     assert_eq!(head["generated"], shipped_date.as_str());
@@ -258,7 +258,7 @@ fn hit_fresher_and_stale() {
     assert_eq!(a[0]["tried"], "not-tried");
 
     // A copy made by an older reading: the class read again, the catalogue's word kept.
-    write_copy(&kiln, &copy("9999-12-31", 0));
+    write_copy(&kiln, &copy("9999-12-31", 1));
     let (_, a) = answers(&kiln, std::slice::from_ref(&soft));
     println!("older reading {}", a[0]);
     assert_eq!(a[0]["source"], "scan");
@@ -320,7 +320,7 @@ fn reading_matches_soft_off_py() {
     let scan = folder("reading");
     write_copy(
         &scan,
-        &json!({"generated": "9999-12-31", "rules": 1, "jars": {}, "mods": {}}),
+        &json!({"generated": "9999-12-31", "rules": 2, "jars": {}, "mods": {}}),
     );
     let (_, read) = answers(&scan, &jars);
     let mut differ = Vec::new();

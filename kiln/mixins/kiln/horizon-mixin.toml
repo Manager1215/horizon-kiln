@@ -1,6 +1,6 @@
 [mod]
 id = "kiln"
-version = "0.4.9"
+version = "0.5.0"
 priority = 100
 
 # The commit it was tested on. Besides the native hook points (hooks 359 in compatibility.json: using an item, the acting
@@ -11,6 +11,14 @@ priority = 100
 # Nightly can need them updated.
 [compatibility]
 horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+# Kiln's run before the game (D-305): a short Java of its own before Horizon reads options.txt, for the mods' language
+# adapters and the questions horizon-gaps `questions` takes answers to (below).
+[[module]]
+id = "gaps-run"
+file = "crates/horizon-client/src/game.rs"
+name = "kiln_gaps_run"
+source = "gaps_run.rs"
 
 [[module]]
 id = "runtime"
@@ -166,6 +174,37 @@ bindings = [
   { name = "kind", ty = "&str", value = "kind" },
 ]
 
+# An entity joins a server level: ServerLevel.addFreshEntity on the Mixin bridge (D-243).
+[[injection]]
+id = "entity-join-level"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_entity_join_level"
+helper = "entity_join_level.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "dimension", ty = "&str", value = "dimension" },
+  { name = "entity", ty = "u32", value = "entity" },
+  { name = "kind", ty = "&str", value = "kind" },
+  { name = "pos", ty = "[f64; 3]", value = "pos" },
+  { name = "loaded_from_disk", ty = "bool", value = "loaded_from_disk" },
+  { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
+]
+
+# Fabric's ALLOW_DEATH (D-359): a living entity whose health ran out, before Horizon kills it.
+[[injection]]
+id = "living-death"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_living_death"
+helper = "living_death.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "entity", ty = "u32", value = "entity" },
+  { name = "kind", ty = "&str", value = "kind" },
+  { name = "damage_type", ty = "&str", value = "damage_type" },
+  { name = "attacker", ty = "u32", value = "attacker" },
+  { name = "cancel", ty = "&mut bool", value = "&mut *cancel" },
+]
+
 [[injection]]
 id = "player-died"
 kind = "HEAD"
@@ -201,8 +240,51 @@ bindings = [
   { name = "player", ty = "u128", value = "player" },
   { name = "dimension", ty = "&str", value = "dimension" },
   { name = "orb", ty = "u32", value = "orb" },
-  { name = "value", ty = "u32", value = "*value" },
-  { name = "count", ty = "u32", value = "*count" },
+  { name = "value", ty = "&mut u32", value = "&mut *value" },
+  { name = "count", ty = "&mut u32", value = "&mut *count" },
+  { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
+]
+
+# Whether Horizon asks about each pickup at all (`native_experience_orb_pickup` above): only while a mod listens, so Kiln
+# says it does while a mod's mixin is in ExperienceOrb.playerTouch (D-296; without it the hook never fired).
+[[injection]]
+id = "experience-orb-pickup-listened"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_experience_orb_pickup_listened"
+helper = "experience_orb_pickup_listened.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "listened", ty = "&mut bool", value = "&mut *listened" },
+]
+
+# Whether one experience orb takes another in (D-296): the game's ExperienceOrb.canMerge, for the mods' mixins in it
+# (Clumps merges orbs of any value); Kiln counts a clump's points, which a pickup gives (horizon.rs).
+[[injection]]
+id = "experience-orb-can-merge"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_experience_orb_can_merge"
+helper = "experience_orb_can_merge.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "dimension", ty = "&str", value = "dimension" },
+  { name = "into", ty = "u32", value = "into" },
+  { name = "from", ty = "u32", value = "from" },
+  { name = "into_value", ty = "u32", value = "into_value" },
+  { name = "from_value", ty = "u32", value = "from_value" },
+  { name = "can_merge", ty = "&mut bool", value = "&mut *can_merge" },
+]
+
+[[injection]]
+id = "experience-orb-merge"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_experience_orb_merge"
+helper = "experience_orb_merge.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "dimension", ty = "&str", value = "dimension" },
+  { name = "into", ty = "u32", value = "into" },
+  { name = "from", ty = "u32", value = "from" },
+  { name = "from_value", ty = "u32", value = "from_value" },
   { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
 ]
 
@@ -300,6 +382,76 @@ bindings = [
   { name = "lines", ty = "&mut Vec<(horizon_client::text::Text, u32)>", value = "&mut *lines" },
 ]
 
+# The first-person hands the Java mods' mixins keep up while the player paddles a boat (Boat Item View, D-304).
+[[injection]]
+id = "tick-hand"
+kind = "HEAD"
+target = "horizon_client::game::hand::Game<'_>::tick_hand"
+helper = "tick_hand.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# The frame rate the Java mods' mixins hold the window to, when lower (Dynamic FPS, D-304).
+[[injection]]
+id = "framerate-limit"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_framerate_limit"
+helper = "framerate_limit.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "limit", ty = "&mut i32", value = "&mut *limit" },
+]
+
+# The walk the Java mods' input makes while a screen is open (InvMove, D-351).
+[[injection]]
+id = "movement-input"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_movement_input"
+helper = "movement_input.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "forward", ty = "&mut f32", value = "&mut *forward" },
+  { name = "strafe", ty = "&mut f32", value = "&mut *strafe" },
+  { name = "jump", ty = "&mut bool", value = "&mut *jump" },
+  { name = "sneak", ty = "&mut bool", value = "&mut *sneak" },
+]
+
+# The minimap a Java minimap mod's own settings ask for, drawn by Horizon's minimap (D-338).
+[[injection]]
+id = "minimap"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_minimap"
+helper = "minimap.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "minimap", ty = "&mut Option<crate::game::native_hooks::NativeMinimap>", value = "&mut *minimap" },
+]
+
+# The picture under an item's tooltip, measured and drawn: what the Java mods' code makes it, a tick late (D-304).
+[[injection]]
+id = "tooltip-component"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_tooltip_component"
+helper = "tooltip_component.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "stack", ty = "&horizon_client::items::ItemStack", value = "stack" },
+  { name = "size", ty = "&mut Option<[f32; 2]>", value = "&mut *size" },
+]
+
+[[injection]]
+id = "tooltip-component-draw"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_tooltip_component_draw"
+helper = "tooltip_component_draw.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "stack", ty = "&horizon_client::items::ItemStack", value = "stack" },
+  { name = "batch", ty = "&mut horizon_client::hud::HudBatch", value = "&mut *batch" },
+  { name = "origin", ty = "[f32; 2]", value = "origin" },
+]
+
 # Vanilla's HUD layers the mods' mixins or HUD elements keep from drawing, hidden in Horizon's HUD (D-145).
 [[injection]]
 id = "gui-layer-pre"
@@ -310,6 +462,33 @@ bindings = [
   { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
   { name = "layer", ty = "&str", value = "layer" },
   { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
+]
+
+# The player's rows while riding, laid out as the mods' mixins in the game's Hud make vanilla's choices (D-304).
+[[injection]]
+id = "health-hud"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_health_hud"
+helper = "health_hud.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "inputs", ty = "&horizon_client::hud_layout::HealthInputs", value = "inputs" },
+  { name = "wi", ty = "i32", value = "wi" },
+  { name = "hi", ty = "i32", value = "hi" },
+  { name = "draws", ty = "&mut Option<Vec<horizon_client::hud_layout::GuiDraw>>", value = "&mut *draws" },
+]
+
+# What the Java mods' code drew inside the game's method for a HUD layer Horizon draws after the mods' HUD (the
+# player's bars), drawn after that layer, over it, as in the game (D-267).
+[[injection]]
+id = "gui-layer-post"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_gui_layer_post"
+helper = "gui_layer_post.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "layer", ty = "&str", value = "layer" },
+  { name = "batch", ty = "&mut horizon_client::hud::HudBatch", value = "&mut *batch" },
 ]
 
 # The Java mods' client commands (D-068): Horizon hands a mod every command the player types, and asks for their names.
@@ -398,6 +577,20 @@ target = "horizon_client::game::native_hooks::Game<'_>::native_player_respawned"
 helper = "player_respawned.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# A player's move into another level ended (a portal, a respawn elsewhere, a command): ServerPlayer.teleport for the
+# mods' mixins in it, Balm's dimension change (D-308).
+[[injection]]
+id = "player-changed-dimension"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_changed_dimension"
+helper = "player_changed_dimension.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "from", ty = "&str", value = "from" },
+  { name = "to", ty = "&str", value = "to" },
 ]
 
 [[injection]]
@@ -537,6 +730,21 @@ bindings = [
   { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
   { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
   { name = "moved", ty = "bool", value = "moved" },
+]
+
+# A block changed on the integrated server (D-296): right after a player's click changed it, the game's
+# BlockStateBase.useWithoutItem, for the mods' mixins at its return (Serilum's Double Doors; horizon.rs).
+[[injection]]
+id = "block-changed"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::GameLevel<'_>::native_block_changed"
+helper = "block_changed.rs"
+bindings = [
+  { name = "level", ty = "&crate::game::GameLevel<'_>", value = "&*self" },
+  { name = "dimension", ty = "horizon_world::level::Dimension", value = "dimension" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+  { name = "old", ty = "horizon_world::registry::BlockStateId", value = "old" },
+  { name = "new", ty = "horizon_world::registry::BlockStateId", value = "new" },
 ]
 
 [[injection]]
@@ -933,22 +1141,22 @@ bindings = [
 id = "world-packs-packed-biomes"
 kind = "HEAD"
 target = "horizon_client::game::world_loading::packed_biomes"
-helper = "world_packs.rs"
-bindings = []
+helper = "world_packs_resources.rs"
+bindings = [{ name = "resources", ty = "&std::path::Path", value = "resources" }]
 
 [[injection]]
 id = "world-packs-creation-worldgen-overrides"
 kind = "HEAD"
 target = "horizon_client::game::world_loading::creation_worldgen_overrides"
-helper = "world_packs.rs"
-bindings = []
+helper = "world_packs_resources.rs"
+bindings = [{ name = "resources", ty = "&std::path::Path", value = "resources" }]
 
 [[injection]]
 id = "world-packs-worldgen-overrides-of"
 kind = "HEAD"
 target = "horizon_client::game::world_loading::worldgen_overrides_of"
-helper = "world_packs.rs"
-bindings = []
+helper = "world_packs_resources.rs"
+bindings = [{ name = "resources", ty = "&std::path::Path", value = "resources" }]
 
 [[injection]]
 id = "world-packs-level-shapes"
@@ -1015,4 +1223,594 @@ target = "horizon_client::game::native_hooks::Game<'_>::native_tick"
 helper = "gap_enchantments_hook.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# horizon-gaps `mob-persistence` (D-296): Horizon's looting loop makes a mob that picked up an item persistent with no
+# say for the mods (Let Me Despawn keeps such mobs despawning). The three gap_mob_* files are copies of
+# gaps/mob-persistence/, the module's MIT source; kiln/tests/gaps.rs keeps them equal. Inert until a mod listens.
+[[module]]
+id = "gap-mob-persistence"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_mob_persistence"
+source = "gap_mob_persistence.rs"
+
+[[injection]]
+id = "gap-mob-looting-head"
+kind = "HEAD"
+target = "horizon_client::game::mob_looting::Game<'_>::tick_mob_looting"
+helper = "gap_mob_looting_head.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+]
+
+[[injection]]
+id = "gap-mob-looting-return"
+kind = "RETURN"
+target = "horizon_client::game::mob_looting::Game<'_>::tick_mob_looting"
+helper = "gap_mob_looting_return.rs"
+bindings = [
+  { name = "value", ty = "()", value = "$value" },
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# horizon-gaps `mods-list` (D-359): Horizon asks `mods().is_empty()` (the trait mods; Kiln is a mixin bundle with none)
+# before it tells a mob's join or a player's death to the hooks. The two gap_mods_list*.rs files are copies of
+# gaps/mods-list/, the module's MIT source; kiln/tests/gaps.rs keeps them equal.
+[[module]]
+id = "gap-mods-list"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_mods_list"
+source = "gap_mods_list.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-mods-list-return"
+kind = "RETURN"
+target = "horizon_client::mod_api::mods"
+helper = "gap_mods_list_return.rs"
+bindings = [
+  { name = "value", ty = "&'static [Box<dyn Hooks>]", value = "$value" },
+]
+
+# horizon-gaps `portal-exit` (D-296): which portal a Nether portal trip comes out of, and which one a player went in by,
+# for the mods (NetherPortalFix). The four gap_*portal* / gap_nether_exit_head files are copies of gaps/portal-exit/,
+# the module's MIT source; kiln/tests/gaps.rs keeps them equal. Kiln listens once a mod's mixin is in
+# ServerPlayer.teleport or NetherPortalBlock.getExitPortal (D-308).
+[[module]]
+id = "gap-portal-exit"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_portal_exit"
+source = "gap_portal_exit.rs"
+
+[[injection]]
+id = "gap-portal-plan-return"
+kind = "RETURN"
+target = "horizon_client::game::nether_portal::Game<'_>::portal_plan"
+helper = "gap_portal_plan_return.rs"
+bindings = [
+  { name = "value", ty = "Plan", value = "$value" },
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "entry", ty = "BlockPos", value = "entry" },
+]
+
+[[injection]]
+id = "gap-player-portal-head"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_portal"
+helper = "gap_player_portal_head.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "from", ty = "&str", value = "from_dimension" },
+  { name = "to", ty = "&str", value = "to_dimension" },
+  { name = "cause", ty = "&str", value = "cause" },
+]
+
+[[injection]]
+id = "gap-nether-exit-head"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::nether_portal::Game<'_>::nether_exit_portal"
+helper = "gap_nether_exit_head.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "plan", ty = "&Plan", value = "plan" },
+]
+
+# horizon-gaps `stations` (D-255): Horizon's smithing table needs all three slots, though 26.3's transform recipe may
+# leave out its template or addition (old-netherite-crafts), and its stonecutter makes a result of the recipe's item id
+# and count only, its components dropped (paintingcutter's painting variants). The three gap_*station* / smithing
+# files are copies of gaps/stations/, the module's MIT source; kiln/tests/gaps.rs keeps them equal.
+[[module]]
+id = "gap-stations"
+file = "crates/horizon-client/src/stations.rs"
+name = "gap_stations"
+source = "gap_stations.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-smithing-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::stations::StationRecipes::smithing_result"
+helper = "gap_smithing_hook.rs"
+bindings = [
+  { name = "recipes", ty = "&StationRecipes", value = "&*self" },
+  { name = "template", ty = "Option<&ItemStack>", value = "template" },
+  { name = "base", ty = "Option<&ItemStack>", value = "base" },
+  { name = "addition", ty = "Option<&ItemStack>", value = "addition" },
+]
+
+[[injection]]
+id = "gap-stations-hook"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_tick"
+helper = "gap_stations_hook.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# horizon-gaps `worldgen` (D-299): a structure of a mod's own type that is a jigsaw underneath (Moog's Structure Lib,
+# AdoraBuild, Villages&Pillages), a mod's spread placement, its versioned single pool elements, and its processors
+# (Java code Horizon can't run: a no-op instead, so the pools that name them still generate), rewritten in the world's
+# packs' worldgen. The three gap_worldgen* files are copies of gaps/worldgen/, the module's MIT source;
+# kiln/tests/gaps.rs keeps them equal.
+[[module]]
+id = "gap-worldgen"
+file = "crates/horizon-world/src/worldgen/overrides.rs"
+name = "gap_worldgen"
+source = "gap_worldgen.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-worldgen-overrides-hook"
+kind = "RETURN"
+target = "horizon_client::game::world_loading::worldgen_overrides_of"
+helper = "gap_worldgen_hook.rs"
+bindings = [
+  { name = "value", ty = "(horizon_world::worldgen::overrides::WorldgenOverrides, Vec<String>,)", value = "$value" },
+  { name = "world_root", ty = "&std::path::Path", value = "world_root" },
+  { name = "resources", ty = "&std::path::Path", value = "resources" },
+  { name = "enabled_features", ty = "&[String]", value = "enabled_features" },
+]
+
+[[injection]]
+id = "gap-worldgen-creation-hook"
+kind = "RETURN"
+target = "horizon_client::game::world_loading::creation_worldgen_overrides"
+helper = "gap_worldgen_creation_hook.rs"
+bindings = [
+  { name = "value", ty = "horizon_world::worldgen::overrides::WorldgenOverrides", value = "$value" },
+  { name = "pack_dir", ty = "Option<&std::path::Path>", value = "pack_dir" },
+  { name = "resources", ty = "&std::path::Path", value = "resources" },
+  { name = "data_packs", ty = "&[String]", value = "data_packs" },
+]
+
+# A crafting grid's recipe of a Java mod's own type (D-255): Horizon's grid matches the game's kinds only and keeps a
+# mod's in `Recipes::custom` (Sherd Duplication's `sherdduplication:copy_sherds`, whose code matches it). When
+# Horizon's own find nothing, Kiln's Java matches and assembles the mods' crafting recipes; the integrated server's
+# player tick sets the call (horizon.rs, `crafting_context`).
+[[module]]
+id = "custom-crafting"
+file = "crates/horizon-client/src/crafting.rs"
+name = "kiln_custom_crafting"
+source = "custom_crafting.rs"
+visibility = "pub"
+
+[[injection]]
+id = "custom-crafting-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::menu::Menu::recompute"
+helper = "custom_crafting_hook.rs"
+bindings = [
+  { name = "menu", ty = "&mut Menu", value = "&mut *self" },
+  { name = "env", ty = "&Env<'_>", value = "env" },
+]
+
+# horizon-gaps `chat` (D-307): the caps of the chat's history, its indicator bar, a new line's intro and a message's
+# content changed after it came, from the Java mods' code (More Chat History, Chat Animation, Chat Heads) through
+# kiln/ChatLook.java and apply_back (horizon.rs). The gap_chat* files are copies of gaps/chat/, the module's MIT
+# source; kiln/tests/gaps.rs keeps them equal.
+[[module]]
+id = "gap-chat"
+file = "crates/horizon-client-render/src/chat.rs"
+name = "gap_chat"
+source = "gap_chat.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-chat-push-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::chat::Chat::push_message"
+helper = "gap_chat_push_hook.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "font", ty = "&crate::font::Font", value = "font" },
+  { name = "message", ty = "&Message", value = "&message" },
+  { name = "focused", ty = "bool", value = "focused" },
+]
+
+[[injection]]
+id = "gap-chat-lines-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::chat::Chat::add_lines"
+helper = "gap_chat_lines_hook.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "font", ty = "&crate::font::Font", value = "font" },
+  { name = "message", ty = "&Message", value = "message" },
+  { name = "focused", ty = "bool", value = "focused" },
+]
+
+[[injection]]
+id = "gap-chat-recent-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::chat::Chat::add_recent"
+helper = "gap_chat_recent_hook.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "message", ty = "&str", value = "message" },
+]
+
+[[injection]]
+id = "gap-chat-frame-hook"
+kind = "HEAD"
+target = "horizon_client_render::chat::Chat::layout"
+helper = "gap_chat_frame_hook.rs"
+bindings = [
+  { name = "ticks", ty = "f32", value = "ticks" },
+]
+
+[[injection]]
+id = "gap-chat-layout-hook"
+kind = "RETURN"
+target = "horizon_client_render::chat::Chat::layout"
+helper = "gap_chat_layout_hook.rs"
+bindings = [
+  { name = "chat", ty = "&Chat", value = "&*self" },
+  { name = "ticks", ty = "f32", value = "ticks" },
+  { name = "value", ty = "Vec<GuiDraw>", value = "$value" },
+]
+
+[[injection]]
+id = "gap-chat-alpha-hook"
+kind = "RETURN"
+target = "horizon_client_render::chat::time_alpha"
+helper = "gap_chat_alpha_hook.rs"
+bindings = [
+  { name = "added", ty = "u64", value = "added" },
+  { name = "value", ty = "f32", value = "$value" },
+]
+
+[[injection]]
+id = "gap-chat-indicator-hook"
+kind = "BEFORE_CALL"
+target = "horizon_client::game::chat::Game<'_>::draw_chat"
+selector = "self.ui.chat.draw"
+require = 1
+ordinal = 0
+helper = "gap_chat_indicator_hook.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# Kiln's run before the game (D-305), the first time Horizon asks where options.txt is: before it reads it.
+[[injection]]
+id = "pre-launch"
+kind = "HEAD"
+target = "horizon_client::game::options::Game<'_>::options_path"
+helper = "pre_launch.rs"
+bindings = []
+
+# horizon-gaps `questions` (gaps/questions, D-305): the questions Horizon's title screens ask, which Kiln's run before
+# the game answers with what the mods' mixins make the game's methods do. The same files as the module's.
+[[module]]
+id = "gap-questions"
+file = "crates/horizon-client-render/src/pack_screen.rs"
+name = "gap_questions"
+source = "gap_questions.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-unstable-world"
+kind = "RETURN"
+target = "horizon_client_lib::save::world_gen_unstable"
+helper = "gap_unstable_world_hook.rs"
+bindings = [{ name = "unstable", ty = "bool", value = "$value" }]
+
+[[injection]]
+id = "gap-experimental-packs"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::title::Title::offer_data_packs"
+helper = "gap_experimental_packs_hook.rs"
+bindings = [
+  { name = "title", ty = "&mut Title", value = "&mut *self" },
+  { name = "ids", ty = "&[String]", value = "&ids" },
+]
+
+[[injection]]
+id = "gap-incompatible-pack"
+kind = "HEAD"
+target = "horizon_client_render::pack_screen::PackScreen::populate"
+helper = "gap_incompatible_pack_hook.rs"
+bindings = [{ name = "screen", ty = "&mut PackScreen", value = "&mut *self" }]
+
+# horizon-gaps `packs` (gaps/packs, D-305): data packs from outside a world's folder, which Kiln's run before the game
+# lists from the mods' own pack sources (Global Packs). The same files as the module's.
+[[module]]
+id = "gap-packs"
+file = "crates/horizon-client-render/src/datapack.rs"
+name = "gap_packs"
+source = "gap_packs.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-global-packs"
+kind = "RETURN"
+target = "horizon_client_render::datapack::discover_folder"
+helper = "gap_global_packs_hook.rs"
+bindings = [{ name = "packs", ty = "Vec<DataPack>", value = "$value" }]
+
+[[injection]]
+id = "gap-required-packs"
+kind = "RETURN"
+target = "horizon_client_render::datapack::enabled_ids"
+helper = "gap_required_packs_hook.rs"
+bindings = [
+  { name = "enabled", ty = "Vec<String>", value = "$value" },
+  { name = "packs", ty = "&[DataPack]", value = "packs" },
+]
+
+# horizon-gaps `status` (gaps/status, D-305): a field in the LAN world's status and the server list's comparison of it,
+# which Kiln sets from Better Compatibility Checker's config (gaps_run.rs). The same files as the module's.
+[[module]]
+id = "gap-status"
+file = "crates/horizon-client/src/multiplayer.rs"
+name = "gap_status"
+source = "gap_status.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-status-extra"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::lan::Shared::status_json"
+helper = "gap_status_extra_hook.rs"
+bindings = [{ name = "shared", ty = "&Shared", value = "&*self" }]
+
+[[injection]]
+id = "gap-status-ping"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::net::ping"
+helper = "gap_status_ping_hook.rs"
+bindings = [
+  { name = "address", ty = "&str", value = "address" },
+  { name = "timeout", ty = "std::time::Duration", value = "timeout" },
+]
+
+[[injection]]
+id = "gap-status-tooltip"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_lib::multiplayer::Screen::draw_tooltip"
+helper = "gap_status_tooltip_hook.rs"
+bindings = [
+  { name = "screen", ty = "&Screen", value = "&*self" },
+  { name = "atlas", ty = "&HudAtlas", value = "atlas" },
+  { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+  { name = "cursor", ty = "(f32, f32)", value = "cursor" },
+]
+
+# horizon-gaps `screens` (D-306): the game's own screens are Horizon's, in Rust; a Java mod's change to vanilla's
+# (Not Enough Recipe Book takes the recipe book away, Better Selection's word rule in text fields) reaches them here.
+# The four gap_*screens* / word / text_seen / recipe_book files are copies of gaps/screens/, the module's MIT source;
+# kiln/tests/gaps.rs keeps them equal. Java's mirror of the screens fills them (horizon.rs `screens_gap`).
+[[module]]
+id = "gap-screens"
+file = "crates/horizon-client-render/src/ui.rs"
+name = "gap_screens"
+source = "gap_screens.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-word-position"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::ui::word_position"
+helper = "gap_word_hook.rs"
+bindings = [
+  { name = "value", ty = "&str", value = "value" },
+  { name = "dir", ty = "isize", value = "dir" },
+  { name = "from", ty = "usize", value = "from" },
+]
+
+[[injection]]
+id = "gap-text-seen"
+kind = "HEAD"
+target = "horizon_client_render::ui::EditBox::set_cursor"
+helper = "gap_text_seen_hook.rs"
+bindings = [
+  { name = "edit", ty = "&EditBox", value = "&*self" },
+]
+
+[[injection]]
+id = "gap-recipe-book"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::recipe_book::Game<'_>::active_book"
+helper = "gap_recipe_book_hook.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+]
+
+# horizon-gaps `takeover` (D-335): the game's Key Binds and Advancements screens are Horizon's, in Rust, and a Java mod
+# that swaps vanilla's screen for its own at `Gui.setScreen`'s head (Controlling, Better Advancements, Paginated
+# Advancements) never sees them open. The gap_takeover* files are copies of gaps/takeover/, the module's MIT source;
+# kiln/tests/gaps.rs keeps them equal. Inert until Kiln says which screens the mods take (horizon.rs `screens_gap`).
+[[module]]
+id = "gap-takeover"
+file = "crates/horizon-client-render/src/ui.rs"
+name = "gap_takeover"
+source = "gap_takeover.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-takeover-page"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::options_ui::OptionsUi::push"
+helper = "gap_takeover_page_hook.rs"
+bindings = [
+  { name = "page", ty = "Page", value = "page" },
+]
+
+[[injection]]
+id = "gap-takeover-advancements"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::advancements_screen::Game<'_>::open_advancements"
+helper = "gap_takeover_advancements_hook.rs"
+bindings = [
+  { name = "from_pause", ty = "bool", value = "from_pause" },
+]
+
+# horizon-gaps `tooltips` (D-304): an item tooltip's box is Horizon's, in Rust, past the three colours of
+# native_tooltip_color: a Java mod's gradient, frame and shadow around it (Legendary Tooltips, through Iceberg) need the
+# box itself. The two gap_tooltip* files are copies of gaps/tooltips/, the module's MIT source; kiln/tests/gaps.rs keeps
+# them equal. Inert until Kiln listens (a mod's mixin in GuiGraphicsExtractor.tooltip or TooltipRenderUtil).
+[[module]]
+id = "gap-tooltips"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_tooltips"
+source = "gap_tooltips.rs"
+
+[[injection]]
+id = "gap-tooltip-box"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::stations::Game<'_>::tooltip_box"
+helper = "gap_tooltip_box_hook.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "stack", ty = "Option<&horizon_client::items::ItemStack>", value = "stack" },
+  { name = "batch", ty = "&mut horizon_client::hud::HudBatch", value = "&mut *batch" },
+  { name = "x", ty = "f32", value = "x" },
+  { name = "y", ty = "f32", value = "y" },
+  { name = "w", ty = "f32", value = "w" },
+  { name = "h", ty = "f32", value = "h" },
+]
+
+# horizon-gaps `tints` (D-304): a block's tint by its position, from the Java mods' `BiomeColors` resolvers (Ambient
+# Environment) through kiln/Tints.java and apply_back (horizon.rs). The gap_tints* files are copies of gaps/tints/,
+# the module's MIT source; kiln/tests/gaps.rs keeps them equal.
+[[module]]
+id = "gap-tints"
+file = "crates/horizon-client-render/src/mesher.rs"
+name = "gap_tints"
+source = "gap_tints.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-tints-hook"
+kind = "RETURN"
+target = "horizon_client_render::mesher::Tints<'_>::get"
+helper = "gap_tints_hook.rs"
+bindings = [
+  { name = "resolver", ty = "Resolver", value = "resolver" },
+  { name = "tints", ty = "&Tints<'_>", value = "&*self" },
+  { name = "x", ty = "i32", value = "x" },
+  { name = "z", ty = "i32", value = "z" },
+  { name = "value", ty = "u32", value = "$value" },
+]
+
+# horizon-gaps `particles` (D-367): a Java mod's own particle types (`SimpleParticleType`s of its namespace) drawn by
+# Horizon's particle engine with the sprites of its `particles/<name>.json`, which Kiln puts in the mods' GUI pictures
+# (kiln/Sprites.java, kiln_sprites) and names in the atlas. gap_particles.rs is a copy of gaps/particles/, the module's
+# MIT source; kiln/tests/gaps.rs keeps them equal. Inert until Java sends a set (`particle_set`).
+[[module]]
+id = "gap-particles"
+file = "crates/horizon-client-render/src/particles.rs"
+name = "gap_particles"
+source = "gap_particles.rs"
+visibility = "pub"
+
+# horizon-gaps `drips` (D-304): where a falling drip landed, for the Java mods' mixins into
+# `DripParticle.FallAndLandParticle.postMoveUpdate` (Drip Sounds) through kiln/Drips.java and apply_back
+# (horizon.rs). The gap_drips* files are copies of gaps/drips/, the module's MIT source; kiln/tests/gaps.rs keeps them
+# equal. Inert until Java says a mod's mixin is in that method (`drips`).
+[[module]]
+id = "gap-drips"
+file = "crates/horizon-client-render/src/particles.rs"
+name = "gap_drips"
+source = "gap_drips.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-drips-tick-hook"
+kind = "HEAD"
+target = "horizon_client_render::particles::ParticleEngine::tick_particle"
+helper = "gap_drips_tick_hook.rs"
+bindings = [
+  { name = "p", ty = "&Particle", value = "&*p" },
+]
+
+[[injection]]
+id = "gap-drips-add-hook"
+kind = "HEAD"
+target = "horizon_client_render::particles::ParticleEngine::add"
+helper = "gap_drips_add_hook.rs"
+bindings = [
+  { name = "options", ty = "&ParticleOptions", value = "options" },
+  { name = "at", ty = "[f64; 3]", value = "p" },
+  { name = "v", ty = "[f64; 3]", value = "v" },
+]
+
+# horizon-gaps `pickups` (D-304): what was just taken from the ground and by whom, for the Java mods' mixins into
+# `ClientPacketListener.handleTakeItemEntity` (Pick Up Notifier) through kiln/Pickups.java and apply_back
+# (horizon.rs). The gap_pickups* files are copies of gaps/pickups/, the module's MIT source; kiln/tests/gaps.rs keeps
+# them equal. Inert until Java says a mod's mixin is in that method (`pickups`).
+[[module]]
+id = "gap-pickups"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_pickups"
+source = "gap_pickups.rs"
+
+[[injection]]
+id = "gap-pickups-hook"
+kind = "HEAD"
+target = "horizon_client::game::pickups::Game<'_>::add_pickup_toward"
+helper = "gap_pickups_hook.rs"
+bindings = [
+  { name = "taken", ty = "&Taken", value = "&taken" },
+  { name = "collector", ty = "Collector", value = "collector" },
+]
+
+# horizon-gaps `rain-sounds` (D-304): the rain's sound near the camera, for the Java mods' mixins into
+# `ClientLevel.tickWeatherEffects` (CoolRain) through kiln's ClientLevel and apply_back (horizon.rs). The
+# gap_rain_sounds* files are copies of gaps/rain-sounds/, the module's MIT source; kiln/tests/gaps.rs keeps them equal.
+# Inert until Java says a mod's mixin is in that method (`rain_sounds`).
+[[module]]
+id = "gap-rain-sounds"
+file = "crates/horizon-client-render/src/audio.rs"
+name = "gap_rain_sounds"
+source = "gap_rain_sounds.rs"
+visibility = "pub"
+
+[[injection]]
+id = "gap-rain-sounds-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::audio::Audio::play_unshared"
+helper = "gap_rain_sounds_hook.rs"
+bindings = [
+  { name = "event", ty = "&str", value = "event" },
+  { name = "at", ty = "Option<[f64; 3]>", value = "at" },
+  { name = "volume", ty = "f32", value = "volume" },
+  { name = "pitch", ty = "f32", value = "pitch" },
 ]

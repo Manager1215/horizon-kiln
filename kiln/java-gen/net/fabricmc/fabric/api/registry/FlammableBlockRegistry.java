@@ -3,7 +3,13 @@
 
 package net.fabricmc.fabric.api.registry;
 
-public interface FlammableBlockRegistry extends net.fabricmc.fabric.api.util.Block2ObjectMap<java.lang.Object> {
+public interface FlammableBlockRegistry extends net.fabricmc.fabric.api.util.Block2ObjectMap<net.fabricmc.fabric.api.registry.FlammableBlockRegistry.Entry> {
     static net.fabricmc.fabric.api.registry.FlammableBlockRegistry getDefaultInstance() { kiln.Missing.called("net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance"); return kiln.Constants.nothing(net.fabricmc.fabric.api.registry.FlammableBlockRegistry.class); }
     default void add(net.minecraft.world.level.block.Block p0, int p1, int p2) { kiln.Missing.called("net.fabricmc.fabric.api.registry.FlammableBlockRegistry.add"); }
+    public static class Entry {
+        public Entry(int p0, int p1) {  }
+        public int getIgniteOdds() { kiln.Missing.called("net.fabricmc.fabric.api.registry.FlammableBlockRegistry.Entry.getIgniteOdds"); return 0; }
+        public int getBurnOdds() { kiln.Missing.called("net.fabricmc.fabric.api.registry.FlammableBlockRegistry.Entry.getBurnOdds"); return 0; }
+        protected Entry() {  }
+    }
 }

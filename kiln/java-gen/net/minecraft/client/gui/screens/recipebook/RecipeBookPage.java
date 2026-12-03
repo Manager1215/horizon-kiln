@@ -4,11 +4,13 @@
 package net.minecraft.client.gui.screens.recipebook;
 
 public class RecipeBookPage {
-    public static final net.minecraft.client.gui.components.WidgetSprites PAGE_FORWARD_SPRITES = new net.minecraft.client.gui.components.WidgetSprites((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.client.gui.components.WidgetSprites PAGE_BACKWARD_SPRITES = new net.minecraft.client.gui.components.WidgetSprites((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.client.gui.components.WidgetSprites PAGE_FORWARD_SPRITES = new net.minecraft.client.gui.components.WidgetSprites(net.minecraft.resources.Identifier.withDefaultNamespace("recipe_book/page_forward"), net.minecraft.resources.Identifier.withDefaultNamespace("recipe_book/page_forward_highlighted"));
+    public static final net.minecraft.client.gui.components.WidgetSprites PAGE_BACKWARD_SPRITES = new net.minecraft.client.gui.components.WidgetSprites(net.minecraft.resources.Identifier.withDefaultNamespace("recipe_book/page_backward"), net.minecraft.resources.Identifier.withDefaultNamespace("recipe_book/page_backward_highlighted"));
     private java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeButton> buttons;
     private net.minecraft.client.gui.components.ImageButton forwardButton;
     private net.minecraft.client.gui.components.ImageButton backButton;
     public RecipeBookPage(net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<?> p0, net.minecraft.client.gui.screens.recipebook.SlotSelectTime p1, boolean p2) {  }
+    public net.minecraft.world.item.crafting.display.RecipeDisplayId getLastClickedRecipe() { kiln.Missing.called("net.minecraft.client.gui.screens.recipebook.RecipeBookPage.getLastClickedRecipe"); return new net.minecraft.world.item.crafting.display.RecipeDisplayId((int) 0); }
+    public net.minecraft.client.gui.screens.recipebook.RecipeCollection getLastClickedRecipeCollection() { kiln.Missing.called("net.minecraft.client.gui.screens.recipebook.RecipeBookPage.getLastClickedRecipeCollection"); return null; }
     protected RecipeBookPage() {  }
 }

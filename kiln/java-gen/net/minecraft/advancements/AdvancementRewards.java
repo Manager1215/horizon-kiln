@@ -4,6 +4,7 @@
 package net.minecraft.advancements;
 
 public record AdvancementRewards(int experience, net.minecraft.core.HolderSet<net.minecraft.world.level.storage.loot.LootTable> loot, java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>>> recipes, java.util.Optional<net.minecraft.commands.CacheableFunction> function) {
+    public static final net.minecraft.advancements.AdvancementRewards EMPTY = new net.minecraft.advancements.AdvancementRewards((int) 0, (net.minecraft.core.HolderSet) null, (java.util.List) null, (java.util.Optional) null);
     public static class Builder {
         public Builder() {  }
         public static net.minecraft.advancements.AdvancementRewards.Builder experience(int p0) { kiln.Missing.called("net.minecraft.advancements.AdvancementRewards.Builder.experience"); return new net.minecraft.advancements.AdvancementRewards.Builder(); }

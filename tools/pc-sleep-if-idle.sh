@@ -15,12 +15,12 @@ j=$(ps -eo args= | grep -E '^[^ ]*/[j]ava ' | grep -Ev 'GradleDaemon|KotlinCompi
 [ -n "$j" ] && busy="$busy java: $j;"
 
 # Kiln's own scripts by command line (an ssh, editor, pager or git whose arguments merely name a script does not count, #308), a CI check (tools/ci/job.sh) and a daily job (daily.sh, D-147) too; not the CI's minute poll, which is short.
-s=$(ps -eo args= | grep -E '[c]heck\.sh|[c]i/job\.sh|[c]i/daily\.sh run|[t]ry\.sh|[g]ame-build\.sh|[b]uild-java\.sh|[p]roof\.py|[c]atalogue/(scan|probe)\.py' \
+s=$(ps -eo args= | grep -E '[c]heck\.sh|[c]i/job\.sh|[c]i/daily\.sh run|[t]ry\.sh|[g]ate\.sh (build|game)|[p]c\.sh remote (run|test)|[g]c\.sh|[g]ame-build\.sh|[b]uild-java\.sh|[p]roof\.py|[c]atalogue/(scan|probe)\.py' \
   | grep -Ev '^(sshd|ssh |tmux|less|tail|cat|grep|vim?|nano|git|gh|tools/)' | cut -c1-80 | head -3 | tr '\n' '|')
 [ -n "$s" ] && busy="$busy scripts: $s;"
 
-# The locks: the games' (D-150) and the Java mutation pass's.
-for l in game-run.lock java-tests.lock $(cd "$HOME/kiln-runs" 2>/dev/null && ls game-*.lock 2>/dev/null); do
+# The locks: the games' (D-150, the pool's game-pool<n>.lock), the Java mutation pass's, the gate's slots.
+for l in game-run.lock java-tests.lock $(cd "$HOME/kiln-runs" 2>/dev/null && ls game-*.lock slots/*.lock 2>/dev/null); do
   if [ -e "$HOME/kiln-runs/$l" ] && ! flock -n "$HOME/kiln-runs/$l" true; then
     busy="$busy $l held;"
   fi

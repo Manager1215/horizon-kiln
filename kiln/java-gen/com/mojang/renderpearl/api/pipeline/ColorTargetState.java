@@ -4,5 +4,6 @@
 package com.mojang.renderpearl.api.pipeline;
 
 public record ColorTargetState(java.util.Optional<com.mojang.renderpearl.api.pipeline.BlendFunction> blendFunction, com.mojang.renderpearl.api.GpuFormat format, int writeMask) {
+    public static final com.mojang.renderpearl.api.pipeline.ColorTargetState DEFAULT = new com.mojang.renderpearl.api.pipeline.ColorTargetState((java.util.Optional) null, (com.mojang.renderpearl.api.GpuFormat) null, (int) 0);
     public ColorTargetState(com.mojang.renderpearl.api.pipeline.BlendFunction p0) { this((java.util.Optional) null, (com.mojang.renderpearl.api.GpuFormat) null, (int) 0); }
 }

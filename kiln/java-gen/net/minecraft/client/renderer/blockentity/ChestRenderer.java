@@ -3,9 +3,12 @@
 
 package net.minecraft.client.renderer.blockentity;
 
-public class ChestRenderer<T extends net.minecraft.world.level.block.entity.BlockEntity & net.minecraft.world.level.block.entity.LidBlockEntity> {
+public class ChestRenderer<T extends net.minecraft.world.level.block.entity.BlockEntity & net.minecraft.world.level.block.entity.LidBlockEntity> implements net.minecraft.client.renderer.blockentity.BlockEntityRenderer<T, net.minecraft.client.renderer.blockentity.state.ChestRenderState> {
     public boolean xmasTextures;
     public ChestRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context p0) {  }
+    public net.minecraft.client.renderer.blockentity.state.ChestRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.blockentity.ChestRenderer.createRenderState"); return null; }
+    public void extractRenderState(T p0, net.minecraft.client.renderer.blockentity.state.ChestRenderState p1, float p2, net.minecraft.world.phys.Vec3 p3, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay p4) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.ChestRenderer.extractRenderState"); }
     public void submit(net.minecraft.client.renderer.blockentity.state.ChestRenderState p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.ChestRenderer.submit"); }
+    public static com.mojang.math.Transformation modelTransformation(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.ChestRenderer.modelTransformation"); return null; }
     protected ChestRenderer() {  }
 }

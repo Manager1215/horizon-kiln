@@ -3,10 +3,15 @@
 
 package net.minecraft.data.loot;
 
-public abstract class EntityLootSubProvider implements net.minecraft.data.loot.LootTableSubProvider {
+public abstract class EntityLootSubProvider implements net.minecraft.data.loot.LootTableSubProvider, net.fabricmc.fabric.api.datagen.v1.loot.FabricEntityLootSubProvider {
+    protected net.minecraft.data.loot.LootTableSubProvider.Context output;
     public java.util.Map<net.minecraft.world.entity.EntityType<?>, java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable>, net.minecraft.world.level.storage.loot.LootTable.Builder>> map;
     protected EntityLootSubProvider(net.minecraft.world.flag.FeatureFlagSet p0, net.minecraft.data.loot.LootTableSubProvider.Context p1) {  }
     protected EntityLootSubProvider(net.minecraft.world.flag.FeatureFlagSet p0, net.minecraft.world.flag.FeatureFlagSet p1, net.minecraft.data.loot.LootTableSubProvider.Context p2) {  }
+    public net.minecraft.advancements.predicates.DamageSourcePredicate.Builder projectileDamage() { kiln.Missing.called("net.minecraft.data.loot.EntityLootSubProvider.projectileDamage"); return null; }
+    public net.minecraft.world.level.storage.loot.predicates.AnyOfCondition.Builder shouldSmeltLoot() { kiln.Missing.called("net.minecraft.data.loot.EntityLootSubProvider.shouldSmeltLoot"); return null; }
+    public net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder killedByFrog() { kiln.Missing.called("net.minecraft.data.loot.EntityLootSubProvider.killedByFrog"); return null; }
+    public net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder killedByFrogVariant(net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.frog.FrogVariant> p0) { kiln.Missing.called("net.minecraft.data.loot.EntityLootSubProvider.killedByFrogVariant"); return null; }
     public void add(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.storage.loot.LootTable.Builder p1) { kiln.Missing.called("net.minecraft.data.loot.EntityLootSubProvider.add"); }
     public void add(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> p1, net.minecraft.world.level.storage.loot.LootTable.Builder p2) { kiln.Missing.called("net.minecraft.data.loot.EntityLootSubProvider.add"); }
     protected EntityLootSubProvider() {  }

@@ -7,5 +7,6 @@ public enum Quadrant {
     R0, R90, R180, R270;
     public static final com.mojang.serialization.Codec<com.mojang.math.Quadrant> CODEC = kiln.Constants.codec("com.mojang.math.Quadrant.CODEC");
     public int shift;
+    public static com.mojang.math.Quadrant parseJson(int p0) { kiln.Missing.called("com.mojang.math.Quadrant.parseJson"); return null; }
     public static com.mojang.math.OctahedralGroup fromXYZAngles(com.mojang.math.Quadrant p0, com.mojang.math.Quadrant p1, com.mojang.math.Quadrant p2) { kiln.Missing.called("com.mojang.math.Quadrant.fromXYZAngles"); return null; }
 }

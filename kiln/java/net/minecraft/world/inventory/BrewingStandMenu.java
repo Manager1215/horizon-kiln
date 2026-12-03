@@ -27,6 +27,14 @@ public class BrewingStandMenu extends AbstractContainerMenu {
         kiln$inventory(inventory, 8, 84);
     }
 
+    /** The game's: over {@code container}'s five slots; the game keeps the brew time and fuel ({@code data}). */
+    public BrewingStandMenu(int containerId, Inventory inventory, Container container, ContainerData data) {
+        this(containerId, inventory, container);
+        this.brewingStandData = data;
+    }
+
+    private ContainerData brewingStandData;
+
     protected BrewingStandMenu(MenuType<?> menuType, int containerId) {
         super(menuType, containerId);
     }

@@ -3,6 +3,11 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class DispenserBlockEntity {
-    protected DispenserBlockEntity() {}
+public class DispenserBlockEntity extends net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity {
+    private net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items;
+    protected DispenserBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) { super(p0, p1, p2); }
+    public DispenserBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public net.minecraft.world.item.ItemStack insertItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.DispenserBlockEntity.insertItem"); return null; }
+    protected net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.DispenserBlockEntity.getItems"); return null; }
+    protected DispenserBlockEntity() { super(); }
 }

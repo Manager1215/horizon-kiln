@@ -5,5 +5,9 @@ package com.mojang.blaze3d.systems;
 
 public class SamplerCache {
     public SamplerCache() {  }
+    public com.mojang.renderpearl.api.textures.GpuSampler getSampler(com.mojang.renderpearl.api.textures.AddressMode p0, com.mojang.renderpearl.api.textures.AddressMode p1, com.mojang.renderpearl.api.textures.FilterMode p2, com.mojang.renderpearl.api.textures.FilterMode p3, boolean p4) { kiln.Missing.called("com.mojang.blaze3d.systems.SamplerCache.getSampler"); return null; }
+    public com.mojang.renderpearl.api.textures.GpuSampler getClampToEdge(com.mojang.renderpearl.api.textures.FilterMode p0) { kiln.Missing.called("com.mojang.blaze3d.systems.SamplerCache.getClampToEdge"); return null; }
+    public com.mojang.renderpearl.api.textures.GpuSampler getClampToEdge(com.mojang.renderpearl.api.textures.FilterMode p0, boolean p1) { kiln.Missing.called("com.mojang.blaze3d.systems.SamplerCache.getClampToEdge"); return null; }
     public com.mojang.renderpearl.api.textures.GpuSampler getRepeat(com.mojang.renderpearl.api.textures.FilterMode p0) { kiln.Missing.called("com.mojang.blaze3d.systems.SamplerCache.getRepeat"); return null; }
+    public com.mojang.renderpearl.api.textures.GpuSampler getRepeat(com.mojang.renderpearl.api.textures.FilterMode p0, boolean p1) { kiln.Missing.called("com.mojang.blaze3d.systems.SamplerCache.getRepeat"); return null; }
 }

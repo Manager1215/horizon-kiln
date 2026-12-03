@@ -4,11 +4,26 @@
 package net.minecraft.world.entity.projectile.arrow;
 
 public abstract class AbstractArrow extends net.minecraft.world.entity.projectile.Projectile {
+    public net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup pickup;
     protected AbstractArrow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.arrow.AbstractArrow> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected AbstractArrow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.arrow.AbstractArrow> p0, double p1, double p2, double p3, net.minecraft.world.level.Level p4, net.minecraft.world.item.ItemStack p5, net.minecraft.world.item.ItemStack p6) { super(p0, p4); }
     protected AbstractArrow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.arrow.AbstractArrow> p0, net.minecraft.world.entity.LivingEntity p1, net.minecraft.world.level.Level p2, net.minecraft.world.item.ItemStack p3, net.minecraft.world.item.ItemStack p4) { super(p0, p2); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.defineSynchedData"); }
+    public void shoot(double p0, double p1, double p2, float p3, float p4) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.shoot"); }
+    public void tick() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.tick"); }
     public boolean isInGround() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.isInGround"); return false; }
+    protected void tickDespawn() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.tickDespawn"); }
+    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.onHitBlock"); }
+    public net.minecraft.world.item.ItemStack getWeaponItem() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.getWeaponItem"); return null; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.readAdditionalSaveData"); }
+    public void setOwner(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.setOwner"); }
     public net.minecraft.world.item.ItemStack getPickupItem() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.getPickupItem"); return null; }
     public net.minecraft.world.item.ItemStack getPickupItemStackOrigin() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.getPickupItemStackOrigin"); return null; }
+    public void setBaseDamage(double p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.setBaseDamage"); }
+    public byte getPierceLevel() { kiln.Missing.called("net.minecraft.world.entity.projectile.arrow.AbstractArrow.getPierceLevel"); return 0; }
     protected AbstractArrow() { super(); }
+    public static enum Pickup {
+        DISALLOWED, ALLOWED, CREATIVE_ONLY;
+    }
 }

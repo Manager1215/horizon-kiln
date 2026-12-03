@@ -5,6 +5,8 @@ package net.minecraft.client.renderer;
 
 public class RenderBuffers implements java.lang.AutoCloseable {
     public RenderBuffers(int p0) {  }
+    public net.minecraft.client.renderer.StagedVertexBuffer stagedVertexBuffer() { kiln.Missing.called("net.minecraft.client.renderer.RenderBuffers.stagedVertexBuffer"); return null; }
+    public void endFrame() { kiln.Missing.called("net.minecraft.client.renderer.RenderBuffers.endFrame"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.RenderBuffers.close"); }
     protected RenderBuffers() {  }
 }

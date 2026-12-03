@@ -8,6 +8,12 @@ public class GuiItemAtlas implements java.lang.AutoCloseable {
     public com.mojang.renderpearl.api.textures.GpuTexture depthTexture;
     public net.minecraft.client.gui.render.DynamicAtlasAllocator<java.lang.Object> allocator;
     public GuiItemAtlas(net.minecraft.client.renderer.feature.FeatureRenderDispatcher p0, int p1, int p2) {  }
+    public void endFrame() { kiln.Missing.called("net.minecraft.client.gui.render.GuiItemAtlas.endFrame"); }
+    public boolean tryPrepareFor(java.util.Set<java.lang.Object> p0) { kiln.Missing.called("net.minecraft.client.gui.render.GuiItemAtlas.tryPrepareFor"); return false; }
+    public net.minecraft.client.gui.render.GuiItemAtlas.SlotView getOrUpdate(net.minecraft.client.renderer.item.TrackingItemStackRenderState p0) { kiln.Missing.called("net.minecraft.client.gui.render.GuiItemAtlas.getOrUpdate"); return new net.minecraft.client.gui.render.GuiItemAtlas.SlotView((com.mojang.renderpearl.api.textures.GpuTextureView) null, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F); }
+    public int textureSize() { kiln.Missing.called("net.minecraft.client.gui.render.GuiItemAtlas.textureSize"); return 0; }
     public void close() { kiln.Missing.called("net.minecraft.client.gui.render.GuiItemAtlas.close"); }
     protected GuiItemAtlas() {  }
+    public static record SlotView(com.mojang.renderpearl.api.textures.GpuTextureView textureView, float u0, float v0, float u1, float v1) {
+    }
 }

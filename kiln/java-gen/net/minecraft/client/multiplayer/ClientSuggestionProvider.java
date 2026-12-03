@@ -5,8 +5,8 @@ package net.minecraft.client.multiplayer;
 
 public class ClientSuggestionProvider implements net.minecraft.commands.SharedSuggestionProvider {
     public ClientSuggestionProvider(net.minecraft.client.multiplayer.ClientPacketListener p0, net.minecraft.client.Minecraft p1, net.minecraft.server.permissions.PermissionSet p2) {  }
-    public java.util.Collection<java.lang.String> getOnlinePlayerNames() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientSuggestionProvider.getOnlinePlayerNames"); return null; }
-    public java.util.Collection<java.lang.String> getCustomTabSuggestions() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientSuggestionProvider.getCustomTabSuggestions"); return null; }
+    public java.util.Collection<java.lang.String> getOnlinePlayerNames() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientSuggestionProvider.getOnlinePlayerNames"); return new java.util.ArrayList<>(); }
+    public java.util.Collection<java.lang.String> getCustomTabSuggestions() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientSuggestionProvider.getCustomTabSuggestions"); return new java.util.ArrayList<>(); }
     public net.minecraft.server.permissions.PermissionSet permissions() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientSuggestionProvider.permissions"); return null; }
     protected ClientSuggestionProvider() {  }
 }

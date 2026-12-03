@@ -11,6 +11,11 @@ public class Frustum {
     public double camZ;
     public Frustum(org.joml.Matrix4fc p0, org.joml.Matrix4f p1) {  }
     public Frustum(net.minecraft.client.renderer.culling.Frustum p0) {  }
+    public void set(net.minecraft.client.renderer.culling.Frustum p0) { kiln.Missing.called("net.minecraft.client.renderer.culling.Frustum.set"); }
+    public net.minecraft.client.renderer.culling.Frustum offset(float p0) { kiln.Missing.called("net.minecraft.client.renderer.culling.Frustum.offset"); return this; }
+    public void prepare(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.client.renderer.culling.Frustum.prepare"); }
+    public boolean isVisible(net.minecraft.world.phys.AABB p0) { kiln.Missing.called("net.minecraft.client.renderer.culling.Frustum.isVisible"); return false; }
     public int cubeInFrustum(double p0, double p1, double p2, double p3, double p4, double p5) { kiln.Missing.called("net.minecraft.client.renderer.culling.Frustum.cubeInFrustum"); return 0; }
+    public net.minecraft.world.phys.AABB getNearPlaneBounds() { kiln.Missing.called("net.minecraft.client.renderer.culling.Frustum.getNearPlaneBounds"); return null; }
     protected Frustum() {  }
 }

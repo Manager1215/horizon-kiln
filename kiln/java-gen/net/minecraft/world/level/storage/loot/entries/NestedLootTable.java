@@ -6,5 +6,6 @@ package net.minecraft.world.level.storage.loot.entries;
 public class NestedLootTable extends net.minecraft.world.level.storage.loot.entries.ExpandableContainerBase {
     public net.minecraft.core.HolderSet<net.minecraft.world.level.storage.loot.LootTable> value;
     public static net.minecraft.world.level.storage.loot.entries.UniformContainerBase.Builder<?> lootTableReference(net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.LootTable> p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.entries.NestedLootTable.lootTableReference"); return null; }
+    public static net.minecraft.world.level.storage.loot.entries.UniformContainerBase.Builder<?> inlineLootTable(net.minecraft.world.level.storage.loot.LootTable p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.entries.NestedLootTable.inlineLootTable"); return null; }
     protected NestedLootTable() { super(); }
 }

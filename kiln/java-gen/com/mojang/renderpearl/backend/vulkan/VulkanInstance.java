@@ -5,6 +5,8 @@ package com.mojang.renderpearl.backend.vulkan;
 
 public class VulkanInstance implements com.mojang.renderpearl.util.UncheckedAutoCloseable {
     protected VulkanInstance(int p0, boolean p1, boolean p2) {  }
+    public java.lang.Object vkInstance() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanInstance.vkInstance"); return null; }
     public void close() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanInstance.close"); }
+    public com.mojang.renderpearl.backend.vulkan.VulkanDebug debug() { kiln.Missing.called("com.mojang.renderpearl.backend.vulkan.VulkanInstance.debug"); return null; }
     protected VulkanInstance() {  }
 }

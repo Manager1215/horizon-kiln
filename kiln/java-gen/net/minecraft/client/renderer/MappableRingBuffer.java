@@ -6,6 +6,8 @@ package net.minecraft.client.renderer;
 public class MappableRingBuffer implements java.lang.AutoCloseable {
     public com.mojang.renderpearl.api.buffers.GpuBuffer[] buffers;
     public MappableRingBuffer(java.util.function.Supplier<java.lang.String> p0, int p1, int p2) {  }
+    public com.mojang.renderpearl.api.buffers.GpuBuffer currentBuffer() { kiln.Missing.called("net.minecraft.client.renderer.MappableRingBuffer.currentBuffer"); return null; }
+    public void rotate() { kiln.Missing.called("net.minecraft.client.renderer.MappableRingBuffer.rotate"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.MappableRingBuffer.close"); }
     protected MappableRingBuffer() {  }
 }

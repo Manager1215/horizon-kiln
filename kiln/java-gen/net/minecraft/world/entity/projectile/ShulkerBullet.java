@@ -6,5 +6,6 @@ package net.minecraft.world.entity.projectile;
 public class ShulkerBullet extends net.minecraft.world.entity.projectile.Projectile {
     public ShulkerBullet(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.ShulkerBullet> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public ShulkerBullet(net.minecraft.world.level.Level p0, net.minecraft.world.entity.LivingEntity p1, net.minecraft.world.entity.Entity p2, net.minecraft.core.Direction.Axis p3) { super((net.minecraft.world.entity.EntityType) null, p0); }
+    public net.minecraft.sounds.SoundSource getSoundSource() { kiln.Missing.called("net.minecraft.world.entity.projectile.ShulkerBullet.getSoundSource"); return null; }
     protected ShulkerBullet() { super(); }
 }

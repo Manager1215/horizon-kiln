@@ -6,5 +6,6 @@ package net.minecraft.world.entity.ai.behavior;
 public class RandomStroll {
     public RandomStroll() {  }
     public static net.minecraft.world.entity.ai.behavior.OneShot<net.minecraft.world.entity.PathfinderMob> stroll(float p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.RandomStroll.stroll"); return null; }
+    public static net.minecraft.world.entity.ai.behavior.BehaviorControl<net.minecraft.world.entity.PathfinderMob> fly(float p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.RandomStroll.fly"); return kiln.Constants.nothing(net.minecraft.world.entity.ai.behavior.BehaviorControl.class); }
     public static net.minecraft.world.entity.ai.behavior.BehaviorControl<net.minecraft.world.entity.PathfinderMob> swim(float p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.RandomStroll.swim"); return kiln.Constants.nothing(net.minecraft.world.entity.ai.behavior.BehaviorControl.class); }
 }

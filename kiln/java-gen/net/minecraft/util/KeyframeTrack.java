@@ -4,4 +4,9 @@
 package net.minecraft.util;
 
 public record KeyframeTrack<T>(java.util.List<net.minecraft.util.Keyframe<T>> keyframes, net.minecraft.util.EasingType easingType) {
+    public static class Builder<T> {
+        public Builder() {  }
+        public net.minecraft.util.KeyframeTrack.Builder<T> addKeyframe(int p0, T p1) { kiln.Missing.called("net.minecraft.util.KeyframeTrack.Builder.addKeyframe"); return this; }
+        public net.minecraft.util.KeyframeTrack<T> build() { kiln.Missing.called("net.minecraft.util.KeyframeTrack.Builder.build"); return new net.minecraft.util.KeyframeTrack<>((java.util.List) null, (net.minecraft.util.EasingType) null); }
+    }
 }

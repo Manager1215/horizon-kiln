@@ -4,7 +4,7 @@
 package net.minecraft.data.worldgen.features;
 
 public class AquaticFeatures {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> SEA_PICKLE = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> WARM_OCEAN_VEGETATION = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> SEA_PICKLE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("sea_pickle"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> WARM_OCEAN_VEGETATION = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("warm_ocean_vegetation"));
     public AquaticFeatures() {  }
 }

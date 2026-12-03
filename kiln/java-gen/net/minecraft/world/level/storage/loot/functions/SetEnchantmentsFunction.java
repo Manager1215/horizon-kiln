@@ -7,4 +7,11 @@ public class SetEnchantmentsFunction extends net.minecraft.world.level.storage.l
     public java.util.Map<net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>> enchantments;
     public boolean add;
     protected SetEnchantmentsFunction() { super(); }
+    public static class Builder extends net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction.Builder<net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction.Builder> {
+        public Builder() { super(); }
+        public Builder(boolean p0) { super(); }
+        protected net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction.Builder getThis() { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction.Builder.getThis"); return this; }
+        public net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction.Builder withEnchantment(net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> p0, net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider> p1) { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction.Builder.withEnchantment"); return this; }
+        public net.minecraft.world.level.storage.loot.functions.LootItemFunction build() { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction.Builder.build"); return null; }
+    }
 }

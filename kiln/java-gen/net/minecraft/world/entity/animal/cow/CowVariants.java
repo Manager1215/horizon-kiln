@@ -4,7 +4,10 @@
 package net.minecraft.world.entity.animal.cow;
 
 public class CowVariants {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.cow.CowVariant> DEFAULT = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.cow.CowVariant> TEMPERATE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("cow_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("temperate"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.cow.CowVariant> WARM = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("cow_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("warm"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.cow.CowVariant> COLD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("cow_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("cold"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.cow.CowVariant> DEFAULT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("cow_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("default"));
     public CowVariants() {  }
     public static void bootstrap(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.entity.animal.cow.CowVariant> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.CowVariants.bootstrap"); }
 }

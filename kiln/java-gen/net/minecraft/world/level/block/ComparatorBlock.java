@@ -7,5 +7,6 @@ public class ComparatorBlock extends net.minecraft.world.level.block.DiodeBlock 
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.level.block.state.properties.ComparatorMode> MODE = net.minecraft.world.level.block.state.properties.BlockStateProperties.MODE_COMPARATOR;
     public ComparatorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.ComparatorBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, net.minecraft.world.level.block.ComparatorBlock.MODE, net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED); }
     protected ComparatorBlock() { super(); }
 }

@@ -17,6 +17,6 @@ public class ServerBossEvent extends net.minecraft.world.BossEvent {
     public void removeAllPlayers() { kiln.Missing.called("net.minecraft.server.level.ServerBossEvent.removeAllPlayers"); }
     public boolean isVisible() { kiln.Missing.called("net.minecraft.server.level.ServerBossEvent.isVisible"); return false; }
     public void setVisible(boolean p0) { kiln.Missing.called("net.minecraft.server.level.ServerBossEvent.setVisible"); }
-    public java.util.Collection<net.minecraft.server.level.ServerPlayer> getPlayers() { kiln.Missing.called("net.minecraft.server.level.ServerBossEvent.getPlayers"); return null; }
+    public java.util.Collection<net.minecraft.server.level.ServerPlayer> getPlayers() { kiln.Missing.called("net.minecraft.server.level.ServerBossEvent.getPlayers"); return new java.util.ArrayList<>(); }
     protected ServerBossEvent() { super(); }
 }

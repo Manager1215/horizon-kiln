@@ -7,4 +7,7 @@ public class DefaultDispenseItemBehavior implements net.minecraft.core.dispenser
     public DefaultDispenseItemBehavior() {  }
     public net.minecraft.world.item.ItemStack dispense(net.minecraft.core.dispenser.BlockSource p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.core.dispenser.DefaultDispenseItemBehavior.dispense"); return null; }
     protected net.minecraft.world.item.ItemStack execute(net.minecraft.core.dispenser.BlockSource p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.core.dispenser.DefaultDispenseItemBehavior.execute"); return null; }
+    public static void spawnItem(net.minecraft.world.level.Level p0, net.minecraft.world.item.ItemStack p1, int p2, net.minecraft.core.Direction p3, net.minecraft.core.Position p4) { kiln.Missing.called("net.minecraft.core.dispenser.DefaultDispenseItemBehavior.spawnItem"); }
+    protected void playAnimation(net.minecraft.core.dispenser.BlockSource p0, net.minecraft.core.Direction p1) { kiln.Missing.called("net.minecraft.core.dispenser.DefaultDispenseItemBehavior.playAnimation"); }
+    protected net.minecraft.world.item.ItemStack consumeWithRemainder(net.minecraft.core.dispenser.BlockSource p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.item.ItemStack p2) { kiln.Missing.called("net.minecraft.core.dispenser.DefaultDispenseItemBehavior.consumeWithRemainder"); return null; }
 }

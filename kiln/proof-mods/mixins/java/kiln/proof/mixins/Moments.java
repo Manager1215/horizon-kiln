@@ -23,6 +23,10 @@ public final class Moments {
     private static boolean inventoryFromOutside;
     /** The HUD's tick count after its last tick, as HudMixin's shadow of the game's field saw it. */
     public static int hudTicks;
+    /** HudMixin's: the food bar got the game's position for it; the hotbar's slots drawn, those with an item. */
+    public static boolean foodPlaced;
+    public static int slots;
+    public static int decorations;
     private static boolean left;
     private static boolean checked;
     /** MinecraftInitMixin's: the constructor's HEADs and RETURNs, and the object it made (D-200). */
@@ -121,7 +125,10 @@ public final class Moments {
 
     static void listen() {
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(
-                mc -> saw("CLIENT_STARTED"));
+                mc -> {
+                    saw("CLIENT_STARTED");
+                    ProofMixins.optionsMade(mc);
+                });
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(
                 net.minecraft.resources.Identifier.fromNamespaceAndPath("kiln_proof_mixins", "moments"),
                 (graphics, delta) -> saw("HUD element"));
@@ -190,6 +197,11 @@ public final class Moments {
                 true);
         long hud = SEEN.stream().filter("Hud.tick HEAD"::equals).count();
         ProofMixins.check("the HUD's tick count, a field of the game's a mixin shadows", hudTicks, (int) hud);
+        ProofMixins.check("the player's bars where the game puts them (a mixin in extractFood reads its top and right)",
+                foodPlaced, true);
+        ProofMixins.check("the hotbar drawn slot by slot through extractSlot, nine or ten a frame", slots >= 9,
+                true);
+        ProofMixins.check("a slot's itemDecorations call only for a slot with an item", decorations <= slots, true);
         ProofMixins.check("a method Kiln adds to a stand-in, calling the one it inherits (LocalPlayer.getInventory)",
                 ProofMixins.inventoryAsked > 0, true);
         ProofMixins.check("that method called from another class, as visible as the one it overrides",
@@ -197,6 +209,9 @@ public final class Moments {
         ProofMixins.check("Minecraft's constructor ran once, and the game's code uses its object (getInstance, tick)",
                 initHeads + " " + initReturns + " " + (made != null && made == Minecraft.getInstance())
                         + " " + (ticked == made), "1 1 true true");
+        ProofMixins.check("the chat's game (ChatComponent.minecraft) and its connection's level field",
+                ((ChatStats) Minecraft.getInstance().gui.hud.getChat()).kiln$minecraft() == Minecraft.getInstance(),
+                true);
         ProofMixins.report(SEEN);
     }
 

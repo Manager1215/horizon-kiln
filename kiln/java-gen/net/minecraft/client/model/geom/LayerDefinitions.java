@@ -13,4 +13,5 @@ public class LayerDefinitions {
     public static final net.minecraft.client.model.geom.builders.CubeDeformation BABY_PIGLIN_OUTER_ARMOR_DEFORMATION = null;
     public static final net.minecraft.client.model.geom.PartPose BABY_PIGLIN_ARMOR_ARM_OFFSET = new net.minecraft.client.model.geom.PartPose((float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F);
     public LayerDefinitions() {  }
+    public static java.util.Map<net.minecraft.client.model.geom.ModelLayerLocation, net.minecraft.client.model.geom.builders.LayerDefinition> createRoots() { kiln.Missing.called("net.minecraft.client.model.geom.LayerDefinitions.createRoots"); return new java.util.HashMap<>(); }
 }

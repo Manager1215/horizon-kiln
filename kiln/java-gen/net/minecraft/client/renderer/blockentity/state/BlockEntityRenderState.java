@@ -3,8 +3,12 @@
 
 package net.minecraft.client.renderer.blockentity.state;
 
-public class BlockEntityRenderState {
+public class BlockEntityRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public net.minecraft.core.BlockPos blockPos;
     public net.minecraft.world.level.block.state.BlockState blockState;
+    public net.minecraft.world.level.block.entity.BlockEntityType<?> blockEntityType;
+    public int lightCoords;
+    public net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breakProgress;
     public BlockEntityRenderState() {  }
     public static void extractBase(net.minecraft.world.level.block.entity.BlockEntity p0, net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState p1, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay p2) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState.extractBase"); }
 }

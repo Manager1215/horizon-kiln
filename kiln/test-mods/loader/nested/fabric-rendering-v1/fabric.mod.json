@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-rendering-v1",
+  "version": "99.1.0+kiln-test",
+  "name": "Fabric Rendering (v1), as a mod carries it",
+  "description": "A Fabric API module's fabric.mod.json, for Kiln's tests: the jar is left out (Kiln's Fabric API stands in), its id is still a loaded mod. Its entrypoint does not exist: run, it would stop the test.",
+  "license": "Apache-2.0",
+  "custom": {"fabric-api:module-lifecycle": "stable"},
+  "entrypoints": {"client": ["kiln.test.loader.NotThere"]}
+}

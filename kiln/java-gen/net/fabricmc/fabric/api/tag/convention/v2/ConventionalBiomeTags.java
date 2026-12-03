@@ -4,5 +4,6 @@
 package net.fabricmc.fabric.api.tag.convention.v2;
 
 public class ConventionalBiomeTags {
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> IS_END = (net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("worldgen/biome")), net.minecraft.resources.Identifier.parse("is_end"));
     protected ConventionalBiomeTags() {  }
 }

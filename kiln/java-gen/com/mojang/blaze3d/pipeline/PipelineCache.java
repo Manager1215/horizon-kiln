@@ -4,7 +4,9 @@
 package com.mojang.blaze3d.pipeline;
 
 public class PipelineCache implements java.lang.AutoCloseable {
+    private com.mojang.renderpearl.api.pipeline.ShaderSource shaderSource;
     public PipelineCache(com.mojang.renderpearl.api.device.GpuDevice p0, com.mojang.renderpearl.api.pipeline.ShaderSource p1) {  }
+    public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline get(com.mojang.renderpearl.api.pipeline.RenderPipeline p0) { kiln.Missing.called("com.mojang.blaze3d.pipeline.PipelineCache.get"); return null; }
     public void close() { kiln.Missing.called("com.mojang.blaze3d.pipeline.PipelineCache.close"); }
     protected PipelineCache() {  }
 }

@@ -6,6 +6,7 @@ package net.minecraft.world.entity.ai.behavior;
 public class AcquirePoi {
     public AcquirePoi() {  }
     public static net.minecraft.world.entity.ai.behavior.BehaviorControl<net.minecraft.world.entity.PathfinderMob> create(java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.ai.village.poi.PoiType>> p0, net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> p1, net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> p2, boolean p3, java.util.Optional<java.lang.Byte> p4, java.util.function.BiPredicate<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos> p5) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.AcquirePoi.create"); return kiln.Constants.nothing(net.minecraft.world.entity.ai.behavior.BehaviorControl.class); }
+    public static net.minecraft.world.level.pathfinder.Path findPathToPois(net.minecraft.world.entity.Mob p0, java.util.Set<com.mojang.datafixers.util.Pair<net.minecraft.core.Holder<net.minecraft.world.entity.ai.village.poi.PoiType>, net.minecraft.core.BlockPos>> p1) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.AcquirePoi.findPathToPois"); return null; }
     public static class JitteredLinearRetry {
         public JitteredLinearRetry(net.minecraft.util.RandomSource p0, long p1) {  }
         public boolean shouldRetry(long p0) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.AcquirePoi.JitteredLinearRetry.shouldRetry"); return false; }

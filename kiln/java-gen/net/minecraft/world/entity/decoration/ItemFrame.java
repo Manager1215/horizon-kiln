@@ -10,6 +10,7 @@ public class ItemFrame extends net.minecraft.world.entity.decoration.HangingEnti
     public ItemFrame(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Direction p2) { super((net.minecraft.world.entity.EntityType) null, p0, p1); }
     public ItemFrame(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.ItemFrame> p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2, net.minecraft.core.Direction p3) { super(p0, p1, p2); }
     protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.defineSynchedData"); }
+    public net.minecraft.sounds.SoundEvent getRemoveItemSound() { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.getRemoveItemSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     public net.minecraft.world.item.ItemStack getItem() { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.getItem"); return null; }
     public boolean hasFramedMap() { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.hasFramedMap"); return false; }
     public void setItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.setItem"); }
@@ -18,5 +19,6 @@ public class ItemFrame extends net.minecraft.world.entity.decoration.HangingEnti
     public void setRotation(int p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.setRotation"); }
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.addAdditionalSaveData"); }
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.readAdditionalSaveData"); }
+    public net.minecraft.sounds.SoundEvent getRotateItemSound() { kiln.Missing.called("net.minecraft.world.entity.decoration.ItemFrame.getRotateItemSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     protected ItemFrame() { super(); }
 }

@@ -5,9 +5,16 @@ package net.minecraft.client.renderer.extract;
 
 public class LevelExtractor implements net.minecraft.server.packs.resources.ResourceManagerReloadListener {
     public net.minecraft.client.multiplayer.ClientLevel level;
+    public net.minecraft.client.renderer.debug.GameTestBlockHighlightRenderer gameTestBlockHighlightRenderer;
     public int lastViewDistance;
     public LevelExtractor(net.minecraft.client.Minecraft p0, net.minecraft.client.renderer.state.level.LevelRenderState p1, net.minecraft.client.renderer.LevelRenderer p2) {  }
     private net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(net.minecraft.world.entity.Entity p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.extractEntity"); return null; }
     public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager p0) { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.onResourceManagerReload"); }
+    public void allChanged() { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.allChanged"); }
+    public void resetSampler() { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.resetSampler"); }
+    public void setSectionDirtyWithNeighbors(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.setSectionDirtyWithNeighbors"); }
+    public void setSectionDirty(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.setSectionDirty"); }
+    public int countRenderedSections() { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.countRenderedSections"); return 0; }
+    public java.lang.String sectionStatistics() { kiln.Missing.called("net.minecraft.client.renderer.extract.LevelExtractor.sectionStatistics"); return null; }
     protected LevelExtractor() {  }
 }

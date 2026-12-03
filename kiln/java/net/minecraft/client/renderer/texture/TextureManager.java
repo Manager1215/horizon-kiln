@@ -26,6 +26,17 @@ public class TextureManager implements AutoCloseable {
         kiln.Sprites.dynamic(id, texture instanceof DynamicTexture dynamic ? dynamic : null);
     }
 
+    /**
+     * The game registers a texture and loads its contents from the resources (Nuit's skyboxes, AzureLib's animated
+     * textures, D-282): Kiln registers it; the game draws with its own textures, so nothing is read.
+     */
+    public void registerAndLoad(Identifier id, ReloadableTexture texture) {
+        register(id, texture);
+    }
+
+    /** The game reads the texture of {@code id} again at the next resource reload: Kiln reads none. */
+    public void registerForNextReload(Identifier id) {}
+
     /** The texture of {@code id}: one registered, or one from the resource of that id (registered now). */
     public synchronized AbstractTexture getTexture(Identifier id) {
         return byPath.computeIfAbsent(id, SimpleTexture::new);

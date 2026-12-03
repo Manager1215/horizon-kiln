@@ -15,21 +15,34 @@ public abstract class AbstractHorse extends net.minecraft.world.entity.animal.An
     protected AbstractHorse(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.equine.AbstractHorse> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean getFlag(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.getFlag"); return false; }
     public boolean isTamed() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.isTamed"); return false; }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getOwnerReference() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.getOwnerReference"); return null; }
     public void setTamed(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.setTamed"); }
     public boolean isEating() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.isEating"); return false; }
     public boolean isStanding() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.isStanding"); return false; }
     public int getTemper() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.getTemper"); return 0; }
+    public int modifyTemper(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.modifyTemper"); return 0; }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.hurtServer"); return false; }
     protected net.minecraft.sounds.SoundEvent getEatingSound() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.getEatingSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     protected void playGallopSound(net.minecraft.world.level.block.SoundType p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.playGallopSound"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createBaseHorseAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.createBaseHorseAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public int getMaxTemper() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.getMaxTemper"); return 0; }
     public void openCustomInventoryScreen(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.openCustomInventoryScreen"); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.isFood"); return false; }
+    protected void dropEquipment(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.dropEquipment"); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.aiStep"); }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.tick"); }
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player p0, net.minecraft.world.InteractionHand p1) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.mobInteract"); return null; }
+    public void makeMad() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.makeMad"); }
+    public boolean tameWithName(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.tameWithName"); return false; }
+    protected boolean canParent() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.canParent"); return false; }
+    protected void setOffspringAttributes(net.minecraft.world.entity.AgeableMob p0, net.minecraft.world.entity.animal.equine.AbstractHorse p1) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.setOffspringAttributes"); }
     public void onPlayerJump(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.onPlayerJump"); }
     public boolean canJump() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.canJump"); return false; }
     public void handleStartJump(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.handleStartJump"); }
     public void handleStopJump() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.handleStopJump"); }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.handleEntityEvent"); }
     protected void positionRider(net.minecraft.world.entity.Entity p0, net.minecraft.world.entity.Entity.MoveFunction p1) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.positionRider"); }
+    public net.minecraft.world.entity.LivingEntity getControllingPassenger() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.getControllingPassenger"); return null; }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.AbstractHorse.finalizeSpawn"); return null; }
     protected AbstractHorse() { super(); }
 }

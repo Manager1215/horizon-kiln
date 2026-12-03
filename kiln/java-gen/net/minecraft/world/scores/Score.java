@@ -7,10 +7,8 @@ public class Score implements net.minecraft.world.scores.ReadOnlyScoreInfo {
     public Score() {  }
     public Score(net.minecraft.world.scores.Score.Packed p0) {  }
     public int value() { kiln.Missing.called("net.minecraft.world.scores.Score.value"); return 0; }
-    public void value(int p0) { kiln.Missing.called("net.minecraft.world.scores.Score.value"); }
     public boolean isLocked() { kiln.Missing.called("net.minecraft.world.scores.Score.isLocked"); return false; }
     public net.minecraft.network.chat.numbers.NumberFormat numberFormat() { kiln.Missing.called("net.minecraft.world.scores.Score.numberFormat"); return null; }
-    public void numberFormat(net.minecraft.network.chat.numbers.NumberFormat p0) { kiln.Missing.called("net.minecraft.world.scores.Score.numberFormat"); }
     public static record Packed(int value, boolean locked, java.util.Optional<net.minecraft.network.chat.Component> display, java.util.Optional<net.minecraft.network.chat.numbers.NumberFormat> numberFormat) {
     }
 }

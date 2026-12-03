@@ -45,7 +45,7 @@ import org.objectweb.asm.Type;
  */
 public final class SoftOffScan {
     /** The reading's version; raised with {@code tools/soft-off.py}'s whenever a jar can get another class. */
-    public static final int RULES = 1;
+    public static final int RULES = 2;
 
     /** A jar's class ({@code safe}, {@code partial}, {@code restart}) and why, in the reading's words. */
     public record Reading(String cls, List<String> why) {
@@ -145,9 +145,15 @@ public final class SoftOffScan {
             if (name.startsWith("assets/") && containsAny(name, ASSET_DIRS)) {
                 assets = true;
             }
-            // The jars it carries: a library's own code counts as the mod's.
+            // The jars it carries: a library's own code counts as the mod's; a Fabric API module's doesn't, for Kiln
+            // leaves it out and its own Fabric API stands in (D-252, D-312).
             if (name.startsWith("META-INF/jars/") && name.endsWith(".jar") && e.getValue() != null) {
-                for (Map.Entry<String, byte[]> inner : unzip(e.getValue()).entrySet()) {
+                Map<String, byte[]> carried = unzip(e.getValue());
+                JsonObject module = json(carried.get("fabric.mod.json"));
+                if (module != null && Mods.fabricApiModule(module)) {
+                    continue;
+                }
+                for (Map.Entry<String, byte[]> inner : carried.entrySet()) {
                     if (inner.getKey().endsWith(".class")) {
                         refs.add(inner.getValue());
                     }

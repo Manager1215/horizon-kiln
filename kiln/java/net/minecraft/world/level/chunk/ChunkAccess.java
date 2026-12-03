@@ -6,9 +6,14 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Kiln's stand-in for {@code ChunkAccess}: a 16 by 16 column of a level, in sections of 16 blocks up. Kiln's only
- * chunk is the client's {@link LevelChunk}, whose sections the game gives when a mod asks for them (D-186).
+ * chunk is the client's {@link LevelChunk}, whose sections the game gives when a mod asks for them (D-186). It carries
+ * the mods' attachments, as Fabric's interface injection makes the game's (Balm's chunk data, D-317).
  */
-public abstract class ChunkAccess implements net.minecraft.world.level.biome.BiomeResolver, LightChunk, StructureAccess {
+public abstract class ChunkAccess implements net.minecraft.world.level.biome.BiomeResolver, LightChunk, StructureAccess,
+        net.fabricmc.fabric.api.attachment.v1.AttachmentTarget {
+    /** Kiln's own: the attachments of a chunk that is not a level's {@link LevelChunk}, kept with the object. */
+    public Object kiln$attachments;
+
     /** The structures' references this chunk holds: Horizon keeps the world's structures. */
     public it.unimi.dsi.fastutil.longs.LongSet getReferencesForStructure(
             net.minecraft.world.level.levelgen.structure.Structure structure) {
@@ -25,6 +30,16 @@ public abstract class ChunkAccess implements net.minecraft.world.level.biome.Bio
 
     protected ChunkAccess(ChunkPos pos) {
         this.chunkPos = pos;
+    }
+
+    /**
+     * The game's constructor. Kiln's chunk keeps only its position: a mod's own chunk made this way (Sound Physics
+     * Remastered's copy of a level chunk for its sound thread) answers from its own fields.
+     */
+    public ChunkAccess(ChunkPos pos, UpgradeData upgradeData, net.minecraft.world.level.LevelHeightAccessor height,
+            PalettedContainerFactory containers, long inhabitedTime, LevelChunkSection[] sections,
+            net.minecraft.world.level.levelgen.blending.BlendingData blendingData) {
+        this(pos);
     }
 
     public ChunkPos getPos() {
@@ -73,17 +88,17 @@ public abstract class ChunkAccess implements net.minecraft.world.level.biome.Bio
     public net.minecraft.world.level.block.state.BlockState setBlockState(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.setBlockState"); return null; }
     public net.minecraft.world.level.block.state.BlockState setBlockState(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1, int p2) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.setBlockState"); return null; }
     public int getHighestFilledSectionIndex() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getHighestFilledSectionIndex"); return 0; }
-    public java.util.Set<net.minecraft.core.BlockPos> getBlockEntitiesPos() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getBlockEntitiesPos"); return null; }
-    public java.util.Collection<java.util.Map.Entry<net.minecraft.world.level.levelgen.Heightmap.Types, net.minecraft.world.level.levelgen.Heightmap>> getHeightmaps() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getHeightmaps"); return null; }
+    public java.util.Set<net.minecraft.core.BlockPos> getBlockEntitiesPos() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getBlockEntitiesPos"); return new java.util.HashSet<>(); }
+    public java.util.Collection<java.util.Map.Entry<net.minecraft.world.level.levelgen.Heightmap.Types, net.minecraft.world.level.levelgen.Heightmap>> getHeightmaps() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getHeightmaps"); return new java.util.ArrayList<>(); }
     public void setHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types p0, long[] p1) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.setHeightmap"); }
     public net.minecraft.world.level.levelgen.Heightmap getOrCreateHeightmapUnprimed(net.minecraft.world.level.levelgen.Heightmap.Types p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getOrCreateHeightmapUnprimed"); return null; }
     public boolean hasPrimedHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.hasPrimedHeightmap"); return false; }
     public int getHeight(net.minecraft.world.level.levelgen.Heightmap.Types p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getHeight"); return 0; }
     public net.minecraft.world.level.levelgen.structure.StructureStart getStartForStructure(net.minecraft.world.level.levelgen.structure.Structure p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getStartForStructure"); return null; }
     public void setStartForStructure(net.minecraft.world.level.levelgen.structure.Structure p0, net.minecraft.world.level.levelgen.structure.StructureStart p1) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.setStartForStructure"); }
-    public java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> getAllStarts() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getAllStarts"); return null; }
+    public java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> getAllStarts() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getAllStarts"); return new java.util.HashMap<>(); }
     public void addReferenceForStructure(net.minecraft.world.level.levelgen.structure.Structure p0, long p1) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.addReferenceForStructure"); }
-    public java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, it.unimi.dsi.fastutil.longs.LongSet> getAllReferences() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getAllReferences"); return null; }
+    public java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, it.unimi.dsi.fastutil.longs.LongSet> getAllReferences() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.getAllReferences"); return new java.util.HashMap<>(); }
     public boolean isYSpaceEmpty(int p0, int p1) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.isYSpaceEmpty"); return false; }
     public void markUnsaved() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.markUnsaved"); }
     public boolean tryMarkSaved() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.tryMarkSaved"); return false; }
@@ -108,6 +123,38 @@ public abstract class ChunkAccess implements net.minecraft.world.level.biome.Bio
     public net.minecraft.util.ProblemReporter.PathElement problemPath() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.problemPath"); return null; }
     public static record PackedTicks(java.util.List<net.minecraft.world.ticks.SavedTick<net.minecraft.world.level.block.Block>> blocks, java.util.List<net.minecraft.world.ticks.SavedTick<net.minecraft.world.level.material.Fluid>> fluids) {
     }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    protected java.util.Map<net.minecraft.world.level.levelgen.Heightmap.Types, net.minecraft.world.level.levelgen.Heightmap> heightmaps;
+    protected net.minecraft.world.level.lighting.ChunkSkyLightSources skyLightSources;
+    protected net.minecraft.world.level.chunk.LevelChunkSection[] sections;
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void findBlocks(java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> p0, java.util.function.BiConsumer<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> p1) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkAccess.findBlocks"); }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

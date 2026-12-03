@@ -6,6 +6,7 @@ package net.minecraft.server.level;
 public abstract class GenerationChunkHolder {
     public static final net.minecraft.server.level.ChunkResult<net.minecraft.world.level.chunk.ChunkAccess> UNLOADED_CHUNK = null;
     public static final java.util.concurrent.CompletableFuture<net.minecraft.server.level.ChunkResult<net.minecraft.world.level.chunk.ChunkAccess>> UNLOADED_CHUNK_FUTURE = null;
+    protected net.minecraft.world.level.ChunkPos pos;
     private java.util.concurrent.atomic.AtomicReference<net.minecraft.world.level.chunk.status.ChunkStatus> startedWork;
     private java.util.concurrent.atomic.AtomicReferenceArray<java.util.concurrent.CompletableFuture<net.minecraft.server.level.ChunkResult<net.minecraft.world.level.chunk.ChunkAccess>>> futures;
     public GenerationChunkHolder(net.minecraft.world.level.ChunkPos p0) {  }
@@ -23,6 +24,7 @@ public abstract class GenerationChunkHolder {
     public boolean isStatusDisallowed(net.minecraft.world.level.chunk.status.ChunkStatus p0) { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.isStatusDisallowed"); return false; }
     public void increaseGenerationRefCount() { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.increaseGenerationRefCount"); }
     public void decreaseGenerationRefCount() { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.decreaseGenerationRefCount"); }
+    public net.minecraft.world.level.chunk.ChunkAccess getChunkIfPresentUnchecked(net.minecraft.world.level.chunk.status.ChunkStatus p0) { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.getChunkIfPresentUnchecked"); return null; }
     public net.minecraft.world.level.chunk.ChunkAccess getLatestChunk() { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.getLatestChunk"); return null; }
     public net.minecraft.world.level.ChunkPos getPos() { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.getPos"); return new net.minecraft.world.level.ChunkPos((int) 0, (int) 0); }
     public net.minecraft.server.level.FullChunkStatus getFullStatus() { kiln.Missing.called("net.minecraft.server.level.GenerationChunkHolder.getFullStatus"); return null; }

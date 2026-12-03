@@ -5,6 +5,8 @@ package net.minecraft.client.gui.narration;
 
 public interface NarratableEntry extends net.minecraft.client.gui.narration.NarrationSupplier, net.minecraft.client.gui.components.TabOrderedElement {
     net.minecraft.client.gui.narration.NarratableEntry.NarrationPriority narrationPriority();
+    default boolean isActive() { kiln.Missing.called("net.minecraft.client.gui.narration.NarratableEntry.isActive"); return false; }
+    default java.util.Collection<? extends net.minecraft.client.gui.narration.NarratableEntry> getNarratables() { kiln.Missing.called("net.minecraft.client.gui.narration.NarratableEntry.getNarratables"); return new java.util.ArrayList<>(); }
     public static enum NarrationPriority {
         NONE, HOVERED, FOCUSED;
         public boolean isTerminal() { kiln.Missing.called("net.minecraft.client.gui.narration.NarratableEntry.NarrationPriority.isTerminal"); return false; }

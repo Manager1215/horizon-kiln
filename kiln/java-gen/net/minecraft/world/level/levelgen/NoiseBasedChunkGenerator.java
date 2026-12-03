@@ -5,12 +5,13 @@ package net.minecraft.world.level.levelgen;
 
 public class NoiseBasedChunkGenerator extends net.minecraft.world.level.chunk.ChunkGenerator {
     public net.minecraft.core.Holder<net.minecraft.world.level.levelgen.NoiseGeneratorSettings> settings;
-    private java.util.function.Supplier<net.minecraft.world.level.levelgen.Aquifer.FluidPicker> globalFluidPicker;
+    public java.util.function.Supplier<net.minecraft.world.level.levelgen.Aquifer.FluidPicker> globalFluidPicker;
     public NoiseBasedChunkGenerator(net.minecraft.world.level.biome.BiomeSource p0, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.NoiseGeneratorSettings> p1) { super(p0); }
     public net.minecraft.core.Holder<net.minecraft.world.level.levelgen.NoiseGeneratorSettings> generatorSettings() { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.generatorSettings"); return null; }
     public int getBaseHeight(int p0, int p1, net.minecraft.world.level.levelgen.Heightmap.Types p2, net.minecraft.world.level.LevelHeightAccessor p3, net.minecraft.world.level.levelgen.RandomState p4) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseHeight"); return 0; }
     public net.minecraft.world.level.NoiseColumn getBaseColumn(int p0, int p1, net.minecraft.world.level.LevelHeightAccessor p2, net.minecraft.world.level.levelgen.RandomState p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getBaseColumn"); return null; }
     public java.util.concurrent.CompletableFuture<net.minecraft.world.level.chunk.ChunkAccess> buildTerrain(net.minecraft.world.level.chunk.ChunkAccess p0, net.minecraft.world.level.levelgen.blending.Blender p1, net.minecraft.world.level.levelgen.RandomState p2, net.minecraft.world.level.StructureManager p3, net.minecraft.world.level.biome.BiomeManager p4, net.minecraft.server.level.WorldGenRegion p5, java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> p6) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.buildTerrain"); return null; }
+    public void doFill(net.minecraft.world.level.levelgen.NoiseChunk p0, net.minecraft.world.level.chunk.ChunkAccess p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.doFill"); }
     public int getGenDepth() { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getGenDepth"); return 0; }
     public int getSeaLevel() { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getSeaLevel"); return 0; }
     public int getMinY() { kiln.Missing.called("net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.getMinY"); return 0; }

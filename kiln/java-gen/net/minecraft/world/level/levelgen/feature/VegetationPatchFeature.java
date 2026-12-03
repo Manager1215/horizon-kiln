@@ -4,8 +4,20 @@
 package net.minecraft.world.level.levelgen.feature;
 
 public class VegetationPatchFeature implements net.minecraft.world.level.levelgen.feature.Feature {
+    protected net.minecraft.core.HolderSet<net.minecraft.world.level.block.Block> replaceable;
+    protected net.minecraft.core.Holder<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider> groundState;
+    protected net.minecraft.world.level.levelgen.placement.CaveSurface surface;
+    protected net.minecraft.util.valueproviders.IntProvider depth;
+    protected float extraBottomBlockChance;
+    protected int verticalRange;
+    protected net.minecraft.util.valueproviders.IntProvider xzRadius;
+    protected float extraEdgeColumnChance;
+    protected static <T extends net.minecraft.world.level.levelgen.feature.VegetationPatchFeature> com.mojang.serialization.MapCodec<T> makeCodec(com.mojang.datafixers.util.Function10<net.minecraft.core.HolderSet<net.minecraft.world.level.block.Block>, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider>, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature>, net.minecraft.world.level.levelgen.placement.CaveSurface, net.minecraft.util.valueproviders.IntProvider, java.lang.Float, java.lang.Integer, java.lang.Float, net.minecraft.util.valueproviders.IntProvider, java.lang.Float, T> p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.makeCodec"); return kiln.Constants.mapCodec("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.makeCodec"); }
     public VegetationPatchFeature(net.minecraft.core.HolderSet<net.minecraft.world.level.block.Block> p0, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider> p1, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature> p2, net.minecraft.world.level.levelgen.placement.CaveSurface p3, net.minecraft.util.valueproviders.IntProvider p4, float p5, int p6, float p7, net.minecraft.util.valueproviders.IntProvider p8, float p9) {  }
     public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.feature.VegetationPatchFeature> codec() { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.codec"); return kiln.Constants.mapCodec("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.codec"); }
     public boolean place(net.minecraft.world.level.WorldGenLevel p0, net.minecraft.world.level.chunk.ChunkGenerator p1, net.minecraft.util.RandomSource p2, net.minecraft.core.BlockPos p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.place"); return false; }
+    public void distributeVegetation(net.minecraft.world.level.WorldGenLevel p0, net.minecraft.world.level.chunk.ChunkGenerator p1, net.minecraft.util.RandomSource p2, java.util.Set<net.minecraft.core.BlockPos> p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.distributeVegetation"); }
+    protected boolean placeVegetation(net.minecraft.world.level.WorldGenLevel p0, net.minecraft.world.level.chunk.ChunkGenerator p1, net.minecraft.util.RandomSource p2, net.minecraft.core.BlockPos p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.placeVegetation"); return false; }
+    public boolean placeGround(net.minecraft.world.level.WorldGenLevel p0, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> p1, net.minecraft.util.RandomSource p2, net.minecraft.core.BlockPos.MutableBlockPos p3, int p4) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.VegetationPatchFeature.placeGround"); return false; }
     protected VegetationPatchFeature() {  }
 }

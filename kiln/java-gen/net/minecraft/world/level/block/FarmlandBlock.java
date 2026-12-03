@@ -8,5 +8,6 @@ public class FarmlandBlock extends net.minecraft.world.level.block.Block {
     public FarmlandBlock(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     protected boolean canSurvive(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.LevelReader p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.FarmlandBlock.canSurvive"); return false; }
     public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext p0) { kiln.Missing.called("net.minecraft.world.level.block.FarmlandBlock.getStateForPlacement"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.FarmlandBlock.MOISTURE); }
     protected FarmlandBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

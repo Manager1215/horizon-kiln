@@ -4,6 +4,8 @@
 package net.minecraft.world.level.block;
 
 public class LadderBlock extends net.minecraft.world.level.block.Block implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
     public LadderBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.LadderBlock.FACING, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected LadderBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

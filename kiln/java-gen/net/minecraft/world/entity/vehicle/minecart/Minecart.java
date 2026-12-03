@@ -5,5 +5,6 @@ package net.minecraft.world.entity.vehicle.minecart;
 
 public class Minecart extends net.minecraft.world.entity.vehicle.minecart.AbstractMinecart {
     public Minecart(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.item.ItemStack getPickResult() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.Minecart.getPickResult"); return null; }
     protected Minecart() { super(); }
 }

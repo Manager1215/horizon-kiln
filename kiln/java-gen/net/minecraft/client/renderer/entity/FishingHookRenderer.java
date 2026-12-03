@@ -3,8 +3,9 @@
 
 package net.minecraft.client.renderer.entity;
 
-public class FishingHookRenderer {
-    public FishingHookRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) {  }
+public class FishingHookRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<net.minecraft.world.entity.projectile.FishingHook, net.minecraft.client.renderer.entity.state.FishingHookRenderState> {
+    public FishingHookRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) { super(p0); }
     public net.minecraft.world.phys.Vec3 getPlayerHandPos(net.minecraft.world.entity.player.Player p0, float p1, float p2) { kiln.Missing.called("net.minecraft.client.renderer.entity.FishingHookRenderer.getPlayerHandPos"); return null; }
-    protected FishingHookRenderer() {  }
+    public net.minecraft.client.renderer.entity.state.FishingHookRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.entity.FishingHookRenderer.createRenderState"); return null; }
+    protected FishingHookRenderer() { super(); }
 }

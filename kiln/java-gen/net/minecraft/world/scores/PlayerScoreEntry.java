@@ -4,5 +4,6 @@
 package net.minecraft.world.scores;
 
 public record PlayerScoreEntry(java.lang.String owner, int value, net.minecraft.network.chat.Component display, net.minecraft.network.chat.numbers.NumberFormat numberFormatOverride) {
+    public boolean isHidden() { kiln.Missing.called("net.minecraft.world.scores.PlayerScoreEntry.isHidden"); return false; }
     public net.minecraft.network.chat.Component ownerName() { kiln.Missing.called("net.minecraft.world.scores.PlayerScoreEntry.ownerName"); return null; }
 }

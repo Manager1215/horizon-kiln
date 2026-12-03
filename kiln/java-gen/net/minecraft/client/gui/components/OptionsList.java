@@ -5,10 +5,16 @@ package net.minecraft.client.gui.components;
 
 public class OptionsList extends net.minecraft.client.gui.components.ContainerObjectSelectionList<net.minecraft.client.gui.components.OptionsList.AbstractEntry> {
     public OptionsList(net.minecraft.client.Minecraft p0, int p1, net.minecraft.client.gui.screens.options.OptionsSubScreen p2) { super(p0, p1, (int) 0, (int) 0, (int) 0); }
+    public void addBig(net.minecraft.client.OptionInstance<?> p0) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.addBig"); }
+    public void addSmall(net.minecraft.client.OptionInstance<?>... p0) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.addSmall"); }
+    public void addSmall(net.minecraft.client.gui.components.AbstractWidget p0, net.minecraft.client.gui.components.AbstractWidget p1) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.addSmall"); }
+    public void addHeader(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.addHeader"); }
+    public net.minecraft.client.gui.components.AbstractWidget findOption(net.minecraft.client.OptionInstance<?> p0) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.findOption"); return null; }
+    public void resetOption(net.minecraft.client.OptionInstance<?> p0) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.resetOption"); }
     protected OptionsList() { super((net.minecraft.client.Minecraft) null, (int) 0, (int) 0, (int) 0, (int) 0); }
     public static class Entry extends net.minecraft.client.gui.components.OptionsList.AbstractEntry {
         public void extractContent(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, boolean p3, float p4) { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.Entry.extractContent"); }
-        public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children() { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.Entry.children"); return null; }
+        public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children() { kiln.Missing.called("net.minecraft.client.gui.components.OptionsList.Entry.children"); return new java.util.ArrayList<>(); }
         protected Entry() { super(); }
     }
     public static abstract class AbstractEntry extends net.minecraft.client.gui.components.ContainerObjectSelectionList.Entry<net.minecraft.client.gui.components.OptionsList.AbstractEntry> {

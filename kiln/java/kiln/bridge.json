@@ -3,11 +3,12 @@
     "Where the mods' mixins run: each row is one of the game's methods (Kiln's stand-in for it) and the moment Kiln calls it, the moment the game would (D-102).",
     "A row 'by': 'hook' is called when Horizon's native hook 'hook' fires (native-hooks.json at the commit below; a hook's name, parameters and call site never change once merged): Kiln's Rust hands the hook's parameters to Java as the call's fields, in the hook's order, and kiln.Bridge makes the method's receiver and arguments of them ('this', 'args'), calls it, and gives back what the hook takes ('out').",
     "A row 'by': 'kiln' is called by Kiln's own code at 'at' (the hook named drives that code); its receiver and arguments are Kiln's. Listed so this table names every place a mixin runs; the call is in the code.",
-    "Values: '$N' is the hook's field N. 'int:', 'long:', 'float:', 'double:', 'bool:' a number or flag ('$N' or written); 'minecraft', 'mouse', 'keyboard' the client's; 'player' the server call's player, 'level' their level; 'entity:$id:$kind' the entity hit (the call's player for minecraft:player, else Kiln's living entity of that id); 'damage:$type:$causing:$direct' a DamageSource; 'key_event:$name' a key by its name (key.keyboard.j); 'button_info:$glfw:$modifiers' a mouse button; 'stack:$N' an item stack (its SNBT); 'anvil:$left:$right:$result:$cost' the anvil menu the call's player has open (D-202); 'tooltip_context', 'tooltip_flag' a tooltip's, as the client's; 'hand:$N' a hand (main, off), 'held:$N' the stack the call's player holds in it, 'block_hit:$x:$y:$z:$face' the block a use aims at (D-229); 'null'.",
+    "Values: '$N' is the hook's field N. 'int:', 'long:', 'float:', 'double:', 'bool:' a number or flag ('$N' or written); 'minecraft', 'mouse', 'keyboard' the client's; 'player' the server call's player, 'level' their level; 'entity:$id:$kind' the entity hit (the call's player for minecraft:player, else Kiln's living entity of that id); 'damage:$type:$causing:$direct' a DamageSource; 'key_event:$name' a key by its name (key.keyboard.j); 'button_info:$glfw:$modifiers' a mouse button; 'stack:$N' an item stack (its SNBT); 'anvil:$left:$right:$result:$cost' the anvil menu the call's player has open (D-202); 'tooltip_context', 'tooltip_flag' a tooltip's, as the client's; 'hand:$N' a hand (main, off), 'held:$N' the stack the call's player holds in it, 'block_hit:$x:$y:$z:$face' the block a use aims at (D-229); 'mob:$id:$kind:$x:$y:$z' another entity where the game has it, 'level:$dimension' the level of that dimension (D-243); 'null'.",
     "Out: 'skipped' (1 when the method's own code didn't run: a mixin cancelled it at its head), 'arg:N' (argument N as the method's code got it, after the mixins that change it), 'return' (what the method returned), 'this:M' (what Kiln's own method M of the receiver says after the call: the anvil's result, D-202). Only on the server, where the game waits for Java; on the client a row only runs the mixins (the window never waits).",
     "A row 'by': 'tick' is called once each client tick in a world, after the game's tick, and its outs are values Horizon takes back (kiln.Back, D-105): 'out' names the key ('view_fov', 'flying_speed') and gives 'return'. 'while' says when ('flying': the window's player flies); 'undo' takes back what the game's method adds that Horizon adds itself ('sprint': it doubles the speed sprinting). 'camera' is Kiln's camera, 'local_player' the window's player.",
     "'late' gives a client row an answer the window takes the next time the hook fires (D-145): 'tooltip' sends what the method returned (its lines) with the next tick's replies (kiln.Back); the row runs whenever a Java mod is in, mixin or not, since the method carries the mods' own code too.",
     "'also' names methods (class.method(desc)) the row's method calls whose mixins change what it works out: a mixin in one makes the row run too (D-202). 'each': N makes a row a batch (D-145): Kiln's Rust gathers the hook's calls and hands Java one call after (a level's tick, for an entity's tick): its fields are the level's dimension, then N fields for each call, and '$N' counts in that call's N; a batch gives nothing back unless it has outs: each is then its calls' values, '<call>=<value>' comma-separated (D-203).",
+    "'heard' names Fabric events (class.FIELD) the row's method fires as the game's does: a mod that listens to one makes the row run too, with no mixin in it (PlayerBlockBreakEvents in ServerPlayerGameMode.destroyBlock, D-313).",
     "A new point on a hook Kiln forwards is a new row here. A new hook needs its forwarding in kiln/mixins/kiln (a few lines, its fields in the hook's order) and its entry in horizon-mixin.toml."
   ],
   "horizon": "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497",
@@ -94,6 +95,38 @@
       "vanilla": "ItemStack.getTooltipLines, an item's tooltip (ItemTooltipEvent): its item's appendHoverText and Fabric's ItemTooltipCallback in it; the lines past the name are added to Horizon's at its tooltip hook, a tick late (D-145)"
     },
     {
+      "id": "tooltip-image",
+      "by": "hook",
+      "hook": "tooltip",
+      "late": "tooltip_image",
+      "side": "client",
+      "class": "net.minecraft.world.item.ItemStack",
+      "method": "getTooltipImage",
+      "desc": "()Ljava/util/Optional;",
+      "this": "stack:$0",
+      "args": [],
+      "out": {},
+      "vanilla": "ItemStack.getTooltipImage, the picture under an item's tooltip lines (ShulkerBoxTooltip's preview, through the Fabric API's ClientTooltipComponentCallback): measured and drawn by Java, answered a tick late for Horizon's tooltip component hooks (D-304)"
+    },
+    {
+      "id": "tooltip-frame",
+      "by": "hook",
+      "hook": "gap_tooltip_frame",
+      "gap": "tooltips",
+      "late": "tooltip_frame",
+      "side": "client",
+      "class": "net.minecraft.client.gui.GuiGraphicsExtractor",
+      "method": "kiln$tooltipFrame",
+      "desc": "(Lnet/minecraft/world/item/ItemStack;II)Ljava/util/List;",
+      "args": ["stack:$0", "int:$1", "int:$2"],
+      "out": {},
+      "also": [
+        "net.minecraft.client.gui.GuiGraphicsExtractor.tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
+        "net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.extractTooltipBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILnet/minecraft/resources/Identifier;)V"
+      ],
+      "vanilla": "GuiGraphicsExtractor.tooltip and TooltipRenderUtil.extractTooltipBackground, an item tooltip's box (Iceberg's RenderTooltipEvents: Legendary Tooltips' colours, gradients, frames and shadow): Horizon draws the box in Rust, so Kiln's horizon-gaps tooltips module asks Java for it with the stack and Horizon's text area (width, height); Kiln's own method asks the game's tooltip of the stack and draws it without its lines around that area, the mods' mixins in it; answered a tick late, drawn in place of Horizon's box (D-304)"
+    },
+    {
       "id": "incoming_damage",
       "by": "hook",
       "hook": "living_incoming_damage",
@@ -104,7 +137,22 @@
       "this": "entity:$0:$1",
       "args": ["level", "damage:$2:$3:$4", "float:$5"],
       "out": {"canceled": "skipped", "amount": "arg:2"},
-      "vanilla": "LivingEntity.hurtServer past its guards: NeoForge's LivingIncomingDamageEvent"
+      "also": ["net.minecraft.world.entity.LivingEntity.actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V", "net.minecraft.world.entity.player.Player.actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V"],
+      "vanilla": "LivingEntity.hurtServer past its guards: NeoForge's LivingIncomingDamageEvent; then LivingEntity.actuallyHurt (a player's, Player's), the hit taken, whose mixins make the row run too (D-325)"
+    },
+    {
+      "id": "living_death",
+      "by": "hook",
+      "hook": "living_death",
+      "side": "server",
+      "class": "net.minecraft.world.entity.LivingEntity",
+      "method": "kiln$keptAlive",
+      "desc": "(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "this": "entity:$0:$1",
+      "args": ["damage:$2:$3:$3", "float:$4"],
+      "out": {"cancel": "return"},
+      "heard": ["net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH"],
+      "vanilla": "LivingEntity.hurtServer once the hit leaves the entity dead, where the Fabric API asks ServerLivingEntityEvents.ALLOW_DEATH (before the totem in the game; Horizon's LivingDeathEvent comes after it): a listener's no keeps the entity alive at 1 health (D-359: Hardcore Revival)"
     },
     {
       "id": "server_player_tick",
@@ -153,10 +201,24 @@
       "class": "net.minecraft.world.entity.LivingEntity",
       "method": "die",
       "desc": "(Lnet/minecraft/world/damagesource/DamageSource;)V",
-      "this": "other:$1:$2",
+      "this": "mob:$1:$2:$3:$4:$5",
       "args": ["damage:minecraft:player_attack:player:player"],
       "out": {},
-      "vanilla": "LivingEntity.die of a mob the acting player's blow killed: LivingDeathEvent"
+      "vanilla": "LivingEntity.die of a mob the acting player's blow killed, where it died: LivingDeathEvent"
+    },
+    {
+      "id": "entity_spawn",
+      "by": "hook",
+      "hook": "entity_join_level",
+      "side": "server",
+      "class": "net.minecraft.server.level.ServerLevel",
+      "method": "addFreshEntity",
+      "desc": "(Lnet/minecraft/world/entity/Entity;)Z",
+      "this": "level:$0",
+      "args": ["mob:$1:$2:$3:$4:$5"],
+      "out": {"canceled": "skipped"},
+      "heard": ["net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD"],
+      "vanilla": "ServerLevel.addFreshEntity, an entity spawned (not a player, not one loaded with its chunk): EntityJoinLevelEvent; a cancel at its head keeps it out (D-243)"
     },
     {
       "id": "entity_tick",
@@ -182,8 +244,9 @@
       "desc": "(Lnet/minecraft/world/entity/player/Player;)V",
       "this": "item_entity:$1:$2",
       "args": ["player"],
+      "also": ["net.minecraft.client.multiplayer.ClientPacketListener.handleTakeItemEntity(Lnet/minecraft/network/protocol/game/ClientboundTakeItemEntityPacket;)V"],
       "out": {"canceled": "skipped"},
-      "vanilla": "ItemEntity.playerTouch, a player touching an item on the ground (ItemEntityPickupEvent.Pre): one that cancels it at its head keeps the item there; the item is a stand-in at the player with its item and count (D-200)"
+      "vanilla": "ItemEntity.playerTouch, a player touching an item on the ground (ItemEntityPickupEvent.Pre): one that cancels it at its head keeps the item there; the item is a stand-in at the player with its item and count (D-200); the take it makes goes to the client as the take-item packet, so a mod's mixin in that packet's handler has the row run too (D-339: Iceberg's new-item event)"
     },
     {
       "id": "orb_pickup",
@@ -195,8 +258,75 @@
       "desc": "(Lnet/minecraft/world/entity/player/Player;)V",
       "this": "orb:$3:$4",
       "args": ["player"],
-      "out": {"canceled": "skipped"},
-      "vanilla": "ExperienceOrb.playerTouch, a player touching an experience orb (PlayerXpEvent.PickupXp): one that cancels it at its head leaves the orb; the orb is a stand-in at the player with its value and count (D-200)"
+      "out": {"canceled": "skipped", "taken": "this:kiln$discarded"},
+      "vanilla": "ExperienceOrb.playerTouch, a player touching an experience orb (PlayerXpEvent.PickupXp): one that cancels it at its head leaves the orb; the orb is a stand-in at the player with its value and count (D-200); a mod's code that discarded the orb took it whole, so Horizon gives all its points at once and removes it (D-296: Clumps)"
+    },
+    {
+      "id": "mob_pickup",
+      "by": "hook",
+      "hook": "gap_mob_pickup",
+      "gap": "mob-persistence",
+      "side": "server",
+      "class": "net.minecraft.world.entity.Mob",
+      "method": "equipItemIfPossible",
+      "desc": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;",
+      "this": "picker:$1:$2:$3:$4:$5:$6",
+      "args": ["level:$0", "stack:$7"],
+      "out": {"persistent": "this:kiln$persistent"},
+      "vanilla": "Mob.equipItemIfPossible, a mob wearing or holding what it picked up, which makes it persistent: Horizon's looting loop is Rust, so Kiln calls it from horizon-gaps' mob-persistence for each mob the loop made persistent (Kiln's fields: the dimension, the mob's id, kind, position, whether it has a name, the stack, a stick: the loop doesn't say which), the mob not persistent before; whether it is after the mods' mixins (Let Me Despawn's clears it) is Horizon's (D-296)"
+    },
+    {
+      "id": "dimension_change",
+      "by": "hook",
+      "hook": "player_changed_dimension",
+      "side": "server",
+      "class": "net.minecraft.server.level.ServerPlayer",
+      "method": "teleport",
+      "desc": "(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/server/level/ServerPlayer;",
+      "this": "departed:$0:$2:$3:$4",
+      "args": ["transition:$1:$5:$6:$7"],
+      "out": {},
+      "vanilla": "ServerPlayer.teleport, a player into another level (a portal, a respawn elsewhere, a command): Horizon moves them in Rust, so Kiln calls it as Horizon says the move ended (player_changed_dimension, the player's state swapped in; Kiln's fields: the dimension left and entered, the Nether portal block gone in by as horizon-gaps' portal-exit named it, empty when none, and where they stand now), with the player back where they left as this, their lastPos that block; the body only moves the stand-in. Balm's DimensionChange rides its head and return (D-308: NetherPortalFix)"
+    },
+    {
+      "id": "portal_exit",
+      "by": "hook",
+      "hook": "gap_portal_exit",
+      "gap": "portal-exit",
+      "side": "server",
+      "class": "net.minecraft.world.level.block.NetherPortalBlock",
+      "method": "getExitPortal",
+      "desc": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/level/border/WorldBorder;)Lnet/minecraft/world/level/portal/TeleportTransition;",
+      "this": "nether_portal",
+      "args": ["level:$0", "player", "block_pos:$1:$2:$3", "block_pos:$4:$5:$6", "bool:$7", "border"],
+      "out": {"exit": "this:kiln$exit"},
+      "vanilla": "NetherPortalBlock.getExitPortal, where a player's trip through a Nether portal comes out: Horizon's search is Rust, so Kiln calls it from horizon-gaps' portal-exit as the trip comes out (Kiln's fields: the dimension entered, the portal block gone in by, Horizon's approximate exit, whether into the Nether), with the player as they left; its PortalForcer.findClosestPortalPosition finds nothing on the bridge, so a portal it gives after the mods' mixins (NetherPortalFix's return portal) is the exit, else Horizon searches (D-308)"
+    },
+    {
+      "id": "block_use",
+      "by": "hook",
+      "hook": "block_changed",
+      "side": "server",
+      "class": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase",
+      "method": "useWithoutItem",
+      "desc": "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;",
+      "this": "state:$4",
+      "args": ["level", "player", "block_hit:$0:$1:$2:$3"],
+      "out": {},
+      "vanilla": "BlockStateBase.useWithoutItem, a player's use of a block with an empty hand: Horizon's use is Rust, so Kiln calls it as the block changes from the player's click (block_changed, Kiln's fields: x, y, z, the face, the state before and after), with the state before as this; mixins at its return see the block as the use left it, and what they do to the world is done at the server's next tick (D-296: Serilum's Double Doors)"
+    },
+    {
+      "id": "orb_can_merge",
+      "by": "hook",
+      "hook": "experience_orb_can_merge",
+      "side": "server",
+      "class": "net.minecraft.world.entity.ExperienceOrb",
+      "method": "canMerge",
+      "desc": "(Lnet/minecraft/world/entity/ExperienceOrb;)Z",
+      "this": "xp_orb:$1:$3:$5",
+      "args": ["xp_orb:$2:$4:0"],
+      "out": {"can_merge": "return"},
+      "vanilla": "ExperienceOrb.canMerge, whether an orb takes a neighbour in (scanForMerges every 20 ticks, tryMergeToExisting as an orb spawns; Kiln's fields: the dimension, the two orbs' ids and values, Horizon's answer): what the mods' mixins answer is Horizon's; orbs of different values merged keep their points in Kiln's count of the clump (D-296: Clumps)"
     },
     {
       "id": "destroy_block",
@@ -209,6 +339,7 @@
       "this": "game_mode",
       "args": ["block_pos:$0:$1:$2"],
       "out": {"canceled": "skipped"},
+      "heard": ["net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE", "net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER", "net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.CANCELED"],
       "vanilla": "ServerPlayerGameMode.destroyBlock, a player breaking a block (BlockEvent.BreakEvent; Fabric's PlayerBlockBreakEvents.BEFORE in it): one that cancels it at its head keeps the block; the game mode is a stand-in of the acting player, as at their last tick (D-204)"
     },
     {
@@ -343,10 +474,10 @@
       "hook": "tick",
       "at": "kiln.Host message",
       "side": "client",
-      "class": "net.minecraft.client.gui.components.ChatComponent",
-      "method": "addMessage",
-      "desc": "(Lnet/minecraft/network/chat/Component;)V",
-      "vanilla": "ChatComponent.addMessage, a message come to the window's chat (after Fabric's GAME for the game's own); Horizon shows its own"
+      "class": "net.minecraft.client.multiplayer.chat.ChatListener",
+      "method": "handleSystemMessage",
+      "desc": "(Lnet/minecraft/network/chat/Component;Z)V",
+      "vanilla": "ChatListener.handleSystemMessage, then ChatComponent.addServerSystemMessage and addMessage: a message come to the window's chat (after Fabric's GAME for the game's own); Horizon shows its own, and gets back what the mods' code changed of it (D-307)"
     },
     {
       "id": "login",

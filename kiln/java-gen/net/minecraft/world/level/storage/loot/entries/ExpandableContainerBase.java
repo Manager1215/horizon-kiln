@@ -5,6 +5,6 @@ package net.minecraft.world.level.storage.loot.entries;
 
 public abstract class ExpandableContainerBase extends net.minecraft.world.level.storage.loot.entries.UniformContainerBase {
     public boolean expand;
-    protected ExpandableContainerBase(boolean p0, int p1, int p2, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p3, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.functions.LootItemFunction>> p4) { super(p1, p2); }
+    protected ExpandableContainerBase(boolean p0, int p1, int p2, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> p3, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.functions.LootItemFunction>> p4) { super(p1, p2, p3, p4); }
     protected ExpandableContainerBase() { super((int) 0, (int) 0); }
 }

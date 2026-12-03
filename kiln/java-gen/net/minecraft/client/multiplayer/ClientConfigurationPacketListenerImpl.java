@@ -3,6 +3,16 @@
 
 package net.minecraft.client.multiplayer;
 
-public class ClientConfigurationPacketListenerImpl {
-    protected ClientConfigurationPacketListenerImpl() {}
+public class ClientConfigurationPacketListenerImpl extends net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl implements net.minecraft.network.protocol.configuration.ClientConfigurationPacketListener, net.minecraft.network.TickablePacketListener {
+    public ClientConfigurationPacketListenerImpl(net.minecraft.client.Minecraft p0, net.minecraft.network.Connection p1, net.minecraft.client.multiplayer.CommonListenerCookie p2) { super(p0, p1, p2); }
+    public boolean isAcceptingMessages() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.isAcceptingMessages"); return false; }
+    public void handleRegistryData(net.minecraft.network.protocol.configuration.ClientboundRegistryDataPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleRegistryData"); }
+    public void handleUpdateTags(net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleUpdateTags"); }
+    public void handleEnabledFeatures(net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleEnabledFeatures"); }
+    public void handleSelectKnownPacks(net.minecraft.network.protocol.configuration.ClientboundSelectKnownPacks p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleSelectKnownPacks"); }
+    public void handleResetChat(net.minecraft.network.protocol.configuration.ClientboundResetChatPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleResetChat"); }
+    public void handleCodeOfConduct(net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleCodeOfConduct"); }
+    public void handleConfigurationFinished(net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleConfigurationFinished"); }
+    public void tick() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.tick"); }
+    protected ClientConfigurationPacketListenerImpl() { super(); }
 }

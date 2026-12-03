@@ -4,28 +4,44 @@
 package net.minecraft.world.level.block.entity;
 
 public class BlockEntityTypes {
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.EnderChestBlockEntity> ENDER_CHEST = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.JukeboxBlockEntity> JUKEBOX = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.SignBlockEntity> SIGN = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.HangingSignBlockEntity> HANGING_SIGN = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.EnchantingTableBlockEntity> ENCHANTING_TABLE = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.TheEndPortalBlockEntity> END_PORTAL = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BeaconBlockEntity> BEACON = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.SkullBlockEntity> SKULL = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.DaylightDetectorBlockEntity> DAYLIGHT_DETECTOR = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BannerBlockEntity> BANNER = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.StructureBlockEntity> STRUCTURE_BLOCK = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity> END_GATEWAY = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ConduitBlockEntity> CONDUIT = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.LecternBlockEntity> LECTERN = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BellBlockEntity> BELL = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.JigsawBlockEntity> JIGSAW = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.CampfireBlockEntity> CAMPFIRE = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BeehiveBlockEntity> BEEHIVE = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity> CHISELED_BOOKSHELF = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ShelfBlockEntity> SHELF = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BrushableBlockEntity> BRUSHABLE_BLOCK = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.DecoratedPotBlockEntity> DECORATED_POT = null;
-    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.CopperGolemStatueBlockEntity> COPPER_GOLEM_STATUE = null;
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.FurnaceBlockEntity> FURNACE = kiln.Constants.blockEntityType("furnace");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ChestBlockEntity> CHEST = kiln.Constants.blockEntityType("chest");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.TrappedChestBlockEntity> TRAPPED_CHEST = kiln.Constants.blockEntityType("trapped_chest");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.EnderChestBlockEntity> ENDER_CHEST = kiln.Constants.blockEntityType("ender_chest");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.JukeboxBlockEntity> JUKEBOX = kiln.Constants.blockEntityType("jukebox");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.DispenserBlockEntity> DISPENSER = kiln.Constants.blockEntityType("dispenser");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.DropperBlockEntity> DROPPER = kiln.Constants.blockEntityType("dropper");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.SignBlockEntity> SIGN = kiln.Constants.blockEntityType("sign");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.HangingSignBlockEntity> HANGING_SIGN = kiln.Constants.blockEntityType("hanging_sign");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BrewingStandBlockEntity> BREWING_STAND = kiln.Constants.blockEntityType("brewing_stand");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.EnchantingTableBlockEntity> ENCHANTING_TABLE = kiln.Constants.blockEntityType("enchanting_table");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.TheEndPortalBlockEntity> END_PORTAL = kiln.Constants.blockEntityType("end_portal");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BeaconBlockEntity> BEACON = kiln.Constants.blockEntityType("beacon");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.SkullBlockEntity> SKULL = kiln.Constants.blockEntityType("skull");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.DaylightDetectorBlockEntity> DAYLIGHT_DETECTOR = kiln.Constants.blockEntityType("daylight_detector");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.HopperBlockEntity> HOPPER = kiln.Constants.blockEntityType("hopper");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BannerBlockEntity> BANNER = kiln.Constants.blockEntityType("banner");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.StructureBlockEntity> STRUCTURE_BLOCK = kiln.Constants.blockEntityType("structure_block");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity> END_GATEWAY = kiln.Constants.blockEntityType("end_gateway");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity> SHULKER_BOX = kiln.Constants.blockEntityType("shulker_box");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ConduitBlockEntity> CONDUIT = kiln.Constants.blockEntityType("conduit");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BarrelBlockEntity> BARREL = kiln.Constants.blockEntityType("barrel");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.SmokerBlockEntity> SMOKER = kiln.Constants.blockEntityType("smoker");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity> BLAST_FURNACE = kiln.Constants.blockEntityType("blast_furnace");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.LecternBlockEntity> LECTERN = kiln.Constants.blockEntityType("lectern");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BellBlockEntity> BELL = kiln.Constants.blockEntityType("bell");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.JigsawBlockEntity> JIGSAW = kiln.Constants.blockEntityType("jigsaw");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.CampfireBlockEntity> CAMPFIRE = kiln.Constants.blockEntityType("campfire");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BeehiveBlockEntity> BEEHIVE = kiln.Constants.blockEntityType("beehive");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity> CHISELED_BOOKSHELF = kiln.Constants.blockEntityType("chiseled_bookshelf");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.ShelfBlockEntity> SHELF = kiln.Constants.blockEntityType("shelf");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.BrushableBlockEntity> BRUSHABLE_BLOCK = kiln.Constants.blockEntityType("brushable_block");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.DecoratedPotBlockEntity> DECORATED_POT = kiln.Constants.blockEntityType("decorated_pot");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.CrafterBlockEntity> CRAFTER = kiln.Constants.blockEntityType("crafter");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity> TRIAL_SPAWNER = kiln.Constants.blockEntityType("trial_spawner");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.vault.VaultBlockEntity> VAULT = kiln.Constants.blockEntityType("vault");
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<net.minecraft.world.level.block.entity.CopperGolemStatueBlockEntity> COPPER_GOLEM_STATUE = kiln.Constants.blockEntityType("copper_golem_statue");
     public BlockEntityTypes() {  }
+    public static <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> register(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.entity.BlockEntityType<?>> p0, net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier<? extends T> p1, net.minecraft.world.level.block.Block... p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.BlockEntityTypes.register"); return null; }
+    public static <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> register(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.entity.BlockEntityType<?>> p0, net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier<? extends T> p1, java.util.List<net.minecraft.world.level.block.Block> p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.BlockEntityTypes.register"); return null; }
 }

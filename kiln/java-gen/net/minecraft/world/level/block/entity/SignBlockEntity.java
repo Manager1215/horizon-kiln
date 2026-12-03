@@ -15,5 +15,6 @@ public class SignBlockEntity extends net.minecraft.world.level.block.entity.Bloc
     public boolean updateText(java.util.function.UnaryOperator<net.minecraft.world.level.block.entity.SignText> p0, net.minecraft.world.level.block.entity.SignTextSlot p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignBlockEntity.updateText"); return false; }
     public void setText(net.minecraft.world.level.block.entity.SignText p0, net.minecraft.world.level.block.entity.SignTextSlot p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignBlockEntity.setText"); }
     public boolean isWaxed() { kiln.Missing.called("net.minecraft.world.level.block.entity.SignBlockEntity.isWaxed"); return false; }
+    public boolean setWaxed(boolean p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignBlockEntity.setWaxed"); return false; }
     protected SignBlockEntity() { super((net.minecraft.world.level.block.entity.BlockEntityType) null, (net.minecraft.core.BlockPos) null, (net.minecraft.world.level.block.state.BlockState) null); }
 }

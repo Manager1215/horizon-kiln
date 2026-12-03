@@ -4,5 +4,6 @@
 package net.minecraft.client.renderer.entity.state;
 
 public class ZombieRenderState extends net.minecraft.client.renderer.entity.state.UndeadRenderState {
+    public boolean isConverting;
     public ZombieRenderState() { super(); }
 }

@@ -15,6 +15,8 @@ public interface ContainerEntity extends net.minecraft.world.Container, net.mine
     net.minecraft.world.level.Level level();
     boolean isRemoved();
     default boolean isEmpty() { kiln.Missing.called("net.minecraft.world.entity.vehicle.ContainerEntity.isEmpty"); return false; }
+    default net.minecraft.world.InteractionResult interactWithContainerVehicle(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.vehicle.ContainerEntity.interactWithContainerVehicle"); return null; }
     default void unpackChestVehicleLootTable(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.vehicle.ContainerEntity.unpackChestVehicleLootTable"); }
+    default void setChestVehicleItem(int p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.vehicle.ContainerEntity.setChestVehicleItem"); }
     default boolean isChestVehicleStillValid(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.vehicle.ContainerEntity.isChestVehicleStillValid"); return false; }
 }

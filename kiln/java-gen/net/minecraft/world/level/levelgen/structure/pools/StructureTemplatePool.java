@@ -13,12 +13,12 @@ public class StructureTemplatePool {
     public int getMaxSize(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.getMaxSize"); return 0; }
     public net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> getFallback() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.getFallback"); return null; }
     public net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement getRandomTemplate(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.getRandomTemplate"); return null; }
-    public java.util.List<net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement> getShuffledTemplates(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.getShuffledTemplates"); return null; }
+    public java.util.List<net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement> getShuffledTemplates(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.getShuffledTemplates"); return new java.util.ArrayList<>(); }
     public int size() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.size"); return 0; }
     protected StructureTemplatePool() {  }
     public static enum Projection implements net.minecraft.util.StringRepresentable {
         TERRAIN_MATCHING, RIGID;
-        public com.google.common.collect.ImmutableList<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor> getProcessors() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.getProcessors"); return null; }
+        public com.google.common.collect.ImmutableList<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor> getProcessors() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.getProcessors"); return com.google.common.collect.ImmutableList.of(); }
         public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.getSerializedName"); return null; }
     }
 }

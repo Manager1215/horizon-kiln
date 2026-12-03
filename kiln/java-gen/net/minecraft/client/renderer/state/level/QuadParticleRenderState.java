@@ -5,5 +5,9 @@ package net.minecraft.client.renderer.state.level;
 
 public class QuadParticleRenderState implements net.minecraft.client.renderer.state.level.ParticleGroupRenderState {
     public QuadParticleRenderState() {  }
+    public void add(net.minecraft.client.particle.SingleQuadParticle.Layer p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, float p12, int p13, int p14) { kiln.Missing.called("net.minecraft.client.renderer.state.level.QuadParticleRenderState.add"); }
     public void submit(net.minecraft.client.renderer.SubmitNodeCollector p0, net.minecraft.client.renderer.state.level.CameraRenderState p1) { kiln.Missing.called("net.minecraft.client.renderer.state.level.QuadParticleRenderState.submit"); }
+    public static interface ParticleConsumer {
+        void consume(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, int p12, int p13);
+    }
 }

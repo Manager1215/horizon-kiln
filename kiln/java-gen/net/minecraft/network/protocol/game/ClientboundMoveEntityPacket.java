@@ -6,6 +6,7 @@ package net.minecraft.network.protocol.game;
 public abstract class ClientboundMoveEntityPacket implements net.minecraft.network.protocol.game.MovementPacket<net.minecraft.network.protocol.game.ClientGamePacketListener> {
     protected ClientboundMoveEntityPacket(int p0, net.minecraft.network.protocol.game.VecDelta p1, byte p2, byte p3, boolean p4, boolean p5, boolean p6) {  }
     public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener p0) { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.handle"); }
+    public net.minecraft.world.entity.Entity getEntity(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.getEntity"); return null; }
     public boolean hasRotation() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.hasRotation"); return false; }
     public boolean hasPosition() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.hasPosition"); return false; }
     protected ClientboundMoveEntityPacket() {  }

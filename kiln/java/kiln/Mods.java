@@ -35,16 +35,18 @@ public final class Mods {
                     + Runtime.version().update(), "Java", "The Java Kiln runs the mods in"));
             found.add(container("fabricloader", "0.20.1", "Fabric Loader", "Kiln stands in for Fabric Loader"));
             found.add(container("fabric-api", "0.165.0+26.3", "Fabric API", "Kiln stands in for the Fabric API"));
+            Map<String, JsonObject> modules = new LinkedHashMap<>();
             try {
                 Enumeration<URL> manifests = Mods.class.getClassLoader().getResources("fabric.mod.json");
                 while (manifests.hasMoreElements()) {
                     URL manifest = manifests.nextElement();
                     try (Reader r = new InputStreamReader(manifest.openStream(), StandardCharsets.UTF_8)) {
                         JsonObject json = JsonParser.parseReader(r).getAsJsonObject();
+                        carried(manifest, json, modules);
                         String id = text(json, "id");
                         if (!id.isEmpty() && found.stream().noneMatch(m -> m.getMetadata().getId().equals(id))) {
                             found.add(container(id, text(json, "version"), text(json, "name"),
-                                    text(json, "description"), json.get("icon"), manifest));
+                                    text(json, "description"), json.get("icon"), manifest, json));
                             if (json.get("entrypoints") instanceof JsonObject e) {
                                 ENTRYPOINTS.put(id, e);
                             }
@@ -56,9 +58,93 @@ public final class Mods {
             } catch (IOException e) {
                 Host.send("log", "Kiln can't list the mods: " + e);
             }
+            modules.forEach((id, json) -> {
+                if (found.stream().noneMatch(m -> m.getMetadata().getId().equals(id))) {
+                    found.add(container(id, text(json, "version"), text(json, "name"), text(json, "description"),
+                            json.get("icon"), null, json));
+                }
+            });
             all = Collections.unmodifiableList(found);
         }
         return all;
+    }
+
+    /** How deep jars inside jars are followed for the Fabric API's modules (the real fabric-api jar nests its own). */
+    private static final int NESTED_DEPTH = 3;
+
+    /**
+     * The Fabric API's modules the mod of {@code manifest} carries (its {@code jars}, and theirs), into {@code
+     * modules} by id, the newest of each, as Fabric Loader keeps one copy (D-252, D-312). Kiln leaves their jars off
+     * Java's class path, for its own Fabric API stands in for them; Fabric still lists each as a loaded mod, so a mod
+     * that carries {@code fabric-rendering-v1} and asks {@code isModLoaded} for it, or reads its version, gets the
+     * answer it would under Fabric.
+     */
+    private static void carried(URL manifest, JsonObject json, Map<String, JsonObject> modules) {
+        String where = manifest.toString();
+        if (!where.endsWith("fabric.mod.json")) {
+            return;
+        }
+        String base = where.substring(0, where.length() - "fabric.mod.json".length());
+        for (com.google.gson.JsonElement nested : jars(json)) {
+            String file = nested.isJsonObject() ? text(nested.getAsJsonObject(), "file") : "";
+            if (file.isEmpty()) {
+                continue;
+            }
+            try {
+                java.net.URLConnection c = new URL(base + file).openConnection();
+                c.setUseCaches(false);
+                try (java.io.InputStream in = c.getInputStream()) {
+                    modules(in.readAllBytes(), modules, 1);
+                }
+            } catch (IOException | RuntimeException e) {
+                // A nested jar Kiln can't read: the runtime left it alone too.
+            }
+        }
+    }
+
+    private static void modules(byte[] jar, Map<String, JsonObject> modules, int depth) throws IOException {
+        Map<String, byte[]> nested = new LinkedHashMap<>();
+        JsonObject json = null;
+        try (java.util.zip.ZipInputStream zip = new java.util.zip.ZipInputStream(
+                new java.io.ByteArrayInputStream(jar))) {
+            for (java.util.zip.ZipEntry e; (e = zip.getNextEntry()) != null; ) {
+                if (e.getName().equals("fabric.mod.json")) {
+                    json = JsonParser.parseString(new String(zip.readAllBytes(), StandardCharsets.UTF_8))
+                            .getAsJsonObject();
+                } else if (depth < NESTED_DEPTH && e.getName().startsWith("META-INF/jars/")
+                        && e.getName().endsWith(".jar")) {
+                    nested.put(e.getName(), zip.readAllBytes());
+                }
+            }
+        }
+        // Only the Fabric API's own modules (as the runtime's `nested_jars` tells them): a library a mod carries is on
+        // the class path and lists itself.
+        if (json == null || !fabricApiModule(json)) {
+            return;
+        }
+        String id = text(json, "id");
+        JsonObject kept = modules.get(id);
+        if (!id.isEmpty() && (kept == null
+                || Versions.compare(Versions.of(text(json, "version")), Versions.of(text(kept, "version"))) > 0)) {
+            modules.put(id, json);
+        }
+        for (com.google.gson.JsonElement entry : jars(json)) {
+            String file = entry.isJsonObject() ? text(entry.getAsJsonObject(), "file") : "";
+            if (nested.get(file) != null) {
+                modules(nested.get(file), modules, depth + 1);
+            }
+        }
+    }
+
+    /** A fabric.mod.json's {@code jars}: none where it has none, or not as a list. */
+    private static Iterable<com.google.gson.JsonElement> jars(JsonObject json) {
+        return json.get("jars") instanceof com.google.gson.JsonArray list ? list : java.util.List.of();
+    }
+
+    /** A fabric.mod.json of the Fabric API or one of its modules: each module's says its lifecycle (D-252). */
+    static boolean fabricApiModule(JsonObject json) {
+        return text(json, "id").equals("fabric-api") || json.get("custom") instanceof JsonObject custom
+                && custom.has("fabric-api:module-lifecycle");
     }
 
     /** Each mod's {@code entrypoints} as its fabric.mod.json has them, by mod id, in the mods' order. */
@@ -90,18 +176,67 @@ public final class Mods {
     }
 
     private static ModContainer container(String id, String version, String name, String description) {
-        return container(id, version, name, description, null, null);
+        return container(id, version, name, description, null, null, new JsonObject());
     }
 
     /**
      * A mod Fabric Loader lists: its fabric.mod.json's fields, its {@code icon} (a path, or paths by size) and where
      * that file is ({@code manifest}, its URL in the jar), for its files ({@code findPath}): a config screen's or
-     * JEI's mod icons (D-179).
+     * JEI's mod icons (D-179). The rest of the file ({@code json}) as Fabric reads it: authors, provides, custom values,
+     * dependencies (D-253); its version a semantic one where it reads as one.
      */
     private static ModContainer container(String id, String version, String name, String description,
-            com.google.gson.JsonElement icon, URL manifest) {
-        Version v = () -> version;
+            com.google.gson.JsonElement icon, URL manifest, JsonObject json) {
+        Version v = Versions.of(version);
+        java.util.List<String> provides = ModJson.strings(json, "provides");
+        java.util.List<net.fabricmc.loader.api.metadata.Person> authors = ModJson.people(json, "authors");
+        java.util.List<net.fabricmc.loader.api.metadata.Person> contributors = ModJson.people(json, "contributors");
+        net.fabricmc.loader.api.metadata.ContactInformation contact = ModJson.contact(json.get("contact"));
+        java.util.List<String> license = ModJson.strings(json, "license");
+        net.fabricmc.loader.api.metadata.ModEnvironment environment = ModJson.environment(json);
+        java.util.List<net.fabricmc.loader.api.metadata.ModDependency> dependencies = ModJson.dependencies(json);
+        Map<String, net.fabricmc.loader.api.metadata.CustomValue> custom = ModJson.custom(json);
         ModMetadata metadata = new ModMetadata() {
+            @Override
+            public java.util.Collection<String> getProvides() {
+                return provides;
+            }
+
+            @Override
+            public java.util.Collection<net.fabricmc.loader.api.metadata.Person> getAuthors() {
+                return authors;
+            }
+
+            @Override
+            public java.util.Collection<net.fabricmc.loader.api.metadata.Person> getContributors() {
+                return contributors;
+            }
+
+            @Override
+            public net.fabricmc.loader.api.metadata.ContactInformation getContact() {
+                return contact;
+            }
+
+            @Override
+            public java.util.Collection<String> getLicense() {
+                return license;
+            }
+
+            @Override
+            public net.fabricmc.loader.api.metadata.ModEnvironment getEnvironment() {
+                return environment;
+            }
+
+            @Override
+            public java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getDependencies() {
+                return dependencies;
+            }
+
+            @Override
+            public Map<String, net.fabricmc.loader.api.metadata.CustomValue> getCustomValues() {
+                return custom;
+            }
+
             @Override
             public String getId() {
                 return id;
@@ -135,11 +270,18 @@ public final class Mods {
 
             @Override
             public java.util.Optional<java.nio.file.Path> findPath(String file) {
-                return manifest == null ? java.util.Optional.empty() : Mods.findPath(id, manifest, file);
+                if (manifest == null) {
+                    return "minecraft".equals(id) ? Mods.gameFile(file) : java.util.Optional.empty();
+                }
+                return Mods.findPath(id, manifest, file);
             }
 
             @Override
             public java.util.List<java.nio.file.Path> getRootPaths() {
+                if (manifest == null) {
+                    return "minecraft".equals(id) ? Mods.gameModRoot().map(java.util.List::of).orElse(java.util.List.of())
+                            : java.util.List.of();
+                }
                 return Mods.root(manifest).map(java.util.List::of).orElse(java.util.List.of());
             }
 
@@ -206,6 +348,73 @@ public final class Mods {
             // A URL Java's paths can't take: no origin.
         }
         return java.util.Optional.empty();
+    }
+
+    /**
+     * The game's own files as its jar has them ({@code data/minecraft/worldgen/...}, {@code assets/...}): the folder of
+     * the game's prepared resources, when the game said where they are (D-314). A library that reads the game's
+     * structure sets through the {@code minecraft} container finds them there (Cristel Lib).
+     */
+    static java.util.Optional<java.nio.file.Path> gameRoot() {
+        String resources = System.getProperty("kiln.resources", "");
+        if (resources.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        java.nio.file.Path root = java.nio.file.Path.of(resources);
+        return java.nio.file.Files.isDirectory(root) ? java.util.Optional.of(root) : java.util.Optional.empty();
+    }
+
+    private static java.util.Optional<java.nio.file.Path> gameModRoot;
+
+    /**
+     * The {@code minecraft} container's root (D-343): the game's prepared resources without the namespaces of the Java
+     * mods, which the prepared resources also carry (their imported content) but each mod's own jar holds already. A
+     * library that reads every mod's root (WorldWeaver's block definitions) would find a mod's files twice and refuse
+     * them. A folder of links to the rest, made once; the resources folder itself where links can't be made.
+     */
+    static synchronized java.util.Optional<java.nio.file.Path> gameModRoot() {
+        if (gameModRoot == null) {
+            gameModRoot = gameRoot().map(Mods::withoutModNamespaces);
+        }
+        return gameModRoot;
+    }
+
+    private static java.nio.file.Path withoutModNamespaces(java.nio.file.Path root) {
+        java.util.Set<String> mods = new java.util.HashSet<>();
+        for (ModContainer mod : all()) {
+            String id = mod.getMetadata().getId();
+            if (!id.equals("minecraft")) {
+                mods.add(id);
+            }
+        }
+        try (java.util.stream.Stream<java.nio.file.Path> top = java.nio.file.Files.list(root)) {
+            java.nio.file.Path view = java.nio.file.Files.createTempDirectory("kiln-game-root");
+            for (java.nio.file.Path entry : top.toList()) {
+                java.nio.file.Path name = entry.getFileName();
+                boolean byNamespace = (name.toString().equals("data") || name.toString().equals("assets"))
+                        && java.nio.file.Files.isDirectory(entry);
+                if (!byNamespace) {
+                    java.nio.file.Files.createSymbolicLink(view.resolve(name.toString()), entry);
+                    continue;
+                }
+                java.nio.file.Path folder = java.nio.file.Files.createDirectory(view.resolve(name.toString()));
+                try (java.util.stream.Stream<java.nio.file.Path> namespaces = java.nio.file.Files.list(entry)) {
+                    for (java.nio.file.Path ns : namespaces.toList()) {
+                        if (!mods.contains(ns.getFileName().toString())) {
+                            java.nio.file.Files.createSymbolicLink(folder.resolve(ns.getFileName().toString()), ns);
+                        }
+                    }
+                }
+            }
+            return view;
+        } catch (IOException | RuntimeException e) {
+            return root;
+        }
+    }
+
+    static java.util.Optional<java.nio.file.Path> gameFile(String file) {
+        String name = file.startsWith("/") ? file.substring(1) : file;
+        return gameRoot().map(root -> root.resolve(name)).filter(java.nio.file.Files::exists);
     }
 
     /** The mod's root as Fabric's getRootPaths: its folder, or its jar's root through Java's zip file system. */

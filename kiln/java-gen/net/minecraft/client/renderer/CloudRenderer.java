@@ -6,6 +6,7 @@ package net.minecraft.client.renderer;
 public class CloudRenderer extends net.minecraft.server.packs.resources.SimplePreparableReloadListener<java.util.Optional<net.minecraft.client.renderer.CloudRenderer.TextureData>> implements java.lang.AutoCloseable {
     private net.minecraft.client.renderer.CloudRenderer.TextureData texture;
     public CloudRenderer() { super(); }
+    public void markForRebuild() { kiln.Missing.called("net.minecraft.client.renderer.CloudRenderer.markForRebuild"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.CloudRenderer.close"); }
     public static enum RelativeCameraPos {
         ABOVE_CLOUDS, INSIDE_CLOUDS, BELOW_CLOUDS;

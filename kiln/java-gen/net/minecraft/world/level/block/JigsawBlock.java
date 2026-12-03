@@ -9,5 +9,6 @@ public class JigsawBlock extends net.minecraft.world.level.block.Block implement
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.JigsawBlock.newBlockEntity"); return null; }
     public static boolean canAttach(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.JigsawBlockInfo p0, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.JigsawBlockInfo p1) { kiln.Missing.called("net.minecraft.world.level.block.JigsawBlock.canAttach"); return false; }
     public static net.minecraft.core.Direction getFrontFacing(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.JigsawBlock.getFrontFacing"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.JigsawBlock.ORIENTATION); }
     protected JigsawBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

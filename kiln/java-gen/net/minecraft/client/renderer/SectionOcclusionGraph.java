@@ -6,5 +6,18 @@ package net.minecraft.client.renderer;
 public class SectionOcclusionGraph {
     public boolean needsFullUpdate;
     public java.util.concurrent.Future<?> fullUpdateTask;
+    private java.util.concurrent.atomic.AtomicReference<net.minecraft.client.renderer.SectionOcclusionGraph.GraphState> currentGraph;
+    private java.util.concurrent.atomic.AtomicBoolean needsFrustumUpdate;
     public SectionOcclusionGraph() {  }
+    public void waitAndReset(net.minecraft.client.renderer.ViewArea p0) { kiln.Missing.called("net.minecraft.client.renderer.SectionOcclusionGraph.waitAndReset"); }
+    public void invalidate() { kiln.Missing.called("net.minecraft.client.renderer.SectionOcclusionGraph.invalidate"); }
+    public boolean consumeFrustumUpdate() { kiln.Missing.called("net.minecraft.client.renderer.SectionOcclusionGraph.consumeFrustumUpdate"); return false; }
+    public void schedulePropagationFrom(net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection p0) { kiln.Missing.called("net.minecraft.client.renderer.SectionOcclusionGraph.schedulePropagationFrom"); }
+    public void update(net.minecraft.client.renderer.state.level.CameraRenderState p0, int p1, net.minecraft.client.renderer.state.level.ChunkLoadingRenderState p2) { kiln.Missing.called("net.minecraft.client.renderer.SectionOcclusionGraph.update"); }
+    static record GraphState(net.minecraft.client.renderer.SectionOcclusionGraph.GraphStorage storage, java.util.concurrent.BlockingQueue<net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection> sectionsToPropagateFrom) {
+    }
+    static class GraphStorage {
+        public GraphStorage(net.minecraft.client.renderer.ViewArea p0) {  }
+        protected GraphStorage() {  }
+    }
 }

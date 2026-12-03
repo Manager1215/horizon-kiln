@@ -4,5 +4,5 @@
 package net.minecraft.data.worldgen;
 
 public interface BlockStateProviders {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider> SOIL_BENEATH_TREE = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider> SOIL_BENEATH_TREE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/block_state_provider")), net.minecraft.resources.Identifier.withDefaultNamespace("soil_beneath_tree"));
 }

@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class UsedEnderEyeTrigger {
-    public UsedEnderEyeTrigger() {  }
+public class UsedEnderEyeTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.UsedEnderEyeTrigger.TriggerInstance> {
+    public UsedEnderEyeTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.UsedEnderEyeTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.UsedEnderEyeTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.UsedEnderEyeTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, net.minecraft.advancements.predicates.MinMaxBounds.Doubles distance) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

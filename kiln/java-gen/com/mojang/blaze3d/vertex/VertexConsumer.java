@@ -13,6 +13,16 @@ public interface VertexConsumer {
     com.mojang.blaze3d.vertex.VertexConsumer setUv3(float p0, float p1);
     com.mojang.blaze3d.vertex.VertexConsumer setNormal(float p0, float p1, float p2);
     com.mojang.blaze3d.vertex.VertexConsumer setLineWidth(float p0);
+    default void addVertex(float p0, float p1, float p2, int p3, float p4, float p5, int p6, int p7, float p8, float p9, float p10) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.addVertex"); }
     default com.mojang.blaze3d.vertex.VertexConsumer setColor(float p0, float p1, float p2, float p3) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.setColor"); return this; }
+    default com.mojang.blaze3d.vertex.VertexConsumer setLight(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.setLight"); return this; }
+    default com.mojang.blaze3d.vertex.VertexConsumer setOverlay(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.setOverlay"); return this; }
+    default void putBlockBakedQuad(float p0, float p1, float p2, net.minecraft.client.resources.model.geometry.BakedQuad p3, com.mojang.blaze3d.vertex.QuadInstance p4) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.putBlockBakedQuad"); }
+    default void putBakedQuad(com.mojang.blaze3d.vertex.PoseStack.Pose p0, net.minecraft.client.resources.model.geometry.BakedQuad p1, com.mojang.blaze3d.vertex.QuadInstance p2) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.putBakedQuad"); }
+    default com.mojang.blaze3d.vertex.VertexConsumer addVertex(org.joml.Vector3fc p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.addVertex"); return this; }
+    default com.mojang.blaze3d.vertex.VertexConsumer addVertex(com.mojang.blaze3d.vertex.PoseStack.Pose p0, org.joml.Vector3fc p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.addVertex"); return this; }
+    default com.mojang.blaze3d.vertex.VertexConsumer addVertex(com.mojang.blaze3d.vertex.PoseStack.Pose p0, float p1, float p2, float p3) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.addVertex"); return this; }
     default com.mojang.blaze3d.vertex.VertexConsumer addVertex(org.joml.Matrix4fc p0, float p1, float p2, float p3) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.addVertex"); return this; }
+    default com.mojang.blaze3d.vertex.VertexConsumer addVertexWith2DPose(org.joml.Matrix3x2fc p0, float p1, float p2) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.addVertexWith2DPose"); return this; }
+    default com.mojang.blaze3d.vertex.VertexConsumer setNormal(com.mojang.blaze3d.vertex.PoseStack.Pose p0, float p1, float p2, float p3) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexConsumer.setNormal"); return this; }
 }

@@ -5,5 +5,6 @@ package net.minecraft.server.network;
 
 public class ServerConnectionListener {
     public ServerConnectionListener(net.minecraft.server.MinecraftServer p0) {  }
+    public void tick() { kiln.Missing.called("net.minecraft.server.network.ServerConnectionListener.tick"); }
     protected ServerConnectionListener() {  }
 }

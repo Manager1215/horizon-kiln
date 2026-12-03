@@ -4,6 +4,8 @@
 package net.minecraft.client.resources.model.cuboid;
 
 public record ItemTransform(org.joml.Vector3fc rotation, org.joml.Vector3fc translation, org.joml.Vector3fc scale) {
+    public static final net.minecraft.client.resources.model.cuboid.ItemTransform NO_TRANSFORM = new net.minecraft.client.resources.model.cuboid.ItemTransform((org.joml.Vector3fc) null, (org.joml.Vector3fc) null, (org.joml.Vector3fc) null);
+    public void apply(boolean p0, com.mojang.blaze3d.vertex.PoseStack.Pose p1) { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.ItemTransform.apply"); }
     public static class Deserializer implements com.google.gson.JsonDeserializer<net.minecraft.client.resources.model.cuboid.ItemTransform> {
         public static final org.joml.Vector3fc DEFAULT_ROTATION = null;
         public static final org.joml.Vector3fc DEFAULT_TRANSLATION = null;

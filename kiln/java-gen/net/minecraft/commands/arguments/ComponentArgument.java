@@ -6,6 +6,7 @@ package net.minecraft.commands.arguments;
 public class ComponentArgument extends net.minecraft.util.parsing.packrat.commands.ParserBasedArgument<net.minecraft.network.chat.Component> {
     public static final com.mojang.brigadier.exceptions.DynamicCommandExceptionType ERROR_INVALID_COMPONENT = null;
     public static net.minecraft.network.chat.Component getRawComponent(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.ComponentArgument.getRawComponent"); return kiln.Constants.nothing(net.minecraft.network.chat.Component.class); }
+    public static net.minecraft.network.chat.Component getResolvedComponent(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.ComponentArgument.getResolvedComponent"); return kiln.Constants.nothing(net.minecraft.network.chat.Component.class); }
     public static net.minecraft.commands.arguments.ComponentArgument textComponent(net.minecraft.commands.CommandBuildContext p0) { kiln.Missing.called("net.minecraft.commands.arguments.ComponentArgument.textComponent"); return new net.minecraft.commands.arguments.ComponentArgument(); }
     protected ComponentArgument() { super(); }
 }

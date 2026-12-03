@@ -3,9 +3,10 @@
 
 package net.minecraft.advancements.triggers;
 
-public class ItemDurabilityTrigger {
-    public ItemDurabilityTrigger() {  }
+public class ItemDurabilityTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.ItemDurabilityTrigger.TriggerInstance> {
+    public ItemDurabilityTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.ItemDurabilityTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.ItemDurabilityTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.ItemDurabilityTrigger.codec"); }
+    public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.item.ItemStack p1, int p2) { kiln.Missing.called("net.minecraft.advancements.triggers.ItemDurabilityTrigger.trigger"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item, net.minecraft.advancements.predicates.MinMaxBounds.Ints durability, net.minecraft.advancements.predicates.MinMaxBounds.Ints delta) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }
 }

@@ -4,9 +4,14 @@
 package net.minecraft.world.level.block;
 
 public class AmethystClusterBlock extends net.minecraft.world.level.block.AmethystBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
     private float height;
     private float width;
     public AmethystClusterBlock(float p0, float p1, net.minecraft.world.level.block.state.BlockBehaviour.Properties p2) { super(p2); }
+    protected net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.LevelReader p1, net.minecraft.world.level.ScheduledTickAccess p2, net.minecraft.core.BlockPos p3, net.minecraft.core.Direction p4, net.minecraft.core.BlockPos p5, net.minecraft.world.level.block.state.BlockState p6, net.minecraft.util.RandomSource p7) { kiln.Missing.called("net.minecraft.world.level.block.AmethystClusterBlock.updateShape"); return null; }
+    public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext p0) { kiln.Missing.called("net.minecraft.world.level.block.AmethystClusterBlock.getStateForPlacement"); return null; }
+    protected net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.AmethystClusterBlock.getFluidState"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.AmethystClusterBlock.WATERLOGGED, net.minecraft.world.level.block.AmethystClusterBlock.FACING); }
     protected AmethystClusterBlock() { super(); }
 }

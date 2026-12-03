@@ -4,9 +4,9 @@
 package net.minecraft.data.worldgen.features;
 
 public class TreeFeatures {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> HUGE_BROWN_MUSHROOM = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> HUGE_RED_MUSHROOM = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> OAK = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> AZALEA_TREE = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> HUGE_BROWN_MUSHROOM = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("huge_brown_mushroom"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> HUGE_RED_MUSHROOM = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("huge_red_mushroom"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> OAK = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("oak"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> AZALEA_TREE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("azalea_tree"));
     public TreeFeatures() {  }
 }

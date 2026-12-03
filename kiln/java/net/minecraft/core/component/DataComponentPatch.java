@@ -15,8 +15,7 @@ import java.util.TreeMap;
  */
 public final class DataComponentPatch {
     public static final DataComponentPatch EMPTY = new DataComponentPatch(Map.of());
-    /** As the game writes one: component ids to their saved values. */
-    public static final Codec<DataComponentPatch> CODEC = Codec.unboundedMap(Codec.STRING, Codec.PASSTHROUGH).xmap(
+    private static final Codec<DataComponentPatch> READ = Codec.unboundedMap(Codec.STRING, Codec.PASSTHROUGH).xmap(
             map -> {
                 Map<String, JsonElement> saved = new TreeMap<>();
                 map.forEach((k, v) -> saved.put(k.contains(":") || k.startsWith("!") ? k : "minecraft:" + k,
@@ -28,6 +27,45 @@ public final class DataComponentPatch {
                 patch.saved.forEach((k, v) -> out.put(k, new Dynamic<>(JsonOps.INSTANCE, v)));
                 return out;
             });
+    /**
+     * As the game writes one: component ids to their saved values. A component Kiln knows the type of is written
+     * through its type's codec (D-251): from the saved JSON alone a number's type is lost, and {@code repair_cost} 7
+     * came out as the byte {@code 7b} where the game writes the int 7.
+     */
+    public static final Codec<DataComponentPatch> CODEC = Codec.of(new com.mojang.serialization.Encoder<>() {
+        @Override
+        public <T> com.mojang.serialization.DataResult<T> encode(DataComponentPatch patch,
+                com.mojang.serialization.DynamicOps<T> ops, T prefix) {
+            com.mojang.serialization.RecordBuilder<T> map = ops.mapBuilder();
+            patch.saved.forEach((k, v) -> map.add(ops.createString(k), typed(k, v, ops)));
+            return map.build(prefix);
+        }
+
+        @Override
+        public String toString() {
+            return "DataComponentPatch";
+        }
+    }, READ);
+
+    @SuppressWarnings("unchecked")
+    private static <T, V> T typed(String id, JsonElement saved, com.mojang.serialization.DynamicOps<T> ops) {
+        net.minecraft.resources.Identifier key = id.startsWith("!") ? null
+                : net.minecraft.resources.Identifier.tryParse(id);
+        DataComponentType<V> type = key == null ? null
+                : (DataComponentType<V>) net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE
+                        .getValue(key);
+        if (type != null && type.codec() != null) {
+            com.mojang.serialization.DynamicOps<JsonElement> json =
+                    ops instanceof net.minecraft.resources.RegistryOps<T> registry
+                            ? registry.withParent(JsonOps.INSTANCE) : JsonOps.INSTANCE;
+            java.util.Optional<T> out = type.codec().parse(json, saved)
+                    .flatMap(value -> type.codec().encodeStart(ops, value)).result();
+            if (out.isPresent()) {
+                return out.get();
+            }
+        }
+        return new Dynamic<>(JsonOps.INSTANCE, saved).convert(ops).getValue();
+    }
 
     private final Map<String, JsonElement> saved;
 

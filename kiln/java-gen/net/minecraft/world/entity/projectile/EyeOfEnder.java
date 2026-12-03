@@ -6,6 +6,8 @@ package net.minecraft.world.entity.projectile;
 public class EyeOfEnder extends net.minecraft.world.entity.Entity implements net.minecraft.world.entity.projectile.ItemSupplier {
     public EyeOfEnder(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.EyeOfEnder> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public EyeOfEnder(net.minecraft.world.level.Level p0, double p1, double p2, double p3) { super((net.minecraft.world.entity.EntityType) null, p0); }
+    public void setItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.EyeOfEnder.setItem"); }
     public net.minecraft.world.item.ItemStack getItem() { kiln.Missing.called("net.minecraft.world.entity.projectile.EyeOfEnder.getItem"); return null; }
+    public void signalTo(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.EyeOfEnder.signalTo"); }
     protected EyeOfEnder() { super(); }
 }

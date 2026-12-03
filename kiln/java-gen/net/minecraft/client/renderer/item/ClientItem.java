@@ -4,7 +4,11 @@
 package net.minecraft.client.renderer.item;
 
 public record ClientItem(net.minecraft.client.renderer.item.ItemModel.Unbaked model, net.minecraft.client.renderer.item.ClientItem.Properties properties, net.minecraft.util.RegistryContextSwapper registrySwapper) {
+    public static final com.mojang.serialization.Codec<net.minecraft.client.renderer.item.ClientItem> CODEC = kiln.Constants.codec("net.minecraft.client.renderer.item.ClientItem.CODEC");
     public ClientItem(net.minecraft.client.renderer.item.ItemModel.Unbaked p0, net.minecraft.client.renderer.item.ClientItem.Properties p1) { this(p0, p1, (net.minecraft.util.RegistryContextSwapper) null); }
+    public net.minecraft.client.renderer.item.ClientItem withRegistrySwapper(net.minecraft.util.RegistryContextSwapper p0) { kiln.Missing.called("net.minecraft.client.renderer.item.ClientItem.withRegistrySwapper"); return this; }
     public static record Properties(boolean handAnimationOnSwap, boolean oversizedInGui, float swapAnimationScale) {
+        public static final net.minecraft.client.renderer.item.ClientItem.Properties DEFAULT = new net.minecraft.client.renderer.item.ClientItem.Properties((boolean) false, (boolean) false, (float) 0.0F);
+        public boolean equals(java.lang.Object p0) { kiln.Missing.called("net.minecraft.client.renderer.item.ClientItem.Properties.equals"); return false; }
     }
 }

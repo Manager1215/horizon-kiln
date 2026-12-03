@@ -4,6 +4,7 @@
 package net.minecraft.world.waypoints;
 
 public abstract class TrackedWaypoint implements net.minecraft.world.waypoints.Waypoint {
+    public net.minecraft.world.waypoints.Waypoint.Icon icon() { kiln.Missing.called("net.minecraft.world.waypoints.TrackedWaypoint.icon"); return null; }
     protected TrackedWaypoint() {  }
     public static interface Camera {
         float yaw();

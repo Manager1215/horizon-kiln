@@ -5,8 +5,13 @@ package net.minecraft.world.entity.animal.equine;
 
 public class Horse extends net.minecraft.world.entity.animal.equine.AbstractHorse {
     public Horse(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.equine.Horse> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.readAdditionalSaveData"); }
     public net.minecraft.world.entity.animal.equine.Variant getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.get"); return null; }
     public net.minecraft.world.entity.animal.equine.Markings getMarkings() { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.getMarkings"); return null; }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.finalizeSpawn"); return null; }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.animal.equine.Horse.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
     protected Horse() { super(); }
 }

@@ -5,5 +5,7 @@ package net.minecraft.client.renderer;
 
 public class MapRenderer {
     public MapRenderer(net.minecraft.client.resources.model.sprite.AtlasManager p0, net.minecraft.client.resources.MapTextureManager p1) {  }
+    public void render(net.minecraft.client.renderer.state.MapRenderState p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, boolean p3, int p4) { kiln.Missing.called("net.minecraft.client.renderer.MapRenderer.render"); }
+    public void extractRenderState(net.minecraft.world.level.saveddata.maps.MapId p0, net.minecraft.world.level.saveddata.maps.MapItemSavedData p1, net.minecraft.client.renderer.state.MapRenderState p2) { kiln.Missing.called("net.minecraft.client.renderer.MapRenderer.extractRenderState"); }
     protected MapRenderer() {  }
 }

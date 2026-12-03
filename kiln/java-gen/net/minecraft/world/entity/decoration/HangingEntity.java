@@ -7,6 +7,7 @@ public abstract class HangingEntity extends net.minecraft.world.entity.decoratio
     protected HangingEntity(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.HangingEntity> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected HangingEntity(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.HangingEntity> p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2) { super(p0, p1, p2); }
     public net.minecraft.core.Direction getDirection() { kiln.Missing.called("net.minecraft.world.entity.decoration.HangingEntity.getDirection"); return null; }
+    protected boolean canCoexist(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.HangingEntity.canCoexist"); return false; }
     public float rotate(net.minecraft.world.level.block.Rotation p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.HangingEntity.rotate"); return 0.0F; }
     protected HangingEntity() { super(); }
 }

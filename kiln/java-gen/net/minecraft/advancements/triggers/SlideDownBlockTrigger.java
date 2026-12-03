@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class SlideDownBlockTrigger {
-    public SlideDownBlockTrigger() {  }
+public class SlideDownBlockTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.SlideDownBlockTrigger.TriggerInstance> {
+    public SlideDownBlockTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.SlideDownBlockTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.SlideDownBlockTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.SlideDownBlockTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.level.block.Block>> block, java.util.Optional<net.minecraft.advancements.predicates.StatePropertiesPredicate> state) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

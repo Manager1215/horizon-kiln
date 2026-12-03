@@ -4,5 +4,7 @@
 package net.minecraft.advancements.predicates;
 
 public record TagPredicate<T>(net.minecraft.core.HolderSet<T> tag, boolean expected) {
+    public static <T> net.minecraft.advancements.predicates.TagPredicate<T> is(net.minecraft.core.HolderGetter<T> p0, net.minecraft.tags.TagKey<T> p1) { kiln.Missing.called("net.minecraft.advancements.predicates.TagPredicate.is"); return new net.minecraft.advancements.predicates.TagPredicate<>((net.minecraft.core.HolderSet) null, (boolean) false); }
     public static <T> net.minecraft.advancements.predicates.TagPredicate<T> is(net.minecraft.core.HolderSet<T> p0) { kiln.Missing.called("net.minecraft.advancements.predicates.TagPredicate.is"); return new net.minecraft.advancements.predicates.TagPredicate<>((net.minecraft.core.HolderSet) null, (boolean) false); }
+    public static <T> net.minecraft.advancements.predicates.TagPredicate<T> isNot(net.minecraft.core.HolderGetter<T> p0, net.minecraft.tags.TagKey<T> p1) { kiln.Missing.called("net.minecraft.advancements.predicates.TagPredicate.isNot"); return new net.minecraft.advancements.predicates.TagPredicate<>((net.minecraft.core.HolderSet) null, (boolean) false); }
 }

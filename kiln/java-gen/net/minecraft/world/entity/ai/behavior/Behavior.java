@@ -8,8 +8,9 @@ public abstract class Behavior<E extends net.minecraft.world.entity.LivingEntity
     public Behavior(java.util.Map<net.minecraft.world.entity.ai.memory.MemoryModuleType<?>, net.minecraft.world.entity.ai.memory.MemoryStatus> p0, int p1) {  }
     public Behavior(java.util.Map<net.minecraft.world.entity.ai.memory.MemoryModuleType<?>, net.minecraft.world.entity.ai.memory.MemoryStatus> p0, int p1, int p2) {  }
     public net.minecraft.world.entity.ai.behavior.Behavior.Status getStatus() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.getStatus"); return null; }
-    public java.util.Set<net.minecraft.world.entity.ai.memory.MemoryModuleType<?>> getRequiredMemories() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.getRequiredMemories"); return null; }
+    public java.util.Set<net.minecraft.world.entity.ai.memory.MemoryModuleType<?>> getRequiredMemories() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.getRequiredMemories"); return new java.util.HashSet<>(); }
     public boolean tryStart(net.minecraft.server.level.ServerLevel p0, E p1, long p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.tryStart"); return false; }
+    protected void start(net.minecraft.server.level.ServerLevel p0, E p1, long p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.start"); }
     public void tickOrStop(net.minecraft.server.level.ServerLevel p0, E p1, long p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.tickOrStop"); }
     public void doStop(net.minecraft.server.level.ServerLevel p0, E p1, long p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.doStop"); }
     protected void stop(net.minecraft.server.level.ServerLevel p0, E p1, long p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.Behavior.stop"); }

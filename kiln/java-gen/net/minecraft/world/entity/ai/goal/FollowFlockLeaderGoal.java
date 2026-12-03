@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.goal;
 
 public class FollowFlockLeaderGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public FollowFlockLeaderGoal(net.minecraft.world.entity.animal.fish.AbstractSchoolingFish p0) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.FollowFlockLeaderGoal.canUse"); return false; }
     protected FollowFlockLeaderGoal() { super(); }
 }

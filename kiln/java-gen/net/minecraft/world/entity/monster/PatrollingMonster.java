@@ -6,5 +6,7 @@ package net.minecraft.world.entity.monster;
 public abstract class PatrollingMonster extends net.minecraft.world.entity.monster.Monster {
     protected PatrollingMonster(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.PatrollingMonster> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public static boolean checkPatrollingMonsterSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.PatrollingMonster> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.PatrollingMonster.checkPatrollingMonsterSpawnRules"); return false; }
+    public void setPatrolLeader(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.monster.PatrollingMonster.setPatrolLeader"); }
+    public void findPatrolTarget() { kiln.Missing.called("net.minecraft.world.entity.monster.PatrollingMonster.findPatrolTarget"); }
     protected PatrollingMonster() { super(); }
 }

@@ -3,6 +3,9 @@
 
 package net.minecraft.world.entity.vehicle.minecart;
 
-public class MinecartChest {
-    protected MinecartChest() {}
+public class MinecartChest extends net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer {
+    public MinecartChest(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.vehicle.minecart.MinecartChest> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.item.ItemStack getPickResult() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartChest.getPickResult"); return null; }
+    public int getContainerSize() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartChest.getContainerSize"); return 0; }
+    protected MinecartChest() { super(); }
 }

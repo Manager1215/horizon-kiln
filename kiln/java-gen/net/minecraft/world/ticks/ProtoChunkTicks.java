@@ -9,5 +9,5 @@ public class ProtoChunkTicks<T> implements net.minecraft.world.ticks.TickContain
     public void schedule(net.minecraft.world.ticks.ScheduledTick<T> p0) { kiln.Missing.called("net.minecraft.world.ticks.ProtoChunkTicks.schedule"); }
     public boolean hasScheduledTick(net.minecraft.core.BlockPos p0, T p1) { kiln.Missing.called("net.minecraft.world.ticks.ProtoChunkTicks.hasScheduledTick"); return false; }
     public int count() { kiln.Missing.called("net.minecraft.world.ticks.ProtoChunkTicks.count"); return 0; }
-    public java.util.List<net.minecraft.world.ticks.SavedTick<T>> pack(long p0) { kiln.Missing.called("net.minecraft.world.ticks.ProtoChunkTicks.pack"); return null; }
+    public java.util.List<net.minecraft.world.ticks.SavedTick<T>> pack(long p0) { kiln.Missing.called("net.minecraft.world.ticks.ProtoChunkTicks.pack"); return new java.util.ArrayList<>(); }
 }

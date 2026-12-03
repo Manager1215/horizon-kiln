@@ -36,7 +36,8 @@ public record ItemAttributeModifiers(List<ItemAttributeModifiers.Entry> modifier
             new DecimalFormat("#.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
 
     public ItemAttributeModifiers {
-        modifiers = List.copyOf(modifiers);
+        // None for null (D-254): a generated stand-in makes one with nothing in it (ArmorMaterial.createAttributes).
+        modifiers = modifiers == null ? List.of() : List.copyOf(modifiers);
     }
 
     public static Builder builder() {

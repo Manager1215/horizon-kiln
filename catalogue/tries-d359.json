@@ -1,0 +1,306 @@
+{
+ "about": "D-359 tries: Hardcore Revival's knockout (a knocked-out player can't use a lever), Villager Names' name in the game",
+ "mods": [
+  {
+   "id": "hardcore-revival",
+   "name": "Hardcore Revival",
+   "version": "26.3.0.1+fabric-26.3",
+   "feature": "Instead of dying the player is knocked out and can be revived by others, or gives up.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/HqKoXaXz/versions/9d4cslv4/hardcorerevival-fabric-26.3-26.3.0.1.jar",
+    "sha256": "c599e9538283af9e5a64e5443fbb8cbb89452060f733106dfd942ee2f07c63f3"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "clear @s"
+      ],
+      [
+       "command",
+       "setblock 2 200 0 minecraft:lever[face=floor]"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "ctl",
+       "interact",
+       2,
+       200,
+       0
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if block 2 200 0 minecraft:lever[powered=true] run tellraw @a \"kiln-check: the lever moves before\""
+      ],
+      [
+       "ctl",
+       "interact",
+       2,
+       200,
+       0
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if block 2 200 0 minecraft:lever[powered=false] run tellraw @a \"kiln-check: the lever is off again\""
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "scoreboard objectives add kq dummy"
+      ],
+      [
+       "command",
+       "damage @s 1000 minecraft:generic"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "execute store result score @s kq run data get entity @s Health"
+      ],
+      [
+       "command",
+       "execute if score @s kq matches 1.. run tellraw @s \"kiln-check: alive after damage\""
+      ],
+      [
+       "command",
+       "execute if score @s kq matches 0 run tellraw @s \"kiln-check: dead after damage\""
+      ],
+      [
+       "ctl",
+       "interact",
+       2,
+       200,
+       0
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if block 2 200 0 minecraft:lever[powered=false] run tellraw @a \"kiln-check: the lever stays off while knocked out\""
+      ],
+      [
+       "command",
+       "execute if block 2 200 0 minecraft:lever[powered=true] run tellraw @a \"kiln-check: the lever moved while knocked out\""
+      ],
+      [
+       "shot",
+       "knocked"
+      ],
+      [
+       "command",
+       "revive @s true"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "ctl",
+       "interact",
+       2,
+       200,
+       0
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if block 2 200 0 minecraft:lever[powered=true] run tellraw @a \"kiln-check: the lever moves after the revive\""
+      ],
+      [
+       "shot",
+       "revived"
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: the lever moves before"
+      },
+      {
+       "said": "^kiln-check: the lever is off again"
+      },
+      {
+       "said": "^kiln-check: alive after damage"
+      },
+      {
+       "said": "^kiln-check: the lever stays off while knocked out"
+      },
+      {
+       "said": "^kiln-check: the lever moves after the revive"
+      }
+     ]
+    },
+    "with": [
+     {
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/MYj31XNG/balm-fabric-26.3-26.3.0.3.jar",
+      "sha256": "58dfb365cf00580abac9be69fbdac0271c7a8ce9d57d2f785933f49b37b18efd"
+     }
+    ],
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "villager-names-serilum",
+   "name": "Villager Names",
+   "version": "26.3.0-9.0-fabric+forge+neo",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/gqRXDo8B/versions/CbGDDrh8/villagernames-26.3.0-9.0.jar",
+    "sha256": "fa83a91186e2c79f4181633e87d39dadae35b85b62413403fadb26d25458ef50"
+   },
+   "feature": "Gives every villager a name (shown over its head) when it joins the world.",
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 215 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "summon minecraft:villager 0 200 4 {NoAI:1b}"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "look",
+       0,
+       20
+      ],
+      [
+       "shot",
+       "villager"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if data entity @e[type=minecraft:villager,limit=1] CustomName run tellraw @a \"kiln-check: the villager has a name\""
+      ],
+      [
+       "command",
+       "execute unless data entity @e[type=minecraft:villager,limit=1] CustomName run tellraw @a \"kiln-check: the villager has no name\""
+      ],
+      [
+       "command",
+       "data get entity @e[type=minecraft:villager,limit=1] CustomName"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: the villager has a name"
+      }
+     ]
+    },
+    "requires": [
+     "collective"
+    ]
+   },
+   "kind": "entity spawn",
+   "content": false
+  }
+ ]
+}

@@ -14,4 +14,6 @@ public interface CollisionGetter extends net.minecraft.world.level.BlockGetter {
     default boolean noCollision(net.minecraft.world.entity.Entity p0, net.minecraft.world.phys.AABB p1) { kiln.Missing.called("net.minecraft.world.level.CollisionGetter.noCollision"); return false; }
     java.util.List<net.minecraft.world.phys.shapes.VoxelShape> getEntityCollisions(net.minecraft.world.entity.Entity p0, net.minecraft.world.phys.AABB p1);
     default java.lang.Iterable<net.minecraft.world.phys.shapes.VoxelShape> getBlockCollisions(net.minecraft.world.entity.Entity p0, net.minecraft.world.phys.AABB p1) { kiln.Missing.called("net.minecraft.world.level.CollisionGetter.getBlockCollisions"); return null; }
+    default net.minecraft.world.phys.BlockHitResult clipIncludingBorder(net.minecraft.world.level.ClipContext p0) { kiln.Missing.called("net.minecraft.world.level.CollisionGetter.clipIncludingBorder"); return null; }
+    default java.util.Optional<net.minecraft.world.phys.Vec3> findFreePosition(net.minecraft.world.entity.Entity p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.Vec3 p2, double p3, double p4, double p5) { kiln.Missing.called("net.minecraft.world.level.CollisionGetter.findFreePosition"); return java.util.Optional.empty(); }
 }

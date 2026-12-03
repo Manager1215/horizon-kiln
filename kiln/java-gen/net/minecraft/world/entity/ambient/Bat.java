@@ -6,5 +6,7 @@ package net.minecraft.world.entity.ambient;
 public class Bat extends net.minecraft.world.entity.ambient.AmbientCreature {
     public Bat(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.ambient.Bat> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isResting() { kiln.Missing.called("net.minecraft.world.entity.ambient.Bat.isResting"); return false; }
+    public void setResting(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.ambient.Bat.setResting"); }
+    public static boolean checkBatSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.ambient.Bat> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.ambient.Bat.checkBatSpawnRules"); return false; }
     protected Bat() { super(); }
 }

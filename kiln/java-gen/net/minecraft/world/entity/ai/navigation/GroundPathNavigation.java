@@ -5,6 +5,8 @@ package net.minecraft.world.entity.ai.navigation;
 
 public class GroundPathNavigation extends net.minecraft.world.entity.ai.navigation.PathNavigation {
     public GroundPathNavigation(net.minecraft.world.entity.Mob p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected boolean canUpdatePath() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.GroundPathNavigation.canUpdatePath"); return false; }
+    protected net.minecraft.world.phys.Vec3 getTempMobPos() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.GroundPathNavigation.getTempMobPos"); return null; }
     public net.minecraft.world.level.pathfinder.Path createPath(net.minecraft.core.BlockPos p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath"); return null; }
     public net.minecraft.world.level.pathfinder.Path createPath(net.minecraft.world.entity.Entity p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.GroundPathNavigation.createPath"); return null; }
     protected GroundPathNavigation() { super(); }

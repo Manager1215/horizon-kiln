@@ -6,7 +6,12 @@ package net.minecraft.client.gui;
 public interface ComponentPath {
     static net.minecraft.client.gui.ComponentPath leaf(net.minecraft.client.gui.components.events.GuiEventListener p0) { kiln.Missing.called("net.minecraft.client.gui.ComponentPath.leaf"); return kiln.Constants.nothing(net.minecraft.client.gui.ComponentPath.class); }
     static net.minecraft.client.gui.ComponentPath path(net.minecraft.client.gui.components.events.ContainerEventHandler p0, net.minecraft.client.gui.ComponentPath p1) { kiln.Missing.called("net.minecraft.client.gui.ComponentPath.path"); return kiln.Constants.nothing(net.minecraft.client.gui.ComponentPath.class); }
+    static net.minecraft.client.gui.ComponentPath path(net.minecraft.client.gui.components.events.GuiEventListener p0, net.minecraft.client.gui.components.events.ContainerEventHandler... p1) { kiln.Missing.called("net.minecraft.client.gui.ComponentPath.path"); return kiln.Constants.nothing(net.minecraft.client.gui.ComponentPath.class); }
     net.minecraft.client.gui.components.events.GuiEventListener component();
     void applyFocus(boolean p0);
     net.minecraft.client.gui.components.events.GuiEventListener leafComponent();
+    public static record Path(net.minecraft.client.gui.components.events.ContainerEventHandler component, net.minecraft.client.gui.ComponentPath childPath) implements net.minecraft.client.gui.ComponentPath {
+        public void applyFocus(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.ComponentPath.Path.applyFocus"); }
+        public net.minecraft.client.gui.components.events.GuiEventListener leafComponent() { kiln.Missing.called("net.minecraft.client.gui.ComponentPath.Path.leafComponent"); return null; }
+    }
 }

@@ -7,9 +7,10 @@ public class MessageArgument implements net.minecraft.commands.arguments.SignedA
     public MessageArgument() {  }
     public static net.minecraft.commands.arguments.MessageArgument message() { kiln.Missing.called("net.minecraft.commands.arguments.MessageArgument.message"); return new net.minecraft.commands.arguments.MessageArgument(); }
     public static net.minecraft.network.chat.Component getMessage(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.commands.arguments.MessageArgument.getMessage"); return kiln.Constants.nothing(net.minecraft.network.chat.Component.class); }
+    public static void resolveChatMessage(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> p0, java.lang.String p1, java.util.function.Consumer<net.minecraft.network.chat.PlayerChatMessage> p2) { kiln.Missing.called("net.minecraft.commands.arguments.MessageArgument.resolveChatMessage"); }
     public net.minecraft.commands.arguments.MessageArgument.Message parse(com.mojang.brigadier.StringReader p0) { kiln.Missing.called("net.minecraft.commands.arguments.MessageArgument.parse"); return new net.minecraft.commands.arguments.MessageArgument.Message((java.lang.String) null, (net.minecraft.commands.arguments.MessageArgument.Part[]) null); }
-    public <S> net.minecraft.commands.arguments.MessageArgument.Message parse(com.mojang.brigadier.StringReader p0, S p1) { kiln.Missing.called("net.minecraft.commands.arguments.MessageArgument.parse"); return new net.minecraft.commands.arguments.MessageArgument.Message((java.lang.String) null, (net.minecraft.commands.arguments.MessageArgument.Part[]) null); }
     public static record Message(java.lang.String text, net.minecraft.commands.arguments.MessageArgument.Part[] parts) {
+        public net.minecraft.network.chat.Component toComponent(net.minecraft.commands.CommandSourceStack p0, boolean p1) { kiln.Missing.called("net.minecraft.commands.arguments.MessageArgument.Message.toComponent"); return null; }
     }
     public static record Part(int start, int end, net.minecraft.commands.arguments.selector.EntitySelector selector) {
     }

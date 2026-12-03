@@ -1,0 +1,730 @@
+{
+ "mods": [
+  {
+   "id": "ctl_sprint2",
+   "name": "control sprint",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 -18.5 0 0"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "scoreboard objectives add sp minecraft.custom:minecraft.sprint_one_cm"
+      ],
+      [
+       "command",
+       "scoreboard objectives add wk minecraft.custom:minecraft.walk_one_cm"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "w",
+       "down"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "key",
+       "w",
+       "up"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if score @s sp matches 1.. run tellraw @s \"kiln-check: sprinted\""
+      ],
+      [
+       "command",
+       "execute if score @s wk matches 1.. run tellraw @s \"kiln-check: d: walked\""
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: d: walked"
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_f3",
+   "name": "control improvedf3",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "look",
+       0,
+       0
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "key",
+       "f3"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "shot",
+       "f3"
+      ],
+      [
+       "key",
+       "f3"
+      ]
+     ],
+     "expect": [
+      {
+       "said": "."
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_sprint3",
+   "name": "control sprint ctrl",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 -18.5 0 0"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "scoreboard objectives add sp minecraft.custom:minecraft.sprint_one_cm"
+      ],
+      [
+       "command",
+       "scoreboard objectives add wk minecraft.custom:minecraft.walk_one_cm"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "ctrl",
+       "down"
+      ],
+      [
+       "key",
+       "w",
+       "down"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "key",
+       "w",
+       "up"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "execute if score @s sp matches 1.. run tellraw @s \"kiln-check: sprinted\""
+      ],
+      [
+       "command",
+       "execute if score @s wk matches 1.. run tellraw @s \"kiln-check: d: walked\""
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: sprinted"
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_nodrop",
+   "name": "control",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "clear @s"
+      ],
+      [
+       "command",
+       "item replace entity @s hotbar.0 with minecraft:diamond 5"
+      ],
+      [
+       "select",
+       1
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "q"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "execute if items entity @s hotbar.0 minecraft:diamond run tellraw @s \"kiln-check: kept in hand\""
+      ],
+      [
+       "command",
+       "execute unless items entity @s hotbar.0 minecraft:diamond run tellraw @s \"kiln-check: d: item dropped\""
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: d: item dropped"
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_mhf",
+   "name": "control",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "clear @s"
+      ],
+      [
+       "command",
+       "attribute @s minecraft:max_health base set 40"
+      ],
+      [
+       "command",
+       "effect give @s minecraft:instant_health 1 5"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "data get entity @s Health"
+      ],
+      [
+       "command",
+       "attribute @s minecraft:max_health base set 20"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "data get entity @s Health"
+      ],
+      [
+       "command",
+       "attribute @s minecraft:max_health get"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "."
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_slowbabyzombie",
+   "name": "control",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "summon minecraft:zombie 0.5 200 6.5 {IsBaby:1b,NoAI:1b,Tags:[\"lane0\"]}"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "attribute @e[type=minecraft:zombie,tag=lane0,limit=1] minecraft:movement_speed get"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "."
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_silencemob",
+   "name": "control",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "clear @s"
+      ],
+      [
+       "command",
+       "summon minecraft:cow 0.5 200 2.5"
+      ],
+      [
+       "command",
+       "give @s minecraft:poisonous_potato 4"
+      ],
+      [
+       "select",
+       1
+      ],
+      [
+       "look",
+       0,
+       24
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "use"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "execute if entity @e[type=minecraft:cow,nbt={Silent:1b}] run tellraw @s \"kiln-check: cow silenced\""
+      ],
+      [
+       "command",
+       "data get entity @e[type=minecraft:cow,limit=1] Silent"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "."
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  },
+  {
+   "id": "ctl_purpur-elevator",
+   "name": "control",
+   "version": "0.3",
+   "feature": "control",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+    "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "setblock 0 200 5 minecraft:purpur_block"
+      ],
+      [
+       "command",
+       "setblock 0 210 5 minecraft:purpur_block"
+      ],
+      [
+       "command",
+       "setblock 1 200 5 minecraft:redstone_block"
+      ],
+      [
+       "command",
+       "tp @s 0.5 201 5.5"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "space"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "command",
+       "data get entity @s Pos"
+      ],
+      [
+       "command",
+       "execute if entity @s[y=209,dy=4] run tellraw @s \"kiln-check: teleported up\""
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "."
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false
+  }
+ ]
+}

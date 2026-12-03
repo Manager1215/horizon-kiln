@@ -23,6 +23,12 @@ import net.minecraft.world.level.storage.SavedDataStorage;
  * said it was when it called the mod. What the mod's code does to it, the server then does.
  */
 public class ServerLevel extends Level implements net.minecraft.world.level.WorldGenLevel, ServerEntityGetter {
+    /**
+     * The mobs with a path to follow, as the game keeps them (D-349): Kiln's are Horizon's, so none join; Lithium's
+     * mixin copies the set into its own when the level is made.
+     */
+    java.util.Set<net.minecraft.world.entity.Mob> navigatingMobs = new it.unimi.dsi.fastutil.objects.ObjectOpenHashSet<>();
+
     private final SavedDataStorage storage;
     /** The blocks this call read or set: asked of the game once each. */
     private final Map<BlockPos, BlockState> blocks = new HashMap<>();
@@ -46,6 +52,20 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
     }
 
     /**
+     * The game's constructor, as a mod makes a level of its own (WorldEdit's regeneration, Flashback's replay): Kiln's
+     * level of that dimension, with nothing of its own saved; Horizon has the world's levels, so it reaches the game's
+     * dimension of that id if there is one (D-317).
+     */
+    public ServerLevel(net.minecraft.server.MinecraftServer server, java.util.concurrent.Executor executor,
+            net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess storage,
+            net.minecraft.world.level.storage.ServerLevelData levelData,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,
+            net.minecraft.world.level.dimension.LevelStem levelStem, boolean isDebug, long biomeZoomSeed,
+            java.util.List<net.minecraft.world.level.CustomSpawner> customSpawners, boolean tickTime) {
+        this(dimension.identifier().toString(), 0L, null);
+    }
+
+    /**
      * Kiln's own: the running call's level of {@code dimension}, a new one when the call has none yet (a player in
      * another dimension, for {@code PlayerLookup}).
      */
@@ -54,6 +74,16 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
         String now = Server.currentCall();
         return newest != null && now != null && now.equals(newest.call) ? newest
                 : new ServerLevel(dimension, gameTime, storage);
+    }
+
+    private net.minecraft.world.level.portal.PortalForcer portalForcer;
+
+    /** Its portal search ({@link net.minecraft.world.level.portal.PortalForcer}: Kiln's answers only, D-308). */
+    public net.minecraft.world.level.portal.PortalForcer getPortalForcer() {
+        if (portalForcer == null) {
+            portalForcer = new net.minecraft.world.level.portal.PortalForcer(this);
+        }
+        return portalForcer;
     }
 
     /** The players in this level ({@link kiln.Players}). */
@@ -144,9 +174,17 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
         Server.effect("drop " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + stack.kiln$snbt());
     }
 
-    /** The world's saved data: as in vanilla 26, the world's, not the dimension's. */
+    /**
+     * The world's saved data: as in vanilla 26, the world's, not the dimension's. A level Kiln made before the world was
+     * open (to read the blocks' tickers) has none of its own and answers the world's (D-328: BCLib's SERVER_STARTED
+     * listener read it from such a level).
+     */
     public SavedDataStorage getDataStorage() {
-        return storage;
+        if (storage != null) return storage;
+        // Before the server's first call (Fabric's SERVER_STARTED): the world the window names (D-327, D-349: BCLib's
+        // StoryState reads it there).
+        SavedDataStorage world = kiln.Server.worldStorage();
+        return world != null ? world : kiln.Server.openStorage();
     }
 
     /**
@@ -166,6 +204,15 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
     @Override
     public net.minecraft.server.MinecraftServer getServer() {
         return net.minecraft.server.MinecraftServer.kiln$server();
+    }
+
+    /**
+     * The world's data as the server has it ({@code MinecraftServer.getWorldData}'s overworld data, D-211): WorldEdit
+     * names a world by its level name (D-317).
+     */
+    @Override
+    public net.minecraft.world.level.storage.LevelData getLevelData() {
+        return getServer().getWorldData().overworldData();
     }
 
     public net.minecraft.world.item.crafting.RecipeManager recipeAccess() {
@@ -258,9 +305,35 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
         }
         return weather;
     }
+    /**
+     * A mod's new entity goes to the game once the mod's code is done ({@code summon <level> <x> <y> <z> <type>
+     * <compound>}, D-247): Horizon spawns it as {@code /summon} with that compound does, where the mod put it, with the
+     * rotation and data Kiln keeps of it ({@code Entity.kiln$freshNbt}). One the game has, or of a type Kiln can't
+     * name, isn't added.
+     */
+    public boolean addFreshEntity(Entity entity) {
+        // A mixin of the mod that cancels this at its head keeps the entity out (D-243: the bridge's body, easeon-ss-batbegone).
+        if (kiln.Bridge.calling("addFreshEntity") && !kiln.Bridge.body(Boolean.TRUE, entity)) {
+            return false;
+        }
+        // The entity of Horizon's that joined the level (the bridge's call): Fabric's ENTITY_LOAD is heard by the mods
+        // (Villager Names gives it a name there, D-359).
+        if (kiln.Bridge.calling("addFreshEntity") && entity != null) {
+            net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.invoker().onLoad(entity, this);
+        }
+        net.minecraft.world.entity.EntityType<?> type = entity == null ? null : entity.kiln$madeAs();
+        net.minecraft.resources.Identifier id = type == null ? null : net.minecraft.world.entity.EntityType.getKey(type);
+        if (id == null) {
+            kiln.Missing.called("net.minecraft.server.level.ServerLevel.addFreshEntity");
+            return false;
+        }
+        Server.effect("summon " + dimension().identifier() + " " + entity.getX() + " " + entity.getY() + " "
+                + entity.getZ() + " " + id + " " + entity.kiln$freshNbt());
+        return true;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public void resetEmptyTime() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.resetEmptyTime"); }
-    public boolean addFreshEntity(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.addFreshEntity"); return false; }
     public void updateNeighborsAt(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.Block p1, net.minecraft.world.level.redstone.Orientation p2) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.updateNeighborsAt"); }
     // End of what tools/kiln-stubs.py generated.
 
@@ -312,6 +385,24 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
             public Level getLevel() {
                 return level;
             }
+
+            /** The game lights and sends the level's blocks itself: a changed block needs nothing more (WorldEdit). */
+            @Override
+            public void blockChanged(BlockPos pos) {}
+
+            @Override
+            public ThreadedLevelLightEngine getLightEngine() {
+                return new ThreadedLevelLightEngine() {
+                    @Override
+                    public void checkBlock(BlockPos pos) {}
+                };
+            }
+
+            /** The level's saved data, as {@link ServerLevel#getDataStorage} (Serene Seasons reads it here, D-315). */
+            @Override
+            public SavedDataStorage getDataStorage() {
+                return level.getDataStorage();
+            }
         };
     }
 
@@ -332,18 +423,18 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_LEVEL_TICK.invoker().onStartTick(this);
     }
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public static final net.minecraft.core.BlockPos END_SPAWN_POINT = null;
-    public static final net.minecraft.util.valueproviders.IntProvider RAIN_DELAY = null;
-    public static final net.minecraft.util.valueproviders.IntProvider RAIN_DURATION = null;
-    public static final net.minecraft.util.valueproviders.IntProvider THUNDER_DURATION = null;
+    public static final net.minecraft.core.BlockPos END_SPAWN_POINT = new net.minecraft.core.BlockPos(100, 50, 0);
+    public static final net.minecraft.util.valueproviders.IntProvider RAIN_DELAY = net.minecraft.util.valueproviders.UniformInt.of(12000, 180000);
+    public static final net.minecraft.util.valueproviders.IntProvider RAIN_DURATION = net.minecraft.util.valueproviders.UniformInt.of(12000, 24000);
+    public static final net.minecraft.util.valueproviders.IntProvider THUNDER_DURATION = net.minecraft.util.valueproviders.UniformInt.of(3600, 15600);
     public boolean noSave;
-    private java.util.List<net.minecraft.world.level.CustomSpawner> customSpawners;
+    private java.util.List<net.minecraft.world.level.CustomSpawner> customSpawners = new java.util.ArrayList<>();
     public boolean shouldTickBlocksAt(long p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.shouldTickBlocksAt"); return false; }
     public net.minecraft.server.ServerScoreboard getScoreboard() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getScoreboard"); return null; }
     public net.minecraft.world.DifficultyInstance getCurrentDifficultyAt(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getCurrentDifficultyAt"); return null; }
     public void updateNeighboursOnBlockSet(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.updateNeighboursOnBlockSet"); }
-    public <T extends net.minecraft.world.entity.Entity> java.util.List<? extends T> getEntities(net.minecraft.world.level.entity.EntityTypeTest<net.minecraft.world.entity.Entity, T> p0, java.util.function.Predicate<? super T> p1) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getEntities"); return null; }
-    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayers(java.util.function.Predicate<? super net.minecraft.server.level.ServerPlayer> p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getPlayers"); return null; }
+    public <T extends net.minecraft.world.entity.Entity> java.util.List<? extends T> getEntities(net.minecraft.world.level.entity.EntityTypeTest<net.minecraft.world.entity.Entity, T> p0, java.util.function.Predicate<? super T> p1) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getEntities"); return new java.util.ArrayList<>(); }
+    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayers(java.util.function.Predicate<? super net.minecraft.server.level.ServerPlayer> p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getPlayers"); return new java.util.ArrayList<>(); }
     public boolean addWithUUID(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.addWithUUID"); return false; }
     public boolean tryAddFreshEntityWithPassengers(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.tryAddFreshEntityWithPassengers"); return false; }
     public void unload(net.minecraft.world.level.chunk.LevelChunk p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.unload"); }
@@ -352,7 +443,6 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
     public void broadcastEntityEvent(net.minecraft.world.entity.Entity p0, byte p1) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.broadcastEntityEvent"); }
     public net.minecraft.world.ticks.LevelTicks<net.minecraft.world.level.block.Block> getBlockTicks() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getBlockTicks"); return null; }
     public net.minecraft.world.ticks.LevelTicks<net.minecraft.world.level.material.Fluid> getFluidTicks() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getFluidTicks"); return null; }
-    public net.minecraft.world.level.portal.PortalForcer getPortalForcer() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getPortalForcer"); return null; }
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager getStructureTemplateManager() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getStructureTemplateManager"); return null; }
     public <T extends net.minecraft.core.particles.ParticleOptions> int sendParticles(T p0, double p1, double p2, double p3, int p4, double p5, double p6, double p7, double p8) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.sendParticles"); return 0; }
     public <T extends net.minecraft.core.particles.ParticleOptions> boolean sendParticles(net.minecraft.server.level.ServerPlayer p0, T p1, boolean p2, boolean p3, double p4, double p5, double p6, int p7, double p8, double p9, double p10, double p11) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.sendParticles"); return false; }
@@ -373,14 +463,17 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
     public boolean isFlat() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.isFlat"); return false; }
     public long getSeed() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getSeed"); return 0L; }
     public net.minecraft.world.level.saveddata.WeatherData getWeatherData() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getWeatherData"); return null; }
-    public net.minecraft.server.level.ServerLevel getLevel() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getLevel"); return this; }
+    /** The level itself, as a world generation level's (vanilla's {@code WorldGenLevel.getLevel}). */
+    public net.minecraft.server.level.ServerLevel getLevel() {
+        return this;
+    }
     public void addWorldGenChunkEntities(java.util.stream.Stream<net.minecraft.world.entity.Entity> p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.addWorldGenChunkEntities"); }
     public void startTickingChunk(net.minecraft.world.level.chunk.LevelChunk p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.startTickingChunk"); }
     public void close() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.close"); }
     public boolean areEntitiesLoaded(long p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.areEntitiesLoaded"); return false; }
     public boolean isPositionEntityTicking(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.isPositionEntityTicking"); return false; }
     public net.minecraft.world.flag.FeatureFlagSet enabledFeatures() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.enabledFeatures"); return null; }
-    public net.minecraft.world.level.gamerules.GameRules getGameRules() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getGameRules"); return null; }
+    public net.minecraft.world.level.gamerules.GameRules getGameRules() { return net.minecraft.world.level.gamerules.GameRules.kiln$defaults(); }
     public int getSeaLevel() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getSeaLevel"); return 0; }
     public class EntityCallbacks implements net.minecraft.world.level.entity.LevelCallback<net.minecraft.world.entity.Entity> {
         public void onCreated(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.EntityCallbacks.onCreated"); }
@@ -408,5 +501,20 @@ public class ServerLevel extends Level implements net.minecraft.world.level.Worl
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public net.minecraft.core.BlockPos findNearestMapStructure(net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> p0, net.minecraft.core.BlockPos p1, int p2, boolean p3) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.findNearestMapStructure"); return null; }
+    public net.minecraft.core.BlockPos findNearestMapStructure(net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.structure.Structure> p0, net.minecraft.core.BlockPos p1, int p2, boolean p3) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.findNearestMapStructure"); return null; }
+    public net.minecraft.world.level.saveddata.maps.MapId getFreeMapId() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getFreeMapId"); return new net.minecraft.world.level.saveddata.maps.MapId((int) 0); }
+    public net.minecraft.world.level.dimension.end.EnderDragonFight getDragonFight() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getDragonFight"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    private net.minecraft.world.level.dimension.end.EnderDragonFight dragonFight;
+    public boolean setChunkForced(int p0, int p1, boolean p2) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.setChunkForced"); return false; }
+    public net.minecraft.world.entity.raid.Raids getRaids() { kiln.Missing.called("net.minecraft.server.level.ServerLevel.getRaids"); return null; }
+    public boolean isPositionTickingWithEntitiesLoaded(long p0) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.isPositionTickingWithEntitiesLoaded"); return false; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public <T extends net.minecraft.core.particles.ParticleOptions> int sendParticles(T p0, boolean p1, boolean p2, double p3, double p4, double p5, int p6, double p7, double p8, double p9, double p10) { kiln.Missing.called("net.minecraft.server.level.ServerLevel.sendParticles"); return 0; }
     // End of what tools/kiln-stubs.py generated.
 }

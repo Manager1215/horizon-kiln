@@ -4,6 +4,7 @@
 package net.minecraft.client.resources.model.sprite;
 
 public record Material(net.minecraft.resources.Identifier sprite, boolean forceTranslucent) {
+    public static final com.mojang.serialization.Codec<net.minecraft.client.resources.model.sprite.Material> CODEC = kiln.Constants.codec("net.minecraft.client.resources.model.sprite.Material.CODEC");
     public Material(net.minecraft.resources.Identifier p0) { this(p0, (boolean) false); }
     public static record Baked(net.minecraft.client.renderer.texture.TextureAtlasSprite sprite, boolean forceTranslucent) {
     }

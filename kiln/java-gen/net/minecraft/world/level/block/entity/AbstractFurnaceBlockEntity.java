@@ -8,12 +8,18 @@ public abstract class AbstractFurnaceBlockEntity extends net.minecraft.world.lev
     public int litTimeRemaining;
     public int cookingTimer;
     public int cookingTotalTime;
+    protected net.minecraft.world.inventory.ContainerData dataAccess;
     protected AbstractFurnaceBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.world.item.crafting.RecipeType<? extends net.minecraft.world.item.crafting.AbstractCookingRecipe> p3) { super(p0, p1, p2); }
     public static void serverTick(net.minecraft.server.level.ServerLevel p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity p3) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.serverTick"); }
     protected int getBurnDuration(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getBurnDuration"); return 0; }
+    public int[] getSlotsForFace(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getSlotsForFace"); return new int[0]; }
+    public boolean canPlaceItemThroughFace(int p0, net.minecraft.world.item.ItemStack p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.canPlaceItemThroughFace"); return false; }
+    public boolean canTakeItemThroughFace(int p0, net.minecraft.world.item.ItemStack p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.canTakeItemThroughFace"); return false; }
     public int getContainerSize() { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getContainerSize"); return 0; }
     protected net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getItems"); return null; }
-    public void setItem(int p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.setItem"); }
+    public void setRecipeUsed(net.minecraft.world.item.crafting.RecipeHolder<?> p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.setRecipeUsed"); }
+    public net.minecraft.world.item.crafting.RecipeHolder<?> getRecipeUsed() { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getRecipeUsed"); return new net.minecraft.world.item.crafting.RecipeHolder<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.world.item.crafting.Recipe) null); }
     public void awardUsedRecipesAndPopExperience(net.minecraft.server.level.ServerPlayer p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.awardUsedRecipesAndPopExperience"); }
+    public void fillStackedContents(net.minecraft.world.entity.player.StackedItemContents p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.fillStackedContents"); }
     protected AbstractFurnaceBlockEntity() { super(); }
 }

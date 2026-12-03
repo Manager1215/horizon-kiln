@@ -4,9 +4,15 @@
 package net.minecraft.world.entity.ai.goal;
 
 public class LookAtPlayerGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.Mob mob;
+    protected net.minecraft.world.entity.Entity lookAt;
+    protected float lookDistance;
+    protected float probability;
     public LookAtPlayerGoal(net.minecraft.world.entity.Mob p0, java.lang.Class<? extends net.minecraft.world.entity.LivingEntity> p1, float p2) { super(); }
     public LookAtPlayerGoal(net.minecraft.world.entity.Mob p0, java.lang.Class<? extends net.minecraft.world.entity.LivingEntity> p1, float p2, float p3) { super(); }
     public LookAtPlayerGoal(net.minecraft.world.entity.Mob p0, java.lang.Class<? extends net.minecraft.world.entity.LivingEntity> p1, float p2, float p3, boolean p4) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.canUse"); return false; }
+    public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.canContinueToUse"); return false; }
+    public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.tick"); }
     protected LookAtPlayerGoal() { super(); }
 }

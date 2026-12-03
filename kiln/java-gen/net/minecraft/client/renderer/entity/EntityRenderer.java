@@ -9,10 +9,17 @@ public abstract class EntityRenderer<T extends net.minecraft.world.entity.Entity
     public float shadowStrength;
     protected EntityRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) {  }
     public int getBlockLightLevel(T p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.getBlockLightLevel"); return 0; }
+    public boolean shouldRender(T p0, net.minecraft.client.renderer.culling.Frustum p1, double p2, double p3, double p4, float p5) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.shouldRender"); return false; }
     protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.getBoundingBoxForCulling"); return null; }
+    public net.minecraft.world.phys.Vec3 getRenderOffset(S p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.getRenderOffset"); return null; }
     public void submit(S p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.submit"); }
+    protected boolean shouldShowName(T p0, double p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.shouldShowName"); return false; }
+    public net.minecraft.client.gui.Font getFont() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.getFont"); return null; }
+    protected void submitNameDisplay(S p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.submitNameDisplay"); }
+    public abstract S createRenderState();
     public S createRenderState(T p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.createRenderState"); return null; }
     public void extractRenderState(T p0, S p1, float p2) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.extractRenderState"); }
+    protected void finalizeRenderState(T p0, S p1) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.finalizeRenderState"); }
     public void extractShadow(S p0, net.minecraft.client.Minecraft p1, net.minecraft.world.level.Level p2) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRenderer.extractShadow"); }
     protected EntityRenderer() {  }
 }

@@ -3,6 +3,7 @@
 
 package net.minecraft.core.component.predicates;
 
-public class JukeboxPlayablePredicate {
-    protected JukeboxPlayablePredicate() {}
+public record JukeboxPlayablePredicate(java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.item.JukeboxSong>> song) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.JukeboxPlayable> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.JukeboxPlayable> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.JukeboxPlayablePredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.JukeboxPlayable p0) { kiln.Missing.called("net.minecraft.core.component.predicates.JukeboxPlayablePredicate.matches"); return false; }
 }

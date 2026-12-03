@@ -12,6 +12,9 @@ import net.minecraft.resources.Identifier;
 public abstract class Event<T> {
     public static final Identifier DEFAULT_PHASE = Identifier.fromNamespaceAndPath("fabric", "default");
 
+    /** KILN_TRACE_EVENTS: each listener a mod registers on stderr, for finding an event no mod seems to hear. */
+    private static final boolean TRACE = System.getenv("KILN_TRACE_EVENTS") != null;
+
     protected volatile T invoker;
 
     public final T invoker() {
@@ -51,6 +54,9 @@ public abstract class Event<T> {
 
             @Override
             public void register(T listener) {
+                if (TRACE) {
+                    System.err.println("kiln-event: " + System.identityHashCode(this) + " listener " + listener.getClass().getName() + " of " + java.util.Arrays.toString(listener.getClass().getInterfaces()));
+                }
                 synchronized (listeners) {
                     all.add(listener);
                     if (!kiln.SoftSwitch.offFor(listener)) {

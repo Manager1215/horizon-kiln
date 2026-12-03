@@ -2,13 +2,16 @@ package net.minecraft.world.entity;
 
 /**
  * Kiln's stand-in for {@code EntityDimensions}: an entity type's size, as the game's {@code entity-types.json} has it
- * (D-173). Kiln keeps no attachment points.
+ * (D-173). Kiln keeps no attachment points of its own (D-354).
  */
 public final class EntityDimensions {
     private final float width;
     private final float height;
     private final float eyeHeight;
     private final boolean fixed;
+    /** The attachment points: none Kiln knows (an empty set), or the ones a mod gave (ViaFabricPlus copies them). */
+    private EntityAttachments attachments = NO_ATTACHMENTS;
+    private static final EntityAttachments NO_ATTACHMENTS = new EntityAttachments();
 
     private EntityDimensions(float width, float height, float eyeHeight, boolean fixed) {
         this.width = width;
@@ -20,6 +23,9 @@ public final class EntityDimensions {
     /** The game's (a record's): its size, eyes and attachment points; Kiln keeps the size and the eyes. */
     public EntityDimensions(float width, float height, float eyeHeight, EntityAttachments attachments, boolean fixed) {
         this(width, height, eyeHeight, fixed);
+        if (attachments != null) {
+            this.attachments = attachments;
+        }
     }
 
     public static EntityDimensions scalable(float width, float height) {
@@ -67,6 +73,8 @@ public final class EntityDimensions {
     public net.minecraft.world.phys.AABB makeBoundingBox(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.EntityDimensions.makeBoundingBox"); return null; }
     public net.minecraft.world.phys.AABB makeBoundingBox(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.EntityDimensions.makeBoundingBox"); return null; }
     public net.minecraft.world.entity.EntityDimensions withAttachments(net.minecraft.world.entity.EntityAttachments.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.EntityDimensions.withAttachments"); return this; }
-    public net.minecraft.world.entity.EntityAttachments attachments() { kiln.Missing.called("net.minecraft.world.entity.EntityDimensions.attachments"); return null; }
+    public net.minecraft.world.entity.EntityAttachments attachments() {
+        return attachments;
+    }
     // End of what tools/kiln-stubs.py generated.
 }

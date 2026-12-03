@@ -4,6 +4,6 @@
 package net.minecraft.data.worldgen.features;
 
 public class EndFeatures {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> CHORUS_PLANT = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> CHORUS_PLANT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("chorus_plant"));
     public EndFeatures() {  }
 }

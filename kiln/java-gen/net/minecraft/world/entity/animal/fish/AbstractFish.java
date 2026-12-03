@@ -16,5 +16,6 @@ public abstract class AbstractFish extends net.minecraft.world.entity.animal.fis
     public void saveToBucketTag(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractFish.saveToBucketTag"); }
     public void loadFromBucketTag(net.minecraft.nbt.CompoundTag p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractFish.loadFromBucketTag"); }
     public net.minecraft.sounds.SoundEvent getPickupSound() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractFish.getPickupSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    protected boolean canRandomSwim() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.AbstractFish.canRandomSwim"); return false; }
     protected AbstractFish() { super(); }
 }

@@ -35,6 +35,10 @@ public final class Screens {
     /** The GUI's size the screen being set is made for. */
     private static int width;
     private static int height;
+    /** Whether the game was told, in this world, which of its screens the mods take (D-335). */
+    private static boolean takenSaid;
+    /** The game's screens horizon-gaps {@code takeover} can leave closed for a mod's, by its name (D-335). */
+    private static final String[] TAKEN = {"key_binds", "advancements"};
 
     private Screens() {}
 
@@ -59,6 +63,7 @@ public final class Screens {
 
     /** The tick's screen, by the game's name ({@code playing} for none), {@code width} by {@code height} GUI pixels. */
     static void tick(Minecraft mc, String screen, int width, int height) {
+        sayTaken(mc);
         if (screen.isEmpty()) {
             screen = "playing";
         }
@@ -78,6 +83,7 @@ public final class Screens {
 
     /** Out of the world: the screen Kiln knew goes (a mod's shown over the title screen's stays). */
     static void leave() {
+        takenSaid = false;
         if (open != null) {
             show(Minecraft.getInstance(), null, width, height);
         }
@@ -95,63 +101,80 @@ public final class Screens {
             setting = false;
             open = screen;
         }
-    }
-
-    /**
-     * {@code Gui.setScreen}: Kiln's for the game's screen ({@link #show}), the one before removed and the new one
-     * made ready, with Fabric's events; a mod's isn't shown yet, said in Kiln's log.
-     */
-    public static void set(Screen screen) {
-        if (!setting) {
-            setMod(screen);
-            return;
-        }
-        Minecraft mc = Minecraft.getInstance();
-        Screen old = open;
-        open = screen;
-        if (old != null) {
-            old.removed();
-            ScreenEvents.remove(old).invoker().onRemove(old);
-        }
-        if (screen != null) {
-            ScreenEvents.BEFORE_INIT.invoker().beforeInit(mc, screen, width, height);
-            screen.added();
-            screen.init(width, height);
-            ScreenEvents.AFTER_INIT.invoker().afterInit(mc, screen, width, height);
+        // The player's open menu is the game's container screen's, as vanilla's client has it (D-306: a mod reads
+        // {@code containerMenu}'s cursor and slots over the screen); their own inventory's otherwise.
+        if (mc.player != null) {
+            mc.player.containerMenu = screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> c
+                    && !(screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)
+                    ? c.getMenu() : mc.player.inventoryMenu;
         }
     }
 
     /**
-     * A mod's {@code Gui.setScreen}: its screen shown over the game's, in place of the one shown before; {@code null}, the
-     * game's own screen or a stand-in of one closes the mod's.
+     * {@code Gui.setScreen}'s question first: whether it does nothing, for a game's screen a mod asks for while none of
+     * its own is shown (Kiln doesn't open the game's screens for mods; said in Kiln's log) or the mod's screen again.
      */
-    private static void setMod(Screen screen) {
-        Minecraft mc = Minecraft.getInstance();
-        Screen old = mod;
-        if (screen == old) {
-            return;
+    public static boolean ignored(Screen screen) {
+        if (setting) {
+            return false;
         }
-        boolean games = screen == null || screen == open || screen instanceof GameScreen || screen instanceof TitleScreen
-                || screen instanceof PauseScreen || screen instanceof ChatScreen || screen instanceof DeathScreen;
-        if (games && old == null) {
+        if (screen == mod) {
+            return true;
+        }
+        if (games(screen) && mod == null) {
             if (screen != null && screen != open) {
                 Native.log("Kiln doesn't open the game's screens for mods: " + screen + " stays closed");
             }
-            return;
+            return true;
         }
-        mod = games ? null : screen;
+        return false;
+    }
+
+    private static boolean games(Screen screen) {
+        return screen == null || screen == open || screen instanceof GameScreen || screen instanceof TitleScreen
+                || screen instanceof PauseScreen || screen instanceof ChatScreen || screen instanceof DeathScreen;
+    }
+
+    /**
+     * {@code Gui.setScreen}, before the old screen is removed: the screen shown becomes this one (the game's for
+     * {@link #show}; else a mod's, shown over the game's, {@code null}, the game's own screen or a stand-in of one
+     * closing the mod's); the one it takes the place of, which {@code Gui.setScreen} removes, or null.
+     */
+    public static Screen leaving(Screen screen) {
+        if (setting) {
+            Screen old = open;
+            open = screen;
+            return old;
+        }
+        Screen old = mod;
+        mod = games(screen) ? null : screen;
         drawn = java.util.List.of();
+        return old;
+    }
+
+    /** {@code Gui.setScreen}, after the old screen's {@code removed}: Fabric's events, the new one made ready. */
+    public static void set(Screen screen, Screen old) {
+        Minecraft mc = Minecraft.getInstance();
         if (old != null) {
-            old.removed();
             ScreenEvents.remove(old).invoker().onRemove(old);
         }
-        if (mod != null) {
-            ScreenEvents.BEFORE_INIT.invoker().beforeInit(mc, mod, width, height);
-            mod.added();
-            mod.init(width, height);
-            ScreenEvents.AFTER_INIT.invoker().afterInit(mc, mod, width, height);
+        if (setting) {
+            if (screen != null) {
+                ScreenEvents.BEFORE_INIT.invoker().beforeInit(mc, screen, width, height);
+                screen.added();
+                screen.init(width, height);
+                ScreenEvents.AFTER_INIT.invoker().afterInit(mc, screen, width, height);
+            }
+            return;
+        }
+        Screen shown = mod;
+        if (shown != null) {
+            ScreenEvents.BEFORE_INIT.invoker().beforeInit(mc, shown, width, height);
+            shown.added();
+            shown.init(width, height);
+            ScreenEvents.AFTER_INIT.invoker().afterInit(mc, shown, width, height);
             if (old == null) {
-                Host.send("screen", "open", mod.isPauseScreen() ? "1" : "0", mod.getClass().getName());
+                Host.send("screen", "open", shown.isPauseScreen() ? "1" : "0", shown.getClass().getName());
             }
         } else {
             Host.send("screen", "close");
@@ -187,6 +210,16 @@ public final class Screens {
         // The system's clipboard, read by the game with a paste key that follows (D-174).
         if (f[1].equals("clip")) {
             net.minecraft.client.KeyboardHandler.kiln$clipboard(f.length > 2 ? f[2] : "");
+            return;
+        }
+        // The game left its screen closed for a mod that takes it (horizon-gaps takeover, D-335).
+        if (f[1].equals("takeover")) {
+            takeover(f.length > 2 ? f[2] : "");
+            return;
+        }
+        // A text the game's text fields met: its word table by the mods' rule (D-306).
+        if (f[1].equals("words")) {
+            Words.table(f.length > 2 ? f[2] : "");
             return;
         }
         if (f[1].equals("over")) {
@@ -291,7 +324,7 @@ public final class Screens {
         net.minecraft.client.gui.GuiGraphicsExtractor graphics = new net.minecraft.client.gui.GuiGraphicsExtractor(
                 width, height);
         try {
-            Minecraft.getInstance().gui.extractRenderState(graphics, screen, (int) mouseX, (int) mouseY, 0.0F);
+            Minecraft.getInstance().gui.kiln$extractScreen(graphics, screen, (int) mouseX, (int) mouseY, 0.0F);
         } catch (RuntimeException | LinkageError e) {
             Native.log("a mod's screen's drawing threw " + e);
             e.printStackTrace();
@@ -301,6 +334,123 @@ public final class Screens {
             drawn = ops;
             Host.send("sdraw", ops.toArray(String[]::new));
         }
+    }
+
+    /**
+     * The screen {@code Gui.setScreen} would show for {@code vanilla} once the mods' swapping handlers there had their
+     * say ({@link Mixins#guiSwappers}): only those are called, in its order, with nothing shown, closed or changed.
+     */
+    private static Screen swapped(net.minecraft.client.gui.Gui gui, Screen vanilla) throws ReflectiveOperationException {
+        Screen screen = vanilla;
+        for (String name : Mixins.guiSwappers) {
+            java.lang.reflect.Method handler = null;
+            for (java.lang.reflect.Method m : net.minecraft.client.gui.Gui.class.getDeclaredMethods()) {
+                if (m.getName().equals(name) && Screen.class.isAssignableFrom(m.getReturnType())) {
+                    handler = m;
+                }
+            }
+            if (handler == null) {
+                continue;
+            }
+            // Its first argument is the screen; any more are setScreen's own (the screen too).
+            Class<?>[] types = handler.getParameterTypes();
+            Object[] args = new Object[types.length];
+            boolean fits = types.length > 0;
+            for (int i = 0; i < types.length && fits; i++) {
+                fits = types[i].isAssignableFrom(Screen.class);
+                args[i] = screen;
+            }
+            if (!fits) {
+                continue;
+            }
+            handler.setAccessible(true);
+            try {
+                Object got = handler.invoke(java.lang.reflect.Modifier.isStatic(handler.getModifiers()) ? null : gui, args);
+                screen = (Screen) got;
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                Throwable why = e.getCause() != null ? e.getCause() : e;
+                if (why instanceof RuntimeException r) {
+                    throw r;
+                }
+                if (why instanceof Error err) {
+                    throw err;
+                }
+                throw e;
+            }
+            if (screen == null) {
+                return null;
+            }
+        }
+        return screen;
+    }
+
+    /**
+     * horizon-gaps {@code takeover} (D-335), once in a world: which of the game's screens the mods swap for their own
+     * at {@code Gui.setScreen}'s head, found by handing vanilla's screen to their swapping handlers alone
+     * ({@link #swapped}); the game leaves those closed and asks Java to open them ({@link #takeover}). Said to the game
+     * ({@code otaken <name>...}); with no swapping handler, nothing is probed.
+     */
+    static void sayTaken(Minecraft mc) {
+        if (takenSaid || mc.player == null) {
+            return;
+        }
+        takenSaid = true;
+        java.util.List<String> taken = new java.util.ArrayList<>();
+        for (String name : Mixins.guiSwappers.isEmpty() ? new String[0] : TAKEN) {
+            Screen vanilla;
+            Screen swapped;
+            try {
+                vanilla = vanilla(mc, name);
+                swapped = vanilla == null ? null : swapped(mc.gui, vanilla);
+            } catch (RuntimeException | LinkageError | ReflectiveOperationException e) {
+                Native.log("a mod's change to the game's " + name + " screen threw " + e + ": the game's stays");
+                continue;
+            }
+            if (swapped != null && swapped != vanilla && !games(swapped)) {
+                Native.log("a mod takes the game's " + name + " screen: " + swapped.getClass().getName());
+                taken.add(name);
+            }
+        }
+        Host.send("otaken", taken.toArray(String[]::new));
+    }
+
+    /** Vanilla's screen {@code name} of the game's that a mod may take (D-335), its parent the screen open now. */
+    private static Screen vanilla(Minecraft mc, String name) {
+        return switch (name) {
+            case "key_binds" -> new net.minecraft.client.gui.screens.options.controls.KeyBindsScreen(open(), mc.options);
+            case "advancements" -> mc.player != null && mc.player.connection != null
+                    ? new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(
+                            mc.player.connection.getAdvancements(), open())
+                    : null;
+            default -> null;
+        };
+    }
+
+    /**
+     * The game left its screen {@code name} closed for the mod that takes it (D-335): vanilla's screen goes through
+     * {@code Gui.setScreen}, where the mod's mixin swaps it for its own, which Kiln shows as a mod's screen.
+     */
+    static void takeover(String name) {
+        Minecraft mc = Minecraft.getInstance();
+        Screen vanilla;
+        try {
+            vanilla = vanilla(mc, name);
+            if (vanilla == null) {
+                return;
+            }
+            mc.gui.setScreen(vanilla);
+        } catch (RuntimeException | LinkageError e) {
+            Native.log("opening the mod's screen in place of the game's " + name + " threw " + e);
+            e.printStackTrace();
+            // Its init threw before the game was told: no screen of the mod's stays half open.
+            if (mod != null && !games(mod)) {
+                mod = null;
+                drawn = java.util.List.of();
+            }
+            return;
+        }
+        Screen shown = mod;
+        Native.log("the game's " + name + " screen opens as a mod's: " + (shown == null ? "none" : shown.getClass().getName()));
     }
 
     private static Screen make(Minecraft mc, String name) {

@@ -4,5 +4,6 @@
 package net.minecraft.world.item;
 
 public record JukeboxSong(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> soundEvent, net.minecraft.network.chat.Component description, float lengthInSeconds, int comparatorOutput) {
+    public boolean hasFinished(long p0) { kiln.Missing.called("net.minecraft.world.item.JukeboxSong.hasFinished"); return false; }
     public static java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.item.JukeboxSong>> fromStack(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.JukeboxSong.fromStack"); return java.util.Optional.empty(); }
 }

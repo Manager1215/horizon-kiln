@@ -5,8 +5,10 @@ package net.minecraft.world.entity.animal.frog;
 
 public class Frog extends net.minecraft.world.entity.animal.Animal {
     public Frog(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.core.Holder<net.minecraft.world.entity.animal.frog.FrogVariant> getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.frog.Frog.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.frog.Frog.get"); return null; }
     public static boolean canEat(net.minecraft.world.entity.LivingEntity p0) { kiln.Missing.called("net.minecraft.world.entity.animal.frog.Frog.canEat"); return false; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.frog.Frog.isFood"); return false; }
+    public static boolean checkFrogSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.frog.Frog.checkFrogSpawnRules"); return false; }
     protected Frog() { super(); }
 }

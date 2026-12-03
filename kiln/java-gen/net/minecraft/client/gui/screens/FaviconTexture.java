@@ -4,7 +4,11 @@
 package net.minecraft.client.gui.screens;
 
 public class FaviconTexture implements java.lang.AutoCloseable {
-    public static final net.minecraft.resources.Identifier MISSING_LOCATION = null;
+    public static final net.minecraft.resources.Identifier MISSING_LOCATION = net.minecraft.resources.Identifier.withDefaultNamespace("textures/misc/unknown_server.png");
+    public static net.minecraft.client.gui.screens.FaviconTexture forWorld(net.minecraft.client.renderer.texture.TextureManager p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.client.gui.screens.FaviconTexture.forWorld"); return new net.minecraft.client.gui.screens.FaviconTexture(); }
+    public void upload(com.mojang.blaze3d.platform.NativeImage p0) { kiln.Missing.called("net.minecraft.client.gui.screens.FaviconTexture.upload"); }
+    public void clear() { kiln.Missing.called("net.minecraft.client.gui.screens.FaviconTexture.clear"); }
+    public net.minecraft.resources.Identifier textureLocation() { kiln.Missing.called("net.minecraft.client.gui.screens.FaviconTexture.textureLocation"); return null; }
     public void close() { kiln.Missing.called("net.minecraft.client.gui.screens.FaviconTexture.close"); }
     protected FaviconTexture() {  }
 }

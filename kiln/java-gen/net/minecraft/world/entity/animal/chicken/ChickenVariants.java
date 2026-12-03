@@ -4,9 +4,10 @@
 package net.minecraft.world.entity.animal.chicken;
 
 public class ChickenVariants {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> WARM = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> COLD = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> DEFAULT = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> TEMPERATE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chicken_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("temperate"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> WARM = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chicken_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("warm"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> COLD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chicken_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("cold"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.entity.animal.chicken.ChickenVariant> DEFAULT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("chicken_variant")), net.minecraft.resources.Identifier.withDefaultNamespace("default"));
     public ChickenVariants() {  }
     public static void bootstrap(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.entity.animal.chicken.ChickenVariant> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.ChickenVariants.bootstrap"); }
 }

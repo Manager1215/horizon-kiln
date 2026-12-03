@@ -5,5 +5,7 @@ package net.minecraft.world.entity.monster.skeleton;
 
 public class WitherSkeleton extends net.minecraft.world.entity.monster.skeleton.AbstractSkeleton {
     public WitherSkeleton(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.WitherSkeleton> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.WitherSkeleton.finalizeSpawn"); return null; }
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.WitherSkeleton.doHurtTarget"); return false; }
     protected WitherSkeleton() { super(); }
 }

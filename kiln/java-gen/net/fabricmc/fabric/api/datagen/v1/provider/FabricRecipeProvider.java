@@ -5,5 +5,6 @@ package net.fabricmc.fabric.api.datagen.v1.provider;
 
 public abstract class FabricRecipeProvider implements net.minecraft.data.DataProvider {
     public FabricRecipeProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) {  }
+    protected net.minecraft.data.recipes.RecipeOutput withConditions(net.minecraft.data.recipes.RecipeOutput p0, net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition... p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider.withConditions"); return null; }
     protected FabricRecipeProvider() {  }
 }

@@ -5,7 +5,7 @@ package net.minecraft.world.entity.animal.nautilus;
 
 public record ZombieNautilusVariant(net.minecraft.world.entity.variant.ModelAndTexture<net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.ModelType> modelAndTexture, net.minecraft.world.entity.variant.SpawnPrioritySelectors spawnConditions) implements net.minecraft.world.entity.variant.PriorityProvider<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition> {
     public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant>> CODEC = kiln.Constants.codec("net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.CODEC");
-    public java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors() { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.selectors"); return null; }
+    public java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<net.minecraft.world.entity.variant.SpawnContext, net.minecraft.world.entity.variant.SpawnCondition>> selectors() { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.selectors"); return new java.util.ArrayList<>(); }
     public static enum ModelType implements net.minecraft.util.StringRepresentable {
         NORMAL, WARM;
         public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.ModelType.getSerializedName"); return null; }

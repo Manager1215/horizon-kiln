@@ -5,8 +5,14 @@ package net.minecraft.world.entity.npc.wanderingtrader;
 
 public class WanderingTrader extends net.minecraft.world.entity.npc.villager.AbstractVillager implements net.minecraft.world.item.component.Consumable.OverrideConsumeSound {
     public WanderingTrader(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.registerGoals"); }
     public boolean showProgressBar() { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.showProgressBar"); return false; }
+    protected void updateTrades(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.updateTrades"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.readAdditionalSaveData"); }
     public net.minecraft.sounds.SoundEvent getConsumeSound(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.getConsumeSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     public net.minecraft.sounds.SoundEvent getNotifyTradeSound() { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.getNotifyTradeSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    public void setDespawnDelay(int p0) { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.setDespawnDelay"); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.aiStep"); }
     protected WanderingTrader() { super(); }
 }

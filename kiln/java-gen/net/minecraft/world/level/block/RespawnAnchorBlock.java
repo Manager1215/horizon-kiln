@@ -6,5 +6,8 @@ package net.minecraft.world.level.block;
 public class RespawnAnchorBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty CHARGE = net.minecraft.world.level.block.state.properties.BlockStateProperties.RESPAWN_ANCHOR_CHARGES;
     public RespawnAnchorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    public static boolean canSetSpawn(net.minecraft.server.level.ServerLevel p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.block.RespawnAnchorBlock.canSetSpawn"); return false; }
+    public static int getScaledChargeLevel(net.minecraft.world.level.block.state.BlockState p0, int p1) { kiln.Missing.called("net.minecraft.world.level.block.RespawnAnchorBlock.getScaledChargeLevel"); return 0; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE); }
     protected RespawnAnchorBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

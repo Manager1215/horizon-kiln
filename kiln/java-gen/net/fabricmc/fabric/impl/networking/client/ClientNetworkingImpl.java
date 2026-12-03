@@ -5,6 +5,6 @@ package net.fabricmc.fabric.impl.networking.client;
 
 public class ClientNetworkingImpl {
     public ClientNetworkingImpl() {  }
-    public static net.fabricmc.fabric.impl.networking.client.ClientConfigurationNetworkAddon getClientConfigurationAddon() { kiln.Missing.called("net.fabricmc.fabric.impl.networking.client.ClientNetworkingImpl.getClientConfigurationAddon"); return null; }
-    public static net.fabricmc.fabric.impl.networking.client.ClientPlayNetworkAddon getClientPlayAddon() { kiln.Missing.called("net.fabricmc.fabric.impl.networking.client.ClientNetworkingImpl.getClientPlayAddon"); return null; }
+    public static net.fabricmc.fabric.impl.networking.client.ClientConfigurationNetworkAddon getClientConfigurationAddon() { kiln.Missing.called("net.fabricmc.fabric.impl.networking.client.ClientNetworkingImpl.getClientConfigurationAddon"); return new net.fabricmc.fabric.impl.networking.client.ClientConfigurationNetworkAddon(); }
+    public static net.fabricmc.fabric.impl.networking.client.ClientPlayNetworkAddon getClientPlayAddon() { kiln.Missing.called("net.fabricmc.fabric.impl.networking.client.ClientNetworkingImpl.getClientPlayAddon"); return new net.fabricmc.fabric.impl.networking.client.ClientPlayNetworkAddon(); }
 }

@@ -5,7 +5,6 @@ package net.minecraft.world.level.levelgen.blockpredicates;
 
 public class AllOfPredicate extends net.minecraft.world.level.levelgen.blockpredicates.CombiningPredicate {
     public AllOfPredicate(java.util.List<net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate> p0) { super(p0); }
-    public boolean test(net.minecraft.world.level.LevelAccessor p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.blockpredicates.AllOfPredicate.test"); return false; }
     public net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType<?> type() { kiln.Missing.called("net.minecraft.world.level.levelgen.blockpredicates.AllOfPredicate.type"); return null; }
     protected AllOfPredicate() { super(); }
 }

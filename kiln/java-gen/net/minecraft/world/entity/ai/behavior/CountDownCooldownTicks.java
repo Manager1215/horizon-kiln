@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.behavior;
 
 public class CountDownCooldownTicks extends net.minecraft.world.entity.ai.behavior.Behavior<net.minecraft.world.entity.LivingEntity> {
     public CountDownCooldownTicks(net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Integer> p0) { super(); }
+    protected void stop(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.LivingEntity p1, long p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.CountDownCooldownTicks.stop"); }
     protected CountDownCooldownTicks() { super(); }
 }

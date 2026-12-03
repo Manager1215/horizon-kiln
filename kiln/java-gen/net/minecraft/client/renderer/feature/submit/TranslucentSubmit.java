@@ -6,4 +6,6 @@ package net.minecraft.client.renderer.feature.submit;
 public interface TranslucentSubmit extends net.minecraft.client.renderer.feature.submit.SubmitNode {
     float distanceToCameraSq();
     net.minecraft.client.renderer.feature.FeatureRendererType<? extends net.minecraft.client.renderer.feature.submit.TranslucentSubmit> featureType();
+    static float computeDistanceToCameraSq(org.joml.Matrix4fc p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.submit.TranslucentSubmit.computeDistanceToCameraSq"); return 0.0F; }
+    static float computeDistanceToCameraSq(org.joml.Matrix4fc p0, float p1, float p2, float p3) { kiln.Missing.called("net.minecraft.client.renderer.feature.submit.TranslucentSubmit.computeDistanceToCameraSq"); return 0.0F; }
 }

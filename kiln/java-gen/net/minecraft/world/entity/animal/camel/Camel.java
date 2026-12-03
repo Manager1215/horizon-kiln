@@ -5,6 +5,8 @@ package net.minecraft.world.entity.animal.camel;
 
 public class Camel extends net.minecraft.world.entity.animal.equine.AbstractHorse {
     public Camel(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.camel.Camel> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkCamelSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.camel.Camel> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.camel.Camel.checkCamelSpawnRules"); return false; }
+    public boolean refuseToMove() { kiln.Missing.called("net.minecraft.world.entity.animal.camel.Camel.refuseToMove"); return false; }
     public boolean canJump() { kiln.Missing.called("net.minecraft.world.entity.animal.camel.Camel.canJump"); return false; }
     public void onPlayerJump(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.camel.Camel.onPlayerJump"); }
     public boolean isDashing() { kiln.Missing.called("net.minecraft.world.entity.animal.camel.Camel.isDashing"); return false; }

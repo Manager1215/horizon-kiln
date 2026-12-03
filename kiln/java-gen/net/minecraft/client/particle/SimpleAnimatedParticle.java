@@ -4,7 +4,12 @@
 package net.minecraft.client.particle;
 
 public abstract class SimpleAnimatedParticle extends net.minecraft.client.particle.SingleQuadParticle {
+    protected net.minecraft.client.particle.SpriteSet sprites;
     protected SimpleAnimatedParticle(net.minecraft.client.multiplayer.ClientLevel p0, double p1, double p2, double p3, net.minecraft.client.particle.SpriteSet p4, float p5) { super(p0, p1, p2, p3, (double) 0.0, (double) 0.0, (double) 0.0, (net.minecraft.client.renderer.texture.TextureAtlasSprite) null); }
+    public void setColor(int p0) { kiln.Missing.called("net.minecraft.client.particle.SimpleAnimatedParticle.setColor"); }
+    public void setFadeColor(int p0) { kiln.Missing.called("net.minecraft.client.particle.SimpleAnimatedParticle.setFadeColor"); }
     public net.minecraft.client.particle.SingleQuadParticle.Layer getLayer() { kiln.Missing.called("net.minecraft.client.particle.SimpleAnimatedParticle.getLayer"); return new net.minecraft.client.particle.SingleQuadParticle.Layer((boolean) false, (net.minecraft.resources.Identifier) null, (com.mojang.renderpearl.api.pipeline.RenderPipeline) null, (net.minecraft.client.renderer.oit.OitPipelineSet) null); }
+    public void tick() { kiln.Missing.called("net.minecraft.client.particle.SimpleAnimatedParticle.tick"); }
+    public int getLightCoords(float p0) { kiln.Missing.called("net.minecraft.client.particle.SimpleAnimatedParticle.getLightCoords"); return 0; }
     protected SimpleAnimatedParticle() { super(); }
 }

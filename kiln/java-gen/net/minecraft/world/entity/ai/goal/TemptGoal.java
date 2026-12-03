@@ -6,10 +6,12 @@ package net.minecraft.world.entity.ai.goal;
 public class TemptGoal extends net.minecraft.world.entity.ai.goal.Goal {
     protected net.minecraft.world.entity.Mob mob;
     protected double speedModifier;
+    protected net.minecraft.world.entity.player.Player player;
     private java.util.function.Predicate<net.minecraft.world.item.ItemStack> items;
     public TemptGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, java.util.function.Predicate<net.minecraft.world.item.ItemStack> p2, boolean p3) { super(); }
     public TemptGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, java.util.function.Predicate<net.minecraft.world.item.ItemStack> p2, boolean p3, double p4) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.TemptGoal.canUse"); return false; }
+    public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.TemptGoal.canContinueToUse"); return false; }
     protected boolean canScare() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.TemptGoal.canScare"); return false; }
     public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.TemptGoal.start"); }
     public void stop() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.TemptGoal.stop"); }

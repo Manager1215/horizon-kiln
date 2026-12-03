@@ -30,6 +30,7 @@ public class ServerChunkCache extends net.minecraft.world.level.chunk.ChunkSourc
     public net.minecraft.world.level.levelgen.RandomState randomState() { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.randomState"); return null; }
     public int getLoadedChunksCount() { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.getLoadedChunksCount"); return 0; }
     public void blockChanged(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.blockChanged"); }
+    public void addTicket(net.minecraft.server.level.Ticket p0, net.minecraft.world.level.ChunkPos p1) { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.addTicket"); }
     public void addTicketWithRadius(net.minecraft.server.level.TicketType p0, net.minecraft.world.level.ChunkPos p1, int p2) { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.addTicketWithRadius"); }
     public void removeTicketWithRadius(net.minecraft.server.level.TicketType p0, net.minecraft.world.level.ChunkPos p1, int p2) { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.removeTicketWithRadius"); }
     public void move(net.minecraft.server.level.ServerPlayer p0) { kiln.Missing.called("net.minecraft.server.level.ServerChunkCache.move"); }

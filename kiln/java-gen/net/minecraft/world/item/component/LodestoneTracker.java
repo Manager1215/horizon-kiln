@@ -4,4 +4,6 @@
 package net.minecraft.world.item.component;
 
 public record LodestoneTracker(java.util.Optional<net.minecraft.core.GlobalPos> target, boolean tracked) {
+    public net.minecraft.world.item.component.LodestoneTracker tick(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.item.component.LodestoneTracker.tick"); return this; }
+    public boolean equals(java.lang.Object p0) { kiln.Missing.called("net.minecraft.world.item.component.LodestoneTracker.equals"); return false; }
 }

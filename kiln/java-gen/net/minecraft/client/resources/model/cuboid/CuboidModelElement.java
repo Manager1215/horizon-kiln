@@ -5,4 +5,8 @@ package net.minecraft.client.resources.model.cuboid;
 
 public record CuboidModelElement(org.joml.Vector3fc from, org.joml.Vector3fc to, java.util.Map<net.minecraft.core.Direction, net.minecraft.client.resources.model.cuboid.CuboidFace> faces, net.minecraft.client.resources.model.cuboid.CuboidRotation rotation, net.minecraft.core.Direction shadeDirectionOverride, int lightEmission) {
     public CuboidModelElement(org.joml.Vector3fc p0, org.joml.Vector3fc p1, java.util.Map<net.minecraft.core.Direction, net.minecraft.client.resources.model.cuboid.CuboidFace> p2) { this(p0, p1, p2, (net.minecraft.client.resources.model.cuboid.CuboidRotation) null, (net.minecraft.core.Direction) null, (int) 0); }
+    public static class Deserializer implements com.google.gson.JsonDeserializer<net.minecraft.client.resources.model.cuboid.CuboidModelElement> {
+        protected Deserializer() {  }
+        public net.minecraft.client.resources.model.cuboid.CuboidModelElement deserialize(com.google.gson.JsonElement p0, java.lang.reflect.Type p1, com.google.gson.JsonDeserializationContext p2) { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.CuboidModelElement.Deserializer.deserialize"); return new net.minecraft.client.resources.model.cuboid.CuboidModelElement((org.joml.Vector3fc) null, (org.joml.Vector3fc) null, (java.util.Map) null, (net.minecraft.client.resources.model.cuboid.CuboidRotation) null, (net.minecraft.core.Direction) null, (int) 0); }
+    }
 }

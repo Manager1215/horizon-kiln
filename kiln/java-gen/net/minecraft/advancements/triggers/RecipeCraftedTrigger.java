@@ -3,9 +3,10 @@
 
 package net.minecraft.advancements.triggers;
 
-public class RecipeCraftedTrigger {
-    public RecipeCraftedTrigger() {  }
+public class RecipeCraftedTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.RecipeCraftedTrigger.TriggerInstance> {
+    public RecipeCraftedTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.RecipeCraftedTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.RecipeCraftedTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.RecipeCraftedTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, net.minecraft.core.HolderSet<net.minecraft.world.item.crafting.Recipe<?>> recipes, java.util.List<net.minecraft.advancements.predicates.ItemPredicate> ingredients) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
+        public static net.minecraft.advancements.triggers.Criterion<net.minecraft.advancements.triggers.RecipeCraftedTrigger.TriggerInstance> craftedItem(net.minecraft.core.HolderSet<net.minecraft.world.item.crafting.Recipe<?>> p0) { kiln.Missing.called("net.minecraft.advancements.triggers.RecipeCraftedTrigger.TriggerInstance.craftedItem"); return new net.minecraft.advancements.triggers.Criterion<>((net.minecraft.advancements.triggers.CriterionTrigger) null, (net.minecraft.advancements.CriterionTriggerInstance) null); }
     }
 }

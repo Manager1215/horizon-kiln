@@ -4,6 +4,6 @@
 package net.minecraft.data.worldgen;
 
 public class Pools {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> EMPTY = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool> EMPTY = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/template_pool")), net.minecraft.resources.Identifier.withDefaultNamespace("empty"));
     public Pools() {  }
 }

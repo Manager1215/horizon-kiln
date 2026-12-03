@@ -4,9 +4,9 @@
 package net.minecraft.world.item.trading;
 
 public class TradeSets {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> WANDERING_TRADER_BUYING = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> WANDERING_TRADER_COMMON = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> WANDERING_TRADER_UNCOMMON = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> WANDERING_TRADER_BUYING = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("trade_set")), net.minecraft.resources.Identifier.withDefaultNamespace("wandering_trader/buying"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> WANDERING_TRADER_COMMON = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("trade_set")), net.minecraft.resources.Identifier.withDefaultNamespace("wandering_trader/common"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> WANDERING_TRADER_UNCOMMON = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("trade_set")), net.minecraft.resources.Identifier.withDefaultNamespace("wandering_trader/uncommon"));
     public TradeSets() {  }
     public static net.minecraft.core.Holder.Reference<net.minecraft.world.item.trading.TradeSet> register(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.item.trading.TradeSet> p0, net.minecraft.resources.ResourceKey<net.minecraft.world.item.trading.TradeSet> p1, net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> p2) { kiln.Missing.called("net.minecraft.world.item.trading.TradeSets.register"); return null; }
 }

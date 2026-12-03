@@ -12,5 +12,6 @@ public class JoinMultiplayerScreen extends net.minecraft.client.gui.screens.Scre
     public net.minecraft.client.multiplayer.ServerData editingServer;
     public JoinMultiplayerScreen(net.minecraft.client.gui.screens.Screen p0) { super((net.minecraft.network.chat.Component) null); }
     public void addServerCallback(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen.addServerCallback"); }
+    public net.minecraft.client.multiplayer.ServerList getServers() { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen.getServers"); return null; }
     protected JoinMultiplayerScreen() { super((net.minecraft.network.chat.Component) null); }
 }

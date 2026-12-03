@@ -5,4 +5,5 @@ package net.fabricmc.fabric.impl.client.indigo.renderer.mesh;
 
 public abstract class MutableQuadViewImpl extends net.fabricmc.fabric.impl.client.indigo.renderer.mesh.QuadViewImpl implements net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter {
     public MutableQuadViewImpl() { super(); }
+    public net.fabricmc.fabric.impl.client.indigo.renderer.mesh.MutableQuadViewImpl clear() { kiln.Missing.called("net.fabricmc.fabric.impl.client.indigo.renderer.mesh.MutableQuadViewImpl.clear"); return this; }
 }

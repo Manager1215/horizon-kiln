@@ -4,8 +4,12 @@
 package net.minecraft.resources;
 
 public abstract class RegistryLoadTask<T> {
+    public net.minecraft.core.WritableRegistry<T> registry;
     protected RegistryLoadTask(net.minecraft.resources.RegistryDataLoader.RegistryData<T> p0, com.mojang.serialization.Lifecycle p1, java.util.Map<net.minecraft.resources.ResourceKey<?>, java.lang.Exception> p2) {  }
+    public net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> registryKey() { kiln.Missing.called("net.minecraft.resources.RegistryLoadTask.registryKey"); return null; }
     protected RegistryLoadTask() {  }
     public static record PendingRegistration<T>(net.minecraft.resources.ResourceKey<T> key, com.mojang.datafixers.util.Either<T, java.lang.Exception> value, net.minecraft.core.RegistrationInfo registrationInfo) {
+        public static <T> com.mojang.datafixers.util.Either<T, java.lang.Exception> loadFromResource(com.mojang.serialization.Decoder<T> p0, net.minecraft.resources.RegistryOps<com.google.gson.JsonElement> p1, net.minecraft.resources.ResourceKey<T> p2, net.minecraft.server.packs.resources.Resource p3) { kiln.Missing.called("net.minecraft.resources.RegistryLoadTask.PendingRegistration.loadFromResource"); return null; }
+        public static <T> com.mojang.datafixers.util.Either<T, java.lang.Exception> findAndLoadFromResource(com.mojang.serialization.Decoder<T> p0, net.minecraft.resources.RegistryOps<com.google.gson.JsonElement> p1, net.minecraft.resources.ResourceKey<T> p2, net.minecraft.resources.FileToIdConverter p3, net.minecraft.server.packs.resources.ResourceProvider p4) { kiln.Missing.called("net.minecraft.resources.RegistryLoadTask.PendingRegistration.findAndLoadFromResource"); return null; }
     }
 }

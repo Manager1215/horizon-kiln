@@ -5,6 +5,7 @@ package net.minecraft.world.item;
 
 public class ItemUtils {
     public ItemUtils() {  }
+    public static net.minecraft.world.InteractionResult startUsingInstantly(net.minecraft.world.level.Level p0, net.minecraft.world.entity.player.Player p1, net.minecraft.world.InteractionHand p2) { kiln.Missing.called("net.minecraft.world.item.ItemUtils.startUsingInstantly"); return kiln.Constants.nothing(net.minecraft.world.InteractionResult.class); }
     public static net.minecraft.world.item.ItemStack createFilledResult(net.minecraft.world.item.ItemStack p0, net.minecraft.world.entity.player.Player p1, net.minecraft.world.item.ItemStack p2, boolean p3) { kiln.Missing.called("net.minecraft.world.item.ItemUtils.createFilledResult"); return null; }
     public static net.minecraft.world.item.ItemStack createFilledResult(net.minecraft.world.item.ItemStack p0, net.minecraft.world.entity.player.Player p1, net.minecraft.world.item.ItemStack p2) { kiln.Missing.called("net.minecraft.world.item.ItemUtils.createFilledResult"); return null; }
 }

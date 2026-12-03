@@ -121,9 +121,10 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl {
      * object). As vanilla's, the new player goes into the level (Architectury's mixins hook that call, D-215).
      */
     public void handleRespawn(net.minecraft.network.protocol.game.ClientboundRespawnPacket packet) {
-        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-        if (level != null && mc.player != null) {
-            level.addEntity(mc.player);
+        // The player is the method's first local, as the game's: Puzzles Lib's respawn hook takes it (D-339).
+        net.minecraft.client.player.LocalPlayer player = net.minecraft.client.Minecraft.getInstance().player;
+        if (level != null && player != null) {
+            level.addEntity(player);
         }
     }
 
@@ -157,14 +158,173 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl {
     /** A command, without its slash, sent as the player typed it: the game sends it with the next tick. */
     /**
      * The world joined, the level and the player made: Horizon joins; the mods' mixins in this run as the client's
-     * level and player come, before Fabric's {@code JOIN} (Kiln's Mixin bridge, D-106). Kiln has no packet to give.
+     * level and player come, before Fabric's {@code JOIN} (Kiln's Mixin bridge, D-106). Kiln gives the packet
+     * {@link #kiln$loginPacket} makes (D-354).
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public void handleLogin(net.minecraft.network.protocol.game.ClientboundLoginPacket packet) {
+        // The game's handler begins with the thread check, where the mods' mixins inject (Xaero's session, D-338).
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
         // As vanilla's: the server's view distance (the window's own, Kiln has no packet), where Architectury's
         // CLIENT_PLAYER_JOIN fires after (D-215).
         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
         mc.options.setServerRenderDistance(packet != null ? packet.chunkRadius() : mc.options.renderDistance().get());
+        // As vanilla's: the new player's position reset in the level, where Puzzles Lib's player join event fires
+        // after (its ClientPlayerNetworkEvents.Join, D-339).
+        if (mc.player != null) {
+            mc.player.resetPos();
+        }
+        // As vanilla's: the connection's level is the client's once the login set it.
+        kiln$level(mc.level);
         kiln.Bridge.body(null, packet);
+    }
+
+    /**
+     * Kiln's own: the login packet a server sends, made of what the window's game says (D-354): the player's id,
+     * the level joined and its type, the game mode, the view distance; what Horizon keeps to itself takes vanilla's
+     * defaults (a single-player world's 8 players, a server's 20). The mods' handlers of {@link #handleLogin} read it
+     * (ViaFabricPlus's player list fix reads its maximum of players).
+     */
+    public static net.minecraft.network.protocol.game.ClientboundLoginPacket kiln$loginPacket() {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        ClientLevel level = mc.level;
+        int distance = mc.options.renderDistance().get();
+        net.minecraft.world.level.GameType mode = mc.gameMode != null ? mc.gameMode.getPlayerMode()
+                : net.minecraft.world.level.GameType.SURVIVAL;
+        net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension =
+                level != null ? level.dimension() : net.minecraft.world.level.Level.OVERWORLD;
+        net.minecraft.network.protocol.game.CommonPlayerSpawnInfo spawn =
+                new net.minecraft.network.protocol.game.CommonPlayerSpawnInfo(
+                        level != null ? level.dimensionTypeRegistration() : null, dimension, 0L, mode,
+                        java.util.Optional.empty(), false, false, java.util.Optional.empty(), 0,
+                        level != null ? level.getSeaLevel() : 63);
+        return new net.minecraft.network.protocol.game.ClientboundLoginPacket(
+                mc.player != null ? mc.player.getId() : 0, level != null && level.getLevelData().isHardcore(),
+                java.util.Set.of(dimension), mc.hasSingleplayerServer() ? 8 : 20, distance, distance, false, true,
+                false, spawn, mc.hasSingleplayerServer(), false);
+    }
+
+    // The game's packet handlers the mods' mixins hook (Xaero's Minimap and its library: blocks, chunks, light, the
+    // spawn and the world border, D-338). Horizon handles these packets in Rust and Kiln calls none of them: they are
+    // here as the mixins' targets, beginning as the game's do (the thread check, their injection point,
+    // PacketUtils), so the mixins apply with what else they add (Xaero's session field and interface on the listener).
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void handleBlockUpdate(net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void handleChunkBlocksUpdate(net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void handleLevelChunkWithLight(net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void handleLightUpdatePacket(net.minecraft.network.protocol.game.ClientboundLightUpdatePacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void handleSetSpawn(net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void handleInitializeBorder(net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void queueLightRemoval(net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread((net.minecraft.network.protocol.Packet) packet,
+                (net.minecraft.network.PacketListener) null, (net.minecraft.network.PacketProcessor) null);
+    }
+
+    /** The connection closed: Horizon's; here for the mods' mixins (Xaero's session's end, D-338). */
+    public void close() {}
+
+    /**
+     * The game's: something was taken from the ground, as the server's packet tells the client, in the game's order, on
+     * the client's thread. Horizon plays the pickup's sound and flies the taken thing into the taker; Kiln calls this
+     * for the mods' mixins (Pick Up Notifier's notice) in two ways. For each of Horizon's pickups the next tick
+     * (horizon-gaps {@code pickups}, {@code kiln.Pickups}, D-304), the taken entity in the level for the call, whose
+     * stack isn't shrunk: the entity is only the call's. And for a take Kiln's code makes ({@link #kiln$take}), the item
+     * the one handed over with the packet; its stack is shrunk as the game's body does, which Iceberg's new-item event
+     * hooks (Item Highlighter, D-339). The taker is the window's player when the level has no other by the id.
+     */
+    public void handleTakeItemEntity(net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket packet) {
+        net.minecraft.network.protocol.PacketUtils.ensureRunningOnSameThread(packet, this,
+                this.minecraft.packetProcessor());
+        net.minecraft.world.entity.Entity entity = kiln$entity(packet.getItemId());
+        net.minecraft.world.entity.LivingEntity living = kiln$living(packet.getPlayerId());
+        if (living == null) {
+            living = minecraft.player;
+        }
+        if (entity == null) {
+            return;
+        }
+        if (entity == taking) {
+            if (entity instanceof net.minecraft.world.entity.item.ItemEntity item) {
+                net.minecraft.world.item.ItemStack stack = item.getItem();
+                if (!stack.isEmpty()) {
+                    stack.shrink(packet.getAmount());
+                }
+            }
+        } else if (living != null) {
+            kiln.Pickups.handled(entity, packet.getAmount());
+        }
+    }
+
+    /** The item Kiln hands over with a take ({@link #kiln$take}), until its packet is handled. */
+    private net.minecraft.world.entity.Entity taking;
+
+    /**
+     * Kiln's own: {@code entity} (an item or orb, a copy for the client) taken by the entity of id {@code taker},
+     * {@code amount} of it, as the server's packet tells the client: handled on the client's thread.
+     */
+    public static void kiln$take(net.minecraft.world.entity.Entity entity, int taker, int amount) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc == null) {
+            return;
+        }
+        mc.execute(() -> {
+            ClientPacketListener listener = mc.getConnection();
+            if (listener == null) {
+                return;
+            }
+            listener.taking = entity;
+            try {
+                listener.handleTakeItemEntity(
+                        new net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket(entity.getId(), taker, amount));
+            } catch (RuntimeException | LinkageError e) {
+                kiln.Mixins.threw(e, "ClientPacketListener.handleTakeItemEntity");
+            } finally {
+                listener.taking = null;
+            }
+        });
+    }
+
+    private net.minecraft.world.entity.Entity kiln$entity(int id) {
+        if (taking != null && taking.getId() == id) {
+            return taking;
+        }
+        return level == null ? null : level.getEntity(id);
+    }
+
+    private net.minecraft.world.entity.LivingEntity kiln$living(int id) {
+        net.minecraft.world.entity.Entity entity = level == null ? null : level.getEntity(id);
+        return entity instanceof net.minecraft.world.entity.LivingEntity living ? living : null;
     }
 
     public void sendCommand(String command) {
@@ -227,7 +387,7 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl {
     public com.mojang.authlib.GameProfile getLocalGameProfile() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.getLocalGameProfile"); return null; }
     public com.mojang.brigadier.CommandDispatcher<net.minecraft.client.multiplayer.ClientSuggestionProvider> getCommands() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.getCommands"); return null; }
     public net.minecraft.client.DebugQueryHandler getDebugQueryHandler() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.getDebugQueryHandler"); return null; }
-    public java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> levels() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.levels"); return null; }
+    public java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> levels() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.levels"); return new java.util.HashSet<>(); }
     public void setKeyPair(net.minecraft.world.entity.player.ProfileKeyPair p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.setKeyPair"); }
     public net.minecraft.client.multiplayer.ServerData getServerData() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.getServerData"); return null; }
     public net.minecraft.world.scores.Scoreboard scoreboard() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.scoreboard"); return null; }
@@ -245,6 +405,52 @@ public class ClientPacketListener extends ClientCommonPacketListenerImpl {
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public net.minecraft.network.HashedPatchMap.HashGenerator decoratedHashOpsGenenerator() { kiln.Missing.called("net.minecraft.client.multiplayer.ClientPacketListener.decoratedHashOpsGenenerator"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+
+    /**
+     * The game's: a player's signed chat message come from the server. Kiln's connection gets none (a player's message
+     * comes as the game's text, D-307); here for the mods' mixins on its way (Chat Heads takes the sender here).
+     */
+    public void handlePlayerChat(net.minecraft.network.protocol.game.ClientboundPlayerChatPacket packet) {
+        PlayerInfo info = this.getPlayerInfo(packet.sender());
+        if (info == null) {
+            return;
+        }
+        net.minecraft.network.chat.PlayerChatMessage message = null;
+        net.minecraft.client.Minecraft.getInstance().gui.chatListener().handlePlayerChatMessage(message,
+                info.getProfile(), packet.chatType());
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.

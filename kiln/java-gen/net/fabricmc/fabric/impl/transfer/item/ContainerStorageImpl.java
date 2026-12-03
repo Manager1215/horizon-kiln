@@ -3,8 +3,8 @@
 
 package net.fabricmc.fabric.impl.transfer.item;
 
-public class ContainerStorageImpl extends net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<net.fabricmc.fabric.api.transfer.v1.item.ItemVariant, net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage<net.fabricmc.fabric.api.transfer.v1.item.ItemVariant>> implements net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage {
+public class ContainerStorageImpl {
     public static net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage of(net.minecraft.world.Container p0, net.minecraft.core.Direction p1) { kiln.Missing.called("net.fabricmc.fabric.impl.transfer.item.ContainerStorageImpl.of"); return kiln.Constants.nothing(net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage.class); }
-    public java.util.List<net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage<net.fabricmc.fabric.api.transfer.v1.item.ItemVariant>> getSlots() { kiln.Missing.called("net.fabricmc.fabric.impl.transfer.item.ContainerStorageImpl.getSlots"); return null; }
-    protected ContainerStorageImpl() { super(); }
+    public java.util.List<net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage<net.fabricmc.fabric.api.transfer.v1.item.ItemVariant>> getSlots() { kiln.Missing.called("net.fabricmc.fabric.impl.transfer.item.ContainerStorageImpl.getSlots"); return new java.util.ArrayList<>(); }
+    protected ContainerStorageImpl() {  }
 }

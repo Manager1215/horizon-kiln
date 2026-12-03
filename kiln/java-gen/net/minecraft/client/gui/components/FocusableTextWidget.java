@@ -4,5 +4,20 @@
 package net.minecraft.client.gui.components;
 
 public class FocusableTextWidget extends net.minecraft.client.gui.components.MultiLineTextWidget {
+    public net.minecraft.client.gui.components.MultiLineTextWidget setMaxWidth(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.setMaxWidth"); return null; }
+    public int getWidth() { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.getWidth"); return 0; }
+    public int getHeight() { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.getHeight"); return 0; }
+    public void setMessage(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.setMessage"); }
+    public static net.minecraft.client.gui.components.FocusableTextWidget.Builder builder(net.minecraft.network.chat.Component p0, net.minecraft.client.gui.Font p1) { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.builder"); return new net.minecraft.client.gui.components.FocusableTextWidget.Builder(); }
     protected FocusableTextWidget() { super(); }
+    public static enum BackgroundFill {
+        ALWAYS, ON_FOCUS, NEVER;
+    }
+    public static class Builder {
+        public net.minecraft.client.gui.components.FocusableTextWidget.Builder maxWidth(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.Builder.maxWidth"); return this; }
+        public net.minecraft.client.gui.components.FocusableTextWidget.Builder alwaysShowBorder(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.Builder.alwaysShowBorder"); return this; }
+        public net.minecraft.client.gui.components.FocusableTextWidget.Builder backgroundFill(net.minecraft.client.gui.components.FocusableTextWidget.BackgroundFill p0) { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.Builder.backgroundFill"); return this; }
+        public net.minecraft.client.gui.components.FocusableTextWidget build() { kiln.Missing.called("net.minecraft.client.gui.components.FocusableTextWidget.Builder.build"); return new net.minecraft.client.gui.components.FocusableTextWidget(); }
+        protected Builder() {  }
+    }
 }

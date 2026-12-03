@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.goal;
 
 public class LeapAtTargetGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public LeapAtTargetGoal(net.minecraft.world.entity.Mob p0, float p1) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.LeapAtTargetGoal.canUse"); return false; }
     protected LeapAtTargetGoal() { super(); }
 }

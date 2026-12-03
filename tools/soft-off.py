@@ -32,7 +32,7 @@ _spec.loader.exec_module(scan)
 # The reading's version: raised whenever a change here can give a jar another class. Kiln's own reading
 # (kiln/java/kiln/SoftOffScan.java) carries the same number, and reads a jar itself when the catalogue's copy it has
 # (tools/catalogue-snapshot.py) was made by an older reading.
-RULES = 1
+RULES = 2
 
 GAME = ("net/minecraft/", "com/mojang/blaze3d/")
 # The handlers MixinGuards guards (and the soft switch skips), by the census's kind.
@@ -91,6 +91,16 @@ def handler_stops(member):
     return False
 
 
+def fabric_api_module(z):
+    """Whether the jar is the Fabric API or one of its modules: each module's fabric.mod.json says its lifecycle."""
+    try:
+        m = json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False)
+    except (KeyError, ValueError):
+        return False
+    return isinstance(m, dict) and (m.get("id") == "fabric-api"
+                                    or "fabric-api:module-lifecycle" in (m.get("custom") or {}))
+
+
 def classify_jar(path):
     """(class, reasons) for the mod in the jar and the jars it carries."""
     reasons = {"restart": [], "partial": []}
@@ -109,12 +119,15 @@ def classify_jar(path):
                 continue
             refs |= {(o, n) for o, n, _, _ in c["members"]}
             refs |= {(cl, None) for cl in c["classes"]}
-        # The jars it carries: a library's own code counts as the mod's.
+        # The jars it carries: a library's own code counts as the mod's; a Fabric API module's doesn't, for Kiln
+        # leaves it out and its own Fabric API stands in (D-252, D-312).
         for entry in names:
             if entry.startswith("META-INF/jars/") and entry.endswith(".jar"):
                 import io
                 try:
                     with zipfile.ZipFile(io.BytesIO(z.read(entry))) as inner:
+                        if fabric_api_module(inner):
+                            continue
                         for name in inner.namelist():
                             if name.endswith(".class"):
                                 try:

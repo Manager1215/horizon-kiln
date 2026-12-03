@@ -5,6 +5,7 @@ package net.minecraft.world.attribute;
 
 public record BedRule(net.minecraft.world.attribute.BedRule.Rule canSleep, net.minecraft.world.attribute.BedRule.Rule canSetSpawn, boolean destroyOnUse, boolean destroyOnLeave, java.util.Optional<net.minecraft.network.chat.Component> errorMessage) {
     public static final net.minecraft.world.attribute.BedRule DESTROY_ON_LEAVE = new net.minecraft.world.attribute.BedRule((net.minecraft.world.attribute.BedRule.Rule) null, (net.minecraft.world.attribute.BedRule.Rule) null, (boolean) false, (boolean) false, (java.util.Optional) null);
+    public boolean canSleep(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.world.attribute.BedRule.canSleep"); return false; }
     public boolean canSetSpawn(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.world.attribute.BedRule.canSetSpawn"); return false; }
     public static enum Rule implements net.minecraft.util.StringRepresentable {
         ALWAYS, WHEN_DARK, NEVER;

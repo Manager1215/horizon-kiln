@@ -6,9 +6,11 @@ package net.minecraft.world.level.block;
 public class SkullBlock extends net.minecraft.world.level.block.AbstractSkullBlock {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty ROTATION = net.minecraft.world.level.block.state.properties.BlockStateProperties.ROTATION_16;
     public SkullBlock(net.minecraft.world.level.block.SkullBlock.Type p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p0, p1); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { super.createBlockStateDefinition(p0); p0.add(net.minecraft.world.level.block.SkullBlock.ROTATION); }
     protected SkullBlock() { super(); }
     public static interface Type extends net.minecraft.util.StringRepresentable {
-        public static final java.util.Map<java.lang.String, net.minecraft.world.level.block.SkullBlock.Type> TYPES = null;
+        public static final java.util.Map<java.lang.String, net.minecraft.world.level.block.SkullBlock.Type> TYPES = new java.util.HashMap<>();
+        public static final com.mojang.serialization.Codec<net.minecraft.world.level.block.SkullBlock.Type> CODEC = kiln.Constants.codec("net.minecraft.world.level.block.SkullBlock.Type.CODEC");
     }
     public static enum Types implements net.minecraft.world.level.block.SkullBlock.Type {
         SKELETON, WITHER_SKELETON, PLAYER, ZOMBIE, CREEPER, PIGLIN, DRAGON;

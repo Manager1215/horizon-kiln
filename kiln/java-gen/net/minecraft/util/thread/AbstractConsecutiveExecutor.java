@@ -8,6 +8,6 @@ public abstract class AbstractConsecutiveExecutor<T extends java.lang.Runnable> 
     public void run() { kiln.Missing.called("net.minecraft.util.thread.AbstractConsecutiveExecutor.run"); }
     public void schedule(T p0) { kiln.Missing.called("net.minecraft.util.thread.AbstractConsecutiveExecutor.schedule"); }
     public java.lang.String name() { kiln.Missing.called("net.minecraft.util.thread.AbstractConsecutiveExecutor.name"); return null; }
-    public java.util.List<net.minecraft.util.profiling.metrics.MetricSampler> profiledMetrics() { kiln.Missing.called("net.minecraft.util.thread.AbstractConsecutiveExecutor.profiledMetrics"); return null; }
+    public java.util.List<net.minecraft.util.profiling.metrics.MetricSampler> profiledMetrics() { kiln.Missing.called("net.minecraft.util.thread.AbstractConsecutiveExecutor.profiledMetrics"); return new java.util.ArrayList<>(); }
     protected AbstractConsecutiveExecutor() {  }
 }

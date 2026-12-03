@@ -5,7 +5,7 @@ package net.minecraft.server.packs;
 
 public record OverlayMetadataSection(java.util.List<net.minecraft.server.packs.OverlayMetadataSection.OverlayEntry> overlays) {
     public static net.minecraft.server.packs.metadata.MetadataSectionType<net.minecraft.server.packs.OverlayMetadataSection> forPackType(net.minecraft.server.packs.PackType p0) { kiln.Missing.called("net.minecraft.server.packs.OverlayMetadataSection.forPackType"); return new net.minecraft.server.packs.metadata.MetadataSectionType<>((java.lang.String) null, kiln.Constants.codec("net.minecraft.server.packs.metadata.MetadataSectionType.codec")); }
-    public java.util.List<java.lang.String> overlaysForVersion(net.minecraft.server.packs.metadata.pack.PackFormat p0) { kiln.Missing.called("net.minecraft.server.packs.OverlayMetadataSection.overlaysForVersion"); return null; }
+    public java.util.List<java.lang.String> overlaysForVersion(net.minecraft.server.packs.metadata.pack.PackFormat p0) { kiln.Missing.called("net.minecraft.server.packs.OverlayMetadataSection.overlaysForVersion"); return new java.util.ArrayList<>(); }
     public static record OverlayEntry(net.minecraft.util.InclusiveRange<net.minecraft.server.packs.metadata.pack.PackFormat> format, java.lang.String overlay) {
         public static record IntermediateEntry(net.minecraft.server.packs.metadata.pack.PackFormat.IntermediaryFormat format, java.lang.String overlay) implements net.minecraft.server.packs.metadata.pack.PackFormat.IntermediaryFormatHolder {
         }

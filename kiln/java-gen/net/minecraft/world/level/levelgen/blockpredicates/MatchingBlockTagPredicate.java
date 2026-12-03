@@ -3,6 +3,9 @@
 
 package net.minecraft.world.level.levelgen.blockpredicates;
 
-public class MatchingBlockTagPredicate {
-    protected MatchingBlockTagPredicate() {}
+public class MatchingBlockTagPredicate extends net.minecraft.world.level.levelgen.blockpredicates.StateTestingPredicate {
+    public net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag;
+    protected MatchingBlockTagPredicate(net.minecraft.core.Vec3i p0, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> p1) { super(p0); }
+    public net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType<?> type() { kiln.Missing.called("net.minecraft.world.level.levelgen.blockpredicates.MatchingBlockTagPredicate.type"); return null; }
+    protected MatchingBlockTagPredicate() { super(); }
 }

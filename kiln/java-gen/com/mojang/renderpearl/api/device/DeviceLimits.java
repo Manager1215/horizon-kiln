@@ -4,4 +4,5 @@
 package com.mojang.renderpearl.api.device;
 
 public record DeviceLimits(int maxAnisotropy, int minUniformOffsetAlignment, int maxTextureSize, long maxMemoryAllocationSize, int maxMultiDrawDirectInterleavedDrawCount, int maxColorAttachments, int maxDrawIndirectDrawCount) {
+    public int maxTextureSizeForFormat(com.mojang.renderpearl.api.GpuFormat p0) { kiln.Missing.called("com.mojang.renderpearl.api.device.DeviceLimits.maxTextureSizeForFormat"); return 0; }
 }

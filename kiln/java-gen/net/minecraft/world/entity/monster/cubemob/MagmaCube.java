@@ -5,5 +5,6 @@ package net.minecraft.world.entity.monster.cubemob;
 
 public class MagmaCube extends net.minecraft.world.entity.monster.cubemob.AbstractCubeMob implements net.minecraft.world.entity.monster.Enemy {
     public MagmaCube(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.cubemob.MagmaCube> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkMagmaCubeSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.cubemob.MagmaCube> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.MagmaCube.checkMagmaCubeSpawnRules"); return false; }
     protected MagmaCube() { super(); }
 }

@@ -6,6 +6,12 @@ package net.minecraft.world.flag;
 public class FeatureFlagRegistry {
     public net.minecraft.world.flag.FeatureFlagSet allFlags() { kiln.Missing.called("net.minecraft.world.flag.FeatureFlagRegistry.allFlags"); return null; }
     public net.minecraft.world.flag.FeatureFlagSet fromNames(java.lang.Iterable<net.minecraft.resources.Identifier> p0) { kiln.Missing.called("net.minecraft.world.flag.FeatureFlagRegistry.fromNames"); return null; }
-    public java.util.Set<net.minecraft.resources.Identifier> toNames(net.minecraft.world.flag.FeatureFlagSet p0) { kiln.Missing.called("net.minecraft.world.flag.FeatureFlagRegistry.toNames"); return null; }
+    public java.util.Set<net.minecraft.resources.Identifier> toNames(net.minecraft.world.flag.FeatureFlagSet p0) { kiln.Missing.called("net.minecraft.world.flag.FeatureFlagRegistry.toNames"); return new java.util.HashSet<>(); }
+    public com.mojang.serialization.Codec<net.minecraft.world.flag.FeatureFlagSet> codec() { kiln.Missing.called("net.minecraft.world.flag.FeatureFlagRegistry.codec"); return kiln.Constants.codec("net.minecraft.world.flag.FeatureFlagRegistry.codec"); }
     protected FeatureFlagRegistry() {  }
+    public static class Builder {
+        public Builder(java.lang.String p0) {  }
+        public net.minecraft.world.flag.FeatureFlagRegistry build() { kiln.Missing.called("net.minecraft.world.flag.FeatureFlagRegistry.Builder.build"); return new net.minecraft.world.flag.FeatureFlagRegistry(); }
+        protected Builder() {  }
+    }
 }

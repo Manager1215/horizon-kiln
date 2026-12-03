@@ -5,6 +5,7 @@ package net.minecraft.world.level.blockscan;
 
 public class OrderedBlockMatcher extends net.minecraft.world.level.blockscan.BlockMatcher {
     public OrderedBlockMatcher(net.minecraft.world.level.LevelReader p0, java.lang.Iterable<net.minecraft.core.BlockPos> p1) { super(p0); }
+    public net.minecraft.world.level.blockscan.OrderedBlockMatcher filterPos(java.util.function.Predicate<? super net.minecraft.core.BlockPos> p0) { kiln.Missing.called("net.minecraft.world.level.blockscan.OrderedBlockMatcher.filterPos"); return this; }
     public net.minecraft.world.level.blockscan.OrderedBlockMatcher filterState(java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> p0) { kiln.Missing.called("net.minecraft.world.level.blockscan.OrderedBlockMatcher.filterState"); return this; }
     public void forEach(java.util.function.BiConsumer<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> p0) { kiln.Missing.called("net.minecraft.world.level.blockscan.OrderedBlockMatcher.forEach"); }
     public java.util.Optional<net.minecraft.core.BlockPos> findFirst() { kiln.Missing.called("net.minecraft.world.level.blockscan.OrderedBlockMatcher.findFirst"); return java.util.Optional.empty(); }

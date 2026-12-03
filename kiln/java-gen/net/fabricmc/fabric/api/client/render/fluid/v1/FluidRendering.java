@@ -4,7 +4,7 @@
 package net.fabricmc.fabric.api.client.render.fluid.v1;
 
 public class FluidRendering {
-    public static void render(net.minecraft.client.renderer.block.FluidRenderer p0, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler p1, net.minecraft.client.renderer.block.BlockAndTintGetter p2, net.minecraft.core.BlockPos p3, java.lang.Object p4, net.minecraft.world.level.block.state.BlockState p5, net.minecraft.world.level.material.FluidState p6, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering.DefaultRenderer p7) { kiln.Missing.called("net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering.render"); }
+    public static void render(net.minecraft.client.renderer.block.FluidRenderer p0, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler p1, net.minecraft.client.renderer.block.BlockAndTintGetter p2, net.minecraft.core.BlockPos p3, net.minecraft.client.renderer.block.FluidRenderer.Output p4, net.minecraft.world.level.block.state.BlockState p5, net.minecraft.world.level.material.FluidState p6, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering.DefaultRenderer p7) { kiln.Missing.called("net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering.render"); }
     protected FluidRendering() {  }
     public static interface DefaultRenderer {
     }

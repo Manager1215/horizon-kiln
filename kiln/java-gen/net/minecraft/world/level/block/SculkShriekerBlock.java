@@ -7,5 +7,6 @@ public class SculkShriekerBlock extends net.minecraft.world.level.block.BaseEnti
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty CAN_SUMMON = net.minecraft.world.level.block.state.properties.BlockStateProperties.CAN_SUMMON;
     public SculkShriekerBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.SculkShriekerBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.SHRIEKING, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, net.minecraft.world.level.block.SculkShriekerBlock.CAN_SUMMON); }
     protected SculkShriekerBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

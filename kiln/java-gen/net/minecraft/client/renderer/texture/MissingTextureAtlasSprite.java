@@ -5,5 +5,6 @@ package net.minecraft.client.renderer.texture;
 
 public class MissingTextureAtlasSprite {
     public MissingTextureAtlasSprite() {  }
+    public static net.minecraft.client.renderer.texture.SpriteContents create() { kiln.Missing.called("net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.create"); return null; }
     public static net.minecraft.resources.Identifier getLocation() { kiln.Missing.called("net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation"); return null; }
 }

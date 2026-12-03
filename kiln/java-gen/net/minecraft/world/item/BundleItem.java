@@ -5,9 +5,10 @@ package net.minecraft.world.item;
 
 public class BundleItem extends net.minecraft.world.item.Item {
     public BundleItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.Level p0, net.minecraft.world.entity.player.Player p1, net.minecraft.world.InteractionHand p2) { kiln.Missing.called("net.minecraft.world.item.BundleItem.use"); return null; }
     public static void toggleSelectedItem(net.minecraft.world.item.ItemStack p0, int p1) { kiln.Missing.called("net.minecraft.world.item.BundleItem.toggleSelectedItem"); }
     public static int getSelectedItemIndex(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.BundleItem.getSelectedItemIndex"); return 0; }
     public static net.minecraft.world.item.ItemStackTemplate getSelectedItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.BundleItem.getSelectedItem"); return new net.minecraft.world.item.ItemStackTemplate((net.minecraft.core.Holder) null, (int) 0, (net.minecraft.core.component.DataComponentPatch) null); }
     public static int getNumberOfItemsToShow(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.BundleItem.getNumberOfItemsToShow"); return 0; }
-    protected BundleItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected BundleItem() { super(kiln.Constants.itemProperties()); }
 }

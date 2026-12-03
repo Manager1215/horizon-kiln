@@ -3,7 +3,7 @@
 
 package net.minecraft.server.packs;
 
-public class OverlayedPackResources {
+public class OverlayedPackResources implements net.minecraft.server.packs.PackResources {
     private net.minecraft.server.packs.PackMetadataResources primaryPackMetadataResources;
     public OverlayedPackResources(net.minecraft.server.packs.PackResources p0, java.util.List<net.minecraft.server.packs.PackResources> p1) {  }
     protected OverlayedPackResources() {  }

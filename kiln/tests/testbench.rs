@@ -169,16 +169,20 @@ fn the_testbench_measures_kiln() {
     let (mut sent, mut played) = (Vec::new(), Vec::new());
     let mut answer = None;
     let mut ticks = 0;
+    let mut inventory_at = None;
     while !report.is_file() {
         assert!(Instant::now() < deadline, "no report; chat: {chat:?}");
         ticks += 1;
         let mut snapshot = in_world.clone();
-        // The player opens their inventory for a few ticks, between the testbench's world probes and its report: Java
-        // caught up first, so it gets each of them (none is past `AHEAD`).
-        if ticks == 40 {
+        // The player opens their inventory for a few ticks, between the testbench's world probes (Java's 20th tick in
+        // the world) and its report (its 60th): at Java's 30th, not the game's, since a Java slow to start misses
+        // the game's ticks past `AHEAD` (D-266) and would run its world probes with the inventory open. Java caught
+        // up first, so it gets each of them (none is past `AHEAD`).
+        if inventory_at.is_none() && m::java_done() >= 30 {
             chat.extend(m::settle(Duration::from_secs(120)));
+            inventory_at = Some(ticks);
         }
-        if (40..44).contains(&ticks) {
+        if inventory_at.is_some_and(|at| ticks < at + 4) {
             snapshot.state.screen = "inventory".into();
         }
         snapshot.state.messages.extend(answer.take());

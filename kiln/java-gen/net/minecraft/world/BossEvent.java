@@ -4,6 +4,7 @@
 package net.minecraft.world;
 
 public abstract class BossEvent {
+    protected float progress;
     public BossEvent(java.util.UUID p0, net.minecraft.network.chat.Component p1, net.minecraft.world.BossEvent.BossBarColor p2, net.minecraft.world.BossEvent.BossBarOverlay p3) {  }
     public java.util.UUID getId() { kiln.Missing.called("net.minecraft.world.BossEvent.getId"); return null; }
     public net.minecraft.network.chat.Component getName() { kiln.Missing.called("net.minecraft.world.BossEvent.getName"); return null; }

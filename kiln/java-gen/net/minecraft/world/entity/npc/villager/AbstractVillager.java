@@ -6,9 +6,14 @@ package net.minecraft.world.entity.npc.villager;
 public abstract class AbstractVillager extends net.minecraft.world.entity.AgeableMob implements net.minecraft.world.entity.npc.Npc, net.minecraft.world.item.trading.Merchant, net.minecraft.world.entity.npc.InventoryCarrier {
     protected net.minecraft.world.item.trading.MerchantOffers offers;
     public AbstractVillager(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.npc.villager.AbstractVillager> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.finalizeSpawn"); return null; }
+    public int getUnhappyCounter() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.getUnhappyCounter"); return 0; }
+    public void setUnhappyCounter(int p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.setUnhappyCounter"); }
     public int getVillagerXp() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.getVillagerXp"); return 0; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.defineSynchedData"); }
     public void setTradingPlayer(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.setTradingPlayer"); }
     public net.minecraft.world.entity.player.Player getTradingPlayer() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.getTradingPlayer"); return null; }
+    public boolean isTrading() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.isTrading"); return false; }
     public net.minecraft.world.item.trading.MerchantOffers getOffers() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.getOffers"); return null; }
     public void overrideOffers(net.minecraft.world.item.trading.MerchantOffers p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.overrideOffers"); }
     public void overrideXp(int p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.overrideXp"); }
@@ -16,7 +21,13 @@ public abstract class AbstractVillager extends net.minecraft.world.entity.Ageabl
     public boolean showProgressBar() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.showProgressBar"); return false; }
     public void notifyTradeUpdated(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.notifyTradeUpdated"); }
     public net.minecraft.sounds.SoundEvent getNotifyTradeSound() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.getNotifyTradeSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.readAdditionalSaveData"); }
+    public net.minecraft.world.entity.Entity teleport(net.minecraft.world.level.portal.TeleportTransition p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.teleport"); return null; }
+    public void die(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.die"); }
+    public boolean canBeLeashed() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.canBeLeashed"); return false; }
     public net.minecraft.world.SimpleContainer getInventory() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.getInventory"); return null; }
+    protected abstract void updateTrades(net.minecraft.server.level.ServerLevel p0);
     public boolean isClientSide() { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.isClientSide"); return false; }
     public boolean stillValid(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.npc.villager.AbstractVillager.stillValid"); return false; }
     protected AbstractVillager() { super(); }

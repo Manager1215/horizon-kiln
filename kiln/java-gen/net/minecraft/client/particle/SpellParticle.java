@@ -7,4 +7,9 @@ public class SpellParticle extends net.minecraft.client.particle.SingleQuadParti
     public SpellParticle(net.minecraft.client.multiplayer.ClientLevel p0, double p1, double p2, double p3, double p4, double p5, double p6, net.minecraft.client.particle.SpriteSet p7) { super(p0, p1, p2, p3, p4, p5, p6, (net.minecraft.client.renderer.texture.TextureAtlasSprite) null); }
     public net.minecraft.client.particle.SingleQuadParticle.Layer getLayer() { kiln.Missing.called("net.minecraft.client.particle.SpellParticle.getLayer"); return new net.minecraft.client.particle.SingleQuadParticle.Layer((boolean) false, (net.minecraft.resources.Identifier) null, (com.mojang.renderpearl.api.pipeline.RenderPipeline) null, (net.minecraft.client.renderer.oit.OitPipelineSet) null); }
     protected SpellParticle() { super(); }
+    public static class MobEffectProvider implements net.minecraft.client.particle.ParticleProvider<net.minecraft.core.particles.ColorParticleOption> {
+        public MobEffectProvider(net.minecraft.client.particle.SpriteSet p0) {  }
+        public net.minecraft.client.particle.Particle createParticle(net.minecraft.core.particles.ColorParticleOption p0, net.minecraft.client.multiplayer.ClientLevel p1, double p2, double p3, double p4, double p5, double p6, double p7, net.minecraft.util.RandomSource p8) { kiln.Missing.called("net.minecraft.client.particle.SpellParticle.MobEffectProvider.createParticle"); return null; }
+        protected MobEffectProvider() {  }
+    }
 }

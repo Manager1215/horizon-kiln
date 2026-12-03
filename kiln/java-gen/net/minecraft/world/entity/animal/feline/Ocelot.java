@@ -6,5 +6,6 @@ package net.minecraft.world.entity.animal.feline;
 public class Ocelot extends net.minecraft.world.entity.animal.Animal {
     public Ocelot(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.feline.Ocelot> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Ocelot.isFood"); return false; }
+    public static boolean checkOcelotSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.feline.Ocelot> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Ocelot.checkOcelotSpawnRules"); return false; }
     protected Ocelot() { super(); }
 }

@@ -4,4 +4,5 @@
 package net.fabricmc.fabric.api.networking.v1.context;
 
 public interface PacketContextProvider {
+    default net.fabricmc.fabric.api.networking.v1.context.PacketContext getPacketContext() { kiln.Missing.called("net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider.getPacketContext"); return null; }
 }

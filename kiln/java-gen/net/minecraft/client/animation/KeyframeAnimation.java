@@ -4,7 +4,9 @@
 package net.minecraft.client.animation;
 
 public class KeyframeAnimation {
+    public void applyStatic() { kiln.Missing.called("net.minecraft.client.animation.KeyframeAnimation.applyStatic"); }
     public void applyWalk(float p0, float p1, float p2, float p3) { kiln.Missing.called("net.minecraft.client.animation.KeyframeAnimation.applyWalk"); }
+    public void apply(net.minecraft.world.entity.AnimationState p0, float p1) { kiln.Missing.called("net.minecraft.client.animation.KeyframeAnimation.apply"); }
     public void apply(net.minecraft.world.entity.AnimationState p0, float p1, float p2) { kiln.Missing.called("net.minecraft.client.animation.KeyframeAnimation.apply"); }
     public void apply(long p0, float p1) { kiln.Missing.called("net.minecraft.client.animation.KeyframeAnimation.apply"); }
     protected KeyframeAnimation() {  }

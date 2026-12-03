@@ -3,6 +3,6 @@
 
 package net.fabricmc.fabric.impl.networking.client;
 
-public class ClientPlayNetworkAddon {
-    protected ClientPlayNetworkAddon() {  }
+public class ClientPlayNetworkAddon extends net.fabricmc.fabric.impl.networking.client.ClientCommonNetworkAddon<net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.PlayPayloadHandler<?>, net.minecraft.client.multiplayer.ClientPacketListener> {
+    protected ClientPlayNetworkAddon() { super(); }
 }

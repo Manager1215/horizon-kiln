@@ -4,6 +4,7 @@
 package net.minecraft.world.level.levelgen.structure.templatesystem;
 
 public class ProcessorRule {
+    public static final net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.Passthrough DEFAULT_BLOCK_ENTITY_MODIFIER = net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.Passthrough.INSTANCE;
     public ProcessorRule(net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p0, net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p1, net.minecraft.world.level.block.state.BlockState p2) {  }
     public ProcessorRule(net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p0, net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p1, net.minecraft.world.level.levelgen.structure.templatesystem.PosRuleTest p2, net.minecraft.world.level.block.state.BlockState p3) {  }
     public ProcessorRule(net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p0, net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p1, net.minecraft.world.level.levelgen.structure.templatesystem.PosRuleTest p2, net.minecraft.world.level.block.state.BlockState p3, net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifier p4) {  }

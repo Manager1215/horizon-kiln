@@ -4,6 +4,7 @@
 package net.fabricmc.fabric.api.transfer.v1.storage.base;
 
 public class CombinedStorage<T, S extends net.fabricmc.fabric.api.transfer.v1.storage.Storage<T>> implements net.fabricmc.fabric.api.transfer.v1.storage.Storage<T> {
+    public java.util.List<S> parts;
     public CombinedStorage(java.util.List<S> p0) {  }
     public long insert(T p0, long p1, net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext p2) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage.insert"); return 0L; }
     public long extract(T p0, long p1, net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext p2) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage.extract"); return 0L; }

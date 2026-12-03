@@ -10,7 +10,7 @@ public abstract class PipeBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty WEST = net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty UP = net.minecraft.world.level.block.state.properties.BlockStateProperties.UP;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty DOWN = net.minecraft.world.level.block.state.properties.BlockStateProperties.DOWN;
-    public static final java.util.Map<net.minecraft.core.Direction, net.minecraft.world.level.block.state.properties.BooleanProperty> PROPERTY_BY_DIRECTION = null;
+    public static final java.util.Map<net.minecraft.core.Direction, net.minecraft.world.level.block.state.properties.BooleanProperty> PROPERTY_BY_DIRECTION = new java.util.HashMap<>();
     protected PipeBlock(float p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     protected PipeBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

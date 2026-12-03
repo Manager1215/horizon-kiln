@@ -6,6 +6,7 @@ package net.minecraft.world.entity;
 public class AnimationState {
     public AnimationState() {  }
     public void start(int p0) { kiln.Missing.called("net.minecraft.world.entity.AnimationState.start"); }
+    public void startIfStopped(int p0) { kiln.Missing.called("net.minecraft.world.entity.AnimationState.startIfStopped"); }
     public void animateWhen(boolean p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.AnimationState.animateWhen"); }
     public void stop() { kiln.Missing.called("net.minecraft.world.entity.AnimationState.stop"); }
     public long getTimeInMillis(float p0) { kiln.Missing.called("net.minecraft.world.entity.AnimationState.getTimeInMillis"); return 0L; }

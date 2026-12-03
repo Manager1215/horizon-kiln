@@ -5,4 +5,5 @@ package net.minecraft.client.gui.components.debug;
 
 public interface DebugScreenEntry {
     void display(net.minecraft.client.gui.components.debug.DebugScreenDisplayer p0, net.minecraft.world.level.Level p1, net.minecraft.world.level.chunk.LevelChunk p2, net.minecraft.world.level.chunk.LevelChunk p3);
+    default boolean isAllowed(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.debug.DebugScreenEntry.isAllowed"); return false; }
 }

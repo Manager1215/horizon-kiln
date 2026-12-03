@@ -5,5 +5,6 @@ package net.minecraft.world.level.block;
 
 public class EndRodBlock extends net.minecraft.world.level.block.RodBlock {
     public EndRodBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.DirectionalBlock.FACING); }
     protected EndRodBlock() { super(); }
 }

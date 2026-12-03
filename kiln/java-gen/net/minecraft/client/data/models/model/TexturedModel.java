@@ -7,9 +7,17 @@ public class TexturedModel {
     public static final net.minecraft.client.data.models.model.TexturedModel.Provider CUBE = null;
     public static final net.minecraft.client.data.models.model.TexturedModel.Provider COLUMN = null;
     public static final net.minecraft.client.data.models.model.TexturedModel.Provider COLUMN_HORIZONTAL = null;
+    public static final net.minecraft.client.data.models.model.TexturedModel.Provider CUBE_BOTTOM_TOP = null;
+    public static final net.minecraft.client.data.models.model.TexturedModel.Provider CARPET = null;
+    public static final net.minecraft.client.data.models.model.TexturedModel.Provider LEAVES = null;
+    public static final net.minecraft.client.data.models.model.TexturedModel.Provider CHAIN = null;
+    public static final net.minecraft.client.data.models.model.TexturedModel.Provider COLUMN_ALT = null;
+    public static final net.minecraft.client.data.models.model.TexturedModel.Provider COLUMN_HORIZONTAL_ALT = null;
     public net.minecraft.client.data.models.model.ModelTemplate getTemplate() { kiln.Missing.called("net.minecraft.client.data.models.model.TexturedModel.getTemplate"); return null; }
     public net.minecraft.client.data.models.model.TextureMapping getMapping() { kiln.Missing.called("net.minecraft.client.data.models.model.TexturedModel.getMapping"); return null; }
     public net.minecraft.client.data.models.model.TexturedModel updateTextures(java.util.function.Consumer<net.minecraft.client.data.models.model.TextureMapping> p0) { kiln.Missing.called("net.minecraft.client.data.models.model.TexturedModel.updateTextures"); return this; }
+    public net.minecraft.resources.Identifier create(net.minecraft.world.level.block.Block p0, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.client.data.models.model.ModelInstance> p1) { kiln.Missing.called("net.minecraft.client.data.models.model.TexturedModel.create"); return null; }
+    public net.minecraft.resources.Identifier createWithSuffix(net.minecraft.world.level.block.Block p0, java.lang.String p1, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.client.data.models.model.ModelInstance> p2) { kiln.Missing.called("net.minecraft.client.data.models.model.TexturedModel.createWithSuffix"); return null; }
     public static net.minecraft.client.data.models.model.TexturedModel.Provider createDefault(java.util.function.Function<net.minecraft.world.level.block.Block, net.minecraft.client.data.models.model.TextureMapping> p0, net.minecraft.client.data.models.model.ModelTemplate p1) { kiln.Missing.called("net.minecraft.client.data.models.model.TexturedModel.createDefault"); return kiln.Constants.nothing(net.minecraft.client.data.models.model.TexturedModel.Provider.class); }
     protected TexturedModel() {  }
     public static interface Provider {

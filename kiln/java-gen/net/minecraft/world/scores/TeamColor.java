@@ -5,6 +5,7 @@ package net.minecraft.world.scores;
 
 public enum TeamColor implements net.minecraft.util.StringRepresentable {
     BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE;
+    public static final java.util.List<net.minecraft.world.scores.TeamColor> VALUES = new java.util.ArrayList<>();
     public static net.minecraft.world.scores.TeamColor byName(java.lang.String p0) { kiln.Missing.called("net.minecraft.world.scores.TeamColor.byName"); return null; }
     public net.minecraft.network.chat.TextColor textColor() { kiln.Missing.called("net.minecraft.world.scores.TeamColor.textColor"); return null; }
     public int rgb() { kiln.Missing.called("net.minecraft.world.scores.TeamColor.rgb"); return 0; }

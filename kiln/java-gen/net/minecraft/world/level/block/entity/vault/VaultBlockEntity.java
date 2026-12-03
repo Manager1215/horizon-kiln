@@ -5,8 +5,14 @@ package net.minecraft.world.level.block.entity.vault;
 
 public class VaultBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity {
     public VaultBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public net.minecraft.world.level.block.entity.vault.VaultSharedData getSharedData() { kiln.Missing.called("net.minecraft.world.level.block.entity.vault.VaultBlockEntity.getSharedData"); return null; }
     protected VaultBlockEntity() { super((net.minecraft.world.level.block.entity.BlockEntityType) null, (net.minecraft.core.BlockPos) null, (net.minecraft.world.level.block.state.BlockState) null); }
     public static class Client {
         public Client() {  }
+        public static void emitActivationParticles(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.world.level.block.entity.vault.VaultSharedData p3, net.minecraft.core.particles.ParticleOptions p4) { kiln.Missing.called("net.minecraft.world.level.block.entity.vault.VaultBlockEntity.Client.emitActivationParticles"); }
+        public static void emitDeactivationParticles(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.core.particles.ParticleOptions p2) { kiln.Missing.called("net.minecraft.world.level.block.entity.vault.VaultBlockEntity.Client.emitDeactivationParticles"); }
+    }
+    public static class Server {
+        public Server() {  }
     }
 }

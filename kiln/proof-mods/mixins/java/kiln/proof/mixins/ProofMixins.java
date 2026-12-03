@@ -55,6 +55,19 @@ public final class ProofMixins implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // Fabric's block-break events at a player's break (D-313): the block at 9 64 1 is refused; once the one at
+        // 8 64 1 breaks, the player breaks the one above it too, as VeinMiner breaks a vein.
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register(
+                (level, player, pos, state, entity) -> !(pos.getX() == 9 && pos.getY() == 64 && pos.getZ() == 1));
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, entity) -> {
+            if (pos.getX() == 8 && pos.getY() == 64 && pos.getZ() == 1
+                    && player instanceof net.minecraft.server.level.ServerPlayer server) {
+                server.gameMode.destroyBlock(pos.above());
+            }
+        });
+        // Fabric's ALLOW_DEATH at Horizon's living_death (D-359): mob 77 is kept alive, every other entity dies.
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register(
+                (entity, source, amount) -> entity.getId() != 77);
         // Run inside Minecraft's constructor, as Fabric runs it: past its HEAD, before its RETURN, the client already
         // the one getInstance gives (D-200).
         check("the client entrypoint runs inside Minecraft's constructor",
@@ -80,13 +93,14 @@ public final class ProofMixins implements ClientModInitializer {
         // The game's members mods name most, with what the game has (D-108).
         check("the key a mapping is bound to (KeyMapping.key)", k.kiln$key().getName() + " " + key.isUnbound(),
                 "key.keyboard.home false");
-        net.minecraft.client.Options options = net.minecraft.client.Minecraft.getInstance().options;
-        check("the hotbar's keys among the options' mappings (Options.keyHotbarSlots, keyMappings)",
-                options.keyHotbarSlots.length == 9 && options.keyHotbarSlots[0].getName().equals("key.hotbar.1")
-                        && java.util.Arrays.asList(options.keyMappings).contains(options.keyHotbarSlots[8]), true);
-        check("the chat's game (ChatComponent.minecraft) and its connection's level field",
-                ((kiln.proof.mixins.ChatStats) net.minecraft.client.Minecraft.getInstance().gui.hud.getChat())
-                        .kiln$minecraft() == net.minecraft.client.Minecraft.getInstance(), true);
+        // As the game's with Fabric's: the client entrypoints run before the options are made (D-347); the options'
+        // checks come at CLIENT_STARTED (optionsMade).
+        check("no options yet while the client entrypoints run (Minecraft.options)",
+                net.minecraft.client.Minecraft.getInstance().options, null);
+        // As vanilla's constructor makes its Gui after Fabric's entrypoints (D-361): a mixin in the HUD's constructor
+        // sees what a client entrypoint made (InventoryHUD+'s). The chat's own check is in the moments.
+        check("no Gui yet in a client entrypoint, as the game makes it after them",
+                net.minecraft.client.Minecraft.getInstance().gui, null);
 
         // @Inject: HEAD (cancelling with a value), RETURN (reading it), a constructor's TAIL, duck interfaces.
         check("a mixin's interface on a stand-in", ((KeyMappingStats) key).kiln$consumed(), 2);
@@ -126,10 +140,13 @@ public final class ProofMixins implements ClientModInitializer {
         slot.set(ItemStack.EMPTY);
         frozen = false;
         check("a void method's HEAD with its arguments, cancelled", refused, 1);
+        check("an anonymous class in a mixin on a stand-in (made next to Kiln's class)", innerRuns, 1);
         check("a @Redirect at a call in a stand-in's code, with its mixin's members",
                 hasMethod(Slot.class, "kiln$neverMerged"), true);
         check("a @Shadow of a field the stand-in hasn't: Kiln adds it, with its default",
                 ((Object) slot) instanceof SlotTag t && t.kiln$tag() == 0, true);
+        check("a @Shadow of a static logger the stand-in hasn't: Kiln adds it with a logger",
+                ((Object) slot) instanceof SlotTag t && t.kiln$logs(), true);
 
         // @Overwrite, @ModifyReturnValue, @WrapMethod and field initializers on the mod's own class (D-081).
         Gadget gadget = new Gadget("kiln");
@@ -169,6 +186,8 @@ public final class ProofMixins implements ClientModInitializer {
         int serial = fields.kiln$serial();
         GadgetFields plain = (GadgetFields) new Gadget();
         check("initializers once for a constructor that calls another", plain.kiln$serial(), serial + 1);
+        check("an anonymous class in a mixin (Mixin's inner class, copied next to its target)", gadget.named(),
+                "<named kiln>");
         check("each gadget its own fields", plain.kiln$seen() != fields.kiln$seen() && plain.kiln$count() == 3, true);
 
         // Inside a method, on the mod's own class, whose code is there (D-089): Mixin's library applies every kind.
@@ -205,6 +224,10 @@ public final class ProofMixins implements ClientModInitializer {
         check("@Share between two handlers", machine.shared(), "s5");
         check("a config's plugin, loaded with its package", ProofPlugin.loaded, "kiln.proof.mixins.plugged");
         check("a config's plugin refusing one of its mixins", machine.plugged(), "plugged kept");
+        check("a config's plugin loading a game class as Mixin prepares", ProofPlugin.gameClass,
+                "net.minecraft.network.chat.Component");
+        check("a thread of the plugin's loading a game class as Mixin prepares", ProofPlugin.threadClass,
+                "net.minecraft.core.Direction");
         // At a call in a hand-written stand-in's own code.
         int inits = screenInits;
         new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal("kiln")) {}
@@ -230,15 +253,27 @@ public final class ProofMixins implements ClientModInitializer {
                 hasMethod(Slot.class, "kiln$neverOverwritten") + " " + call(whole, "getNoSuchThing"), "true 1");
         check("an @Inject at the HEAD of a method the stand-in hasn't, named without its descriptor: Kiln adds ()I",
                 call(whole, "getAddedCount"), 7);
-        check("the game's options read as they were made, Options.load's TAIL", optionsLoaded, 1);
-        check("a mixin whose call the stand-in's code doesn't make is left out",
-                hasMethod(Slot.class, "kiln$neverInjected"), false);
+        check("a mixin whose call the stand-in's code doesn't make keeps its interface and members (D-331)",
+                (Object) whole instanceof SlotDuck duck ? duck.kiln$neverInjected() : -1, 1);
+        check("a handler that goes in nowhere is taken out of the class, not left in its code (D-331)",
+                (int) java.util.Arrays.stream(Slot.class.getDeclaredMethods())
+                        .filter(m -> m.getName().endsWith("$never")).count(), 0);
 
         if (!wrong.isEmpty()) {
             throw new IllegalStateException("Kiln's Mixin: " + String.join("; ", wrong));
         }
         LOG.info("Kiln's Mixin: {} checks at start passed; the game's moments come as it plays", checks);
         Moments.listen();
+    }
+
+    /** The options' checks, once the client made them after the entrypoints (CLIENT_STARTED, D-347). */
+    static void optionsMade(net.minecraft.client.Minecraft mc) {
+        net.minecraft.client.Options options = mc.options;
+        check("the hotbar's keys among the options' mappings (Options.keyHotbarSlots, keyMappings)",
+                options != null && options.keyHotbarSlots.length == 9
+                        && options.keyHotbarSlots[0].getName().equals("key.hotbar.1")
+                        && java.util.Arrays.asList(options.keyMappings).contains(options.keyHotbarSlots[8]), true);
+        check("the game's options read as they were made, Options.load's TAIL", optionsLoaded, 1);
     }
 
     /** All the checks done (the game's moments last): how many passed, or what went wrong and what was seen. */
@@ -280,6 +315,9 @@ public final class ProofMixins implements ClientModInitializer {
         }
         return false;
     }
+
+    /** Runs of SlotMixin's anonymous class. */
+    public static int innerRuns;
 
     static void check(String what, Object got, Object expected) {
         checks++;

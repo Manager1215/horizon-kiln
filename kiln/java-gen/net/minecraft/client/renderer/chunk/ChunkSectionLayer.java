@@ -5,4 +5,10 @@ package net.minecraft.client.renderer.chunk;
 
 public enum ChunkSectionLayer {
     SOLID, CUTOUT, TRANSLUCENT;
+    public static net.minecraft.client.renderer.chunk.ChunkSectionLayer byTransparency(com.mojang.blaze3d.platform.Transparency p0) { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionLayer.byTransparency"); return null; }
+    public com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline(boolean p0) { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionLayer.pipeline"); return null; }
+    public int bufferSize() { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionLayer.bufferSize"); return 0; }
+    public java.lang.String label() { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionLayer.label"); return null; }
+    public boolean translucent() { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionLayer.translucent"); return false; }
+    public com.mojang.renderpearl.api.vertex.VertexFormat vertexFormat() { kiln.Missing.called("net.minecraft.client.renderer.chunk.ChunkSectionLayer.vertexFormat"); return null; }
 }

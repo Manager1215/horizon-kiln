@@ -5,5 +5,6 @@ package net.minecraft.world.entity.animal.nautilus;
 
 public class ZombieNautilus extends net.minecraft.world.entity.animal.nautilus.AbstractNautilus {
     public ZombieNautilus(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.nautilus.ZombieNautilus> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.core.Holder<net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant> getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.nautilus.ZombieNautilus.getVariant"); return null; }
     protected ZombieNautilus() { super(); }
 }

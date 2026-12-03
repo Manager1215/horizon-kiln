@@ -6,4 +6,6 @@ package net.minecraft.world.entity.ai.util;
 public class LandRandomPos {
     public LandRandomPos() {  }
     public static net.minecraft.world.phys.Vec3 getPos(net.minecraft.world.entity.PathfinderMob p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.entity.ai.util.LandRandomPos.getPos"); return null; }
+    public static net.minecraft.world.phys.Vec3 getPosTowards(net.minecraft.world.entity.PathfinderMob p0, int p1, int p2, net.minecraft.world.phys.Vec3 p3) { kiln.Missing.called("net.minecraft.world.entity.ai.util.LandRandomPos.getPosTowards"); return null; }
+    public static net.minecraft.world.phys.Vec3 getPosAway(net.minecraft.world.entity.PathfinderMob p0, int p1, int p2, net.minecraft.world.phys.Vec3 p3) { kiln.Missing.called("net.minecraft.world.entity.ai.util.LandRandomPos.getPosAway"); return null; }
 }

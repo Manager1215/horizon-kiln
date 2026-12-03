@@ -4,6 +4,8 @@
 package net.minecraft.world.item.component;
 
 public record ChargedProjectiles(java.util.List<net.minecraft.world.item.ItemStackTemplate> items) implements net.minecraft.world.item.component.ContainerComponent<net.minecraft.world.item.component.ChargedProjectiles>, net.minecraft.world.item.component.TooltipProvider {
+    public static final net.minecraft.world.item.component.ChargedProjectiles EMPTY = new net.minecraft.world.item.component.ChargedProjectiles((java.util.List) null);
+    public static net.minecraft.world.item.component.ChargedProjectiles of(net.minecraft.world.item.ItemStackTemplate p0) { kiln.Missing.called("net.minecraft.world.item.component.ChargedProjectiles.of"); return new net.minecraft.world.item.component.ChargedProjectiles((java.util.List) null); }
     public java.util.stream.Stream<net.minecraft.world.item.ItemStack> itemCopies() { kiln.Missing.called("net.minecraft.world.item.component.ChargedProjectiles.itemCopies"); return null; }
     public int size() { kiln.Missing.called("net.minecraft.world.item.component.ChargedProjectiles.size"); return 0; }
     public net.minecraft.world.item.component.ChargedProjectiles copyWithContents(java.util.stream.Stream<net.minecraft.world.item.ItemStack> p0) { kiln.Missing.called("net.minecraft.world.item.component.ChargedProjectiles.copyWithContents"); return this; }

@@ -4,9 +4,13 @@
 package net.fabricmc.fabric.api.item.v1;
 
 public class EnchantmentEvents {
+    public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.item.v1.EnchantmentEvents.AllowEnchanting> ALLOW_ENCHANTING = kiln.Constants.event(net.fabricmc.fabric.api.item.v1.EnchantmentEvents.AllowEnchanting.class);
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.item.v1.EnchantmentEvents.ModifyWithLookup> MODIFY_WITH_LOOKUP = kiln.Constants.event(net.fabricmc.fabric.api.item.v1.EnchantmentEvents.ModifyWithLookup.class);
     protected EnchantmentEvents() {  }
     public static interface ModifyWithLookup {
         void modify(net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> p0, net.minecraft.world.item.enchantment.Enchantment.Builder p1, net.fabricmc.fabric.api.item.v1.ResourceSource p2, net.minecraft.resources.RegistryOps.RegistryInfoLookup p3);
+    }
+    public static interface AllowEnchanting {
+        net.fabricmc.fabric.api.util.TriState allowEnchanting(net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> p0, net.minecraft.world.item.ItemStack p1, net.fabricmc.fabric.api.item.v1.EnchantingContext p2);
     }
 }

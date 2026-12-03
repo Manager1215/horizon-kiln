@@ -6,5 +6,5 @@ package net.minecraft.world.item;
 public class EggItem extends net.minecraft.world.item.Item implements net.minecraft.world.item.ProjectileItem {
     public EggItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
     public net.minecraft.world.entity.projectile.Projectile asProjectile(net.minecraft.world.level.Level p0, net.minecraft.core.Position p1, net.minecraft.world.item.ItemStack p2, net.minecraft.core.Direction p3) { kiln.Missing.called("net.minecraft.world.item.EggItem.asProjectile"); return null; }
-    protected EggItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected EggItem() { super(kiln.Constants.itemProperties()); }
 }

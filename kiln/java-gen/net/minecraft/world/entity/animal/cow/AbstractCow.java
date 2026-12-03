@@ -6,6 +6,7 @@ package net.minecraft.world.entity.animal.cow;
 public abstract class AbstractCow extends net.minecraft.world.entity.animal.Animal {
     public AbstractCow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.cow.AbstractCow> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.AbstractCow.isFood"); return false; }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.cow.AbstractCow.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player p0, net.minecraft.world.InteractionHand p1) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.AbstractCow.mobInteract"); return null; }
     protected AbstractCow() { super(); }
 }

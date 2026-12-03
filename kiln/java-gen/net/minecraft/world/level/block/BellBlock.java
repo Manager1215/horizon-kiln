@@ -8,5 +8,6 @@ public class BellBlock extends net.minecraft.world.level.block.BaseEntityBlock {
     public BellBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public boolean attemptToRing(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.BellBlock.attemptToRing"); return false; }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.BellBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.BellBlock.FACING, net.minecraft.world.level.block.state.properties.BlockStateProperties.BELL_ATTACHMENT, net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED); }
     protected BellBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

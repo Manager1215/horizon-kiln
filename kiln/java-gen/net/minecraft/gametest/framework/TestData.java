@@ -4,4 +4,6 @@
 package net.minecraft.gametest.framework;
 
 public record TestData<EnvironmentType>(EnvironmentType environment, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, net.minecraft.resources.Identifier structure, int maxTicks, int setupTicks, boolean required, net.minecraft.world.level.block.Rotation rotation, boolean manualOnly, int maxAttempts, int requiredSuccesses, boolean skyAccess, int padding) {
+    public TestData(EnvironmentType p0, net.minecraft.resources.Identifier p1, int p2, int p3, boolean p4, net.minecraft.world.level.block.Rotation p5) { this(p0, (net.minecraft.resources.ResourceKey) null, p1, p2, p3, p4, p5, (boolean) false, (int) 0, (int) 0, (boolean) false, (int) 0); }
+    public TestData(EnvironmentType p0, net.minecraft.resources.Identifier p1, int p2, int p3, boolean p4) { this(p0, (net.minecraft.resources.ResourceKey) null, p1, p2, p3, p4, (net.minecraft.world.level.block.Rotation) null, (boolean) false, (int) 0, (int) 0, (boolean) false, (int) 0); }
 }

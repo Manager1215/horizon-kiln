@@ -5,4 +5,5 @@ package net.fabricmc.loader.impl.entrypoint;
 
 public class EntrypointStorage {
     public EntrypointStorage() {  }
+    public void add(net.fabricmc.loader.impl.ModContainerImpl p0, java.lang.String p1, net.fabricmc.loader.impl.metadata.EntrypointMetadata p2, java.util.Map<java.lang.String, net.fabricmc.loader.api.LanguageAdapter> p3) { kiln.Missing.called("net.fabricmc.loader.impl.entrypoint.EntrypointStorage.add"); }
 }

@@ -4,7 +4,7 @@
 package net.fabricmc.fabric.api.tag.client.v1;
 
 public class ClientTags {
-    public static java.util.Set<net.minecraft.resources.Identifier> getOrCreateLocalTag(net.minecraft.tags.TagKey<?> p0) { kiln.Missing.called("net.fabricmc.fabric.api.tag.client.v1.ClientTags.getOrCreateLocalTag"); return null; }
+    public static java.util.Set<net.minecraft.resources.Identifier> getOrCreateLocalTag(net.minecraft.tags.TagKey<?> p0) { kiln.Missing.called("net.fabricmc.fabric.api.tag.client.v1.ClientTags.getOrCreateLocalTag"); return new java.util.HashSet<>(); }
     public static <T> boolean isInWithLocalFallback(net.minecraft.tags.TagKey<T> p0, net.minecraft.core.Holder<T> p1) { kiln.Missing.called("net.fabricmc.fabric.api.tag.client.v1.ClientTags.isInWithLocalFallback"); return false; }
     protected ClientTags() {  }
 }

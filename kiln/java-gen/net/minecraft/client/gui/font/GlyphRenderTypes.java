@@ -4,4 +4,5 @@
 package net.minecraft.client.gui.font;
 
 public record GlyphRenderTypes(net.minecraft.client.renderer.rendertype.RenderType normal, net.minecraft.client.renderer.rendertype.RenderType seeThrough, net.minecraft.client.renderer.rendertype.RenderType polygonOffset, com.mojang.renderpearl.api.pipeline.RenderPipeline guiPipeline) {
+    public net.minecraft.client.renderer.rendertype.RenderType select(net.minecraft.client.gui.Font.DisplayMode p0) { kiln.Missing.called("net.minecraft.client.gui.font.GlyphRenderTypes.select"); return null; }
 }

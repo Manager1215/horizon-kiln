@@ -1,0 +1,924 @@
+{
+  "mods": [
+    {
+      "id": "ctl_carry-on",
+      "name": "control carry-on",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "setblock 0 200 3 minecraft:chest[facing=north]"
+            ],
+            [
+              "look",
+              0,
+              20
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "key",
+              "shift",
+              "down"
+            ],
+            [
+              "wait",
+              0.5
+            ],
+            [
+              "ctl",
+              "mouse",
+              "right",
+              "down"
+            ],
+            [
+              "wait",
+              0.4
+            ],
+            [
+              "ctl",
+              "release"
+            ],
+            [
+              "wait",
+              1.5
+            ],
+            [
+              "command",
+              "execute unless block 0 200 3 minecraft:chest run tellraw @s \"kiln-check: chest picked up\""
+            ],
+            [
+              "command",
+              "execute if block 0 200 3 minecraft:chest run tellraw @s \"kiln-check: chest still there\""
+            ],
+            [
+              "shot",
+              "after"
+            ],
+            [
+              "key",
+              "shift",
+              "up"
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: chest picked up"
+            }
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_cut-through",
+      "name": "control cut-through",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "item replace entity @s hotbar.0 with minecraft:wooden_sword"
+            ],
+            [
+              "select",
+              1
+            ],
+            [
+              "command",
+              "setblock 0 200 2 minecraft:short_grass"
+            ],
+            [
+              "command",
+              "summon minecraft:cow 0.5 200 3.2 {NoAI:1b,Silent:1b}"
+            ],
+            [
+              "look",
+              0,
+              8
+            ],
+            [
+              "wait",
+              2
+            ],
+            [
+              "ctl",
+              "attack"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "execute if entity @e[type=minecraft:cow,nbt={Health:10.0f}] run tellraw @s \"kiln-check: cow unhurt\""
+            ],
+            [
+              "command",
+              "execute unless entity @e[type=minecraft:cow,nbt={Health:10.0f}] run tellraw @s \"kiln-check: cow hurt\""
+            ],
+            [
+              "command",
+              "execute if block 0 200 2 minecraft:short_grass run tellraw @s \"kiln-check: grass stays\""
+            ],
+            [
+              "shot",
+              "after"
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: cow hurt"
+            },
+            {
+              "said": "^kiln-check: grass stays"
+            }
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_invmove",
+      "name": "control invmove",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "scoreboard objectives add kq dummy"
+            ],
+            [
+              "command",
+              "scoreboard objectives add kz dummy"
+            ],
+            [
+              "look",
+              0,
+              0
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "execute store result score @s kq run data get entity @s Pos[2] 100"
+            ],
+            [
+              "key",
+              "e"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "key",
+              "w",
+              "down"
+            ],
+            [
+              "wait",
+              1.5
+            ],
+            [
+              "key",
+              "w",
+              "up"
+            ],
+            [
+              "wait",
+              0.5
+            ],
+            [
+              "command",
+              "execute store result score @s kz run data get entity @s Pos[2] 100"
+            ],
+            [
+              "command",
+              "scoreboard players operation @s kz -= @s kq"
+            ],
+            [
+              "command",
+              "execute if score @s kz matches 150.. run tellraw @s \"kiln-check: walked in inventory\""
+            ],
+            [
+              "command",
+              "execute if score @s kz matches ..149 run tellraw @s \"kiln-check: stood still\""
+            ],
+            [
+              "shot",
+              "after"
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: walked in inventory"
+            }
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_leaves-be-gone",
+      "name": "control leaves-be-gone",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "setblock 0 200 5 minecraft:oak_log"
+            ],
+            [
+              "command",
+              "setblock 0 201 5 minecraft:oak_log"
+            ],
+            [
+              "command",
+              "fill -1 202 4 1 203 6 minecraft:oak_leaves[persistent=false,distance=1]"
+            ],
+            [
+              "look",
+              0,
+              10
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "ctl",
+              "break",
+              0,
+              200,
+              5
+            ],
+            [
+              "ctl",
+              "break",
+              0,
+              201,
+              5
+            ],
+            [
+              "wait",
+              6
+            ],
+            [
+              "command",
+              "execute if block 0 203 5 minecraft:air run tellraw @s \"kiln-check: leaves gone\""
+            ],
+            [
+              "command",
+              "execute unless block 0 203 5 minecraft:air run tellraw @s \"kiln-check: leaves stay\""
+            ],
+            [
+              "shot",
+              "after"
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: leaves gone"
+            }
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_pick-up-notifier",
+      "name": "control pick-up-notifier",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "look",
+              0,
+              0
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "hud",
+              "a"
+            ],
+            [
+              "command",
+              "summon minecraft:item 0.5 200 0.5 {Item:{id:\"minecraft:diamond\",count:3},PickupDelay:0}"
+            ],
+            [
+              "wait",
+              0.6
+            ],
+            [
+              "hud",
+              "b"
+            ],
+            [
+              "wait",
+              0.3
+            ],
+            [
+              "hud",
+              "c"
+            ]
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_overflowing-bars",
+      "name": "control overflowing-bars",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "attribute @s minecraft:max_health base set 60"
+            ],
+            [
+              "command",
+              "effect give @s minecraft:instant_health 1 10"
+            ],
+            [
+              "wait",
+              2
+            ],
+            [
+              "look",
+              0,
+              0
+            ],
+            [
+              "hud",
+              "a"
+            ]
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_inventoryhudplus",
+      "name": "control inventoryhudplus",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "give @s minecraft:diamond 5"
+            ],
+            [
+              "command",
+              "give @s minecraft:apple 5"
+            ],
+            [
+              "look",
+              0,
+              0
+            ],
+            [
+              "wait",
+              2
+            ],
+            [
+              "hud",
+              "a"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "hud",
+              "b"
+            ]
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_advancement-plaques",
+      "name": "control advancement-plaques",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "look",
+              0,
+              0
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "hud",
+              "a"
+            ],
+            [
+              "command",
+              "advancement grant @s only minecraft:story/root"
+            ],
+            [
+              "wait",
+              1.5
+            ],
+            [
+              "hud",
+              "b"
+            ],
+            [
+              "wait",
+              2
+            ],
+            [
+              "hud",
+              "c"
+            ]
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    },
+    {
+      "id": "ctl_leaves-be-gone",
+      "name": "control leaves-be-gone",
+      "version": "0.3",
+      "feature": "control",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/yNQ0iPVh/versions/u7LK8qnD/chrissi-zoom-0.3.jar",
+        "sha256": "6784fc3350f8c6d69c740acdc11435c7e98282323fa75d47e7108472fa8ef6ef"
+      },
+      "checks": [],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "fill -20 200 -20 20 210 20 minecraft:air"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5 0 0"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "setblock 0 200 3 minecraft:oak_log"
+            ],
+            [
+              "command",
+              "setblock 0 201 3 minecraft:oak_log"
+            ],
+            [
+              "command",
+              "fill -1 202 2 1 203 4 minecraft:oak_leaves[persistent=false,distance=1]"
+            ],
+            [
+              "look",
+              0,
+              18
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "ctl",
+              "break",
+              0,
+              201,
+              3
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "ctl",
+              "break",
+              0,
+              200,
+              3
+            ],
+            [
+              "wait",
+              6
+            ],
+            [
+              "command",
+              "execute if block 0 203 3 minecraft:air run tellraw @s \"kiln-check: leaves gone\""
+            ],
+            [
+              "command",
+              "execute unless block 0 203 3 minecraft:air run tellraw @s \"kiln-check: leaves stay\""
+            ],
+            [
+              "shot",
+              "after"
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: leaves gone"
+            }
+          ]
+        }
+      },
+      "kind": "control",
+      "content": false
+    }
+  ]
+}

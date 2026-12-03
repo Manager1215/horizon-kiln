@@ -5,6 +5,7 @@ package net.minecraft.client.gui.screens;
 
 public class ConnectScreen extends net.minecraft.client.gui.screens.Screen {
     protected ConnectScreen(net.minecraft.client.gui.screens.Screen p0, net.minecraft.network.chat.Component p1) { super(p1); }
+    public static void startConnecting(net.minecraft.client.gui.screens.Screen p0, net.minecraft.client.Minecraft p1, net.minecraft.client.multiplayer.resolver.ServerAddress p2, net.minecraft.client.multiplayer.ServerData p3, boolean p4, net.minecraft.client.multiplayer.TransferState p5) { kiln.Missing.called("net.minecraft.client.gui.screens.ConnectScreen.startConnecting"); }
     public void updateStatus(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.client.gui.screens.ConnectScreen.updateStatus"); }
     protected ConnectScreen() { super((net.minecraft.network.chat.Component) null); }
 }

@@ -4,6 +4,11 @@
 package net.minecraft.world.level.levelgen.presets;
 
 public class WorldPresets {
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.presets.WorldPreset> NORMAL = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/world_preset")), net.minecraft.resources.Identifier.withDefaultNamespace("normal"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.presets.WorldPreset> FLAT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/world_preset")), net.minecraft.resources.Identifier.withDefaultNamespace("flat"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.presets.WorldPreset> LARGE_BIOMES = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/world_preset")), net.minecraft.resources.Identifier.withDefaultNamespace("large_biomes"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.presets.WorldPreset> AMPLIFIED = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/world_preset")), net.minecraft.resources.Identifier.withDefaultNamespace("amplified"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.presets.WorldPreset> SINGLE_BIOME_SURFACE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/world_preset")), net.minecraft.resources.Identifier.withDefaultNamespace("single_biome_surface"));
     public WorldPresets() {  }
     public static class Bootstrap {
         protected Bootstrap() {  }

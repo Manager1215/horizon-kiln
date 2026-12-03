@@ -4,5 +4,7 @@
 package net.minecraft.client.renderer.entity.state;
 
 public class GuardianRenderState extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState {
+    public float spikesAnimation;
+    public float tailAnimation;
     public GuardianRenderState() { super(); }
 }

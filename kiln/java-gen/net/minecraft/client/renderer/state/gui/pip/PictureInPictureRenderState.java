@@ -9,5 +9,8 @@ public interface PictureInPictureRenderState extends net.minecraft.client.render
     int y0();
     int y1();
     float scale();
+    default org.joml.Matrix3x2fc pose() { kiln.Missing.called("net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState.pose"); return null; }
     net.minecraft.client.gui.navigation.ScreenRectangle scissorArea();
+    static net.minecraft.client.gui.navigation.ScreenRectangle getBounds(int p0, int p1, int p2, int p3, net.minecraft.client.gui.navigation.ScreenRectangle p4) { kiln.Missing.called("net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState.getBounds"); return new net.minecraft.client.gui.navigation.ScreenRectangle((net.minecraft.client.gui.navigation.ScreenPosition) null, (int) 0, (int) 0); }
+    static net.minecraft.client.gui.navigation.ScreenRectangle getBounds(int p0, int p1, int p2, int p3, org.joml.Matrix3x2fc p4, net.minecraft.client.gui.navigation.ScreenRectangle p5) { kiln.Missing.called("net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState.getBounds"); return new net.minecraft.client.gui.navigation.ScreenRectangle((net.minecraft.client.gui.navigation.ScreenPosition) null, (int) 0, (int) 0); }
 }

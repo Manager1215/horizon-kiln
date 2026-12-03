@@ -19,7 +19,7 @@ public final class WorldDataView {
 
     /** The same, naming the world by {@code levelName} (its folder) when asked. */
     public static WorldData create(java.util.function.Supplier<String> levelName) {
-        ServerLevelData overworld = view(ServerLevelData.class, null, null);
+        ServerLevelData overworld = view(ServerLevelData.class, null, levelName);
         return view(WorldData.class, overworld, levelName);
     }
 

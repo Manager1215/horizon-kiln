@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class UsedTotemTrigger {
-    public UsedTotemTrigger() {  }
+public class UsedTotemTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.UsedTotemTrigger.TriggerInstance> {
+    public UsedTotemTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.UsedTotemTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.UsedTotemTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.UsedTotemTrigger.codec"); }
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.advancements.triggers.UsedTotemTrigger.trigger"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {

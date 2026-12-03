@@ -4,15 +4,18 @@
 package net.minecraft.server.packs.resources;
 
 public class FallbackResourceManager implements net.minecraft.server.packs.resources.ResourceManager {
+    private java.util.List<net.minecraft.server.packs.resources.FallbackResourceManager.PackEntry> fallbacks;
     public FallbackResourceManager(net.minecraft.server.packs.PackType p0, java.lang.String p1) {  }
     public void push(net.minecraft.server.packs.PackResources p0) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.push"); }
     public void push(net.minecraft.server.packs.PackResources p0, net.minecraft.server.packs.PackResources.Filter p1) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.push"); }
     public void pushFilterOnly(java.lang.String p0, net.minecraft.server.packs.PackResources.Filter p1) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.pushFilterOnly"); }
-    public java.util.Set<java.lang.String> getNamespaces() { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.getNamespaces"); return null; }
+    public java.util.Set<java.lang.String> getNamespaces() { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.getNamespaces"); return new java.util.HashSet<>(); }
     public java.util.Optional<net.minecraft.server.packs.resources.Resource> getResource(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.getResource"); return java.util.Optional.empty(); }
-    public java.util.List<net.minecraft.server.packs.resources.Resource> getResourceStack(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.getResourceStack"); return null; }
-    public java.util.Map<net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource> listResources(java.lang.String p0, net.minecraft.server.packs.resources.ResourceManager.Selector p1) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.listResources"); return null; }
-    public java.util.Map<net.minecraft.resources.Identifier, java.util.List<net.minecraft.server.packs.resources.Resource>> listResourceStacks(java.lang.String p0, net.minecraft.server.packs.resources.ResourceManager.Selector p1) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.listResourceStacks"); return null; }
+    public java.util.List<net.minecraft.server.packs.resources.Resource> getResourceStack(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.getResourceStack"); return new java.util.ArrayList<>(); }
+    public java.util.Map<net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource> listResources(java.lang.String p0, net.minecraft.server.packs.resources.ResourceManager.Selector p1) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.listResources"); return new java.util.HashMap<>(); }
+    public java.util.Map<net.minecraft.resources.Identifier, java.util.List<net.minecraft.server.packs.resources.Resource>> listResourceStacks(java.lang.String p0, net.minecraft.server.packs.resources.ResourceManager.Selector p1) { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.listResourceStacks"); return new java.util.HashMap<>(); }
     public java.util.stream.Stream<net.minecraft.server.packs.PackResources> listPacks() { kiln.Missing.called("net.minecraft.server.packs.resources.FallbackResourceManager.listPacks"); return null; }
     protected FallbackResourceManager() {  }
+    static record PackEntry(java.lang.String name, net.minecraft.server.packs.PackResources resources, net.minecraft.server.packs.PackResources.Filter filter) {
+    }
 }

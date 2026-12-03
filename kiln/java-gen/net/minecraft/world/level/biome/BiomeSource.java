@@ -8,7 +8,7 @@ public abstract class BiomeSource {
     public java.util.function.Supplier<java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> possibleBiomes;
     protected BiomeSource() {  }
     protected abstract com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.biome.BiomeSource> codec();
-    public java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> possibleBiomes() { kiln.Missing.called("net.minecraft.world.level.biome.BiomeSource.possibleBiomes"); return null; }
+    public java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> possibleBiomes() { kiln.Missing.called("net.minecraft.world.level.biome.BiomeSource.possibleBiomes"); return new java.util.HashSet<>(); }
     public com.mojang.datafixers.util.Pair<net.minecraft.core.BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> findClosestBiome3d(net.minecraft.core.BlockPos p0, int p1, int p2, int p3, java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> p4, net.minecraft.world.level.levelgen.RandomState p5, net.minecraft.world.level.LevelReader p6) { kiln.Missing.called("net.minecraft.world.level.biome.BiomeSource.findClosestBiome3d"); return null; }
     public net.minecraft.world.level.biome.BiomeResolver createUncachedResolver(net.minecraft.world.level.levelgen.RandomState p0) { kiln.Missing.called("net.minecraft.world.level.biome.BiomeSource.createUncachedResolver"); return null; }
     public net.minecraft.world.level.biome.BiomeResolver createCachingResolver(net.minecraft.world.level.levelgen.RandomState p0) { kiln.Missing.called("net.minecraft.world.level.biome.BiomeSource.createCachingResolver"); return null; }

@@ -8,5 +8,6 @@ public class ClientboundEntityEventPacket implements net.minecraft.network.proto
     public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundEntityEventPacket> type() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundEntityEventPacket.type"); return new net.minecraft.network.protocol.PacketType<>((net.minecraft.network.protocol.PacketFlow) null, (net.minecraft.resources.Identifier) null); }
     public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener p0) { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundEntityEventPacket.handle"); }
     public net.minecraft.world.entity.Entity getEntity(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundEntityEventPacket.getEntity"); return null; }
+    public byte getEventId() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundEntityEventPacket.getEventId"); return 0; }
     protected ClientboundEntityEventPacket() {  }
 }

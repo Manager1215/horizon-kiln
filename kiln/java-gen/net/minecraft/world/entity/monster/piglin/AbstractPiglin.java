@@ -5,6 +5,9 @@ package net.minecraft.world.entity.monster.piglin;
 
 public abstract class AbstractPiglin extends net.minecraft.world.entity.monster.Monster {
     public AbstractPiglin(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.piglin.AbstractPiglin> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.AbstractPiglin.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.AbstractPiglin.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.AbstractPiglin.readAdditionalSaveData"); }
     public boolean isAdult() { kiln.Missing.called("net.minecraft.world.entity.monster.piglin.AbstractPiglin.isAdult"); return false; }
     protected AbstractPiglin() { super(); }
 }

@@ -4,8 +4,8 @@
 package net.minecraft.tags;
 
 public class VillagerTradeTags {
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> FARMER_LEVEL_1 = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> FARMER_LEVEL_2 = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> WANDERING_TRADER_COMMON = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> FARMER_LEVEL_1 = (net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("villager_trade")), net.minecraft.resources.Identifier.parse("farmer/level_1"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> FARMER_LEVEL_2 = (net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("villager_trade")), net.minecraft.resources.Identifier.parse("farmer/level_2"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade> WANDERING_TRADER_COMMON = (net.minecraft.tags.TagKey<net.minecraft.world.item.trading.VillagerTrade>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("villager_trade")), net.minecraft.resources.Identifier.parse("wandering_trader/common"));
     protected VillagerTradeTags() {  }
 }

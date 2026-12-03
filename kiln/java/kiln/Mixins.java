@@ -72,6 +72,24 @@ public final class Mixins implements ClassFileTransformer {
     };
     private static final Pattern VERSION = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?");
 
+    /** KILN_MIXIN_DUMP={@code <dir>:<class>[,<class>...]}: those classes as Mixin left them, written to the folder. */
+    private static final String DUMP = System.getenv("KILN_MIXIN_DUMP");
+
+    /** A class as Mixin left it, into KILN_MIXIN_DUMP's folder when it names the class (a try's look at it). */
+    private static void dump(String dotted, byte[] patched) {
+        int colon = DUMP == null ? -1 : DUMP.lastIndexOf(':');
+        if (colon < 0 || !java.util.Arrays.asList(DUMP.substring(colon + 1).split(",")).contains(dotted)) {
+            return;
+        }
+        try {
+            java.nio.file.Path dir = java.nio.file.Path.of(DUMP.substring(0, colon));
+            java.nio.file.Files.createDirectories(dir);
+            java.nio.file.Files.write(dir.resolve(dotted + "." + ProcessHandle.current().pid() + ".class"), patched);
+        } catch (java.io.IOException e) {
+            say("Kiln's Mixin: " + dotted + " not dumped: " + e);
+        }
+    }
+
     /** {@code -Dkiln.mixin.debug=true}: what Kiln's Mixin does with each class, in java.log. */
     private static final boolean DEBUG = Boolean.getBoolean("kiln.mixin.debug");
     private static final List<String> LOG = new ArrayList<>();
@@ -85,8 +103,8 @@ public final class Mixins implements ClassFileTransformer {
     private static volatile boolean ready;
     private static Instrumentation instrumentation;
     private static String runtime;
-    /** Mixin's synthetic classes made so far ({@code @ModifyArgs}' argument bundles): the next number to look for. */
-    private static int nextArgs = 1;
+    /** Mixin's synthetic classes Kiln has made and put on the class path, by name (dotted). */
+    private static final Set<String> MADE = new java.util.HashSet<>();
 
     private Mixins() {}
 
@@ -115,9 +133,26 @@ public final class Mixins implements ClassFileTransformer {
         try {
             start(ClassLoader.getSystemClassLoader());
             ready = true;
+            select();
         } catch (Throwable t) {
             say("Kiln's Mixin couldn't start Mixin: " + t + "; the mods' mixins do nothing");
             t.printStackTrace();
+        }
+    }
+
+    /**
+     * A jar a mod adds to the class path ({@code FabricLauncher.addToClassPath}, D-270): appended to the JVM's own
+     * class loader's search path by the agent, so its classes load as the mods' own and Mixin finds its mixins.
+     */
+    static void appendToClassPath(java.nio.file.Path path) {
+        if (instrumentation == null) {
+            say("Kiln can't add " + path + " to the class path: Java started without -javaagent");
+            return;
+        }
+        try {
+            instrumentation.appendToSystemClassLoaderSearch(new java.util.jar.JarFile(path.toFile()));
+        } catch (IOException | RuntimeException e) {
+            say("Kiln couldn't add " + path + " to the class path: " + e);
         }
     }
 
@@ -173,6 +208,24 @@ public final class Mixins implements ClassFileTransformer {
         if (!configs.isEmpty()) {
             say("Kiln's Mixin: Mixin " + MixinBootstrap.VERSION + " with " + configs.size() + " configs of "
                     + String.join(", ", mods) + "; each class gets its mixins as it loads");
+        }
+    }
+
+    /**
+     * Mixin prepares every config (its mixins read, its plugin loaded and asked) at the first class it is asked about.
+     * Left to that, the first class is one being defined, and a mod's plugin that loads that same class while it
+     * prepares (Sodium's, LibJF's, Kiwi's, C2ME's... all reach {@code Component}) defines it inside its own definition:
+     * the JVM's "duplicate interface definition" stops Kiln's Java before it starts (D-264). Here, with no class being
+     * defined, a class a plugin loads is an ordinary load, patched by what Mixin has prepared so far. Under
+     * {@link #patch}'s lock, taken before Mixin's own as there: a plugin may start a thread that loads classes (C2ME's
+     * workers), and with the locks taken the other way round the two waited for each other for ever.
+     */
+    private static synchronized void select() {
+        try {
+            MixinService.transformer.couldTransformClass(MixinEnvironment.getCurrentEnvironment(), "kiln.Host");
+        } catch (Throwable t) {
+            say("Kiln's Mixin: Mixin couldn't prepare the mods' configs at start: " + t);
+            t.printStackTrace();
         }
     }
 
@@ -436,6 +489,35 @@ public final class Mixins implements ClassFileTransformer {
         return runtime != null && source != null && runtime.equals(source.getLocation().toString());
     }
 
+    /**
+     * The handlers the mods' mixins merged into {@code Gui.setScreen} that swap the screen it is given for their own
+     * (an {@code @ModifyVariable} of its argument, merged as {@code localvar$...} and returning a {@code Screen}:
+     * Controlling, Better Advancements), by their merged names, in the order {@code setScreen} calls them. The probe of
+     * horizon-gaps {@code takeover} (D-335) calls only these, never {@code setScreen}: its other handlers (an
+     * {@code @Inject} at its head or return) would see a screen open that never does.
+     */
+    static volatile List<String> guiSwappers = List.of();
+
+    private static final String SCREEN = "Lnet/minecraft/client/gui/screens/Screen;";
+
+    /** {@link #guiSwappers} in {@code Gui} as Mixin left it. */
+    private static List<String> screenSwappers(ClassNode node) {
+        List<String> found = new ArrayList<>();
+        for (org.objectweb.asm.tree.MethodNode m : node.methods) {
+            if (!m.name.equals("setScreen") || !m.desc.equals("(" + SCREEN + ")V")) {
+                continue;
+            }
+            for (org.objectweb.asm.tree.AbstractInsnNode insn : m.instructions) {
+                if (insn instanceof org.objectweb.asm.tree.MethodInsnNode call && call.owner.equals(node.name)
+                        && call.name.startsWith("localvar$") && call.desc.endsWith(")" + SCREEN)
+                        && !found.contains(call.name)) {
+                    found.add(call.name);
+                }
+            }
+        }
+        return List.copyOf(found);
+    }
+
     /** The class with its mixins, or null when Mixin has none for it. */
     private static synchronized byte[] patch(String name, byte[] bytes, boolean standIn) throws Exception {
         String dotted = name.replace('/', '.');
@@ -452,11 +534,17 @@ public final class Mixins implements ClassFileTransformer {
             new ClassReader(bytes).accept(node, ClassReader.EXPAND_FRAMES);
             if (standIn && !mine.isEmpty()) {
                 added = MixinStandIns.fit(node, mixinsFor(dotted));
+                if (!added.isEmpty()) {
+                    known(node);
+                }
             }
             if (DEBUG) {
                 System.err.println("[Kiln's Mixin] " + dotted + ": stand-in " + standIn + ", mixins " + mine.size()
                         + ", added " + added);
             }
+            // The instance fields before Mixin: what it merges past them is a mixin's own state (D-308).
+            java.util.Set<String> before = new java.util.HashSet<>();
+            node.fields.forEach(f -> before.add(f.name));
             boolean changed;
             List<MixinErrors.Failure> failed;
             try {
@@ -478,10 +566,25 @@ public final class Mixins implements ClassFileTransformer {
                 if (!changed && added.isEmpty()) {
                     return null;
                 }
+                for (String[] idle : MixinPoints.unused(node, mixinsFor(dotted))) {
+                    sayOnce("Kiln's Mixin applies " + idle[0] + " to " + dotted + " without its handlers " + idle[1]
+                            + ": their points are not in Kiln's " + dotted + " (D-331)");
+                }
                 MixinGuards.guard(node, Mixins::modOf);
+                if (dotted.equals("net.minecraft.client.gui.Gui")) {
+                    guiSwappers = screenSwappers(node);
+                }
+                List<String> merged = new java.util.ArrayList<>();
+                node.fields.forEach(f -> {
+                    if (!before.contains(f.name) && (f.access & org.objectweb.asm.Opcodes.ACC_STATIC) == 0) {
+                        merged.add(f.name);
+                    }
+                });
+                MixinFields.added(dotted, merged);
                 ClassWriter writer = new MixinClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
                 node.accept(writer);
                 byte[] patched = writer.toByteArray();
+                dump(dotted, patched);
                 if (!added.isEmpty()) {
                     say("Kiln's Mixin adds to Kiln's " + dotted + " what the mods' mixins name and it hasn't: "
                             + String.join(", ", added));
@@ -578,14 +681,36 @@ public final class Mixins implements ClassFileTransformer {
         return found;
     }
 
-    /** How a mixin goes into the method: "" (an injector), " (overwrite)", or null when it doesn't. */
+    /**
+     * How a mixin goes into the method: "" (an injector), " (overwrite)", or null when it doesn't. Read from Mixin's
+     * view of the mixin, and when that names nothing, from the mixin's own class file (D-308: Mixin's view of a mixin
+     * already applied can miss what its handlers name, as Balm's ServerPlayerMixin's teleport did).
+     */
     private static String into(IMixinInfo mixin, String name, String desc) {
         ClassNode node;
         try {
             node = mixin.getClassNode(0);
         } catch (RuntimeException e) {
+            node = null;
+        }
+        String how = into(node, name, desc);
+        if (how != null) {
+            return how;
+        }
+        try {
+            how = into(org.spongepowered.asm.service.MixinService.getService().getBytecodeProvider()
+                    .getClassNode(mixin.getClassName(), false), name, desc);
+        } catch (Exception | LinkageError e) {
             return null;
         }
+        if (how != null) {
+            sayOnce("Kiln's Mixin bridge reads " + mixin.getClassName() + " from its file: Mixin's view of it names no "
+                    + name);
+        }
+        return how;
+    }
+
+    private static String into(ClassNode node, String name, String desc) {
         if (node == null || node.methods == null) {
             return null;
         }
@@ -643,6 +768,27 @@ public final class Mixins implements ClassFileTransformer {
         ((List<?>) get.invoke(config, dotted)).remove(mixin);
     }
 
+    /**
+     * Mixin's view of a class learns the methods Kiln added to it (D-350): Mixin made it from the class's file, and
+     * an injector that captures locals looks its method up there (Locals.getLocalsAt: "Could not locate method
+     * metadata ... generating LVT", which failed GameRenderer, LevelRenderer and LevelExtractor for Litematica and
+     * MaLiLib, every mixin of theirs left out).
+     */
+    private static void known(ClassNode node) throws Exception {
+        ClassInfo info = ClassInfo.forName(node.name);
+        if (info == null) {
+            return;
+        }
+        Method add = ClassInfo.class.getDeclaredMethod("addMethod", org.objectweb.asm.tree.MethodNode.class,
+                boolean.class);
+        add.setAccessible(true);
+        for (org.objectweb.asm.tree.MethodNode m : node.methods) {
+            if (info.findMethod(m, ClassInfo.INCLUDE_ALL | ClassInfo.INCLUDE_INITIALISERS) == null) {
+                add.invoke(info, m, false);
+            }
+        }
+    }
+
     /** Mixin's cached view of a class, made again from its file on the next try. */
     private static void forget(String name) throws Exception {
         Field cache = ClassInfo.class.getDeclaredField("cache");
@@ -671,19 +817,25 @@ public final class Mixins implements ClassFileTransformer {
     }
 
     /**
-     * Mixin's synthetic classes (the argument bundles of {@code @ModifyArgs}) have no file: Mixin makes them when the
-     * class loader asks. The JVM's class loader doesn't ask, so Kiln puts each, as it is made, in a jar of its own on
-     * the class path, before the code that uses it runs.
+     * Mixin's synthetic classes have no file: Mixin makes them when the class loader asks. They are the argument
+     * bundles of {@code @ModifyArgs} ({@code Args$1}...) and the inner classes of a mixin (an anonymous class in a
+     * handler, copied next to its target as {@code Target$Anonymous$<id>}: C2ME's on {@code Block} and
+     * {@code Minecraft}). The JVM's class loader doesn't ask, so Kiln puts each, as Mixin registers it (when it applies
+     * the mixin that names it), in a jar of its own on the class path, before the code that uses it runs (D-310).
      */
     private static void generated(MixinEnvironment env) throws IOException {
         Map<String, byte[]> made = new TreeMap<>();
-        for (; ; nextArgs++) {
-            String synthetic = "org.spongepowered.asm.synthetic.args.Args$" + nextArgs;
-            byte[] bytes = MixinService.transformer.generateClass(env, synthetic);
-            if (bytes == null) {
-                break;
+        for (org.spongepowered.asm.service.ISyntheticClassInfo info : synthetic()) {
+            String dotted = info.getClassName();
+            if (MADE.contains(dotted)) {
+                continue;
             }
-            made.put(synthetic.replace('.', '/') + ".class", bytes);
+            byte[] bytes = MixinService.transformer.generateClass(env, dotted);
+            if (bytes == null) {
+                continue;
+            }
+            MADE.add(dotted);
+            made.put(dotted.replace('.', '/') + ".class", bytes);
         }
         if (made.isEmpty()) {
             return;
@@ -698,5 +850,24 @@ public final class Mixins implements ClassFileTransformer {
             }
         }
         instrumentation.appendToSystemClassLoaderSearch(new JarFile(jar));
+    }
+
+    /** What Mixin's registry of synthetic classes holds (its transformer's, read by reflection: it has no getter). */
+    @SuppressWarnings("unchecked")
+    private static List<org.spongepowered.asm.service.ISyntheticClassInfo> synthetic() {
+        try {
+            Object transformer = MixinService.transformer;
+            Field registry = transformer.getClass().getDeclaredField("syntheticClassRegistry");
+            registry.setAccessible(true);
+            Object r = registry.get(transformer);
+            Field classes = r.getClass().getDeclaredField("classes");
+            classes.setAccessible(true);
+            return new ArrayList<>(
+                    ((Map<String, org.spongepowered.asm.service.ISyntheticClassInfo>) classes.get(r)).values());
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            sayOnce("Kiln's Mixin can't read Mixin's synthetic classes (" + e + "): a mixin's inner classes and "
+                    + "@ModifyArgs' bundles aren't there");
+            return List.of();
+        }
     }
 }

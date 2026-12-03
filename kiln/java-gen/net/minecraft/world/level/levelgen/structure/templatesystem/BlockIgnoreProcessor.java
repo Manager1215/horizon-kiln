@@ -5,6 +5,7 @@ package net.minecraft.world.level.levelgen.structure.templatesystem;
 
 public class BlockIgnoreProcessor implements net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor {
     public static final net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor STRUCTURE_BLOCK = new net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor();
+    public static final net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor AIR = new net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor();
     public static final net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor STRUCTURE_AND_AIR = new net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor();
     public BlockIgnoreProcessor(java.util.List<net.minecraft.world.level.block.Block> p0) {  }
     public com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor> codec() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor.codec"); return kiln.Constants.mapCodec("net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor.codec"); }

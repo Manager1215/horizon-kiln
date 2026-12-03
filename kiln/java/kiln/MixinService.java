@@ -200,6 +200,8 @@ public final class MixinService extends MixinServiceAbstract
         // With the access the mods' wideners ask for, as the class loads (D-228).
         byte[] widened = AccessWideners.apply(name.replace('.', '/'), bytes);
         new ClassReader(widened != null ? widened : bytes).accept(node, readerFlags);
+        // A mixin's injectors require no point: one Kiln's stand-in hasn't got is left out alone (D-331).
+        MixinPoints.relax(node);
         return node;
     }
 

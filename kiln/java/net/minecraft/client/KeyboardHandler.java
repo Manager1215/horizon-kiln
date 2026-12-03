@@ -21,9 +21,15 @@ public class KeyboardHandler {
     /**
      * A key went down (action 1) or up (0). Over a screen Kiln hands the mods ({@link #kiln$key}), the screen's
      * {@code keyPressed} or {@code keyReleased} with Fabric's events, as vanilla's (D-215: Architectury wraps those
-     * calls); while playing, Horizon's key hook (D-102).
+     * calls); while playing, Horizon's key hook (D-102). Before it, as vanilla's, SDL's key event goes through {@code
+     * SDLEventHandler.handleKeyEvent} (a mod's mixin there may keep the key from here); then the frame rate tracker hears
+     * of the input: the mods' mixins at that call (MaLiLib's hotkeys, which cancel the key they use) find it (D-350).
      */
     public void keyPress(long window, int action, net.minecraft.client.input.KeyEvent event) {
+        if (!minecraft.sdlEventHandler.kiln$key(event, action)) {
+            return;
+        }
+        minecraft.getFramerateLimitTracker().onInputReceived();
         Screen screen = kiln$screen;
         if (screen == null) {
             kiln.Bridge.body(null, window, action, event);

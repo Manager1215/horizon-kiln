@@ -4,16 +4,23 @@
 package net.minecraft.client.renderer.block;
 
 public class FluidRenderer {
+    public static final float MAX_FLUID_HEIGHT = 0.8888888955116272F;
     public net.minecraft.client.renderer.block.FluidStateModelSet fluidModels;
     public FluidRenderer(net.minecraft.client.renderer.block.FluidStateModelSet p0) {  }
     public static boolean isNeighborSameFluid(net.minecraft.world.level.material.FluidState p0, net.minecraft.world.level.material.FluidState p1) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.isNeighborSameFluid"); return false; }
     public static boolean isFaceOccludedByState(net.minecraft.core.Direction p0, float p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.isFaceOccludedByState"); return false; }
     public static boolean isFaceOccludedByNeighbor(net.minecraft.core.Direction p0, float p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.isFaceOccludedByNeighbor"); return false; }
     public static boolean isFaceOccludedBySelf(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.core.Direction p1) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.isFaceOccludedBySelf"); return false; }
+    public static boolean shouldRenderFace(net.minecraft.world.level.material.FluidState p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.core.Direction p2, net.minecraft.world.level.material.FluidState p3) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.shouldRenderFace"); return false; }
+    public void tesselate(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.client.renderer.block.FluidRenderer.Output p2, net.minecraft.world.level.block.state.BlockState p3, net.minecraft.world.level.material.FluidState p4) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.tesselate"); }
     public float calculateAverageHeight(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.world.level.material.Fluid p1, float p2, float p3, float p4, net.minecraft.core.BlockPos p5) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.calculateAverageHeight"); return 0.0F; }
     public void addWeightedHeight(float[] p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.addWeightedHeight"); }
     public float getHeight(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.world.level.material.Fluid p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.getHeight"); return 0.0F; }
     public float getHeight(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.world.level.material.Fluid p1, net.minecraft.core.BlockPos p2, net.minecraft.world.level.block.state.BlockState p3, net.minecraft.world.level.material.FluidState p4) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.getHeight"); return 0.0F; }
+    public void vertex(com.mojang.blaze3d.vertex.VertexConsumer p0, float p1, float p2, float p3, int p4, float p5, float p6, int p7) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.vertex"); }
     public int getLightCoords(net.minecraft.client.renderer.block.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.client.renderer.block.FluidRenderer.getLightCoords"); return 0; }
     protected FluidRenderer() {  }
+    public static interface Output {
+        com.mojang.blaze3d.vertex.VertexConsumer getBuilder(net.minecraft.client.renderer.chunk.ChunkSectionLayer p0);
+    }
 }

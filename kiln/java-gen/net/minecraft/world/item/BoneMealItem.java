@@ -6,6 +6,7 @@ package net.minecraft.world.item;
 public class BoneMealItem extends net.minecraft.world.item.Item {
     public BoneMealItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
     public static boolean growCrop(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.item.BoneMealItem.growCrop"); return false; }
+    public static boolean growWaterPlant(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2, net.minecraft.core.Direction p3) { kiln.Missing.called("net.minecraft.world.item.BoneMealItem.growWaterPlant"); return false; }
     public static void addGrowthParticles(net.minecraft.world.level.LevelAccessor p0, net.minecraft.core.BlockPos p1, int p2) { kiln.Missing.called("net.minecraft.world.item.BoneMealItem.addGrowthParticles"); }
-    protected BoneMealItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected BoneMealItem() { super(kiln.Constants.itemProperties()); }
 }

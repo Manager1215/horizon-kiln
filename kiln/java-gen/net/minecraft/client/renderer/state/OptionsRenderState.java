@@ -3,6 +3,15 @@
 
 package net.minecraft.client.renderer.state;
 
-public class OptionsRenderState {
+public class OptionsRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public int menuBackgroundBlurriness;
+    public net.minecraft.client.TextureFilteringMethod textureFiltering;
+    public boolean bobView;
+    public float screenEffectScale;
+    public double glintStrength;
+    public net.minecraft.client.CameraType cameraType;
+    public int renderDistance;
+    public int fov;
     public OptionsRenderState() {  }
+    public float getBackgroundOpacity(float p0) { kiln.Missing.called("net.minecraft.client.renderer.state.OptionsRenderState.getBackgroundOpacity"); return 0.0F; }
 }

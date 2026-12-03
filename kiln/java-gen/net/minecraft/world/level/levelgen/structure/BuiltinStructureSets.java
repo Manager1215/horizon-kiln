@@ -4,7 +4,7 @@
 package net.minecraft.world.level.levelgen.structure;
 
 public interface BuiltinStructureSets {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet> VILLAGES = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet> PILLAGER_OUTPOSTS = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet> NETHER_COMPLEXES = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet> VILLAGES = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure_set")), net.minecraft.resources.Identifier.withDefaultNamespace("villages"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet> PILLAGER_OUTPOSTS = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure_set")), net.minecraft.resources.Identifier.withDefaultNamespace("pillager_outposts"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet> NETHER_COMPLEXES = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/structure_set")), net.minecraft.resources.Identifier.withDefaultNamespace("nether_complexes"));
 }

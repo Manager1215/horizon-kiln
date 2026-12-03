@@ -6,4 +6,5 @@ package net.minecraft.client.renderer;
 public class Lightmap implements java.lang.AutoCloseable {
     public Lightmap() {  }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.Lightmap.close"); }
+    public static float getBrightness(net.minecraft.world.level.dimension.DimensionType p0, int p1) { kiln.Missing.called("net.minecraft.client.renderer.Lightmap.getBrightness"); return 0.0F; }
 }

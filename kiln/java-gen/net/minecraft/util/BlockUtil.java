@@ -6,6 +6,7 @@ package net.minecraft.util;
 public class BlockUtil {
     public BlockUtil() {  }
     public static net.minecraft.util.BlockUtil.FoundRectangle getLargestRectangleAround(net.minecraft.core.BlockPos p0, net.minecraft.core.Direction.Axis p1, int p2, net.minecraft.core.Direction.Axis p3, int p4, java.util.function.Predicate<net.minecraft.core.BlockPos> p5) { kiln.Missing.called("net.minecraft.util.BlockUtil.getLargestRectangleAround"); return new net.minecraft.util.BlockUtil.FoundRectangle(); }
+    public static java.util.Optional<net.minecraft.core.BlockPos> getTopConnectedBlock(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.Block p2, net.minecraft.core.Direction p3, net.minecraft.world.level.block.Block p4) { kiln.Missing.called("net.minecraft.util.BlockUtil.getTopConnectedBlock"); return java.util.Optional.empty(); }
     public static class FoundRectangle {
         public net.minecraft.core.BlockPos minCorner;
         public int axis1Size;

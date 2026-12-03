@@ -7,6 +7,6 @@ public class BlockPatternBuilder {
     public net.minecraft.world.level.block.state.pattern.BlockPatternBuilder aisle(java.lang.String... p0) { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPatternBuilder.aisle"); return this; }
     public static net.minecraft.world.level.block.state.pattern.BlockPatternBuilder start() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPatternBuilder.start"); return new net.minecraft.world.level.block.state.pattern.BlockPatternBuilder(); }
     public net.minecraft.world.level.block.state.pattern.BlockPatternBuilder where(char p0, java.util.function.Predicate<net.minecraft.world.level.block.state.pattern.BlockInWorld> p1) { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPatternBuilder.where"); return this; }
-    public net.minecraft.world.level.block.state.pattern.BlockPattern build() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPatternBuilder.build"); return null; }
+    public net.minecraft.world.level.block.state.pattern.BlockPattern build() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPatternBuilder.build"); return new net.minecraft.world.level.block.state.pattern.BlockPattern(); }
     protected BlockPatternBuilder() {  }
 }

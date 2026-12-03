@@ -11,6 +11,7 @@
 // Minecraft reads them and Horizon doesn't; a pack overlay made for 26.3 replaces the files it has. Only reads jars
 // and writes files: no game types, so `cargo test` covers it.
 
+use std::collections::BTreeMap;
 use std::io::Read;
 use std::path::{Component, Path, PathBuf};
 use std::sync::Mutex;
@@ -44,7 +45,10 @@ pub fn generated_dir(kiln_dir: &Path) -> PathBuf {
 /// the same as the last time this game did. None when nothing changed.
 pub fn prepare(kiln_dir: &Path) -> Option<Generated> {
     let jars = crate::game::kiln::mod_jars(kiln_dir);
-    let stamp = stamp(&jars);
+    let mut stamp = stamp(&jars);
+    if terrain() {
+        stamp.push_str("\nterrain");
+    }
     let mut prepared = PREPARED.lock().unwrap_or_else(|e| e.into_inner());
     if prepared.as_deref() == Some(stamp.as_str()) {
         return None;
@@ -149,6 +153,7 @@ pub fn generate(jars: &[PathBuf], out: &Path) -> Generated {
         }
     }
     if !jars.is_empty() {
+        inline_predicate_references(&pack);
         generated.convention_tags = convention_tags(&pack);
     }
     if generated.data > 0 || generated.convention_tags > 0 {
@@ -164,6 +169,136 @@ pub fn generate(jars: &[PathBuf], out: &Path) -> Generated {
         let _ = std::fs::write(pack.join("pack.mcmeta"), mcmeta.to_string());
     }
     generated
+}
+
+/// How deep a predicate's references are followed when inlined: past it a reference stays as it is.
+const PREDICATE_DEPTH: usize = 8;
+
+/// A predicate a mod's predicate names by its id where a condition goes (`"terms": ["spawnanimations:has_effect"]`,
+/// `"term": "..."`) is the game's reference to that file, which Horizon answers false (D-291: Spawn Animations' exclude
+/// skipped every mob). Each such id of a predicate in the pack is replaced by that predicate's own JSON, its references
+/// inlined too (to `PREDICATE_DEPTH`, a loop stays a reference). Ids the pack has no file for (the game's) are left.
+fn inline_predicate_references(pack: &Path) {
+    let data = pack.join("data");
+    let Ok(namespaces) = std::fs::read_dir(&data) else {
+        return;
+    };
+    let mut files: BTreeMap<String, (PathBuf, serde_json::Value)> = BTreeMap::new();
+    for ns in namespaces.flatten() {
+        let namespace = ns.file_name().to_string_lossy().into_owned();
+        let root = ns.path().join("predicate");
+        let mut stack = vec![root.clone()];
+        while let Some(dir) = stack.pop() {
+            let Ok(entries) = std::fs::read_dir(&dir) else {
+                continue;
+            };
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    stack.push(path);
+                    continue;
+                }
+                let Some(rel) = path.strip_prefix(&root).ok().and_then(|r| r.to_str()) else {
+                    continue;
+                };
+                let Some(rel) = rel.strip_suffix(".json") else {
+                    continue;
+                };
+                let Some(json) = std::fs::read(&path)
+                    .ok()
+                    .and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok())
+                else {
+                    continue;
+                };
+                files.insert(
+                    format!("{namespace}:{}", rel.replace('\\', "/")),
+                    (path, json),
+                );
+            }
+        }
+    }
+    let by_id: BTreeMap<String, serde_json::Value> = files
+        .iter()
+        .map(|(id, (_, json))| (id.clone(), json.clone()))
+        .collect();
+    for (id, (path, mut json)) in files {
+        if inline_terms(&mut json, &by_id, &mut vec![id], 0)
+            && let Ok(bytes) = serde_json::to_vec(&json)
+        {
+            let _ = std::fs::write(path, bytes);
+        }
+    }
+}
+
+/// Inlines the predicate ids in `json`'s condition places (`terms`' items, `term`): whether it changed. `seen` holds the
+/// ids being inlined, so a loop stays a reference.
+fn inline_terms(
+    json: &mut serde_json::Value,
+    by_id: &BTreeMap<String, serde_json::Value>,
+    seen: &mut Vec<String>,
+    depth: usize,
+) -> bool {
+    let mut changed = false;
+    match json {
+        serde_json::Value::Object(map) => {
+            for (key, value) in map.iter_mut() {
+                let place = key == "terms" || key == "term";
+                if place {
+                    changed |= inline_place(value, by_id, seen, depth);
+                } else {
+                    changed |= inline_terms(value, by_id, seen, depth);
+                }
+            }
+        }
+        serde_json::Value::Array(items) => {
+            for item in items {
+                changed |= inline_terms(item, by_id, seen, depth);
+            }
+        }
+        _ => {}
+    }
+    changed
+}
+
+/// A condition place: an id (or a list's ids) of a predicate in the pack becomes that predicate's JSON.
+fn inline_place(
+    value: &mut serde_json::Value,
+    by_id: &BTreeMap<String, serde_json::Value>,
+    seen: &mut Vec<String>,
+    depth: usize,
+) -> bool {
+    match value {
+        serde_json::Value::String(name) => {
+            let id = if name.contains(':') {
+                name.clone()
+            } else {
+                format!("minecraft:{name}")
+            };
+            let Some(target) = by_id.get(&id) else {
+                return false;
+            };
+            if depth >= PREDICATE_DEPTH || seen.contains(&id) {
+                return false;
+            }
+            let mut inlined = target.clone();
+            if let serde_json::Value::Object(map) = &mut inlined {
+                map.remove("//comment");
+            }
+            seen.push(id);
+            inline_terms(&mut inlined, by_id, seen, depth + 1);
+            seen.pop();
+            *value = inlined;
+            true
+        }
+        serde_json::Value::Array(items) => {
+            let mut changed = false;
+            for item in items {
+                changed |= inline_place(item, by_id, seen, depth);
+            }
+            changed
+        }
+        other => inline_terms(other, by_id, seen, depth),
+    }
 }
 
 /// Fabric's convention tags (`data/c/tags/<kind>/...`, D-201) into the pack, under the files of the same name a mod
@@ -202,23 +337,150 @@ fn entries<R: std::io::Read + std::io::Seek>(zip: &mut zip::ZipArchive<R>) -> Ve
             }
             _ => (0, name.into_owned()),
         };
-        // Older games' `structures/` and 26.3's `structure/` hold the same pieces (`place` puts both in one folder):
-        // one name, so an overlay's piece replaces the base's.
-        let name = match name.split('/').collect::<Vec<_>>().as_slice() {
-            ["data", namespace, "structures", rest @ ..] => {
-                format!("data/{namespace}/structure/{}", rest.join("/"))
-            }
-            _ => name,
-        };
-        let kept = by_name.entry(name).or_insert((layer, i));
-        if layer >= kept.0 {
-            *kept = (layer, i);
+        let (name, legacy) = name_in_26_3(name);
+        // In one layer, 26.3's folder wins over an older game's whatever the jar's order; else the later entry.
+        let rank = (layer, !legacy);
+        let kept = by_name.entry(name).or_insert((rank, i));
+        if rank >= kept.0 {
+            *kept = (rank, i);
         }
     }
     by_name
         .into_iter()
         .map(|(name, (_, i))| (name, i))
         .collect()
+}
+
+/// A recipe file (`data/<namespace>/recipe/...`, under 26.3's folder name).
+fn is_recipe(name: &str) -> bool {
+    let mut parts = name.split('/');
+    parts.next() == Some("data")
+        && parts.next().is_some()
+        && matches!(parts.next(), Some("recipe" | "recipes"))
+}
+
+/// Whether a recipe's `type` is a mod's own (outside `minecraft`), as Horizon's `custom_type` reads it. A bare type
+/// (`crafting_shaped`) is the game's, as Minecraft reads it.
+fn of_a_mods_type(recipe: &serde_json::Value) -> bool {
+    recipe["type"]
+        .as_str()
+        .is_some_and(|t| t.contains(':') && !t.starts_with("minecraft:"))
+}
+
+/// The fields of a recipe of the game's kinds that hold an ingredient: an item id, `#tag`, or a list of them.
+const INGREDIENT_FIELDS: [&str; 4] = ["ingredient", "template", "base", "addition"];
+
+/// A recipe of the game's kinds with `minecraft:` on the ids that name no namespace, as Minecraft reads them and
+/// Horizon's reader doesn't (it matches `"type": "minecraft:crafting_shaped"` and the items' full ids): the type, the
+/// ingredients (`key`'s values too), the result's id and its components' names. A mod's own type is its code's to
+/// read: left as it is. True when it changed any.
+fn recipe_ids(recipe: &mut serde_json::Value) -> bool {
+    if of_a_mods_type(recipe) {
+        return false;
+    }
+    let serde_json::Value::Object(fields) = recipe else {
+        return false;
+    };
+    let mut changed = false;
+    for (key, value) in fields.iter_mut() {
+        changed |= match key.as_str() {
+            "type" | "result" if value.is_string() => namespace_ids(value),
+            "key" => value.as_object_mut().is_some_and(|keys| {
+                keys.values_mut()
+                    .fold(false, |any, v| ingredient_ids(v) | any)
+            }),
+            // A shapeless recipe's list of ingredients, each an id, a tag or a list of them.
+            "ingredients" => value
+                .as_array_mut()
+                .is_some_and(|all| all.iter_mut().fold(false, |any, v| ingredient_ids(v) | any)),
+            field if INGREDIENT_FIELDS.contains(&field) => ingredient_ids(value),
+            "result" => value.as_object_mut().is_some_and(|result| {
+                let id = result
+                    .get_mut("id")
+                    .is_some_and(|id| id.is_string() && namespace_ids(id));
+                let components = result
+                    .get_mut("components")
+                    .and_then(serde_json::Value::as_object_mut)
+                    .is_some_and(component_names);
+                id | components
+            }),
+            _ => false,
+        };
+    }
+    changed
+}
+
+/// [`namespace_ids`] on an ingredient that is an id or a list of ids (not the older `{"item"}` objects, which 26.3
+/// doesn't read either).
+fn ingredient_ids(ingredient: &mut serde_json::Value) -> bool {
+    match ingredient {
+        serde_json::Value::String(_) => namespace_ids(ingredient),
+        serde_json::Value::Array(items) if items.iter().all(serde_json::Value::is_string) => {
+            namespace_ids(ingredient)
+        }
+        _ => false,
+    }
+}
+
+/// A result's component names with `minecraft:` (`custom_data`, and `!food` that removes one). True when it did.
+fn component_names(components: &mut serde_json::Map<String, serde_json::Value>) -> bool {
+    if components.keys().all(|k| k.contains(':')) {
+        return false;
+    }
+    let old = std::mem::take(components);
+    for (name, value) in old {
+        let name = if name.contains(':') {
+            name
+        } else if let Some(bare) = name.strip_prefix('!') {
+            format!("!minecraft:{bare}")
+        } else {
+            format!("minecraft:{name}")
+        };
+        components.insert(name, value);
+    }
+    true
+}
+
+/// An entry's name under 26.3's folder names, and whether it was under an older game's. Older games' `structures/`,
+/// `functions/`, `predicates/`, ... and 26.3's `structure/`, `function/`, `predicate/` hold the same files (`place`
+/// puts both in one folder): one name, so an overlay's file replaces the base's, and a jar made for many games keeps
+/// 26.3's (Spawn Animations has its 1.20 functions and predicates in the old folders beside its 26.3 ones in the new,
+/// later in the jar; the old ones, with predicates in the old format, replaced the new).
+fn name_in_26_3(name: String) -> (String, bool) {
+    const LEGACY: [(&str, &str); 6] = [
+        ("structures", "structure"),
+        ("functions", "function"),
+        ("predicates", "predicate"),
+        ("item_modifiers", "item_modifier"),
+        ("enchantments", "enchantment"),
+        ("recipes", "recipe"),
+    ];
+    let parts: Vec<&str> = name.split('/').collect();
+    let renamed = match parts.as_slice() {
+        ["data", namespace, kind, rest @ ..] if !rest.is_empty() => LEGACY
+            .iter()
+            .find(|(old, _)| old == kind)
+            .map(|(_, new)| format!("data/{namespace}/{new}/{}", rest.join("/"))),
+        _ => None,
+    };
+    let renamed = renamed.or_else(|| match parts.as_slice() {
+        [
+            "data",
+            namespace,
+            "tags",
+            kind @ ("functions" | "enchantments"),
+            rest @ ..,
+        ] if !rest.is_empty() => Some(format!(
+            "data/{namespace}/tags/{}/{}",
+            kind.trim_end_matches('s'),
+            rest.join("/")
+        )),
+        _ => None,
+    });
+    match renamed {
+        Some(n) => (n, true),
+        None => (name, false),
+    }
 }
 
 /// The overlay folders of a jar's `pack.mcmeta` whose formats take in 26.3's, in their order.
@@ -284,10 +546,40 @@ const STRUCTURE_WORLDGEN: [&str; 4] = [
     "processor_list",
 ];
 
-/// Where a jar's entry goes, if Kiln copies it: structures' world generation, their tags and loot, recipes in the
-/// `minecraft` namespace, and functions, function tags, predicates and item modifiers, into the data pack (`data/<namespace>/...`), structure pieces to
+/// A mod's terrain (D-050, D-299): its biomes, features, carvers and noise, under 26.3's folder names (26.2 called
+/// carvers and features `configured_carver` and `configured_feature`), and its level stems and dimension types.
+/// Horizon's generator reads them from a world's packs and keeps a pack's new biomes (the world's biome table adds
+/// them); but a terrain mod's file Horizon refuses stops the whole dimension (D-050), so Kiln carries them only when
+/// `KILN_TERRAIN` is set: for the terrain mods' tries (Terralith, Incendium, Geophilic) until those pass.
+const TERRAIN_WORLDGEN: [(&str, &str); 12] = [
+    ("biome", "biome"),
+    ("feature", "feature"),
+    ("configured_feature", "feature"),
+    ("placed_feature", "placed_feature"),
+    ("carver", "carver"),
+    ("configured_carver", "carver"),
+    ("noise_settings", "noise_settings"),
+    ("density_function", "density_function"),
+    ("noise", "noise"),
+    ("material_rule", "material_rule"),
+    ("material_condition", "material_condition"),
+    ("block_state_provider", "block_state_provider"),
+];
+
+/// Whether Kiln carries the mods' terrain (`TERRAIN_WORLDGEN`): `KILN_TERRAIN` set to anything but `0`.
+pub fn terrain() -> bool {
+    std::env::var("KILN_TERRAIN").is_ok_and(|v| !v.is_empty() && v != "0")
+}
+
+/// Where a jar's entry goes, if Kiln copies it: structures' world generation, their tags and loot, recipes, and
+/// functions, function tags, predicates and item modifiers, into the data pack (`data/<namespace>/...`), structure pieces to
 /// `<out>/structure/<namespace>/<path>.nbt`. Names that would leave the folder are skipped.
 fn place(name: &str, out: &Path, pack: &Path) -> Option<PathBuf> {
+    place_with(name, out, pack, terrain())
+}
+
+/// `place`, with the mods' terrain carried or not.
+fn place_with(name: &str, out: &Path, pack: &Path, terrain: bool) -> Option<PathBuf> {
     let path = Path::new(name);
     if !path.components().all(|c| matches!(c, Component::Normal(_))) {
         return None;
@@ -306,12 +598,17 @@ fn place(name: &str, out: &Path, pack: &Path) -> Option<PathBuf> {
         "worldgen" if STRUCTURE_WORLDGEN.contains(&rest[0]) && name.ends_with(".json") => {
             Some(pack.join(name))
         }
-        "loot_table" if name.ends_with(".json") => Some(pack.join(name)),
-        // A mod's recipes in the game's own namespace (D-195): Horizon's import leaves them out (a content mod may
-        // not add `minecraft` recipes), and a world's packs may add and replace them. Under 26.3's folder name.
-        "recipe" | "recipes" if *namespace == "minecraft" && name.ends_with(".json") => {
-            Some(pack.join("data/minecraft/recipe").join(rest.join("/")))
+        "worldgen" if terrain && name.ends_with(".json") => TERRAIN_WORLDGEN
+            .iter()
+            .find(|(from, _)| *from == rest[0])
+            .map(|(_, to)| {
+                pack.join(format!("data/{namespace}/worldgen/{to}"))
+                    .join(rest[1..].join("/"))
+            }),
+        "dimension" | "dimension_type" if terrain && name.ends_with(".json") => {
+            Some(pack.join(name))
         }
+        "loot_table" if name.ends_with(".json") => Some(pack.join(name)),
         "tags"
             if matches!(rest, ["worldgen", "structure" | "biome", ..])
                 && name.ends_with(".json") =>
@@ -336,6 +633,12 @@ fn place(name: &str, out: &Path, pack: &Path) -> Option<PathBuf> {
         // A mod's data enchantments and their tags (#240): horizon-gaps' `enchantments` module reads a pack's into the
         // registry; Horizon's import carries only a content mod's, so a Java mod's (directional-lunge's replaced
         // `minecraft:lunge`) comes through here. Under 26.3's folder names.
+        // Lithostitched's worldgen modifiers (D-342): horizon-gaps' `worldgen` adds their pool, processor list and
+        // structure set entries to the generator's files (a mod's houses in vanilla's villages); Horizon's import
+        // carries them only for a content mod it ports.
+        "lithostitched" if rest[0] == "worldgen_modifier" && name.ends_with(".json") => {
+            Some(pack.join(name))
+        }
         "enchantment" | "enchantments" if name.ends_with(".json") => Some(
             pack.join(format!("data/{namespace}/enchantment"))
                 .join(rest.join("/")),
@@ -349,6 +652,21 @@ fn place(name: &str, out: &Path, pack: &Path) -> Option<PathBuf> {
                     .join(rest[1..].join("/")),
             )
         }
+        // A mod's item tags (D-255) and all its recipes (D-195, D-255, D-280), in any namespace: Horizon's import
+        // carries only the namespaces a content mod's id or its own files name, and nothing of a jar it doesn't
+        // import, so a pure recipe pack (`data/crafting/recipe/bell.json`) or a mod's recipes in the game's namespace
+        // never reach the game but through here. A recipe of a mod's own type (Sherd Duplication's) is matched by its
+        // code, which asks for its tags: Horizon keeps it in `Recipes::custom`, where Kiln's crafting finds it. The
+        // world's packs add and replace recipes of any namespace; the same file twice is harmless (a tag's values
+        // join, a recipe of the same id replaces). Under 26.3's folder names; `json_for_horizon` names bare ids.
+        "tags" if matches!(rest, ["item" | "items", _, ..]) && name.ends_with(".json") => Some(
+            pack.join(format!("data/{namespace}/tags/item"))
+                .join(rest[1..].join("/")),
+        ),
+        "recipe" | "recipes" if name.ends_with(".json") => Some(
+            pack.join(format!("data/{namespace}/recipe"))
+                .join(rest.join("/")),
+        ),
         "predicate" | "predicates" if name.ends_with(".json") => Some(
             pack.join(format!("data/{namespace}/predicate"))
                 .join(rest.join("/")),
@@ -368,14 +686,20 @@ fn json_for_horizon(name: &str, bytes: &[u8]) -> Option<Vec<u8>> {
     let bytes = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes);
     let mut json: serde_json::Value = serde_json::from_slice(bytes).ok()?;
     // Tags first: `data/<ns>/tags/worldgen/...` is a tag, not world generation.
-    let mut changed = if name.contains("/tags/") {
+    let mut changed = if is_recipe(name) {
+        recipe_ids(&mut json)
+    } else if name.contains("/tags/") {
         json.get_mut("values").is_some_and(namespace_ids)
     } else if name.contains("/worldgen/") {
         block_states(&mut json) | namespace_fields(&mut json)
     } else {
         return Some(bytes.to_vec());
     };
-    if name.contains("/tags/worldgen/biome/") {
+    // A mod's items in an item tag, optional too (D-255): an item of a jar Horizon doesn't import names nothing there.
+    if name.contains("/tags/worldgen/biome/")
+        || name.contains("/tags/item/")
+        || name.contains("/tags/items/")
+    {
         changed |= json.get_mut("values").is_some_and(mod_biomes_optional);
     }
     if changed {
@@ -554,7 +878,7 @@ mod tests {
                 ("data/ship/structure/hull/notes.txt", b"not a piece"),
                 ("data/ship/loot_table/chests/hold.json", br#"{"pools": []}"#),
                 ("data/ship/loot_table/readme.md", b"# not a table"),
-                ("data/ship/tags/item/sails.json", br#"{"values": ["ship:sail"]}"#),
+                ("data/ship/tags/block/sails.json", br#"{"values": ["ship:sail"]}"#),
                 (
                     "data/ship/tags/worldgen/biome/has_wreck.json",
                     br#"{"values": ["ship:reef", {"id": "ship:lagoon"}]}"#,
@@ -582,7 +906,7 @@ mod tests {
             generated,
             Generated {
                 mods: vec!["ship.jar".into()],
-                data: 6,
+                data: 7,
                 pieces: 1,
                 convention_tags: crate::game::kiln_convention_tags::TAGS.len(),
                 skipped: vec!["ship.jar: data/ship/worldgen/processor_list/broken.json".into()],
@@ -621,9 +945,9 @@ mod tests {
             wreck["values"],
             serde_json::json!([{"id": "ship:reef", "required": false}, {"id": "ship:lagoon", "required": false}])
         );
-        // Structures' loot comes; other tags don't.
+        // Structures' loot comes; block tags don't (item tags do, D-255).
         assert!(pack.join("data/ship/loot_table/chests/hold.json").is_file());
-        assert!(!pack.join("data/ship/tags/item").exists());
+        assert!(!pack.join("data/ship/tags/block").exists());
         assert_eq!(
             std::fs::read(out.join("structure/ship/hull/big.nbt")).unwrap(),
             b"\x1f\x8b nbt"
@@ -644,8 +968,41 @@ mod tests {
         );
         assert!(!pack.join("data/ship/worldgen/biome").exists());
         assert!(pack.join("pack.mcmeta").is_file());
-        assert!(!pack.join("data/ship/recipe").exists());
+        assert!(
+            pack.join("data/ship/recipe/sail.json").is_file(),
+            "a mod's recipes of any namespace (D-280)"
+        );
         assert!(!dir.join("escape.json").exists() && !out.join("escape.json").exists());
+    }
+
+    #[test]
+    fn terrain_comes_only_with_kiln_terrain() {
+        let name = "data/terra/worldgen/configured_feature/rock.json";
+        let (out, pack) = (Path::new("/o"), Path::new("/o/datapack"));
+        assert_eq!(place_with(name, out, pack, false), None);
+        assert_eq!(
+            place_with("data/minecraft/dimension/overworld.json", out, pack, false),
+            None
+        );
+        assert_eq!(
+            place_with(name, out, pack, true),
+            Some(pack.join("data/terra/worldgen/feature/rock.json"))
+        );
+        assert_eq!(
+            place_with("data/terra/worldgen/biome/cliffs.json", out, pack, true),
+            Some(pack.join("data/terra/worldgen/biome/cliffs.json"))
+        );
+        assert_eq!(
+            place_with("data/minecraft/dimension/overworld.json", out, pack, true),
+            Some(pack.join("data/minecraft/dimension/overworld.json"))
+        );
+        // Structures' world generation comes either way, and Lithostitched's modifiers (D-342).
+        assert!(place_with("data/terra/worldgen/structure/spire.json", out, pack, false).is_some());
+        assert_eq!(
+            place_with("data/er/lithostitched/worldgen_modifier/plains_house.json", out, pack, false),
+            Some(pack.join("data/er/lithostitched/worldgen_modifier/plains_house.json"))
+        );
+        assert_eq!(place_with("data/er/lithostitched/fast_noise_config/a.json", out, pack, false), None);
     }
 
     #[test]
@@ -715,7 +1072,117 @@ mod tests {
         );
     }
 
+    // Spawn Animations' exclude names its other predicates by id, which Horizon answers false (D-291).
+    #[test]
+    fn a_predicates_reference_to_another_of_the_pack_is_inlined() {
+        let dir = scratch("predicate-references");
+        let mods = jar(
+            &dir,
+            "spawnanimations.jar",
+            &[
+                (
+                    "data/sa/predicate/exclude.json",
+                    br#"{"//comment": "c", "type": "minecraft:all_of", "terms": ["sa:has_effect",
+                        {"type": "minecraft:inverted", "term": "sa:loop"}, "minecraft:not_in_pack"]}"#,
+                ),
+                (
+                    "data/sa/predicate/has_effect.json",
+                    br#"{"//comment": "c", "type": "minecraft:inverted", "term": "sa:sub/leaf"}"#,
+                ),
+                (
+                    "data/sa/predicate/sub/leaf.json",
+                    br#"{"type": "minecraft:entity_properties", "entity": "this", "predicate": {}}"#,
+                ),
+                (
+                    "data/sa/predicate/loop.json",
+                    br#"{"type": "minecraft:inverted", "term": "sa:loop"}"#,
+                ),
+            ],
+        );
+        let out = dir.join("generated");
+        generate(&[mods], &out);
+        let data = out.join("datapack/data/sa/predicate");
+        let exclude = read_json(data.join("exclude.json"));
+        assert_eq!(
+            exclude["terms"][0],
+            serde_json::json!({"type": "minecraft:inverted", "term":
+                {"type": "minecraft:entity_properties", "entity": "this", "predicate": {}}})
+        );
+        // A loop is inlined once, then stays a reference; an id the pack has no file for stays as it is.
+        assert_eq!(
+            exclude["terms"][1]["term"],
+            serde_json::json!({"type": "minecraft:inverted", "term": "sa:loop"})
+        );
+        assert_eq!(exclude["terms"][2], "minecraft:not_in_pack");
+        assert_eq!(read_json(data.join("loop.json"))["term"], "sa:loop");
+    }
+
     // standby's commands run `function standby:new`; winterys-dynamic-lights runs by `minecraft:tick` (#240).
+    #[test]
+    fn the_26_3_folder_wins_over_an_older_games_in_any_order() {
+        let dir = scratch("legacy-folders");
+        let mods = jar(
+            &dir,
+            "spawnanimations.jar",
+            &[
+                // 26.3's first, then the old folders (Spawn Animations' order).
+                ("data/sa/function/main.mcfunction", b"say new"),
+                (
+                    "data/sa/predicate/exclude.json",
+                    br#"{"type": "minecraft:all_of", "terms": []}"#,
+                ),
+                (
+                    "data/sa/tags/function/load.json",
+                    br#"{"values": ["sa:new"]}"#,
+                ),
+                ("data/sa/functions/main.mcfunction", b"say old"),
+                (
+                    "data/sa/predicates/exclude.json",
+                    br#"{"condition": "minecraft:all_of", "terms": []}"#,
+                ),
+                (
+                    "data/sa/tags/functions/load.json",
+                    br#"{"values": ["sa:old"]}"#,
+                ),
+                ("data/sa/functions/only_old.mcfunction", b"say only old"),
+                // The old first, then 26.3's: the same.
+                ("data/sa/structures/well.nbt", b"old piece"),
+                ("data/sa/structure/well.nbt", b"new piece"),
+                ("data/sa/item_modifiers/name.json", b"[\"old\"]"),
+                ("data/sa/item_modifier/name.json", b"[\"new\"]"),
+            ],
+        );
+        let out = dir.join("generated");
+        let generated = generate(&[mods], &out);
+        let data = out.join("datapack/data/sa");
+        assert_eq!(
+            std::fs::read(data.join("function/main.mcfunction")).unwrap(),
+            b"say new"
+        );
+        assert_eq!(
+            read_json(data.join("predicate/exclude.json"))["type"],
+            "minecraft:all_of"
+        );
+        assert_eq!(
+            read_json(data.join("tags/function/load.json"))["values"],
+            serde_json::json!(["sa:new"])
+        );
+        assert_eq!(
+            std::fs::read(data.join("function/only_old.mcfunction")).unwrap(),
+            b"say only old",
+            "a file only the old folder has still comes"
+        );
+        assert_eq!(
+            std::fs::read(out.join("structure/sa/well.nbt")).unwrap(),
+            b"new piece"
+        );
+        assert_eq!(
+            read_json(data.join("item_modifier/name.json")),
+            serde_json::json!(["new"])
+        );
+        assert_eq!((generated.data, generated.pieces), (5, 1), "each file once");
+    }
+
     #[test]
     fn functions_and_their_tags_join_the_pack() {
         let dir = scratch("functions");
@@ -830,15 +1297,45 @@ mod tests {
                 ("data/minecraft/recipes/old_folder.json", b"{}"),
                 ("data/minecraft/recipe/broken.json", b"{not json"),
                 ("data/minecraft/recipe/readme.txt", b"no"),
-                // The mod's own namespace is Horizon's import's, not Kiln's.
-                ("data/rational/recipe/own.json", b"{}"),
-                ("data/rational/tags/item/own.json", br#"{"values": []}"#),
+                // Recipes of the game's kinds in any namespace are Kiln's too (D-280): Horizon's import carries only the
+                // namespaces a content mod names, a pure recipe pack's (`crafting`) never.
+                (
+                    "data/rational/recipe/own.json",
+                    br#"{"type": "minecraft:crafting_shaped"}"#,
+                ),
+                ("data/rational/recipe/plain.json", b"{}"),
+                (
+                    "data/crafting/recipe/bell.json",
+                    br##"{"type": "crafting_shaped", "pattern": ["S"],
+                        "key": {"S": "stick", "T": "#planks", "C": "#c:ingots", "L": ["oak_log", "minecraft:dirt"]},
+                        "result": {"id": "bell", "count": 2,
+                            "components": {"custom_data": {"a": 1}, "!food": {}, "minecraft:lore": []}}}"##,
+                ),
+                (
+                    "data/guns/recipes/ammo.json",
+                    br#"{"type": "crafting_shapeless", "ingredients": ["gunpowder", ["stick", "flint"]], "result": "arrow"}"#,
+                ),
+                (
+                    "data/an/recipe/boots.json",
+                    br##"{"type": "smithing_transform", "template": "netherite_upgrade_smithing_template",
+                        "base": ["copper_sword"], "addition": "#iron", "result": {"id": "an:gilded"}}"##,
+                ),
+                // One of the mod's own type is its code's to read, as it is; the mod's item tags are Kiln's (D-255).
+                (
+                    "data/rational/recipe/copy.json",
+                    br#"{"type": "rational:copy", "item": "stick"}"#,
+                ),
+                (
+                    "data/rational/tags/item/own.json",
+                    br#"{"values": ["minecraft:brick", "rational:gem"]}"#,
+                ),
+                ("data/rational/tags/items/old.json", br#"{"values": []}"#),
             ],
         );
         let out = dir.join("generated");
         let generated = generate(&[mods], &out);
         let recipe = out.join("datapack/data/minecraft/recipe");
-        assert_eq!(generated.data, 3);
+        assert_eq!(generated.data, 11);
         assert_eq!(generated.mods, ["rational.jar"]);
         assert_eq!(
             generated.skipped,
@@ -854,7 +1351,58 @@ mod tests {
             &bom[3..],
             "without the byte order mark Horizon's reader refuses"
         );
-        assert!(!out.join("datapack/data/rational").exists());
+        let rational = out.join("datapack/data/rational");
+        assert!(rational.join("recipe/own.json").is_file());
+        assert!(rational.join("recipe/plain.json").is_file());
+        assert_eq!(
+            read_json(rational.join("recipe/copy.json")),
+            serde_json::json!({"type": "rational:copy", "item": "stick"}),
+            "a mod's own type is left as it is"
+        );
+        let data = out.join("datapack/data");
+        let bell = read_json(data.join("crafting/recipe/bell.json"));
+        assert_eq!(
+            bell["type"], "minecraft:crafting_shaped",
+            "a bare type is the game's"
+        );
+        assert_eq!(
+            bell["key"],
+            serde_json::json!({"S": "minecraft:stick", "T": "#minecraft:planks", "C": "#c:ingots",
+                "L": ["minecraft:oak_log", "minecraft:dirt"]})
+        );
+        assert_eq!(bell["result"]["id"], "minecraft:bell");
+        assert_eq!(bell["result"]["count"], 2);
+        assert_eq!(
+            bell["result"]["components"],
+            serde_json::json!({"minecraft:custom_data": {"a": 1}, "!minecraft:food": {}, "minecraft:lore": []})
+        );
+        assert_eq!(
+            read_json(data.join("guns/recipe/ammo.json")),
+            serde_json::json!({"type": "minecraft:crafting_shapeless",
+                "ingredients": ["minecraft:gunpowder", ["minecraft:stick", "minecraft:flint"]],
+                "result": "minecraft:arrow"}),
+            "1.21's folder name, 26.3's"
+        );
+        let boots = read_json(data.join("an/recipe/boots.json"));
+        assert_eq!(
+            boots["template"],
+            "minecraft:netherite_upgrade_smithing_template"
+        );
+        assert_eq!(boots["base"], serde_json::json!(["minecraft:copper_sword"]));
+        assert_eq!(boots["addition"], "#minecraft:iron");
+        assert_eq!(boots["result"]["id"], "an:gilded");
+        let own: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(rational.join("tags/item/own.json")).unwrap())
+                .unwrap();
+        assert_eq!(
+            own["values"],
+            serde_json::json!(["minecraft:brick", {"id": "rational:gem", "required": false}]),
+            "a mod's item Horizon may not have is optional"
+        );
+        assert!(
+            rational.join("tags/item/old.json").is_file(),
+            "1.21's folder name, 26.3's"
+        );
         assert!(!recipe.join("readme.txt").exists());
         assert!(out.join("datapack/pack.mcmeta").is_file());
     }

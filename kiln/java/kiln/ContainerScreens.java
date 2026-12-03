@@ -103,7 +103,7 @@ public final class ContainerScreens {
                 case "minecraft:crafter_3x3" -> new CrafterScreen(new CrafterMenu(1, inv, new Seen(inv, 9)), inv, title);
                 default -> menu.startsWith("minecraft:generic_9x")
                         ? new ContainerScreen(chest(inv, menu.charAt(menu.length() - 1) - '0'), inv, title)
-                        : new Other(player.containerMenu, inv, title);
+                        : new Other(player.inventoryMenu, inv, title);
             };
         };
         place(screen);
@@ -365,6 +365,7 @@ public final class ContainerScreens {
      * the mods' mixins in it); what the mods drew goes to the game when it changed, with where it takes the mouse.
      */
     static void draw(Screen open, int width, int height) {
+        Words.announce();
         if (!(open instanceof AbstractContainerScreen<?> screen)) {
             typing = false;
             Minecraft.kiln$textFocus = null;
@@ -385,12 +386,13 @@ public final class ContainerScreens {
         EditBox.kiln$focusDrawn = false;
         try {
             ScreenEvents.beforeExtract(screen).invoker().beforeExtract(screen, graphics, mouseX, mouseY, 0.0F);
-            mc.gui.extractRenderState(graphics, screen, mouseX, mouseY, 0.0F);
+            mc.gui.kiln$extractScreen(graphics, screen, mouseX, mouseY, 0.0F);
             ScreenEvents.afterExtract(screen).invoker().afterExtract(screen, graphics, mouseX, mouseY, 0.0F);
         } catch (RuntimeException | LinkageError e) {
             Native.log("the mods' drawing over the game's " + screen.getClass().getSimpleName() + " threw " + e);
             e.printStackTrace();
         }
+        GameWidgets.report(screen);
         typing = EditBox.kiln$focusDrawn || Minecraft.kiln$textFocus != null;
         List<String> ops = graphics.kiln$ops();
         String claims = claims(graphics.kiln$boxes(), screen, width, height);

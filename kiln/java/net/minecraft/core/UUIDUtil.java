@@ -39,6 +39,11 @@ public final class UUIDUtil {
     public static final com.mojang.serialization.Codec<java.util.Set<java.util.UUID>> CODEC_LINKED_SET = kiln.Constants.codec("net.minecraft.core.UUIDUtil.CODEC_LINKED_SET");
     public static final com.mojang.serialization.Codec<java.util.UUID> STRING_CODEC = kiln.Constants.codec("net.minecraft.core.UUIDUtil.STRING_CODEC");
     public static final com.mojang.serialization.Codec<java.util.UUID> AUTHLIB_CODEC = kiln.Constants.codec("net.minecraft.core.UUIDUtil.AUTHLIB_CODEC");
-    public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.util.UUID> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.core.UUIDUtil.STREAM_CODEC");
+    /** A UUID as the game sends one: its two halves, most significant first. */
+    public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, java.util.UUID> STREAM_CODEC =
+            net.minecraft.network.codec.StreamCodec.of((buffer, uuid) -> {
+                buffer.writeLong(uuid.getMostSignificantBits());
+                buffer.writeLong(uuid.getLeastSignificantBits());
+            }, buffer -> new java.util.UUID(buffer.readLong(), buffer.readLong()));
     // End of what tools/kiln-stubs.py generated.
 }

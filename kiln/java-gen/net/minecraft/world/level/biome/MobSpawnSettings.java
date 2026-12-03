@@ -6,23 +6,29 @@ package net.minecraft.world.level.biome;
 public class MobSpawnSettings {
     public static final net.minecraft.world.level.biome.MobSpawnSettings EMPTY = new net.minecraft.world.level.biome.MobSpawnSettings();
     private java.util.Map<net.minecraft.world.entity.MobCategory, net.minecraft.util.random.WeightedList<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData>> spawnsByCategory;
+    public java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost> mobSpawnCosts;
+    public net.minecraft.util.random.WeightedList<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData> getMobsToSpawn(net.minecraft.world.entity.MobCategory p0) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.getMobsToSpawn"); return null; }
     public net.minecraft.util.random.WeightedList<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData> getMobsInCategory(net.minecraft.world.entity.MobCategory p0) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.getMobsInCategory"); return null; }
-    public java.util.Set<net.minecraft.world.entity.MobCategory> definedCategories() { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.definedCategories"); return null; }
-    public java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost> allSpawnCosts() { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.allSpawnCosts"); return null; }
+    public java.util.Set<net.minecraft.world.entity.MobCategory> definedCategories() { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.definedCategories"); return new java.util.HashSet<>(); }
+    public net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost getMobSpawnCost(net.minecraft.world.entity.EntityType<?> p0) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.getMobSpawnCost"); return new net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost((double) 0.0, (double) 0.0); }
+    public java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost> allSpawnCosts() { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.allSpawnCosts"); return new java.util.HashMap<>(); }
     protected MobSpawnSettings() {  }
     public static record MobSpawnCost(double energyBudget, double charge) {
         public static final com.mojang.serialization.Codec<net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost> CODEC = kiln.Constants.codec("net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost.CODEC");
     }
     public static record SpawnerData(net.minecraft.world.entity.EntityType<?> type, net.minecraft.util.valueproviders.IntProvider count) {
+        public static final com.mojang.serialization.MapCodec<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData> CODEC = kiln.Constants.mapCodec("net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData.CODEC");
     }
     public static class Builder {
         public java.util.Map<net.minecraft.world.entity.MobCategory, net.minecraft.util.random.WeightedList.Builder<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData>> spawnsByCategory;
         public java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost> mobSpawnCosts;
         public Builder() {  }
+        public net.minecraft.world.level.biome.MobSpawnSettings.Builder addSpawn(net.minecraft.world.entity.EntityType<?> p0, int p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.addSpawn"); return this; }
         public net.minecraft.world.level.biome.MobSpawnSettings.Builder addSpawn(net.minecraft.world.entity.EntityType<?> p0, int p1, net.minecraft.util.valueproviders.IntProvider p2) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.addSpawn"); return this; }
         public net.minecraft.world.level.biome.MobSpawnSettings.Builder addSpawn(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.entity.MobCategory p1, int p2, net.minecraft.util.valueproviders.IntProvider p3) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.addSpawn"); return this; }
         public net.minecraft.world.level.biome.MobSpawnSettings.Builder addAllSpawns(net.minecraft.world.entity.MobCategory p0, net.minecraft.util.random.WeightedList<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData> p1) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.addAllSpawns"); return this; }
+        public net.minecraft.world.level.biome.MobSpawnSettings.Builder addMobSpawnCost(net.minecraft.world.entity.EntityType<?> p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.addMobSpawnCost"); return this; }
         public net.minecraft.world.level.biome.MobSpawnSettings.Builder addAllCosts(java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.biome.MobSpawnSettings.MobSpawnCost> p0) { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.addAllCosts"); return this; }
-        public net.minecraft.world.level.biome.MobSpawnSettings build() { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.build"); return null; }
+        public net.minecraft.world.level.biome.MobSpawnSettings build() { kiln.Missing.called("net.minecraft.world.level.biome.MobSpawnSettings.Builder.build"); return new net.minecraft.world.level.biome.MobSpawnSettings(); }
     }
 }

@@ -5,8 +5,10 @@ package net.minecraft.world.level.block;
 
 public class CandleBlock extends net.minecraft.world.level.block.AbstractCandleBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty CANDLES = net.minecraft.world.level.block.state.properties.BlockStateProperties.CANDLES;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = net.minecraft.world.level.block.AbstractCandleBlock.LIT;
     public CandleBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public static boolean canLight(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CandleBlock.canLight"); return false; }
     protected java.lang.Iterable<net.minecraft.world.phys.Vec3> getParticleOffsets(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CandleBlock.getParticleOffsets"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.CandleBlock.CANDLES, net.minecraft.world.level.block.CandleBlock.LIT, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected CandleBlock() { super(); }
 }

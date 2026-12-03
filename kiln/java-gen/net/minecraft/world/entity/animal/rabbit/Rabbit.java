@@ -6,8 +6,10 @@ package net.minecraft.world.entity.animal.rabbit;
 public class Rabbit extends net.minecraft.world.entity.animal.Animal {
     public Rabbit(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.rabbit.Rabbit> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.rabbit.Rabbit.isFood"); return false; }
+    public net.minecraft.world.entity.animal.rabbit.Rabbit.Variant getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.rabbit.Rabbit.getVariant"); return null; }
     public void setVariant(net.minecraft.world.entity.animal.rabbit.Rabbit.Variant p0) { kiln.Missing.called("net.minecraft.world.entity.animal.rabbit.Rabbit.setVariant"); }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.rabbit.Rabbit.get"); return null; }
+    public static boolean checkRabbitSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.rabbit.Rabbit> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.rabbit.Rabbit.checkRabbitSpawnRules"); return false; }
     protected Rabbit() { super(); }
     public static enum Variant implements net.minecraft.util.StringRepresentable {
         BROWN, WHITE, BLACK, WHITE_SPLOTCHED, GOLD, SALT, EVIL;

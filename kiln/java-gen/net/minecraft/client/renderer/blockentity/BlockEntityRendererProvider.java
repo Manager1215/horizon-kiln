@@ -6,5 +6,6 @@ package net.minecraft.client.renderer.blockentity;
 public interface BlockEntityRendererProvider<T extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> {
     net.minecraft.client.renderer.blockentity.BlockEntityRenderer<T, S> create(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context p0);
     public static record Context(net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher blockEntityRenderDispatcher, net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver, net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver, net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderer, net.minecraft.client.model.geom.EntityModelSet entityModelSet, net.minecraft.client.gui.Font font, net.minecraft.client.resources.model.sprite.SpriteGetter sprites, net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache) {
+        public net.minecraft.client.model.geom.ModelPart bakeLayer(net.minecraft.client.model.geom.ModelLayerLocation p0) { kiln.Missing.called("net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context.bakeLayer"); return null; }
     }
 }

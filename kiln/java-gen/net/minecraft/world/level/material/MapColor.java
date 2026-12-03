@@ -67,6 +67,7 @@ public class MapColor {
     public static final net.minecraft.world.level.material.MapColor RAW_IRON = new net.minecraft.world.level.material.MapColor();
     public static final net.minecraft.world.level.material.MapColor GLOW_LICHEN = new net.minecraft.world.level.material.MapColor();
     public int col;
+    public int id;
     public int calculateARGBColor(net.minecraft.world.level.material.MapColor.Brightness p0) { kiln.Missing.called("net.minecraft.world.level.material.MapColor.calculateARGBColor"); return 0; }
     public static net.minecraft.world.level.material.MapColor byId(int p0) { kiln.Missing.called("net.minecraft.world.level.material.MapColor.byId"); return new net.minecraft.world.level.material.MapColor(); }
     public static int getColorFromPackedId(int p0) { kiln.Missing.called("net.minecraft.world.level.material.MapColor.getColorFromPackedId"); return 0; }

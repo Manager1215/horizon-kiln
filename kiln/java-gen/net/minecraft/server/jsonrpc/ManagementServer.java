@@ -5,6 +5,6 @@ package net.minecraft.server.jsonrpc;
 
 public class ManagementServer {
     public ManagementServer(com.google.common.net.HostAndPort p0, net.minecraft.server.jsonrpc.security.AuthenticationHandler p1) {  }
-    public ManagementServer(com.google.common.net.HostAndPort p0, net.minecraft.server.jsonrpc.security.AuthenticationHandler p1, java.lang.Object p2) {  }
+    public ManagementServer(com.google.common.net.HostAndPort p0, net.minecraft.server.jsonrpc.security.AuthenticationHandler p1, io.netty.channel.EventLoopGroup p2) {  }
     protected ManagementServer() {  }
 }

@@ -7,9 +7,12 @@ public class BlockModelGenerators {
     public java.util.function.Consumer<net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator> blockStateOutput;
     public net.minecraft.client.data.models.ItemModelOutput itemModelOutput;
     public java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.client.data.models.model.ModelInstance> modelOutput;
-    public static final java.util.List<net.minecraft.world.level.block.Block> NON_ORIENTABLE_TRAPDOOR = null;
+    public static final java.util.List<net.minecraft.world.level.block.Block> NON_ORIENTABLE_TRAPDOOR = new java.util.ArrayList<>();
     public static final net.minecraft.client.renderer.block.dispatch.VariantMutator NOP = null;
+    public static final net.minecraft.client.renderer.block.dispatch.VariantMutator UV_LOCK = null;
+    public static final net.minecraft.client.renderer.block.dispatch.VariantMutator X_ROT_90 = null;
     public static final net.minecraft.client.renderer.block.dispatch.VariantMutator X_ROT_180 = null;
+    public static final net.minecraft.client.renderer.block.dispatch.VariantMutator X_ROT_270 = null;
     public static final net.minecraft.client.renderer.block.dispatch.VariantMutator Y_ROT_90 = null;
     public static final net.minecraft.client.renderer.block.dispatch.VariantMutator Y_ROT_180 = null;
     public static final net.minecraft.client.renderer.block.dispatch.VariantMutator Y_ROT_270 = null;
@@ -21,15 +24,15 @@ public class BlockModelGenerators {
     public static final java.util.function.Function<net.minecraft.client.data.models.blockstates.ConditionBuilder, net.minecraft.client.data.models.blockstates.ConditionBuilder> LEAF_LITTER_MODEL_2_SEGMENT_CONDITION = null;
     public static final java.util.function.Function<net.minecraft.client.data.models.blockstates.ConditionBuilder, net.minecraft.client.data.models.blockstates.ConditionBuilder> LEAF_LITTER_MODEL_3_SEGMENT_CONDITION = null;
     public static final java.util.function.Function<net.minecraft.client.data.models.blockstates.ConditionBuilder, net.minecraft.client.data.models.blockstates.ConditionBuilder> LEAF_LITTER_MODEL_4_SEGMENT_CONDITION = null;
-    public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.client.data.models.BlockModelGenerators.BlockStateGeneratorSupplier> FULL_BLOCK_MODEL_CUSTOM_GENERATORS = null;
+    public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.client.data.models.BlockModelGenerators.BlockStateGeneratorSupplier> FULL_BLOCK_MODEL_CUSTOM_GENERATORS = new java.util.HashMap<>();
     public static final net.minecraft.client.data.models.blockstates.PropertyDispatch<net.minecraft.client.renderer.block.dispatch.VariantMutator> ROTATION_FACING = null;
     public static final net.minecraft.client.data.models.blockstates.PropertyDispatch<net.minecraft.client.renderer.block.dispatch.VariantMutator> ROTATIONS_COLUMN_WITH_FACING = null;
     public static final net.minecraft.client.data.models.blockstates.PropertyDispatch<net.minecraft.client.renderer.block.dispatch.VariantMutator> ROTATION_TORCH = null;
     public static final net.minecraft.client.data.models.blockstates.PropertyDispatch<net.minecraft.client.renderer.block.dispatch.VariantMutator> ROTATION_HORIZONTAL_FACING_ALT = null;
     public static final net.minecraft.client.data.models.blockstates.PropertyDispatch<net.minecraft.client.renderer.block.dispatch.VariantMutator> ROTATION_HORIZONTAL_FACING = null;
-    public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.client.data.models.model.TexturedModel> TEXTURED_MODELS = null;
-    public static final java.util.Map<net.minecraft.data.BlockFamily.Variant, java.util.function.BiConsumer<net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider, net.minecraft.world.level.block.Block>> SHAPE_CONSUMERS = null;
-    public static final java.util.Map<net.minecraft.core.Direction, net.minecraft.client.renderer.block.dispatch.VariantMutator> MULTIFACE_GENERATOR = null;
+    public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.client.data.models.model.TexturedModel> TEXTURED_MODELS = new java.util.HashMap<>();
+    public static final java.util.Map<net.minecraft.data.BlockFamily.Variant, java.util.function.BiConsumer<net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider, net.minecraft.world.level.block.Block>> SHAPE_CONSUMERS = new java.util.HashMap<>();
+    public static final java.util.Map<net.minecraft.core.Direction, net.minecraft.client.renderer.block.dispatch.VariantMutator> MULTIFACE_GENERATOR = new java.util.HashMap<>();
     public static net.minecraft.client.renderer.block.dispatch.Variant plainModel(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.plainModel"); return new net.minecraft.client.renderer.block.dispatch.Variant((net.minecraft.resources.Identifier) null, (net.minecraft.client.renderer.block.dispatch.Variant.SimpleModelState) null); }
     public static net.minecraft.client.data.models.MultiVariant variant(net.minecraft.client.renderer.block.dispatch.Variant p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.variant"); return new net.minecraft.client.data.models.MultiVariant((net.minecraft.util.random.WeightedList) null); }
     public static net.minecraft.client.data.models.MultiVariant variants(net.minecraft.client.renderer.block.dispatch.Variant... p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.variants"); return new net.minecraft.client.data.models.MultiVariant((net.minecraft.util.random.WeightedList) null); }
@@ -91,6 +94,7 @@ public class BlockModelGenerators {
     public static net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator createSlab(net.minecraft.world.level.block.Block p0, net.minecraft.client.data.models.MultiVariant p1, net.minecraft.client.data.models.MultiVariant p2, net.minecraft.client.data.models.MultiVariant p3) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createSlab"); return kiln.Constants.nothing(net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator.class); }
     public void createTrivialCube(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createTrivialCube"); }
     public void createTrivialBlock(net.minecraft.world.level.block.Block p0, net.minecraft.client.data.models.model.TexturedModel.Provider p1) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createTrivialBlock"); }
+    public void createTintedLeaves(net.minecraft.world.level.block.Block p0, net.minecraft.client.data.models.model.TexturedModel.Provider p1, int p2) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createTintedLeaves"); }
     public void createItemWithGrassTint(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createItemWithGrassTint"); }
     public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider family(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.family"); return null; }
     public void createDoor(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createDoor"); }
@@ -172,7 +176,7 @@ public class BlockModelGenerators {
     public net.minecraft.client.renderer.block.dispatch.Variant createTurtleEggModel(int p0, int p1) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createTurtleEggModel"); return new net.minecraft.client.renderer.block.dispatch.Variant((net.minecraft.resources.Identifier) null, (net.minecraft.client.renderer.block.dispatch.Variant.SimpleModelState) null); }
     public void createMultiface(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createMultiface"); }
     public void createMultiface(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item p1) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createMultiface"); }
-    public static <T extends net.minecraft.world.level.block.state.properties.Property<?>> java.util.Map<T, net.minecraft.client.renderer.block.dispatch.VariantMutator> selectMultifaceProperties(net.minecraft.world.level.block.state.StateHolder<?, ?> p0, java.util.function.Function<net.minecraft.core.Direction, T> p1) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.selectMultifaceProperties"); return null; }
+    public static <T extends net.minecraft.world.level.block.state.properties.Property<?>> java.util.Map<T, net.minecraft.client.renderer.block.dispatch.VariantMutator> selectMultifaceProperties(net.minecraft.world.level.block.state.StateHolder<?, ?> p0, java.util.function.Function<net.minecraft.core.Direction, T> p1) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.selectMultifaceProperties"); return new java.util.HashMap<>(); }
     public void createMultifaceBlockStates(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createMultifaceBlockStates"); }
     public void createMossyCarpet(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createMossyCarpet"); }
     public void createHangingMoss(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.createHangingMoss"); }
@@ -199,8 +203,16 @@ public class BlockModelGenerators {
     protected BlockModelGenerators() {  }
     public class BlockFamilyProvider {
         public net.minecraft.client.renderer.block.dispatch.Variant fullBlock;
+        public java.util.Set<net.minecraft.world.level.block.Block> skipGeneratingModelsFor;
         public BlockFamilyProvider(net.minecraft.client.data.models.model.TextureMapping p0) {  }
         public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider fullBlock(net.minecraft.world.level.block.Block p0, net.minecraft.client.data.models.model.ModelTemplate p1) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.fullBlock"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider button(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.button"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider wall(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.wall"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider fence(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.fence"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider fenceGate(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.fenceGate"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider pressurePlate(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.pressurePlate"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider slab(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.slab"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider stairs(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.stairs"); return this; }
         public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider fullBlockVariant(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.fullBlockVariant"); return this; }
         public net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider door(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.door"); return this; }
         public void trapdoor(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider.trapdoor"); }
@@ -210,13 +222,16 @@ public class BlockModelGenerators {
     public class WoodProvider {
         public WoodProvider(net.minecraft.client.data.models.model.TextureMapping p0) {  }
         public net.minecraft.client.data.models.BlockModelGenerators.WoodProvider wood(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.WoodProvider.wood"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.WoodProvider log(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.WoodProvider.log"); return this; }
         public net.minecraft.client.data.models.BlockModelGenerators.WoodProvider logWithHorizontal(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.WoodProvider.logWithHorizontal"); return this; }
+        public net.minecraft.client.data.models.BlockModelGenerators.WoodProvider logUVLocked(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.WoodProvider.logUVLocked"); return this; }
         protected WoodProvider() {  }
     }
     public static enum PlantType {
         TINTED, NOT_TINTED, EMISSIVE_NOT_TINTED;
+        public net.minecraft.client.data.models.model.ModelTemplate getCrossPot() { kiln.Missing.called("net.minecraft.client.data.models.BlockModelGenerators.PlantType.getCrossPot"); return null; }
     }
-    static interface BlockStateGeneratorSupplier {
+    public static interface BlockStateGeneratorSupplier {
         net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator create(net.minecraft.world.level.block.Block p0, net.minecraft.client.renderer.block.dispatch.Variant p1, net.minecraft.client.data.models.model.TextureMapping p2, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.client.data.models.model.ModelInstance> p3);
     }
 }

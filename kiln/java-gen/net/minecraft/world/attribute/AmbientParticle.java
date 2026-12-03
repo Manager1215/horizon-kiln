@@ -4,5 +4,5 @@
 package net.minecraft.world.attribute;
 
 public record AmbientParticle(net.minecraft.core.particles.ParticleOptions particle, float probability) {
-    public static java.util.List<net.minecraft.world.attribute.AmbientParticle> of(net.minecraft.core.particles.ParticleOptions p0, float p1) { kiln.Missing.called("net.minecraft.world.attribute.AmbientParticle.of"); return null; }
+    public static java.util.List<net.minecraft.world.attribute.AmbientParticle> of(net.minecraft.core.particles.ParticleOptions p0, float p1) { kiln.Missing.called("net.minecraft.world.attribute.AmbientParticle.of"); return new java.util.ArrayList<>(); }
 }

@@ -34,12 +34,14 @@ public class ChestMenu extends AbstractContainerMenu {
         }
     }
 
+    /** The game's: three rows over {@code container}, of type {@code generic_9x3} (D-243: a mod copies its type). */
     public static ChestMenu threeRows(int containerId, Inventory playerInventory, Container container) {
-        return new ChestMenu(null, containerId, playerInventory, container, 3);
+        return new ChestMenu(MenuType.GENERIC_9x3, containerId, playerInventory, container, 3);
     }
 
+    /** The game's: six rows over {@code container}, of type {@code generic_9x6}. */
     public static ChestMenu sixRows(int containerId, Inventory playerInventory, Container container) {
-        return new ChestMenu(null, containerId, playerInventory, container, 6);
+        return new ChestMenu(MenuType.GENERIC_9x6, containerId, playerInventory, container, 6);
     }
 
     public Container getContainer() {

@@ -6,7 +6,14 @@ package net.minecraft.world.entity.animal.chicken;
 public class Chicken extends net.minecraft.world.entity.animal.Animal {
     public int eggTime;
     public Chicken(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.chicken.Chicken> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.aiStep"); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.finalizeSpawn"); return null; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.isFood"); return false; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.defineSynchedData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.readAdditionalSaveData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.addAdditionalSaveData"); }
     public net.minecraft.core.Holder<net.minecraft.world.entity.animal.chicken.ChickenVariant> getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.chicken.Chicken.get"); return null; }
     protected Chicken() { super(); }

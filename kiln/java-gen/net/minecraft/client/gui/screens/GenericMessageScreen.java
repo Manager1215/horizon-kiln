@@ -6,5 +6,7 @@ package net.minecraft.client.gui.screens;
 public class GenericMessageScreen extends net.minecraft.client.gui.screens.Screen {
     public net.minecraft.client.gui.components.FocusableTextWidget textWidget;
     public GenericMessageScreen(net.minecraft.network.chat.Component p0) { super(p0); }
+    protected void init() { kiln.Missing.called("net.minecraft.client.gui.screens.GenericMessageScreen.init"); }
+    protected void repositionElements() { kiln.Missing.called("net.minecraft.client.gui.screens.GenericMessageScreen.repositionElements"); }
     protected GenericMessageScreen() { super((net.minecraft.network.chat.Component) null); }
 }

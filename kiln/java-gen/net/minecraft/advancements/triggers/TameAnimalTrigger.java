@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class TameAnimalTrigger {
-    public TameAnimalTrigger() {  }
+public class TameAnimalTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.TameAnimalTrigger.TriggerInstance> {
+    public TameAnimalTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.TameAnimalTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.TameAnimalTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.TameAnimalTrigger.codec"); }
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.entity.animal.Animal p1) { kiln.Missing.called("net.minecraft.advancements.triggers.TameAnimalTrigger.trigger"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> entity) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {

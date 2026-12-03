@@ -5,6 +5,7 @@ package net.minecraft.world.level.levelgen.densityfunction;
 
 public interface DensitySampler {
     void sampleVolume(net.minecraft.world.level.levelgen.densityfunction.SamplerContext p0, net.minecraft.world.level.levelgen.densityfunction.DensityBuffer p1, net.minecraft.world.level.levelgen.densityfunction.DensityVolume p2);
+    static void sampleVolumeNaive(net.minecraft.world.level.levelgen.densityfunction.SamplerContext p0, net.minecraft.world.level.levelgen.densityfunction.DensityBuffer p1, net.minecraft.world.level.levelgen.densityfunction.DensityVolume p2, net.minecraft.world.level.levelgen.densityfunction.DensitySampler p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensitySampler.sampleVolumeNaive"); }
     float sampleValue(net.minecraft.world.level.levelgen.densityfunction.SamplerContext p0, int p1, int p2, int p3);
     public static record Bound(net.minecraft.world.level.levelgen.densityfunction.DensitySampler sampler, net.minecraft.world.level.levelgen.densityfunction.SamplerContext context) {
         public float sampleValue(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensitySampler.Bound.sampleValue"); return 0.0F; }

@@ -13,5 +13,6 @@ public class ClientboundSoundPacket implements net.minecraft.network.protocol.Pa
     public double getY() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundSoundPacket.getY"); return 0.0; }
     public double getZ() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundSoundPacket.getZ"); return 0.0; }
     public float getVolume() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundSoundPacket.getVolume"); return 0.0F; }
+    public float getPitch() { kiln.Missing.called("net.minecraft.network.protocol.game.ClientboundSoundPacket.getPitch"); return 0.0F; }
     protected ClientboundSoundPacket() {  }
 }

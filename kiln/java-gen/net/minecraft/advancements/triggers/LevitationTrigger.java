@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class LevitationTrigger {
-    public LevitationTrigger() {  }
+public class LevitationTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.LevitationTrigger.TriggerInstance> {
+    public LevitationTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.LevitationTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.LevitationTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.LevitationTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.DistancePredicate> distance, net.minecraft.advancements.predicates.MinMaxBounds.Ints duration) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

@@ -5,14 +5,22 @@ package net.fabricmc.fabric.api.entity.event.v1.effect;
 
 public class ServerMobEffectEvents {
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.AllowAdd> ALLOW_ADD = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.AllowAdd.class);
+    public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.BeforeAdd> BEFORE_ADD = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.BeforeAdd.class);
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.AfterAdd> AFTER_ADD = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.AfterAdd.class);
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.AllowEarlyRemove> ALLOW_EARLY_REMOVE = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.AllowEarlyRemove.class);
+    public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.BeforeRemove> BEFORE_REMOVE = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents.BeforeRemove.class);
     protected ServerMobEffectEvents() {  }
+    public static interface BeforeRemove {
+        void beforeRemove(net.minecraft.world.effect.MobEffectInstance p0, net.minecraft.world.entity.LivingEntity p1, net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext p2);
+    }
     public static interface AllowEarlyRemove {
         boolean allowEarlyRemove(net.minecraft.world.effect.MobEffectInstance p0, net.minecraft.world.entity.LivingEntity p1, net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext p2);
     }
     public static interface AfterAdd {
         void afterAdd(net.minecraft.world.effect.MobEffectInstance p0, net.minecraft.world.entity.LivingEntity p1, net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext p2);
+    }
+    public static interface BeforeAdd {
+        void beforeAdd(net.minecraft.world.effect.MobEffectInstance p0, net.minecraft.world.entity.LivingEntity p1, net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext p2);
     }
     public static interface AllowAdd {
         boolean allowAdd(net.minecraft.world.effect.MobEffectInstance p0, net.minecraft.world.entity.LivingEntity p1, net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext p2);

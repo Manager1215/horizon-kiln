@@ -33,8 +33,8 @@ public final class Players {
     /** The players the running call describes, by UUID. */
     private static final Map<UUID, ServerPlayer> described = new LinkedHashMap<>();
     /** The players the game named this call; null until asked. */
-    private static List<Online> online;
-    private static List<Online> last = List.of();
+    private static volatile List<Online> online;
+    private static volatile List<Online> last = List.of();
 
     private Players() {}
 
@@ -73,6 +73,12 @@ public final class Players {
     public static List<Online> online() {
         if (call == null) {
             return last;
+        }
+        if (!Server.inCall()) {
+            // A mod's own thread while a call runs (spark's ping statistics, D-281): only the call's thread may ask
+            // the game, so the players as last known.
+            List<Online> read = online;
+            return read != null ? read : last;
         }
         if (online == null) {
             try {

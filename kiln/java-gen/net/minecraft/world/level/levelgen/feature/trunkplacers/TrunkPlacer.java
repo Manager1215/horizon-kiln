@@ -4,6 +4,9 @@
 package net.minecraft.world.level.levelgen.feature.trunkplacers;
 
 public abstract class TrunkPlacer {
+    protected static <P extends net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer> com.mojang.datafixers.Products.P3<com.mojang.serialization.codecs.RecordCodecBuilder.Mu<P>, java.lang.Integer, java.lang.Integer, java.lang.Integer> trunkPlacerParts(com.mojang.serialization.codecs.RecordCodecBuilder.Instance<P> p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer.trunkPlacerParts"); return p0.group(kiln.Constants.field(), kiln.Constants.field(), kiln.Constants.field()); }
     public TrunkPlacer(int p0, int p1, int p2) {  }
+    protected static void placeBelowTrunkBlock(net.minecraft.world.level.WorldGenLevel p0, java.util.function.BiConsumer<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> p1, net.minecraft.util.RandomSource p2, net.minecraft.core.BlockPos p3, net.minecraft.world.level.levelgen.feature.TreeFeature p4) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer.placeBelowTrunkBlock"); }
+    protected boolean placeLog(net.minecraft.world.level.WorldGenLevel p0, java.util.function.BiConsumer<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> p1, net.minecraft.util.RandomSource p2, net.minecraft.core.BlockPos p3, net.minecraft.world.level.levelgen.feature.TreeFeature p4) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer.placeLog"); return false; }
     protected TrunkPlacer() {  }
 }

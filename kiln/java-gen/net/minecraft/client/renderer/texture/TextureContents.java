@@ -4,5 +4,9 @@
 package net.minecraft.client.renderer.texture;
 
 public record TextureContents(com.mojang.blaze3d.platform.NativeImage image, net.minecraft.client.resources.metadata.texture.TextureMetadataSection metadata) implements java.io.Closeable {
+    public static net.minecraft.client.renderer.texture.TextureContents load(net.minecraft.server.packs.resources.ResourceManager p0, net.minecraft.resources.Identifier p1) { kiln.Missing.called("net.minecraft.client.renderer.texture.TextureContents.load"); return new net.minecraft.client.renderer.texture.TextureContents((com.mojang.blaze3d.platform.NativeImage) null, (net.minecraft.client.resources.metadata.texture.TextureMetadataSection) null); }
+    public static net.minecraft.client.renderer.texture.TextureContents createMissing() { kiln.Missing.called("net.minecraft.client.renderer.texture.TextureContents.createMissing"); return new net.minecraft.client.renderer.texture.TextureContents((com.mojang.blaze3d.platform.NativeImage) null, (net.minecraft.client.resources.metadata.texture.TextureMetadataSection) null); }
+    public boolean blur() { kiln.Missing.called("net.minecraft.client.renderer.texture.TextureContents.blur"); return false; }
+    public boolean clamp() { kiln.Missing.called("net.minecraft.client.renderer.texture.TextureContents.clamp"); return false; }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.texture.TextureContents.close"); }
 }

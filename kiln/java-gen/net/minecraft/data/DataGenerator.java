@@ -5,9 +5,13 @@ package net.minecraft.data;
 
 public abstract class DataGenerator {
     public static final org.slf4j.Logger LOGGER = null;
+    public net.minecraft.data.PackOutput vanillaPackOutput;
+    protected java.util.Set<java.lang.String> allProviderIds;
+    protected java.util.Map<java.lang.String, net.minecraft.data.DataProvider> providersToRun;
     public DataGenerator(java.nio.file.Path p0) {  }
     protected DataGenerator() {  }
     public class PackGenerator {
+        public PackGenerator(boolean p0, java.lang.String p1, net.minecraft.data.PackOutput p2) {  }
         public <T extends net.minecraft.data.DataProvider> T addProvider(net.minecraft.data.DataProvider.Factory<T> p0) { kiln.Missing.called("net.minecraft.data.DataGenerator.PackGenerator.addProvider"); return null; }
         protected PackGenerator() {  }
     }

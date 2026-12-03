@@ -3,6 +3,6 @@
 
 package net.minecraft.network;
 
-public class LocalFrameEncoder {
+public class LocalFrameEncoder extends io.netty.channel.ChannelOutboundHandlerAdapter {
     public LocalFrameEncoder() {  }
 }

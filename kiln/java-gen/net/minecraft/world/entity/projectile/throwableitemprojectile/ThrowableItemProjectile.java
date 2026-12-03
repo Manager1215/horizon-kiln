@@ -7,6 +7,10 @@ public abstract class ThrowableItemProjectile extends net.minecraft.world.entity
     public ThrowableItemProjectile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public ThrowableItemProjectile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile> p0, double p1, double p2, double p3, net.minecraft.world.level.Level p4, net.minecraft.world.item.ItemStack p5) { super(p0, p1, p2, p3, p4); }
     public ThrowableItemProjectile(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile> p0, net.minecraft.world.entity.LivingEntity p1, net.minecraft.world.level.Level p2, net.minecraft.world.item.ItemStack p3) { super(p0, p2); }
+    public void setItem(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile.setItem"); }
     public net.minecraft.world.item.ItemStack getItem() { kiln.Missing.called("net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile.getItem"); return null; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile.readAdditionalSaveData"); }
     protected ThrowableItemProjectile() { super(); }
 }

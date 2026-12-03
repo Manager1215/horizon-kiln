@@ -4,4 +4,6 @@
 package net.minecraft.world.level.levelgen.feature;
 
 public record BlockReplacement(net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest target, net.minecraft.world.level.block.state.BlockState state) {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.level.levelgen.feature.BlockReplacement> CODEC = kiln.Constants.codec("net.minecraft.world.level.levelgen.feature.BlockReplacement.CODEC");
+    public static net.minecraft.world.level.levelgen.feature.BlockReplacement replace(net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.BlockReplacement.replace"); return new net.minecraft.world.level.levelgen.feature.BlockReplacement((net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest) null, (net.minecraft.world.level.block.state.BlockState) null); }
 }

@@ -5,5 +5,6 @@ package net.minecraft.util.thread;
 
 public class PriorityConsecutiveExecutor {
     public PriorityConsecutiveExecutor(int p0, java.util.concurrent.Executor p1, java.lang.String p2) {  }
+    public net.minecraft.util.thread.StrictQueue.RunnableWithPriority wrapRunnable(java.lang.Runnable p0) { kiln.Missing.called("net.minecraft.util.thread.PriorityConsecutiveExecutor.wrapRunnable"); return new net.minecraft.util.thread.StrictQueue.RunnableWithPriority((int) 0, (java.lang.Runnable) null); }
     protected PriorityConsecutiveExecutor() {  }
 }

@@ -5,5 +5,6 @@ package net.minecraft.world.level.levelgen.structure.pools;
 
 public class LegacySinglePoolElement extends net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement {
     public LegacySinglePoolElement(com.mojang.datafixers.util.Either<net.minecraft.resources.Identifier, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate> p0, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> p1, net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection p2, java.util.Optional<net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings> p3) { super(p0, p1, p2, p3); }
+    public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings getSettings(net.minecraft.world.level.block.Rotation p0, net.minecraft.world.level.levelgen.structure.BoundingBox p1, net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings p2, boolean p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.pools.LegacySinglePoolElement.getSettings"); return null; }
     protected LegacySinglePoolElement() { super(); }
 }

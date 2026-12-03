@@ -3,10 +3,20 @@
   "id": "kiln_test_loader",
   "version": "0.0.1",
   "name": "Kiln Test Loader",
-  "description": "A mod for Kiln's tests: an entrypoint made as Fabric Language Kotlin makes an object's, and what mods look up in Fabric Loader and the registries.",
+  "description": "A mod for Kiln's tests: an entrypoint made as Fabric Language Kotlin makes an object's, and what mods look up in Fabric Loader and the registries.
+A line break typed into this string, as Entity Texture Features writes one: Fabric takes it, and so must Kiln.",
+  "authors": ["Kiln", {"name": "Kiln's tests", "contact": {"homepage": "https://example.invalid/tests"}}],
+  "contributors": [],
+  "contact": {"sources": "https://example.invalid/kiln"},
   "license": "GPL-3.0-only",
   "environment": "*",
+  "provides": ["kiln_test_alias"],
+  "depends": {"minecraft": "~26.3", "java": ">=21", "fabricloader": [">=0.19", "<0.1"]},
+  "breaks": {"kiln_test_nothing": "<1.0"},
+  "custom": {"kiln:flags": {"on": true, "list": [1, "two"]}, "kiln:name": "loader"},
+  "jars": [{"file": "META-INF/jars/fabric-rendering-v1.jar"}],
   "entrypoints": {
+    "preLaunch": ["kiln.test.loader.PreLaunchCheck"],
     "client": [{"adapter": "kotlin", "value": "kiln.test.loader.Checks"}]
   }
 }

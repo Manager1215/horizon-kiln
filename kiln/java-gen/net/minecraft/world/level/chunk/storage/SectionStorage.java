@@ -4,6 +4,7 @@
 package net.minecraft.world.level.chunk.storage;
 
 public class SectionStorage<R, P> implements java.lang.AutoCloseable {
+    protected net.minecraft.world.level.LevelHeightAccessor levelHeightAccessor;
     public SectionStorage(net.minecraft.world.level.chunk.storage.SimpleRegionStorage p0, com.mojang.serialization.Codec<P> p1, java.util.function.Function<R, P> p2, java.util.function.BiFunction<P, java.lang.Runnable, R> p3, java.util.function.Function<java.lang.Runnable, R> p4, net.minecraft.core.RegistryAccess p5, net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter p6, net.minecraft.world.level.LevelHeightAccessor p7) {  }
     public java.util.Optional<R> getOrLoad(long p0) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SectionStorage.getOrLoad"); return java.util.Optional.empty(); }
     public java.util.concurrent.CompletableFuture<?> prefetch(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SectionStorage.prefetch"); return null; }

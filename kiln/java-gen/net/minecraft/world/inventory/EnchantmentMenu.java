@@ -9,10 +9,13 @@ public class EnchantmentMenu extends net.minecraft.world.inventory.AbstractConta
     public net.minecraft.util.RandomSource random;
     public net.minecraft.world.inventory.DataSlot enchantmentSeed;
     public int[] costs;
+    public int[] enchantClue;
+    public int[] levelClue;
     public EnchantmentMenu(int p0, net.minecraft.world.entity.player.Inventory p1) { super((net.minecraft.world.inventory.MenuType) null, p0); }
     public EnchantmentMenu(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.inventory.ContainerLevelAccess p2) { super((net.minecraft.world.inventory.MenuType) null, p0); }
     public boolean clickMenuButton(net.minecraft.world.entity.player.Player p0, int p1) { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.clickMenuButton"); return false; }
-    public java.util.List<net.minecraft.world.item.enchantment.EnchantmentInstance> getEnchantmentList(net.minecraft.core.RegistryAccess p0, net.minecraft.world.item.ItemStack p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.getEnchantmentList"); return null; }
+    public java.util.List<net.minecraft.world.item.enchantment.EnchantmentInstance> getEnchantmentList(net.minecraft.core.RegistryAccess p0, net.minecraft.world.item.ItemStack p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.getEnchantmentList"); return new java.util.ArrayList<>(); }
+    public int getGoldCount() { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.getGoldCount"); return 0; }
     public int getEnchantmentSeed() { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.getEnchantmentSeed"); return 0; }
     public boolean stillValid(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.stillValid"); return false; }
     public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p0, int p1) { kiln.Missing.called("net.minecraft.world.inventory.EnchantmentMenu.quickMoveStack"); return null; }

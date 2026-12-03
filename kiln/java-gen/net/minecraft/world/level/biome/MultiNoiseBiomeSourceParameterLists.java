@@ -4,6 +4,7 @@
 package net.minecraft.world.level.biome;
 
 public class MultiNoiseBiomeSourceParameterLists {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList> OVERWORLD = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList> NETHER = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/multi_noise_biome_source_parameter_list")), net.minecraft.resources.Identifier.withDefaultNamespace("nether"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList> OVERWORLD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/multi_noise_biome_source_parameter_list")), net.minecraft.resources.Identifier.withDefaultNamespace("overworld"));
     public MultiNoiseBiomeSourceParameterLists() {  }
 }

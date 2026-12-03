@@ -17,4 +17,8 @@ public class PostPass implements java.lang.AutoCloseable {
         java.lang.String samplerName();
         boolean bilinear();
     }
+    public static record TargetInput(java.lang.String samplerName, net.minecraft.resources.Identifier targetId, boolean depthBuffer, boolean bilinear) implements net.minecraft.client.renderer.PostPass.Input {
+        public void addToPass(com.mojang.blaze3d.framegraph.FramePass p0, java.util.Map<net.minecraft.resources.Identifier, com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget>> p1) { kiln.Missing.called("net.minecraft.client.renderer.PostPass.TargetInput.addToPass"); }
+        public com.mojang.renderpearl.api.textures.GpuTextureView texture(java.util.Map<net.minecraft.resources.Identifier, com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget>> p0) { kiln.Missing.called("net.minecraft.client.renderer.PostPass.TargetInput.texture"); return null; }
+    }
 }

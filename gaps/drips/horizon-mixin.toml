@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `drips`: where a falling drip of water, lava, honey or an obsidian tear landed, for a native mod to
+# answer (a sound there). README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-drips"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "drips"
+file = "crates/horizon-client-render/src/particles.rs"
+name = "gap_drips"
+source = "gap_drips.rs"
+visibility = "pub"
+
+[[injection]]
+id = "drips-tick-hook"
+kind = "HEAD"
+target = "horizon_client_render::particles::ParticleEngine::tick_particle"
+helper = "gap_drips_tick_hook.rs"
+bindings = [
+  { name = "p", ty = "&Particle", value = "&*p" },
+]
+
+[[injection]]
+id = "drips-add-hook"
+kind = "HEAD"
+target = "horizon_client_render::particles::ParticleEngine::add"
+helper = "gap_drips_add_hook.rs"
+bindings = [
+  { name = "options", ty = "&ParticleOptions", value = "options" },
+  { name = "at", ty = "[f64; 3]", value = "p" },
+  { name = "v", ty = "[f64; 3]", value = "v" },
+]

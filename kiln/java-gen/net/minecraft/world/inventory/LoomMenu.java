@@ -7,7 +7,7 @@ public class LoomMenu extends net.minecraft.world.inventory.AbstractContainerMen
     public LoomMenu(int p0, net.minecraft.world.entity.player.Inventory p1) { super((net.minecraft.world.inventory.MenuType) null, p0); }
     public LoomMenu(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.inventory.ContainerLevelAccess p2) { super((net.minecraft.world.inventory.MenuType) null, p0); }
     public boolean stillValid(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.inventory.LoomMenu.stillValid"); return false; }
-    public java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.block.entity.BannerPattern>> getSelectablePatterns() { kiln.Missing.called("net.minecraft.world.inventory.LoomMenu.getSelectablePatterns"); return null; }
+    public java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.block.entity.BannerPattern>> getSelectablePatterns() { kiln.Missing.called("net.minecraft.world.inventory.LoomMenu.getSelectablePatterns"); return new java.util.ArrayList<>(); }
     public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p0, int p1) { kiln.Missing.called("net.minecraft.world.inventory.LoomMenu.quickMoveStack"); return null; }
     protected LoomMenu() { super((net.minecraft.world.inventory.MenuType) null, (int) 0); }
 }

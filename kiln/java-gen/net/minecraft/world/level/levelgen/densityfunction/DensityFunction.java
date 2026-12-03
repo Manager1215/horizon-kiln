@@ -11,6 +11,7 @@ public interface DensityFunction {
     int domainAxes();
     com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.densityfunction.DensityFunction> codec();
     default net.minecraft.world.level.levelgen.densityfunction.DensityFunction clamp(float p0, float p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensityFunction.clamp"); return this; }
+    default net.minecraft.world.level.levelgen.densityfunction.DensityFunction squeeze() { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensityFunction.squeeze"); return this; }
     public static interface CompileContext {
         net.minecraft.world.level.levelgen.synth.Noise createNoiseSampler(net.minecraft.core.Holder<net.minecraft.world.level.levelgen.synth.NormalNoise> p0);
         net.minecraft.util.RandomSource createRandom(net.minecraft.resources.Identifier p0);

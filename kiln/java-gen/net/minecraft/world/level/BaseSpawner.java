@@ -7,5 +7,13 @@ public abstract class BaseSpawner {
     public int spawnDelay;
     public BaseSpawner() {  }
     public void setEntityId(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.Level p1, net.minecraft.util.RandomSource p2, net.minecraft.core.BlockPos p3) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.setEntityId"); }
+    public void clientTick(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.clientTick"); }
+    public void serverTick(net.minecraft.server.level.ServerLevel p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.serverTick"); }
+    public void load(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.storage.ValueInput p2) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.load"); }
+    public void save(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.save"); }
     public net.minecraft.world.entity.Entity getOrCreateDisplayEntity(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.getOrCreateDisplayEntity"); return null; }
+    public boolean onEventTriggered(net.minecraft.world.level.Level p0, int p1) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.onEventTriggered"); return false; }
+    protected void setNextSpawnData(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.SpawnData p2) { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.setNextSpawnData"); }
+    public double getSpin() { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.getSpin"); return 0.0; }
+    public double getOSpin() { kiln.Missing.called("net.minecraft.world.level.BaseSpawner.getOSpin"); return 0.0; }
 }

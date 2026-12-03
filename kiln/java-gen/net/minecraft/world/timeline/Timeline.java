@@ -6,7 +6,7 @@ package net.minecraft.world.timeline;
 public class Timeline {
     public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.timeline.Timeline>> CODEC = kiln.Constants.codec("net.minecraft.world.timeline.Timeline.CODEC");
     private java.util.Map<net.minecraft.world.attribute.EnvironmentAttribute<?>, net.minecraft.world.timeline.AttributeTrack<?, ?>> tracks;
-    public java.util.Set<net.minecraft.world.attribute.EnvironmentAttribute<?>> attributes() { kiln.Missing.called("net.minecraft.world.timeline.Timeline.attributes"); return null; }
+    public java.util.Set<net.minecraft.world.attribute.EnvironmentAttribute<?>> attributes() { kiln.Missing.called("net.minecraft.world.timeline.Timeline.attributes"); return new java.util.HashSet<>(); }
     public <Value> net.minecraft.world.timeline.AttributeTrackSampler<Value, ?> createTrackSampler(net.minecraft.world.attribute.EnvironmentAttribute<Value> p0, net.minecraft.world.clock.ClockManager p1) { kiln.Missing.called("net.minecraft.world.timeline.Timeline.createTrackSampler"); return null; }
     protected Timeline() {  }
 }

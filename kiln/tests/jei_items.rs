@@ -466,6 +466,8 @@ fn a_recipe_viewer_sees_the_games_items_with_their_components() {
         ("bundle_weight", "1/16"),
         ("full_bundle_weight", "[1, 1]"),
         ("bundle_size", "96x45"),
+        // Kiln's two enchantment lines, both game lines; another stack's two meanwhile are not (D-281).
+        ("book_details", "4/2/0/null"),
     ] {
         assert_eq!(
             checks.get(what).map(String::as_str),

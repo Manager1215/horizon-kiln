@@ -9,7 +9,12 @@ public class ServerSelectionList extends net.minecraft.client.gui.components.Obj
     public java.util.List<net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.NetworkServerEntry> networkServers;
     public ServerSelectionList(net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen p0, net.minecraft.client.Minecraft p1, int p2, int p3, int p4, int p5) { super(p1, p2, p3, p4, p5); }
     public void refreshEntries() { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.refreshEntries"); }
+    public void updateOnlineServers(net.minecraft.client.multiplayer.ServerList p0) { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.updateOnlineServers"); }
     protected ServerSelectionList() { super((net.minecraft.client.Minecraft) null, (int) 0, (int) 0, (int) 0, (int) 0); }
+    public static class LANHeader {
+        public LANHeader() {  }
+        public net.minecraft.network.chat.Component getNarration() { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.LANHeader.getNarration"); return null; }
+    }
     public static abstract class Entry extends net.minecraft.client.gui.components.ObjectSelectionList.Entry<net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.Entry> implements java.lang.AutoCloseable {
         public Entry() { super(); }
         public abstract boolean matches(net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.Entry p0);
@@ -18,6 +23,7 @@ public class ServerSelectionList extends net.minecraft.client.gui.components.Obj
         protected OnlineServerEntry(net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen p0, net.minecraft.client.multiplayer.ServerData p1) { super(); }
         public void extractContent(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, boolean p3, float p4) { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry.extractContent"); }
         public void swap(int p0, int p1) { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry.swap"); }
+        public net.minecraft.client.multiplayer.ServerData getServerData() { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry.getServerData"); return null; }
         public net.minecraft.network.chat.Component getNarration() { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry.getNarration"); return null; }
         public void close() { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry.close"); }
         public boolean matches(net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.Entry p0) { kiln.Missing.called("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry.matches"); return false; }

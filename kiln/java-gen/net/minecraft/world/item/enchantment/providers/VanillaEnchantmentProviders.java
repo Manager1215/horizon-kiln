@@ -4,5 +4,5 @@
 package net.minecraft.world.item.enchantment.providers;
 
 public interface VanillaEnchantmentProviders {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.providers.EnchantmentProvider> MOB_SPAWN_EQUIPMENT = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.providers.EnchantmentProvider> MOB_SPAWN_EQUIPMENT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("enchantment_provider")), net.minecraft.resources.Identifier.withDefaultNamespace("mob_spawn_equipment"));
 }

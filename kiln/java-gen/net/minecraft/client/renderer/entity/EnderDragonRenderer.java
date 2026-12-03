@@ -3,9 +3,10 @@
 
 package net.minecraft.client.renderer.entity;
 
-public class EnderDragonRenderer {
+public class EnderDragonRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<net.minecraft.world.entity.boss.enderdragon.EnderDragon, net.minecraft.client.renderer.entity.state.EnderDragonRenderState> {
     public static final net.minecraft.client.renderer.rendertype.RenderType BEAM = null;
     public net.minecraft.client.model.monster.dragon.EnderDragonModel model;
-    public EnderDragonRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) {  }
-    protected EnderDragonRenderer() {  }
+    public EnderDragonRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) { super(p0); }
+    public net.minecraft.client.renderer.entity.state.EnderDragonRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.entity.EnderDragonRenderer.createRenderState"); return null; }
+    protected EnderDragonRenderer() { super(); }
 }

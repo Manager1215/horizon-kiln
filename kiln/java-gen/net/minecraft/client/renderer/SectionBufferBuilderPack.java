@@ -5,5 +5,8 @@ package net.minecraft.client.renderer;
 
 public class SectionBufferBuilderPack implements java.lang.AutoCloseable {
     public SectionBufferBuilderPack() {  }
+    public com.mojang.blaze3d.vertex.ByteBufferBuilder buffer(net.minecraft.client.renderer.chunk.ChunkSectionLayer p0) { kiln.Missing.called("net.minecraft.client.renderer.SectionBufferBuilderPack.buffer"); return null; }
+    public void clearAll() { kiln.Missing.called("net.minecraft.client.renderer.SectionBufferBuilderPack.clearAll"); }
+    public void discardAll() { kiln.Missing.called("net.minecraft.client.renderer.SectionBufferBuilderPack.discardAll"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.SectionBufferBuilderPack.close"); }
 }

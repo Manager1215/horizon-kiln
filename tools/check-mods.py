@@ -488,9 +488,53 @@ def calm(limit=CALM_WAIT):
     return round(load, 1)
 
 
+def horizon_id(mod_id):
+    """The id Horizon's import gives a Fabric mod's content mod (D-248): Fabric allows `-` in an id, Horizon's import
+    only [a-z0-9_]{1,64}, so every other character becomes `_` (metal-pipes -> metal_pipes). The same rule as
+    `content_id` in kiln/mixins/kiln/runtime.rs, which links the content mod back to its jar."""
+    return re.sub(r"[^a-z0-9_]", "_", mod_id.lower())[:64]
+
+
+def for_import(jar, out_dir):
+    """The jar as Horizon's import takes it: itself, or, when its fabric.mod.json id isn't [a-z0-9_]{1,64}, a copy in
+    `out_dir` whose id is horizon_id's (D-248). Only the id changes: the name the player sees, the dependencies and
+    every other file stay, and the mod's data keeps its namespaces (those may have `-`). Kiln runs the jar itself.
+    A fabric.mod.json with raw control characters in its strings (Better Nether's description has a line break),
+    which Fabric Loader reads and Horizon's import refuses, is written again with them escaped (D-343)."""
+    import zipfile
+    with zipfile.ZipFile(jar) as z:
+        try:
+            text = z.read("fabric.mod.json").decode("utf-8-sig")
+        except (KeyError, ValueError):
+            return jar
+        try:
+            meta, lenient = json.loads(text), False
+        except ValueError:
+            try:
+                meta, lenient = json.loads(text, strict=False), True
+            except ValueError:
+                return jar
+        mod_id = meta.get("id") if isinstance(meta, dict) else None
+        if not isinstance(mod_id, str) or not mod_id or (horizon_id(mod_id) == mod_id and not lenient):
+            return jar
+        meta["id"] = horizon_id(mod_id)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        copy = out_dir / jar.name
+        part = copy.with_name(copy.name + ".part")
+        with zipfile.ZipFile(part, "w") as w:
+            for info in z.infolist():
+                data = z.read(info)
+                if info.filename == "fabric.mod.json":
+                    data = (json.dumps(meta, indent=2, ensure_ascii=False) + "\n").encode()
+                w.writestr(info, data)
+        part.replace(copy)
+        return copy
+
+
 def imported(mod_id, jar, args):
     """What Horizon's import makes of the jar's data (its carry/ folder), as a player's mod browser installs it: the
-    folder --content gave, or horizon-port-pack's (built with the game by the first proof), made once per jar."""
+    folder --content gave, or horizon-port-pack's (built with the game by the first proof), made once per jar, of the
+    jar with an id the import takes (for_import)."""
     if mod_id in args.content:
         return Path(args.content[mod_id]).resolve()
     tools = glob.glob(str(Path(args.horizon_mods).resolve() / "native/target/horizon/*/target/release/horizon-port-pack"))
@@ -501,7 +545,8 @@ def imported(mod_id, jar, args):
     if not (out / "carry").is_dir():
         shutil.rmtree(out, ignore_errors=True)
         out.parent.mkdir(parents=True, exist_ok=True)
-        done = subprocess.run([str(tool), "check", str(jar), str(out)], capture_output=True, text=True,
+        given = for_import(jar, out.with_name(out.name + ".jar"))
+        done = subprocess.run([str(tool), "check", str(given), str(out)], capture_output=True, text=True,
                               errors="replace")
         if done.returncode != 0 or not (out / "carry").is_dir():
             print(f"    horizon-port-pack check {jar.name}: {(done.stderr or done.stdout).strip()[-300:]}", flush=True)
@@ -582,6 +627,10 @@ def main():
     args.content = dict(c.split("=", 1) for c in args.content)
     if args.proof == "":
         args.proof = default_resources()
+    # The checks without the game read the game's prepared resources too, as the game's Java does (D-320): a game
+    # block's properties (a piston's `extended`) and default state come from them.
+    if args.proof and "KILN_RESOURCES" not in os.environ:
+        os.environ["KILN_RESOURCES"] = str(Path(args.proof).resolve())
 
     runtime = ROOT / "target" / "kiln" / "kiln-runtime.jar"
     if not runtime.is_file():
@@ -609,6 +658,8 @@ def main():
     print(f"Checking {len(mods)} mods at {commit}; report in {report}", flush=True)
     if args.proof:
         print(f"In the game too, offscreen, with {args.proof}", flush=True)
+        # The checks without the game read the game's resources too, as the game does (D-314).
+        os.environ.setdefault("KILN_RESOURCES", str(Path(args.proof).resolve()))
     built = subprocess.run(["cargo", "test", "-p", "horizon-kiln-mod", "--tests", "--no-run"], cwd=ROOT,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
     if built.returncode != 0:

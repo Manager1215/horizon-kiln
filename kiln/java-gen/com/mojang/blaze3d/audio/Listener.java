@@ -5,4 +5,5 @@ package com.mojang.blaze3d.audio;
 
 public class Listener {
     public Listener() {  }
+    public com.mojang.blaze3d.audio.ListenerTransform getTransform() { kiln.Missing.called("com.mojang.blaze3d.audio.Listener.getTransform"); return new com.mojang.blaze3d.audio.ListenerTransform((net.minecraft.world.phys.Vec3) null, (net.minecraft.world.phys.Vec3) null, (net.minecraft.world.phys.Vec3) null); }
 }

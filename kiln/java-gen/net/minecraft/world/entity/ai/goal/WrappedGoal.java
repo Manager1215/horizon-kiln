@@ -5,6 +5,7 @@ package net.minecraft.world.entity.ai.goal;
 
 public class WrappedGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public WrappedGoal(int p0, net.minecraft.world.entity.ai.goal.Goal p1) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.WrappedGoal.canUse"); return false; }
     public boolean isRunning() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.WrappedGoal.isRunning"); return false; }
     public int getPriority() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.WrappedGoal.getPriority"); return 0; }
     public net.minecraft.world.entity.ai.goal.Goal getGoal() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.WrappedGoal.getGoal"); return null; }

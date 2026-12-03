@@ -7,5 +7,7 @@ public abstract class ProjectileWeaponItem extends net.minecraft.world.item.Item
     public ProjectileWeaponItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
     public java.util.function.Predicate<net.minecraft.world.item.ItemStack> getSupportedHeldProjectiles() { kiln.Missing.called("net.minecraft.world.item.ProjectileWeaponItem.getSupportedHeldProjectiles"); return null; }
     public abstract java.util.function.Predicate<net.minecraft.world.item.ItemStack> getAllSupportedProjectiles();
-    protected ProjectileWeaponItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected void shoot(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.LivingEntity p1, net.minecraft.world.InteractionHand p2, net.minecraft.world.item.ItemStack p3, java.util.List<net.minecraft.world.item.ItemStack> p4, float p5, float p6, boolean p7, net.minecraft.world.entity.LivingEntity p8) { kiln.Missing.called("net.minecraft.world.item.ProjectileWeaponItem.shoot"); }
+    protected static java.util.List<net.minecraft.world.item.ItemStack> draw(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.entity.LivingEntity p2) { kiln.Missing.called("net.minecraft.world.item.ProjectileWeaponItem.draw"); return new java.util.ArrayList<>(); }
+    protected ProjectileWeaponItem() { super(kiln.Constants.itemProperties()); }
 }

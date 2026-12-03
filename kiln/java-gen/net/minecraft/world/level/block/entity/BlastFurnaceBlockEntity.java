@@ -3,6 +3,7 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class BlastFurnaceBlockEntity {
-    protected BlastFurnaceBlockEntity() {}
+public class BlastFurnaceBlockEntity extends net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity {
+    public BlastFurnaceBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1, (net.minecraft.world.item.crafting.RecipeType) null); }
+    protected BlastFurnaceBlockEntity() { super(); }
 }

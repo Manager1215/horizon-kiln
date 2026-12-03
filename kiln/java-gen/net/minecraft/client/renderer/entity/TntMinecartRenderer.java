@@ -3,8 +3,9 @@
 
 package net.minecraft.client.renderer.entity;
 
-public class TntMinecartRenderer {
-    public TntMinecartRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) {  }
+public class TntMinecartRenderer extends net.minecraft.client.renderer.entity.AbstractMinecartRenderer<net.minecraft.world.entity.vehicle.minecart.MinecartTNT, net.minecraft.client.renderer.entity.state.MinecartTntRenderState> {
+    public TntMinecartRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) { super(p0, (net.minecraft.client.model.geom.ModelLayerLocation) null); }
     public static void submitWhiteSolidBlock(net.minecraft.client.renderer.block.BlockModelRenderState p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, int p3, boolean p4, int p5) { kiln.Missing.called("net.minecraft.client.renderer.entity.TntMinecartRenderer.submitWhiteSolidBlock"); }
-    protected TntMinecartRenderer() {  }
+    public net.minecraft.client.renderer.entity.state.MinecartTntRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.entity.TntMinecartRenderer.createRenderState"); return null; }
+    protected TntMinecartRenderer() { super(); }
 }

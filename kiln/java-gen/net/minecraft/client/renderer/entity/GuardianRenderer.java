@@ -3,10 +3,9 @@
 
 package net.minecraft.client.renderer.entity;
 
-public class GuardianRenderer {
+public class GuardianRenderer extends net.minecraft.client.renderer.entity.MobRenderer<net.minecraft.world.entity.monster.Guardian, net.minecraft.client.renderer.entity.state.GuardianRenderState, net.minecraft.client.model.monster.guardian.GuardianModel> {
     public static final net.minecraft.client.renderer.rendertype.RenderType BEAM_RENDER_TYPE = null;
-    public GuardianRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0) {  }
-    protected GuardianRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0, float p1, net.minecraft.client.model.geom.ModelLayerLocation p2) {  }
     public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.GuardianRenderState p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.GuardianRenderer.getTextureLocation"); return null; }
-    protected GuardianRenderer() {  }
+    public net.minecraft.client.renderer.entity.state.GuardianRenderState createRenderState() { kiln.Missing.called("net.minecraft.client.renderer.entity.GuardianRenderer.createRenderState"); return null; }
+    protected GuardianRenderer() { super(); }
 }

@@ -7,8 +7,12 @@ public class SimpleRegionStorage implements java.lang.AutoCloseable {
     public net.minecraft.world.level.chunk.storage.IOWorker worker;
     public SimpleRegionStorage(net.minecraft.world.level.chunk.storage.RegionStorageInfo p0, java.nio.file.Path p1, com.mojang.datafixers.DataFixer p2, boolean p3, net.minecraft.util.datafix.DataFixTypes p4) {  }
     public java.util.concurrent.CompletableFuture<java.util.Optional<net.minecraft.nbt.CompoundTag>> read(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.read"); return null; }
+    public java.util.concurrent.CompletableFuture<java.lang.Void> write(net.minecraft.world.level.ChunkPos p0, net.minecraft.nbt.CompoundTag p1) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.write"); return null; }
     public java.util.concurrent.CompletableFuture<java.lang.Void> write(net.minecraft.world.level.ChunkPos p0, java.util.function.Supplier<net.minecraft.nbt.CompoundTag> p1) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.write"); return null; }
+    public net.minecraft.nbt.CompoundTag upgradeChunkTag(net.minecraft.nbt.CompoundTag p0, int p1, net.minecraft.nbt.CompoundTag p2, int p3) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.upgradeChunkTag"); return null; }
+    public java.util.concurrent.CompletableFuture<java.lang.Void> synchronize(boolean p0) { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.synchronize"); return null; }
     public void close() { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.close"); }
+    public net.minecraft.world.level.chunk.storage.ChunkScanAccess chunkScanner() { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.chunkScanner"); return null; }
     public net.minecraft.world.level.chunk.storage.RegionStorageInfo storageInfo() { kiln.Missing.called("net.minecraft.world.level.chunk.storage.SimpleRegionStorage.storageInfo"); return new net.minecraft.world.level.chunk.storage.RegionStorageInfo((java.lang.String) null, (net.minecraft.resources.ResourceKey) null, (java.lang.String) null); }
     protected SimpleRegionStorage() {  }
 }

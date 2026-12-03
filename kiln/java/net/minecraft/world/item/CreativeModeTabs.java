@@ -35,6 +35,12 @@ public final class CreativeModeTabs {
         return net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValue(SEARCH);
     }
 
+    /** The tab the creative inventory opens on: building blocks, as the game's. */
+    public static CreativeModeTab getDefaultTab() {
+        kiln.GameTabs.register();
+        return net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValue(BUILDING_BLOCKS);
+    }
+
     private static ResourceKey<CreativeModeTab> key(String name) {
         return ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace(name));
     }
@@ -49,7 +55,7 @@ public final class CreativeModeTabs {
     public static void generateOminousBottles(net.minecraft.world.item.CreativeModeTab.Output p0, net.minecraft.world.item.CreativeModeTab.TabVisibility p1) { kiln.Missing.called("net.minecraft.world.item.CreativeModeTabs.generateOminousBottles"); }
     public static void generateFireworksAllDurations(net.minecraft.world.item.CreativeModeTab.Output p0, net.minecraft.world.item.CreativeModeTab.TabVisibility p1) { kiln.Missing.called("net.minecraft.world.item.CreativeModeTabs.generateFireworksAllDurations"); }
     public static void generatePresetPaintings(net.minecraft.world.item.CreativeModeTab.Output p0, net.minecraft.core.HolderLookup.Provider p1, net.minecraft.core.HolderLookup.RegistryLookup<net.minecraft.world.entity.decoration.painting.PaintingVariant> p2, java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.decoration.painting.PaintingVariant>> p3, net.minecraft.world.item.CreativeModeTab.TabVisibility p4) { kiln.Missing.called("net.minecraft.world.item.CreativeModeTabs.generatePresetPaintings"); }
-    public static java.util.List<net.minecraft.world.item.CreativeModeTab> tabs() { kiln.Missing.called("net.minecraft.world.item.CreativeModeTabs.tabs"); return null; }
+    public static java.util.List<net.minecraft.world.item.CreativeModeTab> tabs() { kiln.Missing.called("net.minecraft.world.item.CreativeModeTabs.tabs"); return new java.util.ArrayList<>(); }
     public static boolean tryRebuildTabContents(net.minecraft.world.flag.FeatureFlagSet p0, boolean p1, net.minecraft.core.HolderLookup.Provider p2) { kiln.Missing.called("net.minecraft.world.item.CreativeModeTabs.tryRebuildTabContents"); return false; }
     // End of what tools/kiln-stubs.py generated.
 }

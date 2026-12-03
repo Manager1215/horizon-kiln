@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class StartRidingTrigger {
-    public StartRidingTrigger() {  }
+public class StartRidingTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.StartRidingTrigger.TriggerInstance> {
+    public StartRidingTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.StartRidingTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.StartRidingTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.StartRidingTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

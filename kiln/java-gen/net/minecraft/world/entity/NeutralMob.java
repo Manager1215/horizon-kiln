@@ -5,11 +5,19 @@ package net.minecraft.world.entity;
 
 public interface NeutralMob {
     long getPersistentAngerEndTime();
+    default void setTimeToRemainAngry(long p0) { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.setTimeToRemainAngry"); }
     void setPersistentAngerEndTime(long p0);
+    net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getPersistentAngerTarget();
+    void setPersistentAngerTarget(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> p0);
     void startPersistentAngerTimer();
     net.minecraft.world.level.Level level();
+    default void addPersistentAngerSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.addPersistentAngerSaveData"); }
+    default void readPersistentAngerSaveData(net.minecraft.world.level.Level p0, net.minecraft.world.level.storage.ValueInput p1) { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.readPersistentAngerSaveData"); }
+    default void updatePersistentAnger(net.minecraft.server.level.ServerLevel p0, boolean p1) { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.updatePersistentAnger"); }
     default boolean isAngryAt(net.minecraft.world.entity.LivingEntity p0, net.minecraft.server.level.ServerLevel p1) { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.isAngryAt"); return false; }
     default boolean isAngry() { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.isAngry"); return false; }
+    default void forgetCurrentTargetAndRefreshUniversalAnger() { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.forgetCurrentTargetAndRefreshUniversalAnger"); }
+    default void stopBeingAngry() { kiln.Missing.called("net.minecraft.world.entity.NeutralMob.stopBeingAngry"); }
     net.minecraft.world.entity.LivingEntity getLastHurtByMob();
     void setLastHurtByMob(net.minecraft.world.entity.LivingEntity p0);
     void setTarget(net.minecraft.world.entity.LivingEntity p0);

@@ -4,6 +4,8 @@
 package net.minecraft.world.entity.vehicle.minecart;
 
 public abstract class MinecartBehavior {
+    protected net.minecraft.world.entity.vehicle.minecart.AbstractMinecart minecart;
     protected MinecartBehavior(net.minecraft.world.entity.vehicle.minecart.AbstractMinecart p0) {  }
+    public net.minecraft.world.phys.Vec3 position() { kiln.Missing.called("net.minecraft.world.entity.vehicle.minecart.MinecartBehavior.position"); return null; }
     protected MinecartBehavior() {  }
 }

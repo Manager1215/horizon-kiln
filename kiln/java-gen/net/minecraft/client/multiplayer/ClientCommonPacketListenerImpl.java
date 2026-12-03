@@ -3,15 +3,20 @@
 
 package net.minecraft.client.multiplayer;
 
-public abstract class ClientCommonPacketListenerImpl implements net.minecraft.network.protocol.common.ClientCommonPacketListener {
+public abstract class ClientCommonPacketListenerImpl implements net.minecraft.network.protocol.common.ClientCommonPacketListener, net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider {
     public net.minecraft.client.Minecraft minecraft;
     public net.minecraft.network.Connection connection;
+    protected net.minecraft.client.multiplayer.ServerData serverData;
     public net.minecraft.client.gui.screens.Screen postDisconnectScreen;
     protected ClientCommonPacketListenerImpl(net.minecraft.client.Minecraft p0, net.minecraft.network.Connection p1, net.minecraft.client.multiplayer.CommonListenerCookie p2) {  }
     public boolean shouldHandleMessage(net.minecraft.network.protocol.Packet<?> p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.shouldHandleMessage"); return false; }
+    public void handleKeepAlive(net.minecraft.network.protocol.common.ClientboundKeepAlivePacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleKeepAlive"); }
+    public void handlePing(net.minecraft.network.protocol.common.ClientboundPingPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handlePing"); }
+    public void handleCustomPayload(net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleCustomPayload"); }
     public void handleResourcePackPush(net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleResourcePackPush"); }
     public void handleResourcePackPop(net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleResourcePackPop"); }
     public void handlePostEffects(net.minecraft.network.protocol.common.ClientboundPostEffectsPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handlePostEffects"); }
+    public void handleRequestCookie(net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleRequestCookie"); }
     public void handleStoreCookie(net.minecraft.network.protocol.common.ClientboundStoreCookiePacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleStoreCookie"); }
     public void handleCustomReportDetails(net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleCustomReportDetails"); }
     public void handleServerLinks(net.minecraft.network.protocol.common.ClientboundServerLinksPacket p0) { kiln.Missing.called("net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handleServerLinks"); }

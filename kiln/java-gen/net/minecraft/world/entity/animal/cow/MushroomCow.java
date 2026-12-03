@@ -5,6 +5,7 @@ package net.minecraft.world.entity.animal.cow;
 
 public class MushroomCow extends net.minecraft.world.entity.animal.cow.AbstractCow implements net.minecraft.world.entity.Shearable {
     public MushroomCow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.cow.MushroomCow> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkMushroomSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.cow.MushroomCow> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.MushroomCow.checkMushroomSpawnRules"); return false; }
     public void shear(net.minecraft.server.level.ServerLevel p0, net.minecraft.sounds.SoundSource p1, net.minecraft.world.item.ItemStack p2) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.MushroomCow.shear"); }
     public boolean readyForShearing() { kiln.Missing.called("net.minecraft.world.entity.animal.cow.MushroomCow.readyForShearing"); return false; }
     public void setVariant(net.minecraft.world.entity.animal.cow.MushroomCow.Variant p0) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.MushroomCow.setVariant"); }

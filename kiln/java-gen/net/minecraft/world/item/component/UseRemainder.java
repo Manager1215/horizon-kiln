@@ -4,4 +4,5 @@
 package net.minecraft.world.item.component;
 
 public record UseRemainder(net.minecraft.world.item.ItemStackTemplate convertInto) {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.UseRemainder> CODEC = kiln.Constants.codec("net.minecraft.world.item.component.UseRemainder.CODEC");
 }

@@ -17,6 +17,14 @@ public class FoodData {
         return foodLevel < 20;
     }
 
+    /**
+     * The saturation, as a mod sets it on the window's player from its own sync (AppleSkin's payload, D-267): until the
+     * game says it again with the next tick.
+     */
+    public void setSaturation(float saturation) {
+        saturationLevel = saturation;
+    }
+
     /** Kiln's own: the hunger bar the game said. */
     public void kiln$set(int food, float saturation) {
         foodLevel = food;
@@ -28,6 +36,5 @@ public class FoodData {
     public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.food.FoodData.readAdditionalSaveData"); }
     public void addExhaustion(float p0) { kiln.Missing.called("net.minecraft.world.food.FoodData.addExhaustion"); }
     public void setFoodLevel(int p0) { kiln.Missing.called("net.minecraft.world.food.FoodData.setFoodLevel"); }
-    public void setSaturation(float p0) { kiln.Missing.called("net.minecraft.world.food.FoodData.setSaturation"); }
     // End of what tools/kiln-stubs.py generated.
 }

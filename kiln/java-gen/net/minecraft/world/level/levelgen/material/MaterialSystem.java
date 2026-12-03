@@ -5,5 +5,6 @@ package net.minecraft.world.level.levelgen.material;
 
 public class MaterialSystem {
     public MaterialSystem(net.minecraft.world.level.levelgen.RandomState p0, net.minecraft.world.level.block.state.BlockState p1, int p2, net.minecraft.world.level.levelgen.densityfunction.DensityFunction p3, net.minecraft.world.level.levelgen.PositionalRandomFactory p4) {  }
+    public net.minecraft.world.level.levelgen.densityfunction.DensityFunction preliminarySurfaceFunction() { kiln.Missing.called("net.minecraft.world.level.levelgen.material.MaterialSystem.preliminarySurfaceFunction"); return null; }
     protected MaterialSystem() {  }
 }

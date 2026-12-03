@@ -4,6 +4,6 @@
 package net.minecraft.world.level.block.entity;
 
 public class TrappedChestBlockEntity extends net.minecraft.world.level.block.entity.ChestBlockEntity {
-    public TrappedChestBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super(); }
+    public TrappedChestBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super(p0, p1); }
     protected TrappedChestBlockEntity() { super(); }
 }

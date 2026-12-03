@@ -10,9 +10,11 @@ public class PlacementUtils {
     public static final net.minecraft.world.level.levelgen.placement.PlacementModifier HEIGHTMAP_OCEAN_FLOOR = null;
     public static final net.minecraft.world.level.levelgen.placement.PlacementModifier FULL_RANGE = null;
     public static final net.minecraft.world.level.levelgen.placement.PlacementModifier RANGE_10_10 = null;
+    public static final net.minecraft.world.level.levelgen.placement.PlacementModifier RANGE_8_8 = null;
     public static final net.minecraft.world.level.levelgen.placement.PlacementModifier RANGE_4_4 = null;
     public static final net.minecraft.world.level.levelgen.placement.PlacementModifier RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT = null;
     public PlacementUtils() {  }
+    public static void register(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.world.level.levelgen.placement.PlacedFeature> p0, net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> p1, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.feature.Feature> p2, net.minecraft.world.level.levelgen.placement.PlacementModifier... p3) { kiln.Missing.called("net.minecraft.data.worldgen.placement.PlacementUtils.register"); }
     public static net.minecraft.world.level.levelgen.placement.PlacementModifier countExtra(int p0, float p1, int p2) { kiln.Missing.called("net.minecraft.data.worldgen.placement.PlacementUtils.countExtra"); return kiln.Constants.nothing(net.minecraft.world.level.levelgen.placement.PlacementModifier.class); }
     public static net.minecraft.world.level.levelgen.placement.PlacementFilter isEmpty() { kiln.Missing.called("net.minecraft.data.worldgen.placement.PlacementUtils.isEmpty"); return kiln.Constants.nothing(net.minecraft.world.level.levelgen.placement.PlacementFilter.class); }
     public static net.minecraft.world.level.levelgen.placement.BlockPredicateFilter filteredByBlockSurvival(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.data.worldgen.placement.PlacementUtils.filteredByBlockSurvival"); return new net.minecraft.world.level.levelgen.placement.BlockPredicateFilter((net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate) null); }

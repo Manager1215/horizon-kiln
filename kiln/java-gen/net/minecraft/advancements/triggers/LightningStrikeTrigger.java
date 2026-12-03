@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class LightningStrikeTrigger {
-    public LightningStrikeTrigger() {  }
+public class LightningStrikeTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.LightningStrikeTrigger.TriggerInstance> {
+    public LightningStrikeTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.LightningStrikeTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.LightningStrikeTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.LightningStrikeTrigger.codec"); }
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.entity.LightningBolt p1, java.util.List<net.minecraft.world.entity.Entity> p2) { kiln.Missing.called("net.minecraft.advancements.triggers.LightningStrikeTrigger.trigger"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> lightning, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> bystander) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {

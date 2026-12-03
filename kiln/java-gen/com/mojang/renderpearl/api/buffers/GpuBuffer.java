@@ -7,6 +7,10 @@ public interface GpuBuffer extends com.mojang.renderpearl.util.UncheckedAutoClos
     long size();
     int usage();
     boolean isClosed();
+    default com.mojang.renderpearl.api.buffers.GpuBufferSlice slice(long p0, long p1) { kiln.Missing.called("com.mojang.renderpearl.api.buffers.GpuBuffer.slice"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (long) 0L); }
+    default com.mojang.renderpearl.api.buffers.GpuBufferSlice slice() { kiln.Missing.called("com.mojang.renderpearl.api.buffers.GpuBuffer.slice"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (long) 0L); }
     default com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView map(boolean p0, boolean p1) { kiln.Missing.called("com.mojang.renderpearl.api.buffers.GpuBuffer.map"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView((com.mojang.renderpearl.api.buffers.GpuBufferSlice) null, (java.nio.ByteBuffer) null, (java.lang.Runnable) null); }
     com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView map(long p0, long p1, boolean p2, boolean p3);
+    public static @interface Usage {
+    }
 }

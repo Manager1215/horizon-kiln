@@ -4,6 +4,7 @@
 package net.minecraft.client.renderer.block.dispatch;
 
 public record BlockStateModelDispatcher(java.util.Optional<net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher.SimpleModelSelectors> simpleModels, java.util.Optional<net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher.MultiPartDefinition> multiPart) {
+    public static final com.mojang.serialization.Codec<net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher> CODEC = kiln.Constants.codec("net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher.CODEC");
     public static record MultiPartDefinition(java.util.List<net.minecraft.client.renderer.block.dispatch.multipart.Selector> selectors) {
     }
     public static record SimpleModelSelectors(java.util.Map<java.lang.String, net.minecraft.client.renderer.block.dispatch.BlockStateModel.Unbaked> models) {

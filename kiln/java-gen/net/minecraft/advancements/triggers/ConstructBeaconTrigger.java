@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class ConstructBeaconTrigger {
-    public ConstructBeaconTrigger() {  }
+public class ConstructBeaconTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.ConstructBeaconTrigger.TriggerInstance> {
+    public ConstructBeaconTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.ConstructBeaconTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.ConstructBeaconTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.ConstructBeaconTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, net.minecraft.advancements.predicates.MinMaxBounds.Ints level) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

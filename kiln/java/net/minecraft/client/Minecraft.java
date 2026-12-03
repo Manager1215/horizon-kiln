@@ -16,9 +16,10 @@ import net.minecraft.client.player.LocalPlayer;
  * Kiln's stand-in for {@code Minecraft}, the client: Horizon as Java mods see it. Kiln updates it from the game
  * before each tick: {@code player} and {@code level} are null outside a world, as in vanilla. The game's methods
  * mods' mixins inject into most run where the game runs them (D-080): {@link #tick} with each tick, {@link #setLevel}
- * as a world's level comes, {@link #disconnect(Screen, boolean)} as the world is left.
+ * as a world's level comes, {@link #disconnect(Screen, boolean)} as the world is left. Its loop is the game's type,
+ * {@code ReentrantBlockableEventLoop} (D-235: Open Parties and Claims hands its packets to it as one).
  */
-public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runnable> {
+public class Minecraft extends net.minecraft.util.thread.ReentrantBlockableEventLoop<Runnable> {
     /** The client, made once as the game makes it (D-200): null before, and while its constructor sets it. */
     private static volatile Minecraft instance;
     /** Whether the constructor runs: {@link #getInstance} doesn't make a second client from within it. */
@@ -28,13 +29,17 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
     /** The mods' particles (Kiln ticks them with the world; Horizon draws the game's own). */
     public final net.minecraft.client.particle.ParticleEngine particleEngine =
             new net.minecraft.client.particle.ParticleEngine(null, null);
-    public final Gui gui = new Gui(this);
+    /**
+     * Made in the constructor after the mods' entrypoints, as vanilla's (D-361): null while they run, so a mixin in
+     * the HUD's constructor sees what a client entrypoint made (InventoryHUD+'s overlays).
+     */
+    public final Gui gui;
     private final DebugScreenOverlay debugOverlay = new DebugScreenOverlay();
     private final com.mojang.blaze3d.platform.Window window = new com.mojang.blaze3d.platform.Window();
     /** The pointer, as the game had it with the tick. */
-    public final MouseHandler mouseHandler = new MouseHandler(this);
+    public final MouseHandler mouseHandler;
     /** Made with the game, as vanilla's: mods reach it by the field (its clipboard, D-174). */
-    public net.minecraft.client.KeyboardHandler keyboardHandler = new net.minecraft.client.KeyboardHandler(this);
+    public net.minecraft.client.KeyboardHandler keyboardHandler;
     public ClientLevel level;
     public LocalPlayer player;
     /** The debug screen's entries, as the game's debug profile has them (F3+B's hitboxes...). */
@@ -46,7 +51,8 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
     public net.minecraft.client.multiplayer.MultiPlayerGameMode gameMode;
     private ClientPacketListener connection;
     private boolean paused;
-    private int fps;
+    /** Static, as the game's (Xaero's Minimap shadows it as a static field, D-316). */
+    private static int fps;
     private long frameTimeNs;
 
     /** The client's resources and the listeners mods register on them (D-152). */
@@ -62,9 +68,40 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
      */
     public Minecraft(net.minecraft.client.main.GameConfig config) {
         instance = this;
+        // What is made with the client itself is made here, not by field initializers, so that a mod's mixin into
+        // its constructor finds Minecraft.getInstance() set, as in the game (D-316: Entity Culling's LevelExtractor).
+        mouseHandler = new MouseHandler(this);
+        keyboardHandler = new net.minecraft.client.KeyboardHandler(this);
+        narrator = new net.minecraft.client.GameNarrator(this);
+        levelRenderer = new net.minecraft.client.renderer.LevelRenderer(null, null, null, null, null, null, null, 0, 0);
+        levelExtractor = new net.minecraft.client.renderer.extract.LevelExtractor(this, null, levelRenderer);
+        // As Fabric's: the client entrypoints run before the options are made (Fusion's mixin at `new Options` closes
+        // its texture-type registry there; the mods' keys join the options' mappings as they are made, D-347).
         kiln.Host.kiln$entrypoints();
+        options = new Options(this, gameDirectory);
+        gui = kiln$gui();
+        // As vanilla's constructor logs its backend: where mods hook the end of the load (Puzzles Lib's LoadCompleteCallback).
+        com.mojang.blaze3d.systems.RenderSystem.getBackendDescription();
         reloadStateTracker.startReload(ResourceLoadStateTracker.ReloadReason.INITIAL,
                 kiln.Resources.INSTANCE.listPacks().toList());
+    }
+
+    /** The middle click's pick (vanilla's); Kiln has no picking of its own, so this is only what mods' mixins hook (D-324). */
+    private void pickBlockOrEntity() {}
+
+    /**
+     * The client's Gui (D-361). A mod's code in the Gui's or the HUD's constructor that throws (a mixin that needs what
+     * its client entrypoint makes, in Kiln's runs of the mods' main entrypoints alone: the loot run) is said once, and
+     * the Gui is made with a HUD of Kiln's own constructor, which the mods' constructor mixins don't name.
+     */
+    private Gui kiln$gui() {
+        try {
+            return new Gui(this);
+        } catch (RuntimeException | LinkageError e) {
+            Native.log("Kiln: a mod's code in the Gui's constructor failed (" + e
+                    + "); the Gui is made without it");
+            return new Gui(this, true);
+        }
     }
 
     /** Kiln's own: whether the client is made (or being made). */
@@ -88,9 +125,12 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
         }
     }
 
-    /** The client; made now when nothing made it yet, null while it is being made (as vanilla's, D-200). */
+    /**
+     * The client; made now when nothing made it yet, null while it is being made (as vanilla's, D-200), and in a run of
+     * the mods' main entrypoints alone, which has no client (the loot run, D-361).
+     */
     public static Minecraft getInstance() {
-        if (instance == null && !making) {
+        if (instance == null && !making && !kiln.Host.kiln$server()) {
             kiln$make();
         }
         return instance;
@@ -112,11 +152,25 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
     }
 
     private boolean singleplayer;
+    private CommandHistory commandHistory;
+
+    /** The commands the player sent (Kiln's, in memory: Horizon keeps its own, D-354). */
+    public synchronized CommandHistory commandHistory() {
+        if (commandHistory == null) {
+            commandHistory = new CommandHistory(gameDirectory.toPath());
+        }
+        return commandHistory;
+    }
+
     /** The game's folder as the mods know it: Kiln's ({@code FabricLoader.getGameDir}, D-151; Mezz Config GUI's). */
     public final java.io.File gameDirectory =
             net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().toFile();
-    /** The game's options mods read, as it said with the tick. */
-    public Options options = new Options();
+    /**
+     * The game's options mods read, as it said with the tick. Made in the constructor once the instance is set and the
+     * client entrypoints ran, as the game's with Fabric's: mods' mixins into their load ask for the client (Default
+     * Options, D-319); null while the entrypoints run, as in the game (D-347).
+     */
+    public Options options;
     private final net.minecraft.client.resources.language.LanguageManager languageManager =
             new net.minecraft.client.resources.language.LanguageManager();
 
@@ -128,9 +182,12 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
             new net.minecraft.client.renderer.texture.TextureManager(kiln.Resources.INSTANCE);
     private final net.minecraft.client.sounds.SoundManager soundManager = new net.minecraft.client.sounds.SoundManager();
 
-    /** The client's resources: the game's, and the Java mods' above them. */
+    /**
+     * The client's resources: the game's, and the Java mods' above them. A {@code ReloadableResourceManager}, as the
+     * game's is: mods cast it to register their reload listeners (UniLib, CraftPresence).
+     */
     public net.minecraft.server.packs.resources.ResourceManager getResourceManager() {
-        return kiln.Resources.INSTANCE;
+        return resourceManager;
     }
 
     private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager =
@@ -157,6 +214,11 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
 
     /** A world of this computer's own: single player (Horizon's integrated server), as the game said. */
     public boolean hasSingleplayerServer() {
+        return singleplayer;
+    }
+
+    /** The game's: a world of this computer's own (Presence Footsteps plays only there unless told otherwise, D-327). */
+    public boolean isLocalServer() {
         return singleplayer;
     }
 
@@ -214,9 +276,9 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
         return player;
     }
 
-    /** Kiln draws the mods' HUD once a tick, at the tick: no part of a tick has passed. */
+    /** Kiln draws the mods' HUD once a tick, at the tick: a tick has passed since the last frame, no part of one. */
     public DeltaTracker getDeltaTracker() {
-        return DeltaTracker.ZERO;
+        return DeltaTracker.KILN_FRAME;
     }
 
     /** Kiln's own: single player or not, as the game said. */
@@ -254,7 +316,12 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
 
     /** Kiln's own: the window's focus, as the game said with the tick. */
     public void kiln$focused(boolean focused) {
+        boolean was = this.focused;
         this.focused = focused;
+        if (was != focused) {
+            // As SDL's window events, for the mods that read those (Dynamic FPS, D-304).
+            sdlEventHandler.kiln$focus(focused);
+        }
     }
 
     /** Frames Horizon drew in the last second. */
@@ -343,6 +410,36 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
                 net.minecraft.core.BlockPos.containing(end.x, end.y, end.z));
     }
 
+    /**
+     * What the crosshair is on, as the game's pick (D-321): the block is the game's ({@link #kiln$hit}); the entity
+     * ({@link #crosshairPickEntity}) is the nearest of the mobs Kiln knows on the look within the player's entity
+     * reach, unless the block is nearer. {@link #hitResult} stays the game's block or miss. Kiln runs it each client
+     * tick, with the profiler's push and pop that a mod's mixin injects at (TSLat's Entity Status picks its target there).
+     * It asks {@code getCameraEntity()} once, as the game's does, so a mod's mixin at that call applies (Freecam's, which
+     * picks from the player while the camera flies, D-336).
+     */
+    public void pick(float partialTicks) {
+        net.minecraft.world.entity.Entity camera = getCameraEntity();
+        if (camera == null || level == null) {
+            crosshairPickEntity = null;
+            return;
+        }
+        net.minecraft.util.profiling.ProfilerFiller profiler = net.minecraft.util.profiling.Profiler.get();
+        profiler.push("pick");
+        double reach = player != null ? player.entityInteractionRange() : 3.0;
+        net.minecraft.world.phys.Vec3 eye = camera.getEyePosition(partialTicks);
+        net.minecraft.world.phys.Vec3 look = camera.getViewVector(partialTicks);
+        double max = reach * reach;
+        if (hitResult != null && hitResult.getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+            max = Math.min(max, hitResult.getLocation().distanceToSqr(eye));
+        }
+        net.minecraft.world.phys.AABB box = camera.getBoundingBox().expandTowards(look.scale(reach)).inflate(1.0);
+        net.minecraft.world.phys.EntityHitResult entity = net.minecraft.world.entity.projectile.ProjectileUtil
+                .getEntityHitResult(camera, eye, eye.add(look.scale(reach)), box, e -> !e.isSpectator() && e.isPickable(), max);
+        crosshairPickEntity = entity == null ? null : entity.getEntity();
+        profiler.pop();
+    }
+
     /** Either shift key held down: the input's own while a screen handles it (D-174), else as the game said with the tick. */
     public boolean hasShiftDown() {
         if (kiln.Screens.kiln$inputModifiers() >= 0) {
@@ -371,7 +468,7 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
 
     /** Kiln's own: the frame rate, from the game with each tick. */
     public void kiln$fps(int fps) {
-        this.fps = fps;
+        Minecraft.fps = fps;
     }
 
     /** Kiln's own: the connection, made before the first tick in a world so advancements can arrive. */
@@ -404,6 +501,7 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
             // The world stands still while the game is paused (single player's pause menu): the player too.
             if (player != null && !paused) {
                 player.tick();
+                particleEngine.kiln$follow(level);
                 particleEngine.tick();
             }
             ClientTickEvents.END_LEVEL_TICK.invoker().onEndTick(level);
@@ -508,7 +606,19 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
      * The key mappings pressed this tick handled, in a world with no screen open: Horizon handles the game's own; the
      * mods' mixins in this run there (D-093).
      */
-    private void handleKeybinds() {}
+    private void handleKeybinds() {
+        // The game's own keys are Horizon's: here their presses are only taken, as the game's body takes them, in
+        // its order (perspective, smooth camera, the hotbar's slots), so a mod's mixin at one of these calls finds
+        // it (Freecam's at the third, D-336) and a mod that reads a game key later sees no stale presses.
+        while (options.keyTogglePerspective.consumeClick()) {
+        }
+        while (options.keySmoothCamera.consumeClick()) {
+        }
+        for (KeyMapping slot : options.keyHotbarSlots) {
+            while (slot.consumeClick()) {
+            }
+        }
+    }
 
     /**
      * The game's main loop, from the client's start to its close: Kiln's runtime runs everything in it after the mods
@@ -590,11 +700,18 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
      * mod asking to is logged and changes nothing yet.
      */
     public void disconnect(Screen screen, boolean keepResourcePacks, boolean stopSound) {
+        // The game resets its renderer's data as it leaves a world: where Puzzles Lib's disconnect event hooks.
+        if (gameRenderer != null) {
+            gameRenderer.resetData();
+        }
         if (!leaving) {
             kiln$askLeave();
             return;
         }
         ClientPacketListener closed = connection;
+        // As the game's: the narrator's queue cleared as a world is left, where Architectury's player-quit event
+        // fires (D-339).
+        narrator.clear();
         clearClientLevel(screen);
         connection = null;
         if (closed != null) {
@@ -732,28 +849,118 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
         kiln.Back.act("leave_world", "1");
     }
 
+    /**
+     * The client's resource pack repository: one, never null (Simple Voice Chat adds a source to it in its client
+     * entry point, Fully Custom Totems reads its sources). Horizon loads the packs; Java keeps what mods add.
+     */
+    public final net.minecraft.server.packs.repository.PackRepository resourcePackRepository =
+            new net.minecraft.server.packs.repository.PackRepository();
+
+    /**
+     * The entity render dispatcher: Kiln's (D-321), whose renderers fill a mob's render state and draw nothing, since
+     * Horizon draws the mobs (TSLat's Entity Status makes its HUD icon from one).
+     */
+    public net.minecraft.client.renderer.entity.EntityRenderDispatcher getEntityRenderDispatcher() {
+        return kiln.EntityRenders.INSTANCE;
+    }
+
+    public net.minecraft.server.packs.repository.PackRepository getResourcePackRepository() {
+        return resourcePackRepository;
+    }
+    /** How the player last moved through a screen: Kiln's screens hear the mouse (Cloth Config and Fzzy Config ask). */
+    private net.minecraft.client.InputType lastInputType = net.minecraft.client.InputType.MOUSE;
+
+    public net.minecraft.client.InputType getLastInputType() {
+        return lastInputType;
+    }
+
+    public void setLastInputType(net.minecraft.client.InputType type) {
+        lastInputType = type == null ? net.minecraft.client.InputType.NONE : type;
+    }
+
+    /** The screen reader: one that says nothing (Fzzy Config's screen clears it as it closes). */
+    private final net.minecraft.client.GameNarrator narrator;
+
+    public net.minecraft.client.GameNarrator getNarrator() {
+        return narrator;
+    }
+
+    /** The game's renderer: Kiln's, which draws nothing and holds the camera (D-324). */
+    public net.minecraft.client.renderer.GameRenderer gameRenderer = new kiln.GameView();
+    /** The game's shader manager: Horizon compiles the shaders, so there is none (a name for the mods, D-346). */
+    public net.minecraft.client.renderer.ShaderManager getShaderManager() {
+        kiln.Missing.called("net.minecraft.client.Minecraft.getShaderManager");
+        return null;
+    }
+
+    /**
+     * The game's item model resolver: Kiln's resolves no model (Horizon draws the items), so a state it updates stays
+     * empty and a mod that draws an item through it draws nothing, as for an empty stack (Iceberg's item renderer,
+     * D-337), where a null one threw.
+     */
+    private net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver =
+            new net.minecraft.client.renderer.item.ItemModelResolver(null);
+
+    public net.minecraft.client.renderer.item.ItemModelResolver getItemModelResolver() {
+        return itemModelResolver;
+    }
+
+    /** The game's block colours: tints are Horizon's, a mod registers its own on them (D-343: WorldWeaver's). */
+    private final net.minecraft.client.color.block.BlockColors blockColors = new net.minecraft.client.color.block.BlockColors();
+
+    public net.minecraft.client.color.block.BlockColors getBlockColors() {
+        return blockColors;
+    }
+
+    /** The packets put off to the game's thread: Kiln has none to put off (PacketUtils), so one that holds nothing. */
+    private final net.minecraft.network.PacketProcessor packetProcessor = new net.minecraft.network.PacketProcessor(
+            Thread.currentThread());
+
+    public net.minecraft.network.PacketProcessor packetProcessor() {
+        return packetProcessor;
+    }
+    /** The entity models' layers: the model manager's (empty in Kiln, D-350). */
+    public net.minecraft.client.model.geom.EntityModelSet getEntityModels() {
+        return net.minecraft.client.model.geom.EntityModelSet.EMPTY;
+    }
+
+    /**
+     * Where the worlds are, never null (D-350: Bobby asks it whether the world it shows is a singleplayer one as a
+     * client level is made). Horizon keeps the worlds: Kiln's knows none of them by name.
+     */
+    private final net.minecraft.world.level.storage.LevelStorageSource kiln$levels =
+            new net.minecraft.world.level.storage.LevelStorageSource() {};
+
+    public net.minecraft.world.level.storage.LevelStorageSource getLevelSource() {
+        return kiln$levels;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public net.minecraft.client.renderer.GameRenderer gameRenderer;
     public void stop() { kiln.Missing.called("net.minecraft.client.Minecraft.stop"); }
-    public net.minecraft.client.renderer.item.ItemModelResolver getItemModelResolver() { kiln.Missing.called("net.minecraft.client.Minecraft.getItemModelResolver"); return null; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public static final net.minecraft.resources.Identifier DEFAULT_FONT = null;
+    public static final net.minecraft.resources.Identifier DEFAULT_FONT = net.minecraft.resources.Identifier.withDefaultNamespace("default");
     private java.util.concurrent.CompletableFuture<com.mojang.authlib.services.ProfileResult> profileFuture;
-    public java.lang.Object sdlEventHandler;
+    /** The window's events: those Kiln makes from the game's tick (its focus, D-304). */
+    public final com.mojang.blaze3d.platform.SDLEventHandler sdlEventHandler =
+            new com.mojang.blaze3d.platform.SDLEventHandler();
     public net.minecraft.client.DeltaTracker.Timer deltaTracker;
-    public java.lang.Object levelExtractor;
-    public java.lang.Object levelRenderer;
-    private net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+    /**
+     * The level's drawing, as the game's fields (D-315): Horizon draws it, so these only take a mod's calls (Cull
+     * Leaves' and Serene Seasons' {@code allChanged}, Particle Effects' read), each logged once as Kiln's missing.
+     */
+    public net.minecraft.client.renderer.LevelRenderer levelRenderer;
+    /** Made in the constructor, after the instance is set (D-316: Entity Culling's mixin into its constructor). */
+    public net.minecraft.client.renderer.extract.LevelExtractor levelExtractor;
     private java.net.Proxy proxy;
     private boolean offlineDeveloperMode;
-    public net.minecraft.server.packs.repository.PackRepository resourcePackRepository;
     public net.minecraft.client.sounds.MusicManager musicManager;
-    public java.lang.Object fontManager;
+    public net.minecraft.client.gui.font.FontManager fontManager;
     private com.mojang.authlib.minecraft.UserApiService userApiService;
-    private java.lang.Object playerSocialManager;
+    private net.minecraft.client.gui.screens.social.PlayerSocialManager playerSocialManager;
     private java.lang.Object remoteFriendListUpdateHandler;
-    private net.minecraft.client.multiplayer.ProfileKeyPairManager profileKeyPairManager;
+    private net.minecraft.client.multiplayer.ProfileKeyPairManager profileKeyPairManager =
+            net.minecraft.client.multiplayer.ProfileKeyPairManager.EMPTY_KEY_MANAGER;
     private com.mojang.realmsclient.gui.RealmsDataFetcher realmsDataFetcher;
     private net.minecraft.client.server.IntegratedServer singleplayerServer;
     public net.minecraft.world.entity.Entity crosshairPickEntity;
@@ -772,18 +979,64 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
     public static void crash(net.minecraft.client.Minecraft p0, java.io.File p1, net.minecraft.CrashReport p2, int p3) { kiln.Missing.called("net.minecraft.client.Minecraft.crash"); }
     public boolean isEnforceUnicode() { kiln.Missing.called("net.minecraft.client.Minecraft.isEnforceUnicode"); return false; }
     public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks() { kiln.Missing.called("net.minecraft.client.Minecraft.reloadResourcePacks"); return null; }
-    public net.minecraft.world.level.storage.LevelStorageSource getLevelSource() { kiln.Missing.called("net.minecraft.client.Minecraft.getLevelSource"); return null; }
-    public void exitWorldAndClose() { kiln.Missing.called("net.minecraft.client.Minecraft.exitWorldAndClose"); }
-    private void runTick(boolean p0) { kiln.Missing.called("net.minecraft.client.Minecraft.runTick"); }
-    public void renderFrame(boolean p0) { kiln.Missing.called("net.minecraft.client.Minecraft.renderFrame"); }
+    /**
+     * The game's quit from a world: the world left, then the client closed. Horizon quits; the body has the game's
+     * close call, where YACL's mixin frees its images (D-339).
+     */
+    public void exitWorldAndClose() {
+        close();
+    }
+    /**
+     * The game's loop's step, a frame: Horizon draws the frames, so Kiln runs it once, as the client's first frame
+     * ({@link #kiln$firstFrame}, D-361): its {@link #renderFrame} call is where mods finish loading late (XaeroLib
+     * freezes its registries there, which its server's start needs).
+     */
+    private void runTick(boolean advanceGameTime) {
+        renderFrame(advanceGameTime);
+    }
+
+    /** Whether the client's first frame ran. */
+    private boolean kiln$framed;
+
+    /** Kiln's own: the client's first frame ({@link #runTick}), once, after CLIENT_STARTED (D-361). */
+    public void kiln$firstFrame() {
+        if (kiln$framed) {
+            return;
+        }
+        kiln$framed = true;
+        // The frame runs on the client's thread, before its first tick: Xaero's World Map checks the thread there
+        // ("Wrong thread!" otherwise).
+        clientThread = Thread.currentThread();
+        try {
+            runTick(true);
+        } catch (RuntimeException | LinkageError e) {
+            kiln.Native.log("Kiln: a mod's code in the client's first frame failed: " + e);
+        }
+    }
+
+    /**
+     * A frame: Horizon draws them, so Kiln runs this only in the first frame ({@link #runTick}); the game's read of the
+     * vsync option is here for the mods' mixins in it to find (Dynamic FPS's, D-304).
+     */
+    public void renderFrame(boolean advanceGameTime) {
+        kiln$vsync = options.enableVsync().get();
+        // The game's frame turns to extracting the level's state here: Iceberg's render-tick event hooks it (D-339).
+        net.minecraft.util.profiling.Profiler.get().popPush("extract");
+    }
+
+    /** What {@link #renderFrame} last read of the vsync option. */
+    private boolean kiln$vsync;
     public boolean debugClientMetricsStart(java.util.function.Consumer<net.minecraft.network.chat.Component> p0) { kiln.Missing.called("net.minecraft.client.Minecraft.debugClientMetricsStart"); return false; }
     public boolean isRunning() { kiln.Missing.called("net.minecraft.client.Minecraft.isRunning"); return false; }
     public void pauseGame(boolean p0) { kiln.Missing.called("net.minecraft.client.Minecraft.pauseGame"); }
     public net.minecraft.client.sounds.MusicManager getMusicManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getMusicManager"); return null; }
     public boolean isMultiplayerServer() { kiln.Missing.called("net.minecraft.client.Minecraft.isMultiplayerServer"); return false; }
     public double getGpuUtilization() { kiln.Missing.called("net.minecraft.client.Minecraft.getGpuUtilization"); return 0.0; }
-    public net.minecraft.client.multiplayer.ProfileKeyPairManager getProfileKeyPairManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getProfileKeyPairManager"); return null; }
-    public java.lang.Object createWorldOpenFlows() { kiln.Missing.called("net.minecraft.client.Minecraft.createWorldOpenFlows"); return null; }
+    public net.minecraft.client.multiplayer.ProfileKeyPairManager getProfileKeyPairManager() { return profileKeyPairManager; }
+    /** The game's: opening worlds (Resourcify's world download asks for it); its questions are Horizon's (D-305). */
+    public net.minecraft.client.gui.screens.worldselection.WorldOpenFlows createWorldOpenFlows() {
+        return new net.minecraft.client.gui.screens.worldselection.WorldOpenFlows(this, null);
+    }
     public void doWorldLoad(net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess p0, net.minecraft.server.packs.repository.PackRepository p1, net.minecraft.server.WorldStem p2, java.util.Optional<net.minecraft.world.level.gamerules.GameRules> p3, boolean p4) { kiln.Missing.called("net.minecraft.client.Minecraft.doWorldLoad"); }
     public void disconnectWithSavingScreen() { kiln.Missing.called("net.minecraft.client.Minecraft.disconnectWithSavingScreen"); }
     public void disconnectWithProgressScreen() { kiln.Missing.called("net.minecraft.client.Minecraft.disconnectWithProgressScreen"); }
@@ -794,11 +1047,8 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
     public net.minecraft.CrashReport fillReport(net.minecraft.CrashReport p0) { kiln.Missing.called("net.minecraft.client.Minecraft.fillReport"); return null; }
     public static void fillReport(net.minecraft.client.Minecraft p0, net.minecraft.client.resources.language.LanguageManager p1, java.lang.String p2, net.minecraft.client.Options p3, net.minecraft.CrashReport p4) { kiln.Missing.called("net.minecraft.client.Minecraft.fillReport"); }
     public java.util.concurrent.CompletableFuture<java.lang.Void> delayTextureReload() { kiln.Missing.called("net.minecraft.client.Minecraft.delayTextureReload"); return null; }
-    public boolean isLocalServer() { kiln.Missing.called("net.minecraft.client.Minecraft.isLocalServer"); return false; }
     public com.mojang.authlib.GameProfile getGameProfile() { kiln.Missing.called("net.minecraft.client.Minecraft.getGameProfile"); return null; }
     public java.net.Proxy getProxy() { kiln.Missing.called("net.minecraft.client.Minecraft.getProxy"); return null; }
-    public java.lang.Object getShaderManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getShaderManager"); return null; }
-    public net.minecraft.server.packs.repository.PackRepository getResourcePackRepository() { kiln.Missing.called("net.minecraft.client.Minecraft.getResourcePackRepository"); return null; }
     public net.minecraft.server.packs.VanillaPackResources getVanillaPackResources() { kiln.Missing.called("net.minecraft.client.Minecraft.getVanillaPackResources"); return null; }
     public net.minecraft.client.resources.server.DownloadedPackSource getDownloadedPackSource() { kiln.Missing.called("net.minecraft.client.Minecraft.getDownloadedPackSource"); return null; }
     public java.nio.file.Path getResourcePackDirectory() { kiln.Missing.called("net.minecraft.client.Minecraft.getResourcePackDirectory"); return null; }
@@ -808,30 +1058,68 @@ public class Minecraft extends net.minecraft.util.thread.BlockableEventLoop<Runn
     public void setCameraEntity(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.client.Minecraft.setCameraEntity"); }
     public boolean shouldEntityAppearGlowing(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.client.Minecraft.shouldEntityAppearGlowing"); return false; }
     public java.lang.Thread getRunningThread() { kiln.Missing.called("net.minecraft.client.Minecraft.getRunningThread"); return null; }
-    public java.lang.Object getEntityRenderDispatcher() { kiln.Missing.called("net.minecraft.client.Minecraft.getEntityRenderDispatcher"); return null; }
-    public java.lang.Object getBlockEntityRenderDispatcher() { kiln.Missing.called("net.minecraft.client.Minecraft.getBlockEntityRenderDispatcher"); return null; }
-    public java.lang.Object getMapRenderer() { kiln.Missing.called("net.minecraft.client.Minecraft.getMapRenderer"); return null; }
+    public net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher getBlockEntityRenderDispatcher() { kiln.Missing.called("net.minecraft.client.Minecraft.getBlockEntityRenderDispatcher"); return null; }
+    public net.minecraft.client.renderer.MapRenderer getMapRenderer() { kiln.Missing.called("net.minecraft.client.Minecraft.getMapRenderer"); return null; }
     public com.mojang.datafixers.DataFixer getFixerUpper() { kiln.Missing.called("net.minecraft.client.Minecraft.getFixerUpper"); return null; }
-    public net.minecraft.client.color.block.BlockColors getBlockColors() { kiln.Missing.called("net.minecraft.client.Minecraft.getBlockColors"); return null; }
     public boolean showOnlyReducedInfo() { kiln.Missing.called("net.minecraft.client.Minecraft.showOnlyReducedInfo"); return false; }
     public net.minecraft.client.tutorial.Tutorial getTutorial() { kiln.Missing.called("net.minecraft.client.Minecraft.getTutorial"); return null; }
     public net.minecraft.client.HotbarManager getHotbarManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getHotbarManager"); return null; }
     public net.minecraft.client.resources.palette.PalettedTextureManager getPalettedTextureManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getPalettedTextureManager"); return null; }
     public net.minecraft.client.resources.MapTextureManager getMapTextureManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getMapTextureManager"); return null; }
-    public java.lang.Object getPlayerSocialManager() { kiln.Missing.called("net.minecraft.client.Minecraft.getPlayerSocialManager"); return null; }
-    public java.lang.Object windowSurface() { kiln.Missing.called("net.minecraft.client.Minecraft.windowSurface"); return null; }
-    public java.lang.Object getFramerateLimitTracker() { kiln.Missing.called("net.minecraft.client.Minecraft.getFramerateLimitTracker"); return null; }
+    /**
+     * The players hidden from chat (D-328: typed, it was a stale Object): one manager for the game; Kiln has no social
+     * service, so what it asks of one is name only.
+     */
+    public net.minecraft.client.gui.screens.social.PlayerSocialManager getPlayerSocialManager() {
+        if (playerSocialManager == null) {
+            playerSocialManager = new net.minecraft.client.gui.screens.social.PlayerSocialManager(this, null, null, null);
+        }
+        return playerSocialManager;
+    }
+    public com.mojang.renderpearl.api.device.GpuSurface windowSurface() { kiln.Missing.called("net.minecraft.client.Minecraft.windowSurface"); return null; }
+    /** The frame rate the window is held to, as the mods' mixins make it (D-304). */
+    public com.mojang.blaze3d.platform.FramerateLimitTracker getFramerateLimitTracker() {
+        if (framerateLimitTracker == null) {
+            framerateLimitTracker = new com.mojang.blaze3d.platform.FramerateLimitTracker(options, this);
+        }
+        return framerateLimitTracker;
+    }
+
+    private com.mojang.blaze3d.platform.FramerateLimitTracker framerateLimitTracker;
     public void updateMaxMipLevel(int p0) { kiln.Missing.called("net.minecraft.client.Minecraft.updateMaxMipLevel"); }
-    public net.minecraft.client.model.geom.EntityModelSet getEntityModels() { kiln.Missing.called("net.minecraft.client.Minecraft.getEntityModels"); return null; }
-    public net.minecraft.client.InputType getLastInputType() { kiln.Missing.called("net.minecraft.client.Minecraft.getLastInputType"); return null; }
-    public void setLastInputType(net.minecraft.client.InputType p0) { kiln.Missing.called("net.minecraft.client.Minecraft.setLastInputType"); }
-    public net.minecraft.client.GameNarrator getNarrator() { kiln.Missing.called("net.minecraft.client.Minecraft.getNarrator"); return null; }
     public net.minecraft.client.multiplayer.chat.report.ReportingContext getReportingContext() { kiln.Missing.called("net.minecraft.client.Minecraft.getReportingContext"); return null; }
     public net.minecraft.world.level.validation.DirectoryValidator directoryValidator() { kiln.Missing.called("net.minecraft.client.Minecraft.directoryValidator"); return null; }
     public net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache() { kiln.Missing.called("net.minecraft.client.Minecraft.playerSkinRenderCache"); return null; }
     public void invalidateSurfaceConfiguration() { kiln.Missing.called("net.minecraft.client.Minecraft.invalidateSurfaceConfiguration"); }
-    public net.minecraft.network.PacketProcessor packetProcessor() { kiln.Missing.called("net.minecraft.client.Minecraft.packetProcessor"); return null; }
-    public void pick(float p0) { kiln.Missing.called("net.minecraft.client.Minecraft.pick"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public boolean isLocalPlayer(java.util.UUID p0) { kiln.Missing.called("net.minecraft.client.Minecraft.isLocalPlayer"); return false; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

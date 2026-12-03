@@ -6,8 +6,21 @@ package net.minecraft.world.entity.monster.zombie;
 public class Zombie extends net.minecraft.world.entity.monster.Monster {
     public Zombie(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.Zombie> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public Zombie(net.minecraft.world.level.Level p0) { super((net.minecraft.world.entity.EntityType) null, p0); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.defineSynchedData"); }
     public boolean isBaby() { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.isBaby"); return false; }
     public void setBaby(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.setBaby"); }
+    public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.onSyncedDataUpdated"); }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.hurtServer"); return false; }
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.doHurtTarget"); return false; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.readAdditionalSaveData"); }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.wantsToPickUp"); return false; }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.zombie.Zombie.finalizeSpawn"); return null; }
     protected Zombie() { super(); }
+    public static class ZombieGroupData implements net.minecraft.world.entity.SpawnGroupData {
+        public ZombieGroupData(boolean p0, boolean p1) {  }
+        protected ZombieGroupData() {  }
+    }
 }

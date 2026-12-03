@@ -30,6 +30,7 @@ public class BuiltInBlockModels {
     public static net.minecraft.client.renderer.block.model.BlockModel.Unbaked createEnchantingTable() { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.createEnchantingTable"); return kiln.Constants.nothing(net.minecraft.client.renderer.block.model.BlockModel.Unbaked.class); }
     public static <P extends java.lang.Comparable<P>> net.minecraft.client.renderer.block.BuiltInBlockModels.SpecialModelFactory specialModelWithPropertyDispatch(net.minecraft.world.level.block.state.properties.Property<P> p0, java.util.function.Function<P, net.minecraft.client.renderer.block.model.BlockModel.Unbaked> p1) { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.specialModelWithPropertyDispatch"); return null; }
     public static <P1 extends java.lang.Comparable<P1>, P2 extends java.lang.Comparable<P2>> net.minecraft.client.renderer.block.BuiltInBlockModels.SpecialModelFactory specialModelWithPropertyDispatch(net.minecraft.world.level.block.state.properties.Property<P1> p0, net.minecraft.world.level.block.state.properties.Property<P2> p1, java.util.function.BiFunction<P1, P2, net.minecraft.client.renderer.block.model.BlockModel.Unbaked> p2) { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.specialModelWithPropertyDispatch"); return null; }
+    public static java.util.Map<net.minecraft.world.level.block.state.BlockState, net.minecraft.client.renderer.block.model.BlockModel.Unbaked> createBlockModels(net.minecraft.client.color.block.BlockColors p0) { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.createBlockModels"); return new java.util.HashMap<>(); }
     public static class Builder {
         public void put(net.minecraft.client.renderer.block.BuiltInBlockModels.ModelFactory p0, net.minecraft.world.level.block.Block p1, net.minecraft.world.level.block.Block p2) { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.Builder.put"); }
         public void put(net.minecraft.client.renderer.block.model.BlockModel.Unbaked p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.Builder.put"); }
@@ -37,6 +38,7 @@ public class BuiltInBlockModels {
         protected Builder() {  }
     }
     public static interface SpecialModelFactory extends net.minecraft.client.renderer.block.BuiltInBlockModels.ModelFactory {
+        default net.minecraft.client.renderer.block.model.BlockModel.Unbaked create(net.minecraft.client.color.block.BlockColors p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.client.renderer.block.BuiltInBlockModels.SpecialModelFactory.create"); return null; }
         net.minecraft.client.renderer.block.model.BlockModel.Unbaked createSpecial(net.minecraft.world.level.block.state.BlockState p0);
     }
     public static interface ModelFactory {

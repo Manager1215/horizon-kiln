@@ -12,6 +12,6 @@ public enum Rotation implements net.minecraft.util.StringRepresentable {
     public net.minecraft.core.Direction rotate(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.world.level.block.Rotation.rotate"); return null; }
     public int rotate(int p0, int p1) { kiln.Missing.called("net.minecraft.world.level.block.Rotation.rotate"); return 0; }
     public static net.minecraft.world.level.block.Rotation getRandom(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.block.Rotation.getRandom"); return null; }
-    public static java.util.List<net.minecraft.world.level.block.Rotation> getShuffled(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.block.Rotation.getShuffled"); return null; }
+    public static java.util.List<net.minecraft.world.level.block.Rotation> getShuffled(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.block.Rotation.getShuffled"); return new java.util.ArrayList<>(); }
     public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.world.level.block.Rotation.getSerializedName"); return null; }
 }

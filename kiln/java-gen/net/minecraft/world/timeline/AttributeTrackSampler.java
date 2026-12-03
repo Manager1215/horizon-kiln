@@ -3,8 +3,7 @@
 
 package net.minecraft.world.timeline;
 
-public class AttributeTrackSampler<Value, Argument> implements net.minecraft.world.attribute.EnvironmentAttributeLayer.TimeBased<Value> {
+public class AttributeTrackSampler<Value, Argument> {
     public AttributeTrackSampler(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock> p0, java.util.Optional<java.lang.Integer> p1, net.minecraft.world.attribute.modifier.AttributeModifier<Value, Argument> p2, net.minecraft.util.KeyframeTrack<Argument> p3, net.minecraft.world.attribute.LerpFunction<Argument> p4, net.minecraft.world.clock.ClockManager p5) {  }
-    public Value applyTimeBased(Value p0, int p1) { kiln.Missing.called("net.minecraft.world.timeline.AttributeTrackSampler.applyTimeBased"); return null; }
     protected AttributeTrackSampler() {  }
 }

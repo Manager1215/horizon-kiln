@@ -6,9 +6,15 @@ package net.minecraft.server;
 public class PlayerAdvancements {
     public net.minecraft.server.level.ServerPlayer player;
     public PlayerAdvancements(com.mojang.datafixers.DataFixer p0, net.minecraft.server.players.PlayerList p1, net.minecraft.server.ServerAdvancementManager p2, java.nio.file.Path p3, net.minecraft.server.level.ServerPlayer p4) {  }
+    public void setPlayer(net.minecraft.server.level.ServerPlayer p0) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.setPlayer"); }
     public void clearTriggers() { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.clearTriggers"); }
     private void registerListeners(net.minecraft.server.ServerAdvancementManager p0) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.registerListeners"); }
     public boolean award(net.minecraft.advancements.AdvancementHolder p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.award"); return false; }
+    public boolean revoke(net.minecraft.advancements.AdvancementHolder p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.revoke"); return false; }
     public net.minecraft.advancements.AdvancementProgress getOrStartProgress(net.minecraft.advancements.AdvancementHolder p0) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.getOrStartProgress"); return null; }
+    private <T extends net.minecraft.advancements.CriterionTriggerInstance> void addListener(net.minecraft.advancements.triggers.Criterion<T> p0, net.minecraft.server.PlayerAdvancements.TriggerInstanceKey p1) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.addListener"); }
+    private <T extends net.minecraft.advancements.CriterionTriggerInstance> void removeListener(net.minecraft.advancements.triggers.CriterionTrigger<T> p0, net.minecraft.server.PlayerAdvancements.TriggerInstanceKey p1) { kiln.Missing.called("net.minecraft.server.PlayerAdvancements.removeListener"); }
     protected PlayerAdvancements() {  }
+    public static record TriggerInstanceKey(net.minecraft.advancements.AdvancementHolder advancement, java.lang.String criterion) {
+    }
 }

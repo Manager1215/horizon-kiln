@@ -4,6 +4,7 @@
 package net.minecraft.world.entity.ai.control;
 
 public class LookControl implements net.minecraft.world.entity.ai.control.Control {
+    protected net.minecraft.world.entity.Mob mob;
     public LookControl(net.minecraft.world.entity.Mob p0) {  }
     public void setLookAt(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.ai.control.LookControl.setLookAt"); }
     public void setLookAt(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.ai.control.LookControl.setLookAt"); }

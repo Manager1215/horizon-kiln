@@ -4,11 +4,13 @@
 package net.minecraft.world.entity;
 
 public class EntitySelector {
-    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> ENTITY_STILL_ALIVE = null;
-    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> CONTAINER_ENTITY_SELECTOR = null;
-    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> NO_CREATIVE_OR_SPECTATOR = null;
-    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> NO_SPECTATORS = null;
-    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> CAN_BE_PICKED = null;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> ENTITY_STILL_ALIVE = x -> true;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> LIVING_ENTITY_STILL_ALIVE = x -> true;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> CONTAINER_ENTITY_SELECTOR = x -> true;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> NO_CREATIVE_OR_SPECTATOR = x -> true;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> NO_SPECTATORS = x -> true;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> CAN_BE_COLLIDED_WITH = x -> true;
+    public static final java.util.function.Predicate<net.minecraft.world.entity.Entity> CAN_BE_PICKED = x -> true;
     public static java.util.function.Predicate<net.minecraft.world.entity.Entity> pushableBy(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.EntitySelector.pushableBy"); return kiln.Constants.nothing(java.util.function.Predicate.class); }
     protected EntitySelector() {  }
 }

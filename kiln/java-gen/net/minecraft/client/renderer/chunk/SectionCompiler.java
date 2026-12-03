@@ -6,4 +6,7 @@ package net.minecraft.client.renderer.chunk;
 public class SectionCompiler {
     public SectionCompiler(boolean p0, boolean p1, net.minecraft.client.renderer.block.BlockStateModelSet p2, net.minecraft.client.renderer.block.FluidStateModelSet p3, net.minecraft.client.color.block.BlockColors p4) {  }
     protected SectionCompiler() {  }
+    public static class Results {
+        public Results() {  }
+    }
 }

@@ -14,4 +14,9 @@ public class SelectItemModel<T> implements net.minecraft.client.renderer.item.It
     }
     public static record UnbakedSwitch<P extends net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty<T>, T>(P property, java.util.List<net.minecraft.client.renderer.item.SelectItemModel.SwitchCase<T>> cases) {
     }
+    public static record Unbaked(java.util.Optional<com.mojang.math.Transformation> transformation, net.minecraft.client.renderer.item.SelectItemModel.UnbakedSwitch<?, ?> unbakedSwitch, java.util.Optional<net.minecraft.client.renderer.item.ItemModel.Unbaked> fallback) implements net.minecraft.client.renderer.item.ItemModel.Unbaked {
+        public com.mojang.serialization.MapCodec<net.minecraft.client.renderer.item.SelectItemModel.Unbaked> type() { kiln.Missing.called("net.minecraft.client.renderer.item.SelectItemModel.Unbaked.type"); return kiln.Constants.mapCodec("net.minecraft.client.renderer.item.SelectItemModel.Unbaked.type"); }
+        public net.minecraft.client.renderer.item.ItemModel bake(net.minecraft.client.renderer.item.ItemModel.BakingContext p0, org.joml.Matrix4fc p1) { kiln.Missing.called("net.minecraft.client.renderer.item.SelectItemModel.Unbaked.bake"); return null; }
+        public void resolveDependencies(net.minecraft.client.resources.model.ResolvableModel.Resolver p0) { kiln.Missing.called("net.minecraft.client.renderer.item.SelectItemModel.Unbaked.resolveDependencies"); }
+    }
 }

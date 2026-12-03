@@ -10,6 +10,7 @@ public abstract class DistanceManager {
     private net.minecraft.server.level.DistanceManager.PlayerTicketTracker playerTicketManager;
     public int simulationDistance;
     protected DistanceManager(net.minecraft.world.level.TicketStorage p0, java.util.concurrent.Executor p1, java.util.concurrent.Executor p2) {  }
+    protected abstract net.minecraft.server.level.ChunkHolder getChunk(long p0);
     public boolean runAllUpdates(net.minecraft.server.level.ChunkMap p0) { kiln.Missing.called("net.minecraft.server.level.DistanceManager.runAllUpdates"); return false; }
     public boolean inEntityTickingRange(long p0) { kiln.Missing.called("net.minecraft.server.level.DistanceManager.inEntityTickingRange"); return false; }
     protected void updatePlayerTickets(int p0) { kiln.Missing.called("net.minecraft.server.level.DistanceManager.updatePlayerTickets"); }

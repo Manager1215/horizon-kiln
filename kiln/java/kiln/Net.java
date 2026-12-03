@@ -484,11 +484,34 @@ public final class Net {
         }
     }
 
+    /**
+     * Kiln's own: an effect for {@code player} that a mod's code made outside the server's calls (a {@code tell_to}
+     * line of a command answered from the mod's own thread, D-281): it goes with the next call's effects, in turn with
+     * the player's payloads.
+     */
+    public static void later(java.util.UUID player, String effect) {
+        synchronized (waitingFor) {
+            waitingFor.computeIfAbsent(player, k -> new java.util.ArrayDeque<>()).add(effect);
+        }
+        if (Server.inCall()) {
+            flush();
+        }
+    }
+
+    /**
+     * How many parts the server sent to the players, and how many came to the window ({@code from_server}): a pickup
+     * waits for what a mod's server code sent when the item was touched, as the game's connection keeps their order
+     * (D-358).
+     */
+    static final java.util.concurrent.atomic.AtomicInteger SENT = new java.util.concurrent.atomic.AtomicInteger();
+    static final java.util.concurrent.atomic.AtomicInteger HEARD = new java.util.concurrent.atomic.AtomicInteger();
+
     static void send(ServerPlayer player, byte[] packed) {
         synchronized (waitingFor) {
             java.util.ArrayDeque<String> queue = waitingFor.computeIfAbsent(player.getUUID(), k -> new java.util.ArrayDeque<>());
             for (byte[] part : parts(packed)) {
                 queue.add("net " + player.getUUID() + " " + HEX.formatHex(part));
+                SENT.incrementAndGet();
             }
         }
         if (Server.inCall()) {

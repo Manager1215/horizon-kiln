@@ -5,5 +5,9 @@ package net.minecraft.world.entity.animal.golem;
 
 public abstract class AbstractGolem extends net.minecraft.world.entity.PathfinderMob {
     protected AbstractGolem(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.golem.AbstractGolem> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.AbstractGolem.getAmbientSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.animal.golem.AbstractGolem.getHurtSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    protected net.minecraft.sounds.SoundEvent getDeathSound() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.AbstractGolem.getDeathSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    public int getAmbientSoundInterval() { kiln.Missing.called("net.minecraft.world.entity.animal.golem.AbstractGolem.getAmbientSoundInterval"); return 0; }
     protected AbstractGolem() { super(); }
 }

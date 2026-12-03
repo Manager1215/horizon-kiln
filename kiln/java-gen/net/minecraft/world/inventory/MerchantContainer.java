@@ -15,6 +15,7 @@ public class MerchantContainer implements net.minecraft.world.Container {
     public void setChanged() { kiln.Missing.called("net.minecraft.world.inventory.MerchantContainer.setChanged"); }
     public void updateSellItem() { kiln.Missing.called("net.minecraft.world.inventory.MerchantContainer.updateSellItem"); }
     public net.minecraft.world.item.trading.MerchantOffer getActiveOffer() { kiln.Missing.called("net.minecraft.world.inventory.MerchantContainer.getActiveOffer"); return null; }
+    public void setSelectionHint(int p0) { kiln.Missing.called("net.minecraft.world.inventory.MerchantContainer.setSelectionHint"); }
     public void clearContent() { kiln.Missing.called("net.minecraft.world.inventory.MerchantContainer.clearContent"); }
     protected MerchantContainer() {  }
 }

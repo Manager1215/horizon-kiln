@@ -3,6 +3,8 @@
 
 package net.minecraft.network;
 
-public class PacketDecoder<T extends net.minecraft.network.PacketListener> {
-    protected PacketDecoder() {}
+public class PacketDecoder<T extends net.minecraft.network.PacketListener> extends io.netty.handler.codec.ByteToMessageDecoder implements net.minecraft.network.ProtocolSwapHandler {
+    public PacketDecoder(net.minecraft.network.ProtocolInfo<T> p0) {  }
+    protected void decode(io.netty.channel.ChannelHandlerContext p0, io.netty.buffer.ByteBuf p1, java.util.List<java.lang.Object> p2) { kiln.Missing.called("net.minecraft.network.PacketDecoder.decode"); }
+    protected PacketDecoder() {  }
 }

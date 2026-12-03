@@ -4,10 +4,10 @@
 package net.minecraft.data.worldgen.placement;
 
 public class MiscOverworldPlacements {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> LAKE_LAVA_UNDERGROUND = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> DISK_CLAY = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> DISK_GRAVEL = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> DISK_SAND = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SPRING_LAVA = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> LAKE_LAVA_UNDERGROUND = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("lake_lava_underground"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> DISK_CLAY = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("disk_clay"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> DISK_GRAVEL = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("disk_gravel"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> DISK_SAND = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("disk_sand"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SPRING_LAVA = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("spring_lava"));
     public MiscOverworldPlacements() {  }
 }

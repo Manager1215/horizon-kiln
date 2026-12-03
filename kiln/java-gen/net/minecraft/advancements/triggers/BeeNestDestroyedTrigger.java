@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class BeeNestDestroyedTrigger {
-    public BeeNestDestroyedTrigger() {  }
+public class BeeNestDestroyedTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.BeeNestDestroyedTrigger.TriggerInstance> {
+    public BeeNestDestroyedTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.BeeNestDestroyedTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.BeeNestDestroyedTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.BeeNestDestroyedTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.level.block.Block>> block, java.util.Optional<net.minecraft.advancements.predicates.StatePropertiesPredicate> state, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item, net.minecraft.advancements.predicates.MinMaxBounds.Ints beesInside) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

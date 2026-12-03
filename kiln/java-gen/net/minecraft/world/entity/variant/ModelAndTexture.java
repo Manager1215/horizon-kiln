@@ -4,4 +4,5 @@
 package net.minecraft.world.entity.variant;
 
 public record ModelAndTexture<T>(T model, net.minecraft.core.ClientAsset.ResourceTexture asset) {
+    public ModelAndTexture(T p0, net.minecraft.resources.Identifier p1) { this(p0, (net.minecraft.core.ClientAsset.ResourceTexture) null); }
 }

@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `chat`: how much the chat keeps, the lines' indicator bar, a new line's intro, and a message's content
+# changed after it arrived. README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-chat"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "chat"
+file = "crates/horizon-client-render/src/chat.rs"
+name = "gap_chat"
+source = "gap_chat.rs"
+visibility = "pub"
+
+[[injection]]
+id = "chat-push-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::chat::Chat::push_message"
+helper = "gap_chat_push_hook.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "font", ty = "&crate::font::Font", value = "font" },
+  { name = "message", ty = "&Message", value = "&message" },
+  { name = "focused", ty = "bool", value = "focused" },
+]
+
+[[injection]]
+id = "chat-lines-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::chat::Chat::add_lines"
+helper = "gap_chat_lines_hook.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "font", ty = "&crate::font::Font", value = "font" },
+  { name = "message", ty = "&Message", value = "message" },
+  { name = "focused", ty = "bool", value = "focused" },
+]
+
+[[injection]]
+id = "chat-recent-hook"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::chat::Chat::add_recent"
+helper = "gap_chat_recent_hook.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "message", ty = "&str", value = "message" },
+]
+
+[[injection]]
+id = "chat-frame-hook"
+kind = "HEAD"
+target = "horizon_client_render::chat::Chat::layout"
+helper = "gap_chat_frame_hook.rs"
+bindings = [
+  { name = "ticks", ty = "f32", value = "ticks" },
+]
+
+[[injection]]
+id = "chat-layout-hook"
+kind = "RETURN"
+target = "horizon_client_render::chat::Chat::layout"
+helper = "gap_chat_layout_hook.rs"
+bindings = [
+  { name = "chat", ty = "&Chat", value = "&*self" },
+  { name = "ticks", ty = "f32", value = "ticks" },
+  { name = "value", ty = "Vec<GuiDraw>", value = "$value" },
+]
+
+[[injection]]
+id = "chat-alpha-hook"
+kind = "RETURN"
+target = "horizon_client_render::chat::time_alpha"
+helper = "gap_chat_alpha_hook.rs"
+bindings = [
+  { name = "added", ty = "u64", value = "added" },
+  { name = "value", ty = "f32", value = "$value" },
+]
+
+[[injection]]
+id = "chat-indicator-hook"
+kind = "BEFORE_CALL"
+target = "horizon_client::game::chat::Game<'_>::draw_chat"
+selector = "self.ui.chat.draw"
+require = 1
+ordinal = 0
+helper = "gap_chat_indicator_hook.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]

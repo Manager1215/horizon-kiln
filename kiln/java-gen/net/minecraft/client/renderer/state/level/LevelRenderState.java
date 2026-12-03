@@ -3,8 +3,19 @@
 
 package net.minecraft.client.renderer.state.level;
 
-public class LevelRenderState {
+public class LevelRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
     public net.minecraft.client.renderer.state.level.CameraRenderState cameraRenderState;
+    public net.minecraft.client.renderer.state.level.PlayerRenderState playerRenderState;
+    public java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState> entityRenderStates;
+    public java.util.List<net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> blockEntityRenderStates;
     public net.minecraft.client.renderer.state.level.BlockOutlineRenderState blockOutlineRenderState;
+    public net.minecraft.client.renderer.state.level.SkyRenderState skyRenderState;
+    public long gameTime;
+    public float worldPartialTicks;
+    public boolean render3dCrosshair;
+    public boolean shouldUseMultiDrawIndirectForTerrain;
+    public net.minecraft.client.renderer.state.level.ChunkLoadingRenderState chunkLoadingRenderState;
+    public boolean shouldShowEntityOutlines;
     public LevelRenderState() {  }
+    public void reset() { kiln.Missing.called("net.minecraft.client.renderer.state.level.LevelRenderState.reset"); }
 }

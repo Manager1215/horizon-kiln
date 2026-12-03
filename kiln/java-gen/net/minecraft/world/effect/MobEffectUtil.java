@@ -6,4 +6,5 @@ package net.minecraft.world.effect;
 public class MobEffectUtil {
     public MobEffectUtil() {  }
     public static net.minecraft.network.chat.Component formatDuration(net.minecraft.world.effect.MobEffectInstance p0, float p1, float p2) { kiln.Missing.called("net.minecraft.world.effect.MobEffectUtil.formatDuration"); return kiln.Constants.nothing(net.minecraft.network.chat.Component.class); }
+    public static boolean hasWaterBreathing(net.minecraft.world.entity.LivingEntity p0) { kiln.Missing.called("net.minecraft.world.effect.MobEffectUtil.hasWaterBreathing"); return false; }
 }

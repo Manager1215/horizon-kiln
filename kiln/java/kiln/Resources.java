@@ -34,22 +34,31 @@ import net.minecraft.server.packs.resources.ResourceManager;
  * Fabric puts the mods' packs above vanilla's. Files only: Kiln reads no pack's settings.
  */
 public final class Resources implements ResourceManager {
-    public static final Resources INSTANCE = new Resources();
+    public static final Resources INSTANCE = new Resources("assets");
+    /**
+     * The server's resources ({@code MinecraftServer.getResourceManager}, D-349): the same packs' {@code data}, the
+     * game's at the bottom, each mod's jar above (BCLib's WorldWeaver reads its story files there at SERVER_STARTED).
+     * The world's own datapacks are Horizon's.
+     */
+    public static final Resources DATA = new Resources("data");
 
+    private final String root;
     private List<Pack> packs;
 
-    private Resources() {}
+    private Resources(String root) {
+        this.root = root;
+    }
 
-    /** A pack: the game's folder, or a mod's jar. */
-    private record Pack(String id, Path folder, Path jar) implements PackResources {
+    /** A pack: the game's folder, or a mod's jar; its files under {@code root} ({@code assets} or {@code data}). */
+    private record Pack(String id, Path folder, Path jar, String root) implements PackResources {
         @Override
         public String packId() {
             return id;
         }
 
-        /** Its file at {@code assets/<namespace>/<path>}, if it has one. */
+        /** Its file at {@code <root>/<namespace>/<path>}, if it has one. */
         Optional<Resource> find(Identifier id) {
-            String name = "assets/" + id.getNamespace() + "/" + id.getPath();
+            String name = root + "/" + id.getNamespace() + "/" + id.getPath();
             if (folder != null) {
                 Path file = folder.resolve(name).normalize();
                 return file.startsWith(folder) && Files.isRegularFile(file)
@@ -79,22 +88,22 @@ public final class Resources implements ResourceManager {
             }));
         }
 
-        /** Every file of it under {@code assets/<namespace>/<path>/}, by id. */
+        /** Every file of it under {@code <root>/<namespace>/<path>/}, by id. */
         Map<Identifier, Resource> under(String path) {
             Map<Identifier, Resource> found = new TreeMap<>(java.util.Comparator.comparing(Identifier::toString));
             try {
                 if (folder != null) {
-                    Path assets = folder.resolve("assets");
+                    Path assets = folder.resolve(root);
                     if (!Files.isDirectory(assets)) {
                         return found;
                     }
                     try (Stream<Path> namespaces = Files.list(assets)) {
                         for (Path ns : namespaces.toList()) {
-                            Path root = ns.resolve(path);
-                            if (!Files.isDirectory(root)) {
+                            Path top = ns.resolve(path);
+                            if (!Files.isDirectory(top)) {
                                 continue;
                             }
-                            try (Stream<Path> files = Files.walk(root, java.nio.file.FileVisitOption.FOLLOW_LINKS)) {
+                            try (Stream<Path> files = Files.walk(top, java.nio.file.FileVisitOption.FOLLOW_LINKS)) {
                                 for (Path f : files.filter(Files::isRegularFile).toList()) {
                                     String rest = ns.relativize(f).toString().replace('\\', '/');
                                     Identifier id = identifier(ns.getFileName().toString(), rest);
@@ -109,7 +118,7 @@ public final class Resources implements ResourceManager {
                     try (JarFile in = new JarFile(jar.toFile())) {
                         for (JarEntry e : java.util.Collections.list(in.entries())) {
                             String[] parts = e.getName().split("/", 3);
-                            if (e.isDirectory() || parts.length < 3 || !parts[0].equals("assets")
+                            if (e.isDirectory() || parts.length < 3 || !parts[0].equals(root)
                                     || !parts[2].startsWith(path + "/")) {
                                 continue;
                             }
@@ -130,7 +139,7 @@ public final class Resources implements ResourceManager {
             Set<String> found = new TreeSet<>();
             try {
                 if (folder != null) {
-                    Path assets = folder.resolve("assets");
+                    Path assets = folder.resolve(root);
                     if (Files.isDirectory(assets)) {
                         try (Stream<Path> namespaces = Files.list(assets)) {
                             namespaces.filter(Files::isDirectory).forEach(p -> found.add(p.getFileName().toString()));
@@ -140,7 +149,7 @@ public final class Resources implements ResourceManager {
                     try (JarFile in = new JarFile(jar.toFile())) {
                         for (JarEntry e : java.util.Collections.list(in.entries())) {
                             String[] parts = e.getName().split("/", 3);
-                            if (parts.length >= 3 && parts[0].equals("assets") && !parts[1].isEmpty()) {
+                            if (parts.length >= 3 && parts[0].equals(root) && !parts[1].isEmpty()) {
                                 found.add(parts[1]);
                             }
                         }
@@ -164,7 +173,7 @@ public final class Resources implements ResourceManager {
             List<Pack> found = new ArrayList<>();
             String game = System.getProperty("kiln.resources", "");
             if (!game.isEmpty() && Files.isDirectory(Path.of(game))) {
-                found.add(new Pack("vanilla", Path.of(game).toAbsolutePath().normalize(), null));
+                found.add(new Pack("vanilla", Path.of(game).toAbsolutePath().normalize(), null, root));
             }
             try {
                 Enumeration<URL> manifests = Resources.class.getClassLoader().getResources("fabric.mod.json");
@@ -183,7 +192,7 @@ public final class Resources implements ResourceManager {
                     } catch (RuntimeException e) {
                         // The jar's name stands for its id.
                     }
-                    found.add(new Pack(id, null, jar));
+                    found.add(new Pack(id, null, jar, root));
                 }
             } catch (IOException | java.net.URISyntaxException e) {
                 Host.send("log", "Kiln can't list the mods' resources: " + e);

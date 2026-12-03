@@ -4,11 +4,13 @@
 package net.minecraft.util;
 
 public class LightCoordsUtil {
+    public static final int MAX_SMOOTH_LIGHT_LEVEL = 240;
     public LightCoordsUtil() {  }
     public static int pack(int p0, int p1) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.pack"); return 0; }
     public static int block(int p0) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.block"); return 0; }
     public static int sky(int p0) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.sky"); return 0; }
     public static int withBlock(int p0, int p1) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.withBlock"); return 0; }
+    public static int max(int p0, int p1) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.max"); return 0; }
     public static int lightCoordsWithEmission(int p0, int p1) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.lightCoordsWithEmission"); return 0; }
     public static int smoothBlend(int p0, int p1, int p2, int p3) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.smoothBlend"); return 0; }
     public static int smoothWeightedBlend(int p0, int p1, int p2, int p3, float p4, float p5, float p6, float p7) { kiln.Missing.called("net.minecraft.util.LightCoordsUtil.smoothWeightedBlend"); return 0; }

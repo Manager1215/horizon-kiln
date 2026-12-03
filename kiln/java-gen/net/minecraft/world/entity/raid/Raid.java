@@ -7,8 +7,9 @@ public class Raid {
     public Raid(net.minecraft.core.BlockPos p0, net.minecraft.world.Difficulty p1) {  }
     public boolean isOver() { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.isOver"); return false; }
     public boolean isVictory() { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.isVictory"); return false; }
-    public java.util.Set<net.minecraft.world.entity.raid.Raider> getAllRaiders() { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.getAllRaiders"); return null; }
+    public java.util.Set<net.minecraft.world.entity.raid.Raider> getAllRaiders() { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.getAllRaiders"); return new java.util.HashSet<>(); }
     public int getGroupsSpawned() { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.getGroupsSpawned"); return 0; }
+    public void stop() { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.stop"); }
     public static net.minecraft.world.item.ItemStack getOminousBannerInstance(net.minecraft.core.HolderGetter<net.minecraft.world.level.block.entity.BannerPattern> p0) { kiln.Missing.called("net.minecraft.world.entity.raid.Raid.getOminousBannerInstance"); return null; }
     protected Raid() {  }
     public static enum RaiderType {

@@ -1,0 +1,1167 @@
+{
+ "about": "entity-models-3 tries (D-316 follow-up)",
+ "mods": [
+  {
+   "id": "carryon",
+   "name": "Carry On",
+   "version": "2.12.2",
+   "feature": "Shift and right-click a block (a chest with its contents) or a mob with empty hands to pick it up and carry it; right-click again to put it down.",
+   "kind": "gameplay",
+   "content": false,
+   "not_yet": null,
+   "conflicts": [],
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/9UKSKr1K/carryon-fabric-26.3-2.12.2.jar",
+    "sha256": "a7cb979ba66e7e4542a93676899336d239782cb7ed0ea81e88b94548e6ce9d5d"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    },
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 -90 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "setblock 2 200 0 minecraft:chest"
+      ],
+      [
+       "command",
+       "item replace block 2 200 0 container.0 with minecraft:diamond 3"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "look",
+       -90,
+       30
+      ],
+      [
+       "key",
+       "shift",
+       "down"
+      ],
+      [
+       "wait",
+       0.5
+      ],
+      [
+       "ctl",
+       "interact",
+       2,
+       200,
+       0,
+       "west"
+      ],
+      [
+       "wait",
+       1.5
+      ],
+      [
+       "key",
+       "shift",
+       "up"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "shot",
+       "carried"
+      ],
+      [
+       "command",
+       "execute if block 2 200 0 minecraft:air run say carry-on: the chest was picked up"
+      ],
+      [
+       "command",
+       "execute unless block 2 200 0 minecraft:air run say carry-on: the chest is still there"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "ctl",
+       "interact",
+       3,
+       199,
+       0,
+       "up"
+      ],
+      [
+       "wait",
+       1.5
+      ],
+      [
+       "shot",
+       "put-down"
+      ],
+      [
+       "command",
+       "execute if block 3 200 0 minecraft:chest run say carry-on: the chest was put down"
+      ],
+      [
+       "command",
+       "execute if block 3 200 0 minecraft:chest{Items:[{id:\"minecraft:diamond\"}]} run say carry-on: its diamonds came with it"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "carry-on: the chest was picked up"
+      },
+      {
+       "said": "carry-on: the chest was put down"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "notenoughanimations",
+   "name": "Not Enough Animations",
+   "version": "1.12.7",
+   "feature": "Third-person player animations the game lacks: both hands on a held map, eating and drinking, climbing ladders, the arms while riding.",
+   "kind": "rendering",
+   "content": false,
+   "not_yet": null,
+   "conflicts": [],
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/bznXVEiI/notenoughanimations-fabric-1.12.7-mc26.3.jar",
+    "sha256": "f0c4fedede73c9455a0c437c3aebb542396d470d0beb1386b57eda7f34b7a67e"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    },
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 -90 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "give @s minecraft:filled_map"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "f5"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "third-person-map"
+      ]
+     ],
+     "expect": []
+    }
+   },
+   "result": {
+    "works": false,
+    "tried": false,
+    "date": null,
+    "why": "Not tried in the game yet."
+   }
+  },
+  {
+   "id": "betterblockentities",
+   "name": "Better Block Entities",
+   "version": "1.4.1+mc26.3",
+   "feature": "Draws chests, signs, beds, bells and other block entities as baked block models (faster), with their animations kept.",
+   "kind": "rendering",
+   "content": false,
+   "not_yet": null,
+   "conflicts": [],
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/ONZm0H7Y/versions/wORq9rW6/bbe-fabric-1.4.1%2Bmc26.3-mod.jar",
+    "sha256": "74006333c59bb350f38a45820c94c13f343d8b4a5343a8a25895c9dcffee43b7"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    },
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 -90 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "setblock 2 200 0 minecraft:chest"
+      ],
+      [
+       "command",
+       "setblock 2 200 1 minecraft:bell"
+      ],
+      [
+       "command",
+       "setblock 2 200 -1 minecraft:red_bed"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "look",
+       -90,
+       20
+      ],
+      [
+       "shot",
+       "block-entities"
+      ]
+     ],
+     "expect": []
+    }
+   },
+   "result": {
+    "works": false,
+    "tried": false,
+    "date": null,
+    "why": "Not tried in the game yet."
+   }
+  },
+  {
+   "id": "justenoughresources",
+   "name": "Just Enough Resources",
+   "version": "1.11.0.64",
+   "feature": "JEI categories for where things come from: mob drops, dungeon chest loot, plant drops, ore distribution by height, villager trades.",
+   "kind": "gui",
+   "content": false,
+   "not_yet": null,
+   "conflicts": [],
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/uEfK2CXF/versions/UVP2aDOK/JustEnoughResources-Fabric-26.3-1.11.0.64.jar",
+    "sha256": "04b72d6c65da0d6031212bc72bbe2d68364855329a6931d5dc2576b944113433"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    },
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 -90 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "key",
+       "e"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "click",
+       357,
+       224,
+       "right"
+      ],
+      [
+       "wait",
+       0.8
+      ],
+      [
+       "text",
+       "rotten flesh"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "click",
+       200,
+       30
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "hover",
+       322,
+       38
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "r"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "shot",
+       "rotten-flesh-recipes"
+      ],
+      [
+       "key",
+       "escape"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "click",
+       357,
+       224,
+       "right"
+      ],
+      [
+       "wait",
+       0.8
+      ],
+      [
+       "text",
+       "wheat seeds"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "click",
+       200,
+       30
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "hover",
+       322,
+       38
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "key",
+       "r"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "shot",
+       "seeds-recipes"
+      ],
+      [
+       "key",
+       "escape"
+      ]
+     ],
+     "expect": []
+    },
+    "requires": [
+     "jei"
+    ]
+   },
+   "result": {
+    "works": false,
+    "tried": false,
+    "date": null,
+    "why": "Not tried in the game yet."
+   }
+  },
+  {
+   "id": "tslatentitystatus",
+   "name": "TslatEntityStatus",
+   "version": "1.10.3",
+   "feature": "Health bars and status of the entity looked at: on the HUD (top left) and above mobs in the world.",
+   "kind": "hud",
+   "content": false,
+   "not_yet": null,
+   "conflicts": [],
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/4A86JsDZ/versions/fgIXfRSy/tslatentitystatus-fabric-26.3-1.10.3.jar",
+    "sha256": "ea344b27b0e5d80480af4647606a98af418f8342fa2eb455af45adcbe74fe48e"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    },
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 -90 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "summon minecraft:cow 3 200 0.5 {NoAI:1b}"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "hud",
+       "none"
+      ],
+      [
+       "command",
+       "damage @e[type=minecraft:cow,limit=1] 2"
+      ],
+      [
+       "look",
+       -90,
+       20
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "hud",
+       "cow"
+      ],
+      [
+       "command",
+       "data get entity @e[type=minecraft:cow,limit=1] Health"
+      ],
+      [
+       "shot",
+       "cow"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "cow-later"
+      ]
+     ],
+     "expect": []
+    },
+    "requires": [
+     {
+      "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+      "sha256": "95cc2bd7a943f910a54baf2f65acde301dcfb3d8aeff2c989c04c416d5a4a1cd"
+     }
+    ]
+   },
+   "result": {
+    "tried": true,
+    "date": "2026-11-27",
+    "kiln": "0.5.0",
+    "commit": "a12a73f66d103b908b3d6a78bb19cddd12a2a38a",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "Starts with its rendering stand-ins (D-316), but looking at a hurt cow shows no health bar, neither on the HUD nor above the mob: both are drawn through the game's Java renderer (its world-space text submission and render states, which Horizon replaces), and its mixin-added render-state members are its own. D-316."
+   }
+  },
+  {
+   "id": "geckolib",
+   "name": "Geckolib",
+   "version": "5.5.7",
+   "feature": "A library for animated entity, block and item models (GeckoLib).",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar",
+    "sha256": "0e397991dae6e1aee9a342f80b740fe4fef6d161dc8abe694c6a555317163f82"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "wait",
+       3
+      ],
+      [
+       "shot",
+       "world"
+      ],
+      [
+       "ctl",
+       "options",
+       "mods"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "mods"
+      ],
+      [
+       "labels",
+       "mods"
+      ],
+      [
+       "play"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "ctl",
+       "options",
+       "keybinds"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "keys"
+      ],
+      [
+       "labels",
+       "keys"
+      ],
+      [
+       "play"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ]
+    },
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    }
+   },
+   "kind": "library",
+   "content": false,
+   "not_yet": null,
+   "conflicts": [],
+   "result": {
+    "tried": true,
+    "date": "2026-11-24",
+    "kiln": "main",
+    "commit": "9a6a52afc6a69db08718ebc2007202a3275f0635",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "A library of animated models with no feature of its own, and alone it does not start in the try: kiln.Host.main threw (kiln/java.log), so Java stopped before the mods ran."
+   }
+  },
+  {
+   "id": "viafabricplus",
+   "name": "ViaFabricPlus",
+   "version": "5.1.3",
+   "feature": "Starts in the game and shows its feature.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/rIC2XJV4/versions/DACOoCin/ViaFabricPlus-5.1.3.jar",
+    "sha256": "f953d3cfa3dd18a5e4970a4c3bcb5c40459cc8d48c1248f3ad92f33e2890687a"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "run"
+      ]
+     ]
+    }
+   },
+   "kind": "load",
+   "content": false,
+   "result": {
+    "tried": true,
+    "date": "2026-11-24",
+    "kiln": "main",
+    "commit": "1d26c272c67b675f3f15bfc77ded1c65f77271ab",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "Connecting fails: 'ViaFabricPlus has not been initialized' (ExceptionInInitializerError in its game-load mixin)."
+   }
+  },
+  {
+   "id": "capes",
+   "name": "Capes",
+   "version": "1.5.10+26.3",
+   "feature": "Starts in the game and shows its feature.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/89Wsn8GD/versions/I89rLLKh/capes-1.5.10%2B26.3.jar",
+    "sha256": "382e3b4ea46bbeaaa5669b22b8bc6ae0f7aaedc6e09f2ec0f32aecc5a8f8060e"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -20 200 -20 20 210 20 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 0 0"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "run"
+      ]
+     ]
+    },
+    "requires": [
+     "fabric-language-kotlin"
+    ]
+   },
+   "kind": "load",
+   "content": false,
+   "result": {
+    "tried": true,
+    "date": "2026-11-24",
+    "kiln": "main",
+    "commit": "1d26c272c67b675f3f15bfc77ded1c65f77271ab",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "Starts; capes are drawn by the renderer, not seen by a try."
+   }
+  },
+  {
+   "id": "entityculling",
+   "name": "EntityCulling",
+   "version": "1.12.1",
+   "feature": "Entities and block entities hidden behind blocks are not drawn (asynchronous ray-cast culling), for speed.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/UWpkLRV5/entityculling-fabric-1.12.1-mc26.3.jar",
+    "sha256": "60b9a5490a0eba5caa9bcb679b1a1e700a5d63dcd82d721e0d238477c0dfaf0f"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "command",
+       "tellraw @s \"kiln-check: in the world\""
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: in the world"
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false,
+   "result": {
+    "tried": true,
+    "date": "2026-11-27",
+    "kiln": "a development branch (D-309 on main cdf45c68)",
+    "commit": "3f3e7a9e65252e2e5f3772d1f3257cedd83267e5",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "In the game on the Linux PC, by the automatic try (D-084), on a development branch (D-309 on main cdf45c68): it starts and the player joins a world with it, every Java mod running, no trouble in Kiln's log (a load-only try; the census's small causes that stopped it, D-252/D-262, and D-309's model layers are fixed). Its feature is skipping the drawing of hidden entities and block entities, and entities are drawn by Horizon in Rust: there is no drawing of Java's to cull, nothing to check."
+   }
+  },
+  {
+   "id": "3dskinlayers",
+   "name": "3d-Skin-Layers",
+   "version": "1.11.4",
+   "feature": "The skin's outer layer (hat, jacket, sleeves) drawn as 3D boxes around the player instead of flat.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
+    "sha256": "82450ed109221b571f60f6115c31a384f9cfb072deb5135b11c16febce672387"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       4
+      ],
+      [
+       "command",
+       "tellraw @s \"kiln-check: in the world\""
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: in the world"
+      }
+     ]
+    }
+   },
+   "kind": "code",
+   "content": false,
+   "result": {
+    "tried": true,
+    "date": "2026-11-27",
+    "kiln": "a development branch (D-309 on main cdf45c68)",
+    "commit": "3f3e7a9e65252e2e5f3772d1f3257cedd83267e5",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "In the game on the Linux PC, by the automatic try (D-084), on a development branch (D-309 on main cdf45c68): it starts and the player joins a world with it, every Java mod running, no trouble in Kiln's log (a load-only try; the census's small causes that stopped it, D-252/D-262, and D-309's model layers are fixed). Its feature is the skin's outer layer drawn as 3D boxes, and players are drawn by Horizon in Rust: Kiln draws no mod's model, so nothing shows it."
+   }
+  },
+  {
+   "id": "lootr",
+   "name": "Lootr",
+   "version": "1.25.42.124",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/gVwn7m2v/lootr-fabric-26.3-1.25.42.124.jar",
+    "sha256": "96cead3dd6280aa22104c8f87515cb8c6c8a589c0e581a62b0169996ce115f74"
+   },
+   "checks": [
+    {
+     "test": "coverage",
+     "folder": "KILN_COVERAGE",
+     "expect": [
+      "check start: passed"
+     ]
+    }
+   ],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -5 199 -5 5 199 5 minecraft:stone"
+      ],
+      [
+       "command",
+       "fill -5 200 -5 5 203 5 minecraft:air"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5 -90 0"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "setblock 2 200 0 lootr:chest{LootTable:\"minecraft:chests/simple_dungeon\"}"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "look",
+       -90,
+       30
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "shot",
+       "placed"
+      ],
+      [
+       "ctl",
+       "interact",
+       2,
+       200,
+       0,
+       "west"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "shot",
+       "opened"
+      ],
+      [
+       "key",
+       "escape"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "data get block 2 200 0"
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^Changed the block at 2, 200, 0$"
+      }
+     ]
+    },
+    "content": true,
+    "config": {
+     "kiln_timer/settings.properties": "shown=false"
+    }
+   },
+   "content": true,
+   "feature": "Loot chests with loot for each player: its chests, placed in the world.",
+   "result": {
+    "tried": true,
+    "date": "2026-11-27",
+    "kiln": "main",
+    "commit": "c7cce6c7b35d4e7ad83f02874394c412ae848b31",
+    "horizon": "Nightly 2026-11-04 \u00b7 3fb4c31",
+    "works": false,
+    "why": "Starts, its loot chest is given and placed (setblock lootr:chest with a loot table), but nothing of its feature is seen: the chest is not drawn (its block entity renderer and model go to stand-ins Kiln has only the name of: BlockEntityRenderers.register, CustomUnbakedBlockStateModel.register), interacting with it opens no menu, and a vanilla loot chest is not turned into Lootr's (its conversion is a Mixin into the chunk and container code Horizon runs natively). D-281."
+   }
+  }
+ ]
+}

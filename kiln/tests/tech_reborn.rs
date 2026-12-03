@@ -823,6 +823,7 @@ impl World {
                 &state,
                 "west",
                 m::Hand::Main,
+                false,
                 &player,
                 &mut |what| self.answer([i32::MIN; 3], what),
             );

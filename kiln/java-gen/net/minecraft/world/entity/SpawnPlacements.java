@@ -8,7 +8,10 @@ public class SpawnPlacements {
     public static <T extends net.minecraft.world.entity.Mob> void register(net.minecraft.world.entity.EntityType<T> p0, net.minecraft.world.entity.SpawnPlacementType p1, net.minecraft.world.level.levelgen.Heightmap.Types p2, net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> p3) { kiln.Missing.called("net.minecraft.world.entity.SpawnPlacements.register"); }
     public static net.minecraft.world.entity.SpawnPlacementType getPlacementType(net.minecraft.world.entity.EntityType<?> p0) { kiln.Missing.called("net.minecraft.world.entity.SpawnPlacements.getPlacementType"); return kiln.Constants.nothing(net.minecraft.world.entity.SpawnPlacementType.class); }
     public static boolean isSpawnPositionOk(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.LevelReader p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.entity.SpawnPlacements.isSpawnPositionOk"); return false; }
+    public static net.minecraft.world.level.levelgen.Heightmap.Types getHeightmapType(net.minecraft.world.entity.EntityType<?> p0) { kiln.Missing.called("net.minecraft.world.entity.SpawnPlacements.getHeightmapType"); return null; }
     public static <T extends net.minecraft.world.entity.Entity> boolean checkSpawnRules(net.minecraft.world.entity.EntityType<T> p0, net.minecraft.world.level.ServerLevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.SpawnPlacements.checkSpawnRules"); return false; }
+    public static record Data(net.minecraft.world.level.levelgen.Heightmap.Types heightMap, net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<?> predicate) {
+    }
     public static interface SpawnPredicate<T extends net.minecraft.world.entity.Entity> {
         boolean test(net.minecraft.world.entity.EntityType<T> p0, net.minecraft.world.level.ServerLevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4);
     }

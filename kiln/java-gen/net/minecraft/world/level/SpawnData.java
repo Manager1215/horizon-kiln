@@ -6,6 +6,9 @@ package net.minecraft.world.level;
 public record SpawnData(net.minecraft.nbt.CompoundTag entityToSpawn, java.util.Optional<net.minecraft.world.level.SpawnData.CustomSpawnRules> customSpawnRules, java.util.Optional<net.minecraft.world.entity.EquipmentTable> equipment) {
     public static final com.mojang.serialization.Codec<net.minecraft.world.level.SpawnData> CODEC = kiln.Constants.codec("net.minecraft.world.level.SpawnData.CODEC");
     public SpawnData() { this((net.minecraft.nbt.CompoundTag) null, (java.util.Optional) null, (java.util.Optional) null); }
+    public net.minecraft.nbt.CompoundTag getEntityToSpawn() { kiln.Missing.called("net.minecraft.world.level.SpawnData.getEntityToSpawn"); return null; }
+    public java.util.Optional<net.minecraft.world.level.SpawnData.CustomSpawnRules> getCustomSpawnRules() { kiln.Missing.called("net.minecraft.world.level.SpawnData.getCustomSpawnRules"); return java.util.Optional.empty(); }
+    public java.util.Optional<net.minecraft.world.entity.EquipmentTable> getEquipment() { kiln.Missing.called("net.minecraft.world.level.SpawnData.getEquipment"); return java.util.Optional.empty(); }
     public static record CustomSpawnRules(net.minecraft.util.InclusiveRange<java.lang.Integer> blockLightLimit, net.minecraft.util.InclusiveRange<java.lang.Integer> skyLightLimit) {
     }
 }

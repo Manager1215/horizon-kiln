@@ -12,6 +12,6 @@ public class LevelChunkTicks<T> implements net.minecraft.world.ticks.TickContain
     public boolean hasScheduledTick(net.minecraft.core.BlockPos p0, T p1) { kiln.Missing.called("net.minecraft.world.ticks.LevelChunkTicks.hasScheduledTick"); return false; }
     public java.util.stream.Stream<net.minecraft.world.ticks.ScheduledTick<T>> getAll() { kiln.Missing.called("net.minecraft.world.ticks.LevelChunkTicks.getAll"); return null; }
     public int count() { kiln.Missing.called("net.minecraft.world.ticks.LevelChunkTicks.count"); return 0; }
-    public java.util.List<net.minecraft.world.ticks.SavedTick<T>> pack(long p0) { kiln.Missing.called("net.minecraft.world.ticks.LevelChunkTicks.pack"); return null; }
+    public java.util.List<net.minecraft.world.ticks.SavedTick<T>> pack(long p0) { kiln.Missing.called("net.minecraft.world.ticks.LevelChunkTicks.pack"); return new java.util.ArrayList<>(); }
     public void unpack(long p0) { kiln.Missing.called("net.minecraft.world.ticks.LevelChunkTicks.unpack"); }
 }

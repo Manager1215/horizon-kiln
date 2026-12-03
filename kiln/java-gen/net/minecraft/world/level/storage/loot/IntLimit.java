@@ -6,6 +6,7 @@ package net.minecraft.world.level.storage.loot;
 public class IntLimit implements net.minecraft.world.level.storage.loot.Validatable {
     public java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>> min;
     public java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>> max;
+    public static net.minecraft.world.level.storage.loot.IntLimit upperBound(int p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.IntLimit.upperBound"); return new net.minecraft.world.level.storage.loot.IntLimit(); }
     public void validate(net.minecraft.world.level.storage.loot.ValidationContext p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.IntLimit.validate"); }
     protected IntLimit() {  }
 }

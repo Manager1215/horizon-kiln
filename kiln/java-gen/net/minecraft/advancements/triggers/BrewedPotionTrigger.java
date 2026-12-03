@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class BrewedPotionTrigger {
-    public BrewedPotionTrigger() {  }
+public class BrewedPotionTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.BrewedPotionTrigger.TriggerInstance> {
+    public BrewedPotionTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.BrewedPotionTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.BrewedPotionTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.BrewedPotionTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.core.component.predicates.PotionsPredicate> potion) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

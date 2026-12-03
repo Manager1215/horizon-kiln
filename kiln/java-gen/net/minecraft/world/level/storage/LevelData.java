@@ -11,6 +11,8 @@ public interface LevelData {
     boolean isDifficultyLocked();
     public static record RespawnData(net.minecraft.core.GlobalPos globalPos, float yaw, float pitch) {
         public static final net.minecraft.world.level.storage.LevelData.RespawnData DEFAULT = new net.minecraft.world.level.storage.LevelData.RespawnData((net.minecraft.core.GlobalPos) null, (float) 0.0F, (float) 0.0F);
+        public static final com.mojang.serialization.Codec<net.minecraft.world.level.storage.LevelData.RespawnData> CODEC = kiln.Constants.codec("net.minecraft.world.level.storage.LevelData.RespawnData.CODEC");
+        public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.world.level.storage.LevelData.RespawnData> STREAM_CODEC = kiln.Constants.streamCodec("net.minecraft.world.level.storage.LevelData.RespawnData.STREAM_CODEC");
         public static net.minecraft.world.level.storage.LevelData.RespawnData of(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> p0, net.minecraft.core.BlockPos p1, float p2, float p3) { kiln.Missing.called("net.minecraft.world.level.storage.LevelData.RespawnData.of"); return new net.minecraft.world.level.storage.LevelData.RespawnData((net.minecraft.core.GlobalPos) null, (float) 0.0F, (float) 0.0F); }
         public net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension() { kiln.Missing.called("net.minecraft.world.level.storage.LevelData.RespawnData.dimension"); return null; }
         public net.minecraft.core.BlockPos pos() { kiln.Missing.called("net.minecraft.world.level.storage.LevelData.RespawnData.pos"); return null; }

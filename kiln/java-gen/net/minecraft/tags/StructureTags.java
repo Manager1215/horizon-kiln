@@ -4,6 +4,7 @@
 package net.minecraft.tags;
 
 public interface StructureTags {
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> VILLAGE = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> MINESHAFT = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> EYE_OF_ENDER_LOCATED = (net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("worldgen/structure")), net.minecraft.resources.Identifier.parse("eye_of_ender_located"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> VILLAGE = (net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("worldgen/structure")), net.minecraft.resources.Identifier.parse("village"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> MINESHAFT = (net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("worldgen/structure")), net.minecraft.resources.Identifier.parse("mineshaft"));
 }

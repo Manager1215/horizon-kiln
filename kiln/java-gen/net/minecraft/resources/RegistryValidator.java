@@ -4,5 +4,6 @@
 package net.minecraft.resources;
 
 public interface RegistryValidator<T> {
+    static <T> net.minecraft.resources.RegistryValidator<T> none() { kiln.Missing.called("net.minecraft.resources.RegistryValidator.none"); return kiln.Constants.nothing(net.minecraft.resources.RegistryValidator.class); }
     void validate(net.minecraft.core.Registry<T> p0, java.util.Map<net.minecraft.resources.ResourceKey<?>, java.lang.Exception> p1);
 }

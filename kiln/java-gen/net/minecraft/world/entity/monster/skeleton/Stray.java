@@ -5,5 +5,6 @@ package net.minecraft.world.entity.monster.skeleton;
 
 public class Stray extends net.minecraft.world.entity.monster.skeleton.AbstractSkeleton {
     public Stray(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.Stray> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static boolean checkStraySpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.skeleton.Stray> p0, net.minecraft.world.level.ServerLevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.Stray.checkStraySpawnRules"); return false; }
     protected Stray() { super(); }
 }

@@ -34,7 +34,8 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
     public static final ResourceKey<Level> END = dimension("minecraft:the_end");
     private ResourceKey<Level> dimension = OVERWORLD;
     private long gameTime;
-    private final RandomSource random = RandomSource.create();
+    /** Public, as the game's: a mod's mixin into a level reads it as a field (AsyncParticles' ClientLevel one). */
+    public final RandomSource random = RandomSource.create();
 
     public ResourceKey<Level> dimension() {
         return dimension;
@@ -55,6 +56,14 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
 
     /** True for the client's view of the world; false where the game's rules run (the server). */
     public abstract boolean isClientSide();
+
+    /** The recipes this level knows (the game's abstract method): none here; the server's and client's levels say. */
+    public net.minecraft.world.item.crafting.RecipeAccess recipeAccess() {
+        return NO_RECIPES;
+    }
+
+    private static final net.minecraft.world.item.crafting.RecipeAccess NO_RECIPES =
+            new net.minecraft.world.item.crafting.RecipeAccess() {};
 
     public void playSound(Entity except, BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch) {
         playSound(except, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, source, volume, pitch);
@@ -88,6 +97,29 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
     /** A particle only this computer's player sees; where the game's rules run (a server), none, as in vanilla. */
     public void addParticle(net.minecraft.core.particles.ParticleOptions particle, double x, double y, double z,
             double dx, double dy, double dz) {}
+
+    /**
+     * What a ray meets (D-324). On the window's level, a ray that the block the crosshair is on (as the game said,
+     * D-311) lies on, within the ray's length, meets that block, so a mod's own look (Jade's) finds what the player
+     * sees; any other ray is walked block by block over the level's blocks, as {@link BlockGetter#clip} (D-321).
+     */
+    public net.minecraft.world.phys.BlockHitResult clip(ClipContext context) {
+        net.minecraft.world.phys.Vec3 from = context.getFrom();
+        net.minecraft.world.phys.Vec3 to = context.getTo();
+        net.minecraft.world.phys.Vec3 ray = to.subtract(from);
+        net.minecraft.client.Minecraft mc = isClientSide() ? net.minecraft.client.Minecraft.getInstance() : null;
+        if (mc != null && mc.level == this && mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
+                && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            net.minecraft.world.phys.Vec3 at = hit.getLocation().subtract(from);
+            double length = ray.length();
+            double along = length < 1.0E-7 ? 0.0 : at.dot(ray) / length;
+            double off = at.lengthSqr() - along * along;
+            if (along >= 0.0 && along <= length + 1.0E-3 && off <= 0.05 * 0.05) {
+                return hit;
+            }
+        }
+        return LevelAccessor.super.clip(context);
+    }
 
     /** The block at {@code pos}; Kiln's client side knows none yet: air. */
     public BlockState getBlockState(BlockPos pos) {
@@ -268,6 +300,11 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
         return getRainLevel(1.0F) > 0.2F;
     }
 
+    /** Whether rain falls at {@code pos}: it rains and the sky is seen there (Kiln knows no biome's snow, D-311). */
+    public boolean isRainingAt(BlockPos pos) {
+        return isRaining() && canSeeSky(pos);
+    }
+
     public boolean isThundering() {
         return dimensionType().hasSkyLight() && !dimensionType().hasCeiling() && getThunderLevel(1.0F) > 0.9F;
     }
@@ -309,13 +346,24 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
         return found;
     }
 
-    /** The entities of {@code type} in {@code box} that {@code filter} takes: of Kiln's, the players. */
+    /**
+     * The entities of {@code type} in {@code box} that {@code filter} takes: of Kiln's, the players, and on the server
+     * the game's items on the ground when {@code type} takes them (kiln.WorldItems, D-243: easeon-ss-pickupradius).
+     */
     public <T extends Entity> java.util.List<T> getEntitiesOfClass(Class<T> type, net.minecraft.world.phys.AABB box,
             java.util.function.Predicate<? super T> filter) {
         java.util.List<T> found = new java.util.ArrayList<>();
         for (Entity e : players()) {
             if (type.isInstance(e) && e.getBoundingBox().intersects(box) && (filter == null || filter.test(type.cast(e)))) {
                 found.add(type.cast(e));
+            }
+        }
+        if (this instanceof net.minecraft.server.level.ServerLevel server
+                && type.isAssignableFrom(net.minecraft.world.entity.item.ItemEntity.class)) {
+            for (net.minecraft.world.entity.item.ItemEntity item : kiln.WorldItems.in(server, box)) {
+                if (filter == null || filter.test(type.cast(item))) {
+                    found.add(type.cast(item));
+                }
             }
         }
         return found;
@@ -373,14 +421,87 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
         return this;
     }
 
+    /**
+     * The game's guard around an entity's tick: the tick, as the consumer runs it. The game's turns what it throws into
+     * a crash report; on Kiln what it throws goes on to Kiln's Mixin bridge, which says it once in Kiln's log. Kiln
+     * calls it for each mob of its entity tick batch (D-296), so a mod's mixin here (Neruina's, which catches what a
+     * tick throws and suspends the entity) sees each tick.
+     */
+    public <T extends net.minecraft.world.entity.Entity> void guardEntityTick(java.util.function.Consumer<T> tick,
+            T entity) {
+        tick.accept(entity);
+    }
+
+    /** Whether a dying entity's death ticks on (the game's: always, in a level). */
+    public boolean shouldTickDeath(net.minecraft.world.entity.Entity entity) {
+        return true;
+    }
+
+    /**
+     * Whether {@code state} set at {@code pos} would stand in no player (D-321: Carry On checks it before it puts a
+     * block down): a block with no collision does, else no player's box may meet the block's cube. Other entities are
+     * Horizon's, which refuses nothing here.
+     */
+    public boolean isUnobstructed(net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.phys.shapes.CollisionContext context) {
+        if (state.isAir() || state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) {
+            return true;
+        }
+        net.minecraft.world.phys.AABB cube = new net.minecraft.world.phys.AABB(pos);
+        for (Entity player : players()) {
+            if (player.getBoundingBox().intersects(cube)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The block entity at {@code pos} removed before its block goes (D-321): for the game's container there, its slots
+     * emptied first ({@link kiln.GameContainers#removed}), as removing the block entity skips the drop of its items;
+     * a mod's block entity goes with its block.
+     */
+    public void removeBlockEntity(net.minecraft.core.BlockPos pos) {
+        kiln.GameContainers.removed(this, pos);
+    }
+
+    /**
+     * A block entity set in the level: the game's container a mod made from what it saved ({@code
+     * BlockEntity.loadStatic}), whose slots go to the game's block when the call ends. A mod's own block entity is
+     * the one its block makes, so this sets nothing else yet.
+     */
+    public void setBlockEntity(net.minecraft.world.level.block.entity.BlockEntity entity) {
+        if (!kiln.GameContainers.placed(this, entity)) {
+            kiln.Missing.called("net.minecraft.world.level.Level.setBlockEntity");
+        }
+    }
+
+    /**
+     * The level's biome manager, never null (D-350: Bobby reads its zoom seed as a client level is made): Horizon
+     * keeps the biomes, so it resolves none and its seed is 0.
+     */
+    private net.minecraft.world.level.biome.BiomeManager kiln$biomes;
+
+    public net.minecraft.world.level.biome.BiomeManager getBiomeManager() {
+        if (kiln$biomes == null) {
+            kiln$biomes = new net.minecraft.world.level.biome.BiomeManager(null, 0L);
+        }
+        return kiln$biomes;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public void sendBlockUpdated(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.world.level.block.state.BlockState p2, int p3) { kiln.Missing.called("net.minecraft.world.level.Level.sendBlockUpdated"); }
     public void updateNeighborsAt(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.Block p1, net.minecraft.world.level.redstone.Orientation p2) { kiln.Missing.called("net.minecraft.world.level.Level.updateNeighborsAt"); }
     public void neighborChanged(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.Block p1, net.minecraft.world.level.redstone.Orientation p2) { kiln.Missing.called("net.minecraft.world.level.Level.neighborChanged"); }
     public void explode(net.minecraft.world.entity.Entity p0, double p1, double p2, double p3, float p4, net.minecraft.world.level.Level.ExplosionInteraction p5) { kiln.Missing.called("net.minecraft.world.level.Level.explode"); }
-    public void removeBlockEntity(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.removeBlockEntity"); }
     public void blockEntityChanged(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.blockEntityChanged"); }
-    public boolean mayInteract(net.minecraft.world.entity.Entity p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.Level.mayInteract"); return false; }
+    /**
+     * Whether the entity may change the block at {@code pos}: yes, as the game's Level says (D-267). The server's spawn
+     * protection and world border are Horizon's, which refuses the change itself where they stop it.
+     */
+    public boolean mayInteract(net.minecraft.world.entity.Entity entity, net.minecraft.core.BlockPos pos) {
+        return true;
+    }
     public void destroyBlockProgress(int p0, net.minecraft.core.BlockPos p1, int p2) { kiln.Missing.called("net.minecraft.world.level.Level.destroyBlockProgress"); }
     public void updateNeighbourForOutputSignal(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.minecraft.world.level.Level.updateNeighbourForOutputSignal"); }
 
@@ -391,7 +512,7 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
     }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public static final com.mojang.serialization.Codec<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> RESOURCE_KEY_CODEC = kiln.Constants.codec("net.minecraft.world.level.Level.RESOURCE_KEY_CODEC");
+    public static final com.mojang.serialization.Codec<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> RESOURCE_KEY_CODEC = net.minecraft.resources.ResourceKey.codec(net.minecraft.core.registries.Registries.DIMENSION);
     public java.util.List<net.minecraft.world.level.block.entity.TickingBlockEntity> blockEntityTickers;
     private java.lang.Thread thread;
     protected float rainLevel;
@@ -400,8 +521,25 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
     public boolean isInWorldBounds(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.isInWorldBounds"); return false; }
     public boolean isInValidBounds(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.isInValidBounds"); return false; }
     public static boolean isInSpawnableBounds(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.isInSpawnableBounds"); return false; }
-    public net.minecraft.world.level.chunk.LevelChunk getChunkAt(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.getChunkAt"); return null; }
-    public net.minecraft.world.level.chunk.ChunkAccess getChunk(int p0, int p1, net.minecraft.world.level.chunk.status.ChunkStatus p2, boolean p3) { kiln.Missing.called("net.minecraft.world.level.Level.getChunk"); return null; }
+    /** The chunk holding {@code pos}, as {@link #getChunk(int, int)} (WorldEdit reads and sets blocks through it, D-317). */
+    public net.minecraft.world.level.chunk.LevelChunk getChunkAt(net.minecraft.core.BlockPos pos) {
+        return getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+    }
+
+    /** The chunk holding {@code pos}, as {@link #getChunk(int, int)} (WorldEdit, D-317). */
+    public net.minecraft.world.level.chunk.ChunkAccess getChunk(net.minecraft.core.BlockPos pos) {
+        return getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+    }
+
+    /** The chunk at chunk x and z at any status: the game's chunks are whole, so {@link #getChunk(int, int)}. */
+    public net.minecraft.world.level.chunk.ChunkAccess getChunk(int x, int z, net.minecraft.world.level.chunk.status.ChunkStatus status) {
+        return getChunk(x, z);
+    }
+
+    /** As {@link #getChunk(int, int, net.minecraft.world.level.chunk.status.ChunkStatus)}; none when not loaded and not required. */
+    public net.minecraft.world.level.chunk.ChunkAccess getChunk(int x, int z, net.minecraft.world.level.chunk.status.ChunkStatus status, boolean require) {
+        return require || hasChunk(x, z) ? getChunk(x, z) : null;
+    }
     public void addDestroyBlockEffect(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.Level.addDestroyBlockEffect"); }
     public void setBlocksDirty(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.minecraft.world.level.Level.setBlocksDirty"); }
     public int getHeight(net.minecraft.world.level.levelgen.Heightmap.Types p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.Level.getHeight"); return 0; }
@@ -414,52 +552,48 @@ public abstract class Level implements LevelAccessor, net.fabricmc.fabric.api.at
     public void addParticle(net.minecraft.core.particles.ParticleOptions p0, boolean p1, boolean p2, double p3, double p4, double p5, double p6, double p7, double p8) { kiln.Missing.called("net.minecraft.world.level.Level.addParticle"); }
     public void addAlwaysVisibleParticle(net.minecraft.core.particles.ParticleOptions p0, double p1, double p2, double p3, double p4, double p5, double p6) { kiln.Missing.called("net.minecraft.world.level.Level.addAlwaysVisibleParticle"); }
     public void addAlwaysVisibleParticle(net.minecraft.core.particles.ParticleOptions p0, boolean p1, double p2, double p3, double p4, double p5, double p6, double p7) { kiln.Missing.called("net.minecraft.world.level.Level.addAlwaysVisibleParticle"); }
-    public <T extends net.minecraft.world.entity.Entity> void guardEntityTick(java.util.function.Consumer<T> p0, T p1) { kiln.Missing.called("net.minecraft.world.level.Level.guardEntityTick"); }
     public boolean shouldTickBlocksAt(long p0) { kiln.Missing.called("net.minecraft.world.level.Level.shouldTickBlocksAt"); return false; }
     public void explode(net.minecraft.world.entity.Entity p0, net.minecraft.world.damagesource.DamageSource p1, net.minecraft.world.level.ExplosionDamageCalculator p2, double p3, double p4, double p5, float p6, boolean p7, net.minecraft.world.level.Level.ExplosionInteraction p8) { kiln.Missing.called("net.minecraft.world.level.Level.explode"); }
     public java.lang.String gatherChunkSourceStats() { kiln.Missing.called("net.minecraft.world.level.Level.gatherChunkSourceStats"); return null; }
-    public void setBlockEntity(net.minecraft.world.level.block.entity.BlockEntity p0) { kiln.Missing.called("net.minecraft.world.level.Level.setBlockEntity"); }
     public void setRespawnData(net.minecraft.world.level.storage.LevelData.RespawnData p0) { kiln.Missing.called("net.minecraft.world.level.Level.setRespawnData"); }
     public net.minecraft.world.level.storage.LevelData.RespawnData getRespawnData() { kiln.Missing.called("net.minecraft.world.level.Level.getRespawnData"); return new net.minecraft.world.level.storage.LevelData.RespawnData((net.minecraft.core.GlobalPos) null, (float) 0.0F, (float) 0.0F); }
     public <T extends net.minecraft.world.entity.Entity> void getEntities(net.minecraft.world.level.entity.EntityTypeTest<net.minecraft.world.entity.Entity, T> p0, net.minecraft.world.phys.AABB p1, java.util.function.Predicate<? super T> p2, java.util.List<? super T> p3) { kiln.Missing.called("net.minecraft.world.level.Level.getEntities"); }
     public <T extends net.minecraft.world.entity.Entity> void getEntities(net.minecraft.world.level.entity.EntityTypeTest<net.minecraft.world.entity.Entity, T> p0, net.minecraft.world.phys.AABB p1, java.util.function.Predicate<? super T> p2, java.util.List<? super T> p3, int p4) { kiln.Missing.called("net.minecraft.world.level.Level.getEntities"); }
     public net.minecraft.world.entity.Entity getEntity(int p0) { kiln.Missing.called("net.minecraft.world.level.Level.getEntity"); return null; }
     public net.minecraft.world.entity.Entity getEntity(java.util.UUID p0) { kiln.Missing.called("net.minecraft.world.level.Level.getEntity"); return null; }
-    public java.util.Collection<net.minecraft.world.entity.boss.enderdragon.EnderDragonPart> dragonParts() { kiln.Missing.called("net.minecraft.world.level.Level.dragonParts"); return null; }
-    public long getOverworldClockTime() { kiln.Missing.called("net.minecraft.world.level.Level.getOverworldClockTime"); return 0L; }
+    public java.util.Collection<net.minecraft.world.entity.boss.enderdragon.EnderDragonPart> dragonParts() { kiln.Missing.called("net.minecraft.world.level.Level.dragonParts"); return new java.util.ArrayList<>(); }
+    /**
+     * The overworld's day clock: the level's own ({@link #getDefaultClockTime}), which is the overworld's in the
+     * overworld; elsewhere Kiln has no other level's clock at hand (Serene Seasons counts its days by it, D-315).
+     */
+    public long getOverworldClockTime() {
+        return getDefaultClockTime();
+    }
     public void broadcastEntityEvent(net.minecraft.world.entity.Entity p0, byte p1) { kiln.Missing.called("net.minecraft.world.level.Level.broadcastEntityEvent"); }
     public void blockEvent(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.Block p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.level.Level.blockEvent"); }
     public net.minecraft.world.level.storage.LevelData getLevelData() { kiln.Missing.called("net.minecraft.world.level.Level.getLevelData"); return null; }
     public net.minecraft.world.TickRateManager tickRateManager() { kiln.Missing.called("net.minecraft.world.level.Level.tickRateManager"); return null; }
     public void setThunderLevel(float p0) { kiln.Missing.called("net.minecraft.world.level.Level.setThunderLevel"); }
     public void setRainLevel(float p0) { kiln.Missing.called("net.minecraft.world.level.Level.setRainLevel"); }
-    public boolean isRainingAt(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.Level.isRainingAt"); return false; }
     public net.minecraft.world.level.saveddata.maps.MapItemSavedData getMapData(net.minecraft.world.level.saveddata.maps.MapId p0) { kiln.Missing.called("net.minecraft.world.level.Level.getMapData"); return null; }
     public net.minecraft.world.scores.Scoreboard getScoreboard() { kiln.Missing.called("net.minecraft.world.level.Level.getScoreboard"); return null; }
     public int getSkyDarken() { kiln.Missing.called("net.minecraft.world.level.Level.getSkyDarken"); return 0; }
     public boolean isStateAtPosition(net.minecraft.core.BlockPos p0, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> p1) { kiln.Missing.called("net.minecraft.world.level.Level.isStateAtPosition"); return false; }
     public boolean isFluidAtPosition(net.minecraft.core.BlockPos p0, java.util.function.Predicate<net.minecraft.world.level.material.FluidState> p1) { kiln.Missing.called("net.minecraft.world.level.Level.isFluidAtPosition"); return false; }
     public net.minecraft.core.BlockPos getBlockRandomPos(int p0, int p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.level.Level.getBlockRandomPos"); return null; }
-    public net.minecraft.world.level.biome.BiomeManager getBiomeManager() { kiln.Missing.called("net.minecraft.world.level.Level.getBiomeManager"); return null; }
     public boolean isDebug() { kiln.Missing.called("net.minecraft.world.level.Level.isDebug"); return false; }
     public long nextSubTickCount() { kiln.Missing.called("net.minecraft.world.level.Level.nextSubTickCount"); return 0L; }
     public net.minecraft.world.clock.ClockManager clockManager() { kiln.Missing.called("net.minecraft.world.level.Level.clockManager"); return null; }
     public net.minecraft.world.level.chunk.PalettedContainerFactory palettedContainerFactory() { kiln.Missing.called("net.minecraft.world.level.Level.palettedContainerFactory"); return new net.minecraft.world.level.chunk.PalettedContainerFactory((net.minecraft.world.level.chunk.Strategy) null, (net.minecraft.world.level.block.state.BlockState) null, kiln.Constants.codec("net.minecraft.world.level.chunk.PalettedContainerFactory.blockStatesContainerCodec"), (net.minecraft.world.level.chunk.Strategy) null, (net.minecraft.core.Holder) null, kiln.Constants.codec("net.minecraft.world.level.chunk.PalettedContainerFactory.biomeContainerCodec")); }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    protected int randValue;
+    public void close() { kiln.Missing.called("net.minecraft.world.level.Level.close"); }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void explode(net.minecraft.world.entity.Entity p0, net.minecraft.world.damagesource.DamageSource p1, net.minecraft.world.level.ExplosionDamageCalculator p2, net.minecraft.world.phys.Vec3 p3, float p4, boolean p5, net.minecraft.world.level.Level.ExplosionInteraction p6) { kiln.Missing.called("net.minecraft.world.level.Level.explode"); }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    // End of what tools/kiln-stubs.py generated.
-    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    // End of what tools/kiln-stubs.py generated.
-    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    // End of what tools/kiln-stubs.py generated.
-    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    // End of what tools/kiln-stubs.py generated.
-    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    // End of what tools/kiln-stubs.py generated.
-    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public static final net.minecraft.util.random.WeightedList<net.minecraft.core.particles.ExplosionParticleInfo> DEFAULT_EXPLOSION_BLOCK_PARTICLES = null;
     // End of what tools/kiln-stubs.py generated.
 }

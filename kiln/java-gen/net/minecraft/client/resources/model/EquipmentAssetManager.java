@@ -3,6 +3,7 @@
 
 package net.minecraft.client.resources.model;
 
-public class EquipmentAssetManager extends net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener<java.lang.Object> {
+public class EquipmentAssetManager extends net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener<net.minecraft.client.resources.model.EquipmentClientInfo> {
     public EquipmentAssetManager() { super(); }
+    public net.minecraft.client.resources.model.EquipmentClientInfo get(net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> p0) { kiln.Missing.called("net.minecraft.client.resources.model.EquipmentAssetManager.get"); return new net.minecraft.client.resources.model.EquipmentClientInfo((java.util.Map) null, (java.util.List) null); }
 }

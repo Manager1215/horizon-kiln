@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class BottleItem extends net.minecraft.world.item.Item {
     public BottleItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
-    protected BottleItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected BottleItem() { super(kiln.Constants.itemProperties()); }
 }

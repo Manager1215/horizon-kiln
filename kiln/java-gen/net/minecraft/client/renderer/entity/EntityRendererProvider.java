@@ -8,6 +8,14 @@ public interface EntityRendererProvider<T extends net.minecraft.world.entity.Ent
     public static class Context {
         public Context(net.minecraft.client.renderer.entity.EntityRenderDispatcher p0, net.minecraft.client.renderer.block.BlockModelResolver p1, net.minecraft.client.renderer.item.ItemModelResolver p2, net.minecraft.client.renderer.MapRenderer p3, net.minecraft.server.packs.resources.ResourceManager p4, net.minecraft.client.model.geom.EntityModelSet p5, net.minecraft.client.resources.model.EquipmentAssetManager p6, net.minecraft.client.resources.model.sprite.AtlasManager p7, net.minecraft.client.gui.Font p8, net.minecraft.client.renderer.PlayerSkinRenderCache p9, net.minecraft.client.resources.palette.PalettedTextureManager p10) {  }
         public net.minecraft.client.renderer.block.BlockModelResolver getBlockModelResolver() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getBlockModelResolver"); return null; }
+        public net.minecraft.client.renderer.item.ItemModelResolver getItemModelResolver() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getItemModelResolver"); return null; }
+        public net.minecraft.server.packs.resources.ResourceManager getResourceManager() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getResourceManager"); return null; }
+        public net.minecraft.client.model.geom.EntityModelSet getModelSet() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getModelSet"); return null; }
+        public net.minecraft.client.resources.model.EquipmentAssetManager getEquipmentAssets() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getEquipmentAssets"); return null; }
+        public net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer getEquipmentRenderer() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getEquipmentRenderer"); return null; }
+        public net.minecraft.client.resources.model.sprite.SpriteGetter getSprites() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getSprites"); return null; }
+        public net.minecraft.client.model.geom.ModelPart bakeLayer(net.minecraft.client.model.geom.ModelLayerLocation p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.bakeLayer"); return null; }
+        public net.minecraft.client.renderer.PlayerSkinRenderCache getPlayerSkinRenderCache() { kiln.Missing.called("net.minecraft.client.renderer.entity.EntityRendererProvider.Context.getPlayerSkinRenderCache"); return null; }
         protected Context() {  }
     }
 }

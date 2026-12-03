@@ -122,6 +122,12 @@ public final class ItemStack implements DataComponentHolder, TypedInstance<Item>
         set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, changed.toImmutable());
     }
 
+    /** Its enchantments: the {@code ENCHANTMENTS} component, or none. */
+    public net.minecraft.world.item.enchantment.ItemEnchantments getEnchantments() {
+        return getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
+                net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+    }
+
     public boolean isEnchanted() {
         net.minecraft.world.item.enchantment.ItemEnchantments e =
                 get(net.minecraft.core.component.DataComponents.ENCHANTMENTS);
@@ -266,22 +272,39 @@ public final class ItemStack implements DataComponentHolder, TypedInstance<Item>
             return kiln.Bridge.body(new java.util.ArrayList<>(), context, player, flag);
         }
         if (!isEmpty()) {
-            getItem().appendHoverText(this, context, null, lines::add, flag);
-        }
-        if (!isEmpty() && !forGame) {
-            kiln.ItemTooltips.details(this, context, player, flag, lines::add);
-        } else if (!isEmpty()) {
             // For Horizon's tooltip too, the game's lines are in the list the mods' code sees, as in the game: a mod
             // may read, change or remove them (Better Trim Tooltips makes the trim's three one). The bridge's answer
-            // leaves them out while they are all there, else Kiln's lines stand for Horizon's (D-218).
-            java.util.List<net.minecraft.network.chat.Component> game = new java.util.ArrayList<>();
-            kiln.ItemTooltips.details(this, context, player, flag, game::add);
-            lines.addAll(game);
-            kiln.ItemTooltips.gameLines(game);
+            // leaves them out while they are all there, else Kiln's lines stand for Horizon's (D-218). Which lines are
+            // the game's is told by Kiln's details as it writes them, not by where they are: a mod's Mixin inside
+            // them (Enchantment Descriptions' line under each enchantment) adds lines of its own there (D-281).
+            java.util.List<net.minecraft.network.chat.Component> game = forGame ? new java.util.ArrayList<>() : null;
+            Object outer = kiln.ItemTooltips.collect(this, game);
+            try {
+                addDetailsToTooltip(context, null, player, flag, lines::add);
+            } finally {
+                kiln.ItemTooltips.collected(outer);
+            }
+            if (forGame) {
+                kiln.ItemTooltips.gameLines(game);
+            }
         }
         net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.invoker().getTooltip(this, context, flag,
                 lines);
         return kiln.Bridge.body(lines, context, player, flag);
+    }
+
+    /**
+     * The lines past its name, as the game's: what its item adds ({@link Item#appendHoverText}), then its components'
+     * ({@code kiln.ItemTooltips.details}). Enchantment Descriptions notes the stack here (its Mixin at the head).
+     */
+    public void addDetailsToTooltip(Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.item.TooltipFlag flag,
+            java.util.function.Consumer<net.minecraft.network.chat.Component> lines) {
+        if (isEmpty()) {
+            return;
+        }
+        getItem().appendHoverText(this, context, display, lines, flag);
+        kiln.ItemTooltips.details(this, context, player, flag, lines);
     }
 
     /** Kiln's own: a stack as the game saved it (SNBT); EMPTY for "" or air. */
@@ -304,6 +327,14 @@ public final class ItemStack implements DataComponentHolder, TypedInstance<Item>
             stack.components = new TreeMap<>((Map<String, Object>) saved);
         }
         return stack;
+    }
+
+    /**
+     * Its item's name for it, as the game's: {@link #getHoverName} without a custom name (D-243: easeon-ss-handychest
+     * names its ender chest's menu so).
+     */
+    public net.minecraft.network.chat.Component getItemName() {
+        return getItem().getName(this);
     }
 
     /**
@@ -471,6 +502,14 @@ public final class ItemStack implements DataComponentHolder, TypedInstance<Item>
 
     public int getMaxStackSize() {
         return getItem().getDefaultMaxStackSize();
+    }
+
+    /**
+     * Fabric's {@code FabricItemStack} (its interface injection into the game's stack): what crafting leaves of it, its
+     * item's remainder (D-317).
+     */
+    public ItemStackTemplate getCraftingRemainder() {
+        return getItem().getCraftingRemainder();
     }
 
     public ItemStack copy() {
@@ -643,19 +682,16 @@ public final class ItemStack implements DataComponentHolder, TypedInstance<Item>
     public static int hashItemAndComponents(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.item.ItemStack.hashItemAndComponents"); return 0; }
     public void onCraftedBy(net.minecraft.world.entity.player.Player p0, int p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.onCraftedBy"); }
     public int getUseDuration(net.minecraft.world.entity.LivingEntity p0) { kiln.Missing.called("net.minecraft.world.item.ItemStack.getUseDuration"); return 0; }
-    public net.minecraft.world.item.ItemUseAnimation getUseAnimation() { kiln.Missing.called("net.minecraft.world.item.ItemStack.getUseAnimation"); return null; }
+    public net.minecraft.world.item.ItemUseAnimation getUseAnimation() { return isEmpty() ? net.minecraft.world.item.ItemUseAnimation.NONE : getItem().getUseAnimation(this); }
     public boolean useOnRelease() { kiln.Missing.called("net.minecraft.world.item.ItemStack.useOnRelease"); return false; }
     public <T> T update(net.minecraft.core.component.DataComponentType<T> p0, T p1, java.util.function.UnaryOperator<T> p2) { kiln.Missing.called("net.minecraft.world.item.ItemStack.update"); return null; }
     public void applyComponentsAndValidate(net.minecraft.core.component.DataComponentPatch p0) { kiln.Missing.called("net.minecraft.world.item.ItemStack.applyComponentsAndValidate"); }
     public void applyComponents(net.minecraft.core.component.DataComponentPatch p0) { kiln.Missing.called("net.minecraft.world.item.ItemStack.applyComponents"); }
     public net.minecraft.network.chat.Component getCustomName() { kiln.Missing.called("net.minecraft.world.item.ItemStack.getCustomName"); return null; }
-    public net.minecraft.network.chat.Component getItemName() { kiln.Missing.called("net.minecraft.world.item.ItemStack.getItemName"); return null; }
     public net.minecraft.network.chat.Component getStyledHoverName() { kiln.Missing.called("net.minecraft.world.item.ItemStack.getStyledHoverName"); return null; }
     public <T> void addToTooltip(net.minecraft.core.component.DataComponentType<T> p0, net.minecraft.world.item.component.TooltipProvider.Getter<T> p1, net.minecraft.world.item.Item.TooltipContext p2, net.minecraft.world.item.component.TooltipDisplay p3, java.util.function.Consumer<net.minecraft.network.chat.Component> p4, net.minecraft.world.item.TooltipFlag p5) { kiln.Missing.called("net.minecraft.world.item.ItemStack.addToTooltip"); }
     public <T extends net.minecraft.world.item.component.TooltipProvider> void addToTooltip(net.minecraft.core.component.DataComponentType<T> p0, net.minecraft.world.item.Item.TooltipContext p1, net.minecraft.world.item.component.TooltipDisplay p2, java.util.function.Consumer<net.minecraft.network.chat.Component> p3, net.minecraft.world.item.TooltipFlag p4) { kiln.Missing.called("net.minecraft.world.item.ItemStack.addToTooltip"); }
-    public void addDetailsToTooltip(net.minecraft.world.item.Item.TooltipContext p0, net.minecraft.world.item.component.TooltipDisplay p1, net.minecraft.world.entity.player.Player p2, net.minecraft.world.item.TooltipFlag p3, java.util.function.Consumer<net.minecraft.network.chat.Component> p4) { kiln.Missing.called("net.minecraft.world.item.ItemStack.addDetailsToTooltip"); }
     public boolean hasFoil() { kiln.Missing.called("net.minecraft.world.item.ItemStack.hasFoil"); return false; }
-    public net.minecraft.world.item.enchantment.ItemEnchantments getEnchantments() { kiln.Missing.called("net.minecraft.world.item.ItemStack.getEnchantments"); return null; }
     public void forEachModifier(net.minecraft.world.entity.EquipmentSlotGroup p0, org.apache.commons.lang3.function.TriConsumer<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, net.minecraft.world.entity.ai.attributes.AttributeModifier, net.minecraft.world.item.component.ItemAttributeModifiers.Display> p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.forEachModifier"); }
     public void forEachModifier(net.minecraft.world.entity.EquipmentSlot p0, java.util.function.BiConsumer<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, net.minecraft.world.entity.ai.attributes.AttributeModifier> p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.forEachModifier"); }
     public net.minecraft.world.item.component.SwingAnimation getAttackAnimation() { kiln.Missing.called("net.minecraft.world.item.ItemStack.getAttackAnimation"); return new net.minecraft.world.item.component.SwingAnimation((net.minecraft.world.item.SwingAnimationType) null, (int) 0); }
@@ -675,6 +711,41 @@ public final class ItemStack implements DataComponentHolder, TypedInstance<Item>
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void causeUseVibration(net.minecraft.world.entity.Entity p0, net.minecraft.core.Holder.Reference<net.minecraft.world.level.gameevent.GameEvent> p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.causeUseVibration"); }
+    public boolean canBeHurtBy(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.item.ItemStack.canBeHurtBy"); return false; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void hurtWithoutBreaking(int p0, net.minecraft.world.entity.player.Player p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.hurtWithoutBreaking"); }
+    public boolean hurtEnemy(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.entity.LivingEntity p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.hurtEnemy"); return false; }
+    public void postHurtEnemy(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.entity.LivingEntity p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.postHurtEnemy"); }
+    public void inventoryTick(net.minecraft.world.level.Level p0, net.minecraft.world.entity.Entity p1, net.minecraft.world.entity.EquipmentSlot p2) { kiln.Missing.called("net.minecraft.world.item.ItemStack.inventoryTick"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public <T> void copyFrom(net.minecraft.core.component.DataComponentType<T> p0, net.minecraft.core.component.DataComponentGetter p1) { kiln.Missing.called("net.minecraft.world.item.ItemStack.copyFrom"); }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

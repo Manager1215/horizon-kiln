@@ -4,9 +4,9 @@
 package net.minecraft.world.level.dimension;
 
 public class BuiltinDimensionTypes {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> OVERWORLD = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> NETHER = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> END = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> OVERWORLD_CAVES = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> OVERWORLD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("dimension_type")), net.minecraft.resources.Identifier.withDefaultNamespace("overworld"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> NETHER = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("dimension_type")), net.minecraft.resources.Identifier.withDefaultNamespace("the_nether"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> END = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("dimension_type")), net.minecraft.resources.Identifier.withDefaultNamespace("the_end"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.dimension.DimensionType> OVERWORLD_CAVES = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("dimension_type")), net.minecraft.resources.Identifier.withDefaultNamespace("overworld_caves"));
     public BuiltinDimensionTypes() {  }
 }

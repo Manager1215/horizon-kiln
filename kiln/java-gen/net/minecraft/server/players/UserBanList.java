@@ -6,7 +6,7 @@ package net.minecraft.server.players;
 public class UserBanList extends net.minecraft.server.players.StoredUserList<net.minecraft.server.players.NameAndId, net.minecraft.server.players.UserBanListEntry> {
     public UserBanList(java.io.File p0, net.minecraft.server.notifications.NotificationService p1) { super(p0, p1); }
     public boolean isBanned(net.minecraft.server.players.NameAndId p0) { kiln.Missing.called("net.minecraft.server.players.UserBanList.isBanned"); return false; }
-    public java.lang.String[] getUserList() { kiln.Missing.called("net.minecraft.server.players.UserBanList.getUserList"); return null; }
+    public java.lang.String[] getUserList() { kiln.Missing.called("net.minecraft.server.players.UserBanList.getUserList"); return new java.lang.String[0]; }
     public boolean add(net.minecraft.server.players.UserBanListEntry p0) { kiln.Missing.called("net.minecraft.server.players.UserBanList.add"); return false; }
     protected UserBanList() { super(); }
 }

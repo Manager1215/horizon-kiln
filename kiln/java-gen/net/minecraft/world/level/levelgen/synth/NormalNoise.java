@@ -5,6 +5,9 @@ package net.minecraft.world.level.levelgen.synth;
 
 public class NormalNoise {
     public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.level.levelgen.synth.NormalNoise>> CODEC = kiln.Constants.codec("net.minecraft.world.level.levelgen.synth.NormalNoise.CODEC");
+    public static net.minecraft.world.level.levelgen.synth.NormalNoise.Builder builder() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.builder"); return new net.minecraft.world.level.levelgen.synth.NormalNoise.Builder(); }
+    public static net.minecraft.world.level.levelgen.synth.NormalNoise createParity(int p0, double... p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.createParity"); return new net.minecraft.world.level.levelgen.synth.NormalNoise(); }
+    public net.minecraft.world.level.levelgen.synth.Noise create(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.create"); return null; }
     public net.minecraft.world.level.levelgen.synth.Noise createForLegacyNetherBiome(net.minecraft.util.RandomSource p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.createForLegacyNetherBiome"); return null; }
     public net.minecraft.util.Interval range() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.range"); return null; }
     protected NormalNoise() {  }
@@ -14,5 +17,13 @@ public class NormalNoise {
         DISABLED, ENABLED, LEGACY;
     }
     public static record OctaveInfo(int octaveIndex, double frequency, double amplitude) {
+    }
+    public static class Builder {
+        public net.minecraft.world.level.levelgen.synth.NormalNoise.Builder setBaseAmplitude(double p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.Builder.setBaseAmplitude"); return this; }
+        public net.minecraft.world.level.levelgen.synth.NormalNoise.Builder setBaseOctave(int p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.Builder.setBaseOctave"); return this; }
+        public net.minecraft.world.level.levelgen.synth.NormalNoise.Builder setOctaveCount(int p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.Builder.setOctaveCount"); return this; }
+        public net.minecraft.world.level.levelgen.synth.NormalNoise.Builder setAmplitudeModifier(int p0, double p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.Builder.setAmplitudeModifier"); return this; }
+        public net.minecraft.world.level.levelgen.synth.NormalNoise build() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.NormalNoise.Builder.build"); return new net.minecraft.world.level.levelgen.synth.NormalNoise(); }
+        protected Builder() {  }
     }
 }

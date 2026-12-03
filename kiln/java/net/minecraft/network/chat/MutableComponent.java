@@ -23,11 +23,42 @@ public final class MutableComponent implements Component {
     private ClickEvent click;
     /** What a shift-click puts in the chat box (Style's {@code insertion}). */
     private String insertion;
+    /** Kiln's own: an object's JSON (a player's head, a sprite) in place of the text, D-307. */
+    private JsonObject object;
 
     private MutableComponent(String text, String key, Object[] args) {
         this.text = text;
         this.key = key;
         this.args = args;
+    }
+
+    /** The game's: {@code contents} with {@code siblings} and {@code style} (Chat Patches makes them so, D-315). */
+    public MutableComponent(ComponentContents contents, List<Component> siblings, Style style) {
+        this(kiln$text(contents), kiln$key(contents), kiln$args(contents));
+        if (siblings != null) {
+            this.siblings.addAll(siblings);
+        }
+        if (style != null) {
+            withStyle(style);
+        }
+    }
+
+    private static String kiln$key(ComponentContents contents) {
+        return contents instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : null;
+    }
+
+    private static Object[] kiln$args(ComponentContents contents) {
+        return contents instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getArgs() : null;
+    }
+
+    private static String kiln$text(ComponentContents contents) {
+        if (contents == null || contents instanceof net.minecraft.network.chat.contents.TranslatableContents) {
+            return contents == null ? "" : null;
+        }
+        if (contents instanceof net.minecraft.network.chat.contents.PlainTextContents p) {
+            return p.text();
+        }
+        return contents.visit(java.util.Optional::of).orElse("");
     }
 
     static MutableComponent kiln$literal(String text) {
@@ -36,6 +67,13 @@ public final class MutableComponent implements Component {
 
     static MutableComponent kiln$translatable(String key, Object[] args) {
         return new MutableComponent(null, key, args);
+    }
+
+    /** Kiln's own: an object component ({@code Component.object}), its JSON as the game writes it. */
+    static MutableComponent kiln$object(JsonObject object, String text) {
+        MutableComponent component = new MutableComponent(text, null, null);
+        component.object = object;
+        return component;
     }
 
     /** A component holding {@code contents}: a literal text or a translation. */
@@ -86,6 +124,7 @@ public final class MutableComponent implements Component {
         copy.hover = hover;
         copy.click = click;
         copy.insertion = insertion;
+        copy.object = object;
         copy.siblings.addAll(siblings);
         return copy;
     }
@@ -210,7 +249,9 @@ public final class MutableComponent implements Component {
     @Override
     public JsonObject kiln$json() {
         JsonObject json = new JsonObject();
-        if (key == null) {
+        if (object != null) {
+            object.entrySet().forEach(e -> json.add(e.getKey(), e.getValue().deepCopy()));
+        } else if (key == null) {
             json.addProperty("text", text);
         } else if (Language.modOnly(key)) {
             // A mod's own key: the game has no text for it, so it goes as the mod's (0.4.0 sent the key, D-109).

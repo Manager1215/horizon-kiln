@@ -8,13 +8,31 @@ import net.minecraft.world.entity.player.Player;
 /**
  * Kiln's stand-in for {@code MultiPlayerGameMode}: the window's player's actions on the world, which Horizon does for
  * the game. Using the item in hand goes to Horizon with the tick's replies (kiln.Back), as the use key would: it casts
- * a fishing rod, eats, throws. A menu's throw goes to the game too; creative slots and other clicks aren't Horizon's to take from a mod yet.
+ * a fishing rod, eats, throws. A menu's clicks and a creative slot set go to the game too (D-251).
  */
 public class MultiPlayerGameMode {
     private final Minecraft minecraft;
 
     public MultiPlayerGameMode(Minecraft minecraft, ClientPacketListener connection) {
         this.minecraft = minecraft;
+    }
+
+    /** Survival and adventure: the player can be hurt, and has experience (the game's GameType checks). */
+    public boolean canHurtPlayer() {
+        return kiln$mode() == 0 || kiln$mode() == 2;
+    }
+
+    public boolean hasExperience() {
+        return kiln$mode() == 0 || kiln$mode() == 2;
+    }
+
+    public boolean isSpectator() {
+        return kiln$mode() == 3;
+    }
+
+    /** The window's player's game mode as the game said (survival 0, creative 1, adventure 2, spectator 3). */
+    private int kiln$mode() {
+        return minecraft != null && minecraft.player != null ? minecraft.player.kiln$gameMode() : 0;
     }
 
     /**
@@ -36,22 +54,39 @@ public class MultiPlayerGameMode {
         return InteractionResult.PASS;
     }
 
-    /** A creative inventory's slot set: not one a mod can set in Horizon yet. */
+    /**
+     * A slot of the player's inventory menu ({@code slot} as the menu numbers it: 36 to 44 the hotbar) set to {@code
+     * stack} in creative, as the creative screen sets one: Horizon sets the slot and sends it to the server with its
+     * next tick (kiln.Back's {@code creative_slot}, D-251). Out of creative the server would refuse it: nothing.
+     */
     public void handleCreativeModeItemAdd(net.minecraft.world.item.ItemStack stack, int slot) {
-        kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.handleCreativeModeItemAdd");
+        Player player = minecraft.player;
+        if (player == null || !player.isCreative() || slot < 0 || slot > 45) {
+            return;
+        }
+        kiln.Back.act("creative_slot", slot + " " + (stack == null ? "" : stack.kiln$snbt()));
     }
 
     /**
-     * A click on a slot of the open menu ({@code containerId}). A throw (what the drop key does over a slot) goes to
-     * the game, which predicts it and sends it to the server as its own (D-138); the other clicks aren't one a mod can
-     * make in Horizon yet.
+     * A click on a slot of the open menu ({@code containerId}; {@code slot} as the menu numbers it, -999 outside it).
+     * A throw (what the drop key does over a slot) goes to the game at once (D-138); the other clicks go with the
+     * tick's replies, in order (kiln.Back's {@code container_input}, D-251): the game predicts each on its menu and
+     * sends it to the server as its own clicks. Java's mirror of the open menu predicts the click first, as vanilla's
+     * client does (D-306: a mod reads the slots and the cursor after its click, a tick before the game answers).
      */
     public void handleContainerInput(int containerId, int slot, int button,
             net.minecraft.world.inventory.ContainerInput input, Player player) {
+        if (input == null) {
+            return;
+        }
+        if (player != null && player.containerMenu != null && player.containerMenu.containerId == containerId
+                && !(minecraft.gui.screen() instanceof kiln.ContainerScreens.Other)) {
+            player.containerMenu.clicked(slot, button, input, player);
+        }
         if (input == net.minecraft.world.inventory.ContainerInput.THROW && slot >= 0) {
             kiln.Native.throwSlot(slot, button);
-        } else {
-            kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.handleContainerInput");
+        } else if (slot >= 0 || slot == -999) {
+            kiln.Back.act("container_input", containerId + " " + slot + " " + button + " " + input.name());
         }
     }
 
@@ -75,7 +110,6 @@ public class MultiPlayerGameMode {
     public float destroyProgress;
     public int destroyDelay;
     public void setLocalMode(net.minecraft.world.level.GameType p0) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.setLocalMode"); }
-    public boolean canHurtPlayer() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.canHurtPlayer"); return false; }
     public boolean destroyBlock(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.destroyBlock"); return false; }
     public void stopDestroyBlock() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.stopDestroyBlock"); }
     public boolean continueDestroyBlock(net.minecraft.core.BlockPos p0, net.minecraft.core.Direction p1) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.continueDestroyBlock"); return false; }
@@ -85,12 +119,17 @@ public class MultiPlayerGameMode {
     public net.minecraft.world.InteractionResult interact(net.minecraft.world.entity.player.Player p0, net.minecraft.world.entity.Entity p1, net.minecraft.world.phys.EntityHitResult p2, net.minecraft.world.InteractionHand p3) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.interact"); return null; }
     public void handlePlaceRecipe(int p0, net.minecraft.world.item.crafting.display.RecipeDisplayId p1, boolean p2) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.handlePlaceRecipe"); }
     public void handleInventoryButtonClick(int p0, int p1) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.handleInventoryButtonClick"); }
-    public boolean hasExperience() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.hasExperience"); return false; }
     public boolean isServerControlledInventory() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.isServerControlledInventory"); return false; }
-    public boolean isSpectator() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.isSpectator"); return false; }
     public net.minecraft.world.level.GameType getPreviousPlayerMode() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.getPreviousPlayerMode"); return null; }
-    public int getDestroyStage() { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.getDestroyStage"); return 0; }
+    /** The game's: the breaking block's stage, -1 while none is broken ({@link #isDestroying}, D-358). */
+    public int getDestroyStage() {
+        return isDestroying() && destroyProgress > 0.0F ? (int) (destroyProgress * 10.0F) : -1;
+    }
     public void handleSlotStateChanged(int p0, int p1, boolean p2) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.handleSlotStateChanged"); }
     public void dropItem(net.minecraft.client.player.LocalPlayer p0, boolean p1) { kiln.Missing.called("net.minecraft.client.multiplayer.MultiPlayerGameMode.dropItem"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    private boolean isDestroying;
+    private net.minecraft.world.level.GameType localPlayerMode;
     // End of what tools/kiln-stubs.py generated.
 }

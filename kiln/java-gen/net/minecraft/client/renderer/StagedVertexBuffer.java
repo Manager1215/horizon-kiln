@@ -5,10 +5,20 @@ package net.minecraft.client.renderer;
 
 public class StagedVertexBuffer implements java.lang.AutoCloseable {
     public StagedVertexBuffer(java.util.function.Supplier<java.lang.String> p0, int p1) {  }
+    public net.minecraft.client.renderer.StagedVertexBuffer.Draw appendDraw(com.mojang.renderpearl.api.vertex.VertexFormat p0, com.mojang.renderpearl.api.pipeline.PrimitiveTopology p1) { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.appendDraw"); return null; }
+    public net.minecraft.client.renderer.StagedVertexBuffer.Draw appendDraw(com.mojang.renderpearl.api.vertex.VertexFormat p0, com.mojang.renderpearl.api.pipeline.PrimitiveTopology p1, com.mojang.blaze3d.vertex.VertexSorting p2) { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.appendDraw"); return null; }
+    public com.mojang.blaze3d.vertex.VertexConsumer getVertexBuilder(net.minecraft.client.renderer.StagedVertexBuffer.Draw p0) { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.getVertexBuilder"); return null; }
+    public void upload() { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.upload"); }
+    public net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo getExecuteInfo(net.minecraft.client.renderer.StagedVertexBuffer.Draw p0) { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.getExecuteInfo"); return new net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (com.mojang.renderpearl.api.buffers.GpuBuffer) null, (com.mojang.renderpearl.api.pipeline.IndexType) null, (int) 0, (int) 0, (int) 0, (com.mojang.renderpearl.api.pipeline.PrimitiveTopology) null); }
+    public void endDraw() { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.endDraw"); }
+    public void endFrame() { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.endFrame"); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.close"); }
     protected StagedVertexBuffer() {  }
     public static class Draw {
         private com.mojang.blaze3d.vertex.VertexSorting quadSorting;
         protected Draw() {  }
+    }
+    public static record ExecuteInfo(com.mojang.renderpearl.api.buffers.GpuBuffer vertexBuffer, com.mojang.renderpearl.api.buffers.GpuBuffer customIndexBuffer, com.mojang.renderpearl.api.pipeline.IndexType indexType, int baseVertex, int firstIndex, int indexCount, com.mojang.renderpearl.api.pipeline.PrimitiveTopology topology) {
+        public com.mojang.renderpearl.api.buffers.GpuBuffer indexBuffer() { kiln.Missing.called("net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo.indexBuffer"); return null; }
     }
 }

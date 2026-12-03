@@ -7,7 +7,7 @@ public class LocalMobCapCalculator {
     public java.util.Map<net.minecraft.server.level.ServerPlayer, net.minecraft.world.level.LocalMobCapCalculator.MobCounts> playerMobCounts;
     public net.minecraft.server.level.ChunkMap chunkMap;
     public LocalMobCapCalculator(net.minecraft.server.level.ChunkMap p0) {  }
-    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayersNear(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.world.level.LocalMobCapCalculator.getPlayersNear"); return null; }
+    public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayersNear(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.world.level.LocalMobCapCalculator.getPlayersNear"); return new java.util.ArrayList<>(); }
     protected LocalMobCapCalculator() {  }
     public static class MobCounts {
         public it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.world.entity.MobCategory> counts;

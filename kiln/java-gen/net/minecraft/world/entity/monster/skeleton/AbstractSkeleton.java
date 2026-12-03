@@ -5,8 +5,12 @@ package net.minecraft.world.entity.monster.skeleton;
 
 public abstract class AbstractSkeleton extends net.minecraft.world.entity.monster.Monster implements net.minecraft.world.entity.monster.RangedAttackMob {
     protected AbstractSkeleton(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.AbstractSkeleton> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
     protected void populateDefaultEquipmentSlots(net.minecraft.util.RandomSource p0, net.minecraft.world.DifficultyInstance p1) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.populateDefaultEquipmentSlots"); }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.finalizeSpawn"); return null; }
+    public void reassessWeaponGoal() { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.reassessWeaponGoal"); }
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.performRangedAttack"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.readAdditionalSaveData"); }
+    public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.monster.skeleton.AbstractSkeleton.wantsToPickUp"); return false; }
     protected AbstractSkeleton() { super(); }
 }

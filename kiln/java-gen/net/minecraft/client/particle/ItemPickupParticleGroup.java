@@ -3,9 +3,10 @@
 
 package net.minecraft.client.particle;
 
-public class ItemPickupParticleGroup {
-    public ItemPickupParticleGroup(net.minecraft.client.particle.ParticleEngine p0) {  }
-    protected ItemPickupParticleGroup() {  }
+public class ItemPickupParticleGroup extends net.minecraft.client.particle.ParticleGroup<net.minecraft.client.particle.ItemPickupParticle> {
+    public ItemPickupParticleGroup(net.minecraft.client.particle.ParticleEngine p0) { super(p0); }
+    public net.minecraft.client.renderer.state.level.ParticleGroupRenderState extractRenderState(net.minecraft.client.renderer.culling.Frustum p0, net.minecraft.client.Camera p1, float p2) { kiln.Missing.called("net.minecraft.client.particle.ItemPickupParticleGroup.extractRenderState"); return null; }
+    protected ItemPickupParticleGroup() { super(); }
     public static record State(java.util.List<net.minecraft.client.particle.ItemPickupParticleGroup.ParticleInstance> instances) implements net.minecraft.client.renderer.state.level.ParticleGroupRenderState {
         public void submit(net.minecraft.client.renderer.SubmitNodeCollector p0, net.minecraft.client.renderer.state.level.CameraRenderState p1) { kiln.Missing.called("net.minecraft.client.particle.ItemPickupParticleGroup.State.submit"); }
     }

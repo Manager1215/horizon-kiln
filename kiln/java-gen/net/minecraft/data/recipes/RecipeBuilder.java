@@ -4,7 +4,7 @@
 package net.minecraft.data.recipes;
 
 public interface RecipeBuilder {
-    public static final net.minecraft.resources.Identifier ROOT_RECIPE_ADVANCEMENT = null;
+    public static final net.minecraft.resources.Identifier ROOT_RECIPE_ADVANCEMENT = net.minecraft.resources.Identifier.withDefaultNamespace("recipes/root");
     net.minecraft.data.recipes.RecipeBuilder unlockedBy(java.lang.String p0, net.minecraft.advancements.triggers.Criterion<?> p1);
     net.minecraft.data.recipes.RecipeBuilder group(java.lang.String p0);
     net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> defaultId();

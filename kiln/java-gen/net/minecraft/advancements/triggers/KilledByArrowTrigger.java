@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class KilledByArrowTrigger {
-    public KilledByArrowTrigger() {  }
+public class KilledByArrowTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.KilledByArrowTrigger.TriggerInstance> {
+    public KilledByArrowTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.KilledByArrowTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.KilledByArrowTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.KilledByArrowTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> victims, net.minecraft.advancements.predicates.MinMaxBounds.Ints uniqueEntityTypes, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> firedFromWeapon) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

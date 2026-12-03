@@ -9,6 +9,6 @@ public class Orientation {
     public net.minecraft.world.level.redstone.Orientation withFront(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.world.level.redstone.Orientation.withFront"); return this; }
     public net.minecraft.core.Direction getFront() { kiln.Missing.called("net.minecraft.world.level.redstone.Orientation.getFront"); return null; }
     public net.minecraft.core.Direction getUp() { kiln.Missing.called("net.minecraft.world.level.redstone.Orientation.getUp"); return null; }
-    public java.util.List<net.minecraft.core.Direction> getDirections() { kiln.Missing.called("net.minecraft.world.level.redstone.Orientation.getDirections"); return null; }
+    public java.util.List<net.minecraft.core.Direction> getDirections() { kiln.Missing.called("net.minecraft.world.level.redstone.Orientation.getDirections"); return new java.util.ArrayList<>(); }
     // End of what tools/kiln-stubs.py generated.
 }

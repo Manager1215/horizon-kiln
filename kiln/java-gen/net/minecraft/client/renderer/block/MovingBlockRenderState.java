@@ -3,7 +3,13 @@
 
 package net.minecraft.client.renderer.block;
 
-public class MovingBlockRenderState implements net.minecraft.client.renderer.block.BlockAndTintGetter {
+public class MovingBlockRenderState implements net.minecraft.client.renderer.block.BlockAndTintGetter, net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public net.minecraft.core.BlockPos randomSeedPos;
+    public net.minecraft.core.BlockPos blockPos;
+    public net.minecraft.world.level.block.state.BlockState blockState;
+    public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome;
+    public net.minecraft.world.level.CardinalLighting cardinalLighting;
+    public net.minecraft.world.level.lighting.LevelLightEngine lightEngine;
     public MovingBlockRenderState() {  }
     public net.minecraft.world.level.CardinalLighting cardinalLighting() { kiln.Missing.called("net.minecraft.client.renderer.block.MovingBlockRenderState.cardinalLighting"); return new net.minecraft.world.level.CardinalLighting((float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F, (float) 0.0F); }
     public net.minecraft.world.level.lighting.LevelLightEngine getLightEngine() { kiln.Missing.called("net.minecraft.client.renderer.block.MovingBlockRenderState.getLightEngine"); return null; }

@@ -6,7 +6,12 @@ package net.minecraft.server.packs;
  * the packs it would load from (REI's local recipes, D-217) has the game's among them.
  */
 public class VanillaPackResources {
-    private final PackResources full = () -> "vanilla";
+    private final PackResources full = new PackResources() {
+        @Override
+        public String packId() {
+            return "vanilla";
+        }
+    };
 
     public VanillaPackResources(net.minecraft.server.packs.FixedPathPackResources p0, java.util.List<net.minecraft.server.packs.PackResources> p1) {  }
 

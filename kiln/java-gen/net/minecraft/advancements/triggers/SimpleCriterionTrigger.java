@@ -5,6 +5,7 @@ package net.minecraft.advancements.triggers;
 
 public abstract class SimpleCriterionTrigger<T extends net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance> implements net.minecraft.advancements.triggers.CriterionTrigger<T> {
     public SimpleCriterionTrigger() {  }
+    protected void trigger(net.minecraft.server.level.ServerPlayer p0, java.util.function.Predicate<T> p1) { kiln.Missing.called("net.minecraft.advancements.triggers.SimpleCriterionTrigger.trigger"); }
     public static interface SimpleInstance extends net.minecraft.advancements.CriterionTriggerInstance {
         default void validate(net.minecraft.world.level.storage.loot.ValidationContextSource p0) { kiln.Missing.called("net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance.validate"); }
         java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player();

@@ -6,9 +6,15 @@ package com.mojang.blaze3d.vertex;
 public class ByteBufferBuilder implements java.lang.AutoCloseable {
     public ByteBufferBuilder(int p0, long p1) {  }
     public ByteBufferBuilder(int p0) {  }
+    public static com.mojang.blaze3d.vertex.ByteBufferBuilder exactlySized(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.exactlySized"); return new com.mojang.blaze3d.vertex.ByteBufferBuilder(); }
+    public long reserve(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.reserve"); return 0L; }
+    public com.mojang.blaze3d.vertex.ByteBufferBuilder.Result build() { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.build"); return null; }
+    public void clear() { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.clear"); }
+    public void discard() { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.discard"); }
     public void close() { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.close"); }
     protected ByteBufferBuilder() {  }
     public class Result implements java.lang.AutoCloseable {
+        public java.nio.ByteBuffer byteBuffer() { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.Result.byteBuffer"); return null; }
         public void close() { kiln.Missing.called("com.mojang.blaze3d.vertex.ByteBufferBuilder.Result.close"); }
         protected Result() {  }
     }

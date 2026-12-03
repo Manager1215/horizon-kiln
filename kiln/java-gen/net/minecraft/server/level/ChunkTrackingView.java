@@ -6,6 +6,7 @@ package net.minecraft.server.level;
 public interface ChunkTrackingView {
     static net.minecraft.server.level.ChunkTrackingView of(net.minecraft.world.level.ChunkPos p0, int p1) { kiln.Missing.called("net.minecraft.server.level.ChunkTrackingView.of"); return kiln.Constants.nothing(net.minecraft.server.level.ChunkTrackingView.class); }
     default boolean contains(net.minecraft.world.level.ChunkPos p0) { kiln.Missing.called("net.minecraft.server.level.ChunkTrackingView.contains"); return false; }
+    default boolean contains(int p0, int p1) { kiln.Missing.called("net.minecraft.server.level.ChunkTrackingView.contains"); return false; }
     boolean contains(int p0, int p1, boolean p2);
     void forEach(java.util.function.Consumer<net.minecraft.world.level.ChunkPos> p0);
 }

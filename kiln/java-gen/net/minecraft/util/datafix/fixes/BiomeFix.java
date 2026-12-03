@@ -4,6 +4,6 @@
 package net.minecraft.util.datafix.fixes;
 
 public class BiomeFix {
-    public static final java.util.Map<java.lang.String, java.lang.String> BIOMES = null;
+    public static final java.util.Map<java.lang.String, java.lang.String> BIOMES = new java.util.HashMap<>();
     public BiomeFix() {  }
 }

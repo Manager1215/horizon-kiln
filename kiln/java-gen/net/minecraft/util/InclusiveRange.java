@@ -5,6 +5,7 @@ package net.minecraft.util;
 
 public record InclusiveRange<T extends java.lang.Comparable<T>>(T minInclusive, T maxInclusive) {
     public static final com.mojang.serialization.Codec<net.minecraft.util.InclusiveRange<java.lang.Integer>> INT = kiln.Constants.codec("net.minecraft.util.InclusiveRange.INT");
+    public InclusiveRange(T p0) { this(p0, p0); }
     public static <T extends java.lang.Comparable<T>> com.mojang.serialization.Codec<net.minecraft.util.InclusiveRange<T>> codec(com.mojang.serialization.Codec<T> p0) { kiln.Missing.called("net.minecraft.util.InclusiveRange.codec"); return kiln.Constants.codec("net.minecraft.util.InclusiveRange.codec"); }
     public static <T extends java.lang.Comparable<T>> com.mojang.serialization.DataResult<net.minecraft.util.InclusiveRange<T>> create(T p0, T p1) { kiln.Missing.called("net.minecraft.util.InclusiveRange.create"); return null; }
     public boolean isValueInRange(T p0) { kiln.Missing.called("net.minecraft.util.InclusiveRange.isValueInRange"); return false; }

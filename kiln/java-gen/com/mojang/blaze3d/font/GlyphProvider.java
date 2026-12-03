@@ -4,5 +4,10 @@
 package com.mojang.blaze3d.font;
 
 public interface GlyphProvider extends java.lang.AutoCloseable {
+    default void close() { kiln.Missing.called("com.mojang.blaze3d.font.GlyphProvider.close"); }
+    default com.mojang.blaze3d.font.UnbakedGlyph getGlyph(int p0) { kiln.Missing.called("com.mojang.blaze3d.font.GlyphProvider.getGlyph"); return null; }
     it.unimi.dsi.fastutil.ints.IntSet getSupportedGlyphs();
+    public static record Conditional(com.mojang.blaze3d.font.GlyphProvider provider, net.minecraft.client.gui.font.FontOption.Filter filter) implements java.lang.AutoCloseable {
+        public void close() { kiln.Missing.called("com.mojang.blaze3d.font.GlyphProvider.Conditional.close"); }
+    }
 }

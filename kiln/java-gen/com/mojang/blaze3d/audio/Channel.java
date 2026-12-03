@@ -5,6 +5,18 @@ package com.mojang.blaze3d.audio;
 
 public class Channel {
     public int source;
+    public void play() { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.play"); }
+    public void pause() { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.pause"); }
+    public void unpause() { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.unpause"); }
+    public void stop() { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.stop"); }
+    public boolean playing() { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.playing"); return false; }
+    public void setSelfPosition(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.setSelfPosition"); }
+    public void setPitch(float p0) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.setPitch"); }
+    public void setLooping(boolean p0) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.setLooping"); }
+    public void setVolume(float p0) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.setVolume"); }
+    public void disableAttenuation() { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.disableAttenuation"); }
+    public void setRelative(boolean p0) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.setRelative"); }
+    public void attachStaticBuffer(com.mojang.blaze3d.audio.SoundBuffer p0) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.attachStaticBuffer"); }
     private static int calculateBufferSize(javax.sound.sampled.AudioFormat p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.audio.Channel.calculateBufferSize"); return 0; }
     protected Channel() {  }
 }

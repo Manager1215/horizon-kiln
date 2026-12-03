@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.goal;
 
 public class EatBlockGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public EatBlockGoal(net.minecraft.world.entity.Mob p0) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.EatBlockGoal.canUse"); return false; }
     protected EatBlockGoal() { super(); }
 }

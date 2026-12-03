@@ -4,6 +4,8 @@
 package net.minecraft.world.item.equipment.trim;
 
 public class TrimMaterials {
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.trim.TrimMaterial> EMERALD = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("trim_material")), net.minecraft.resources.Identifier.withDefaultNamespace("emerald"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.trim.TrimMaterial> AMETHYST = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("trim_material")), net.minecraft.resources.Identifier.withDefaultNamespace("amethyst"));
     public TrimMaterials() {  }
     public static enum Palette {
         QUARTZ, IRON, IRON_DARKER, NETHERITE, NETHERITE_DARKER, REDSTONE, COPPER, COPPER_DARKER, GOLD, GOLD_DARKER, EMERALD, DIAMOND, DIAMOND_DARKER, LAPIS, AMETHYST, RESIN;

@@ -11,6 +11,8 @@ public interface ListAndDeque<T> extends java.util.List<T>, java.util.RandomAcce
     void addLast(T p0);
     T removeFirst();
     T removeLast();
+    default boolean offer(T p0) { kiln.Missing.called("net.minecraft.util.ListAndDeque.offer"); return false; }
+    default T remove() { kiln.Missing.called("net.minecraft.util.ListAndDeque.remove"); return null; }
     default T poll() { kiln.Missing.called("net.minecraft.util.ListAndDeque.poll"); return null; }
     default T element() { kiln.Missing.called("net.minecraft.util.ListAndDeque.element"); return null; }
     default T peek() { kiln.Missing.called("net.minecraft.util.ListAndDeque.peek"); return null; }

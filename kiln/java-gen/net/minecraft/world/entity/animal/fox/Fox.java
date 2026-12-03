@@ -5,10 +5,21 @@ package net.minecraft.world.entity.animal.fox;
 
 public class Fox extends net.minecraft.world.entity.animal.Animal {
     public Fox(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.fox.Fox> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.defineSynchedData"); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.aiStep"); }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.handleEntityEvent"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public static boolean checkFoxSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.fox.Fox> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.checkFoxSpawnRules"); return false; }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.finalizeSpawn"); return null; }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    public net.minecraft.world.entity.animal.fox.Fox.Variant getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.get"); return null; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.readAdditionalSaveData"); }
     public boolean isSitting() { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.isSitting"); return false; }
     public boolean isFaceplanted() { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.isFaceplanted"); return false; }
     public boolean isSleeping() { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.isSleeping"); return false; }
+    protected void pickUpItem(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.item.ItemEntity p1) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.pickUpItem"); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fox.Fox.isFood"); return false; }
     protected Fox() { super(); }
     public static enum Variant implements net.minecraft.util.StringRepresentable {

@@ -19,6 +19,18 @@ public class LevelChunk extends ChunkAccess implements net.fabricmc.fabric.api.a
         this(level, pos, false);
     }
 
+    /**
+     * The game's constructor of a chunk from saved data (Bobby makes the chunks it keeps this way, D-327). Kiln's
+     * chunk is the game's column at {@code pos}: the sections given here are not what the game draws or plays.
+     */
+    public LevelChunk(Level level, ChunkPos pos, UpgradeData upgradeData,
+            net.minecraft.world.ticks.LevelChunkTicks<net.minecraft.world.level.block.Block> blockTicks,
+            net.minecraft.world.ticks.LevelChunkTicks<net.minecraft.world.level.material.Fluid> fluidTicks,
+            long inhabitedTime, LevelChunkSection[] sections, PostLoadProcessor postLoad,
+            net.minecraft.world.level.levelgen.blending.BlendingData blendingData) {
+        this(level, pos, false);
+    }
+
     private LevelChunk(Level level, ChunkPos pos, boolean empty) {
         super(pos);
         this.level = level;
@@ -65,6 +77,37 @@ public class LevelChunk extends ChunkAccess implements net.fabricmc.fabric.api.a
         return (level instanceof net.minecraft.client.multiplayer.ClientLevel c ? c.getMinY() : -64) >> 4;
     }
 
+    /**
+     * Sets a block as the level does ({@code Level.setBlock}, which the game then does): the state before, or null when
+     * it was that already (WorldEdit edits a chunk so, D-317).
+     */
+    public BlockState setBlockState(BlockPos at, BlockState state, int flags) {
+        BlockState before = getBlockState(at);
+        if (before == state || empty) {
+            return null;
+        }
+        level.setBlock(at, state, flags);
+        return before;
+    }
+
+    public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos at) {
+        return level.getBlockEntity(at);
+    }
+
+    public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos at, EntityCreationType type) {
+        return level.getBlockEntity(at);
+    }
+
+    public net.minecraft.world.level.material.FluidState getFluidState(BlockPos at) {
+        return level.getFluidState(at);
+    }
+
+    /** A chunk the game has is loaded and ticking; an empty one isn't there. */
+    public net.minecraft.server.level.FullChunkStatus getFullStatus() {
+        return empty ? net.minecraft.server.level.FullChunkStatus.INACCESSIBLE
+                : net.minecraft.server.level.FullChunkStatus.ENTITY_TICKING;
+    }
+
     @Override
     public String toString() {
         return "LevelChunk[" + pos.x() + ", " + pos.z() + "]";
@@ -73,11 +116,7 @@ public class LevelChunk extends ChunkAccess implements net.fabricmc.fabric.api.a
     public boolean loaded;
     public void setUnsavedListener(net.minecraft.world.level.chunk.LevelChunk.UnsavedListener p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.setUnsavedListener"); }
     public void markUnsaved() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.markUnsaved"); }
-    public net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getFluidState"); return null; }
     public net.minecraft.world.level.material.FluidState getFluidState(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getFluidState"); return null; }
-    public net.minecraft.world.level.block.state.BlockState setBlockState(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1, int p2) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.setBlockState"); return null; }
-    public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getBlockEntity"); return null; }
-    public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.chunk.LevelChunk.EntityCreationType p1) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getBlockEntity"); return null; }
     public void addAndRegisterBlockEntity(net.minecraft.world.level.block.entity.BlockEntity p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.addAndRegisterBlockEntity"); }
     public void setBlockEntity(net.minecraft.world.level.block.entity.BlockEntity p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.setBlockEntity"); }
     public net.minecraft.nbt.CompoundTag getBlockEntityNbtForSaving(net.minecraft.core.BlockPos p0, net.minecraft.core.HolderLookup.Provider p1) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getBlockEntityNbtForSaving"); return null; }
@@ -87,11 +126,10 @@ public class LevelChunk extends ChunkAccess implements net.fabricmc.fabric.api.a
     public void replaceWithPacketData(int p0, int p1, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData p2) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.replaceWithPacketData"); }
     public void replaceBiomes(net.minecraft.network.FriendlyByteBuf p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.replaceBiomes"); }
     public void setLoaded(boolean p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.setLoaded"); }
-    public java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.entity.BlockEntity> getBlockEntities() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getBlockEntities"); return null; }
+    public java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.entity.BlockEntity> getBlockEntities() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getBlockEntities"); return new java.util.HashMap<>(); }
     public void postProcessGeneration(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration"); }
     public void registerTickContainerInLevel(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.registerTickContainerInLevel"); }
     public net.minecraft.world.level.chunk.status.ChunkStatus getPersistedStatus() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getPersistedStatus"); return null; }
-    public net.minecraft.server.level.FullChunkStatus getFullStatus() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.getFullStatus"); return null; }
     public void setFullStatus(java.util.function.Supplier<net.minecraft.server.level.FullChunkStatus> p0) { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.setFullStatus"); }
     public void clearAllBlockEntities() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.clearAllBlockEntities"); }
     public void registerAllBlockEntitiesAfterLevelLoad() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.registerAllBlockEntitiesAfterLevelLoad"); }
@@ -114,6 +152,34 @@ public class LevelChunk extends ChunkAccess implements net.fabricmc.fabric.api.a
         public java.lang.String getType() { kiln.Missing.called("net.minecraft.world.level.chunk.LevelChunk.RebindableTickingBlockEntityWrapper.getType"); return null; }
         protected RebindableTickingBlockEntityWrapper() {  }
     }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

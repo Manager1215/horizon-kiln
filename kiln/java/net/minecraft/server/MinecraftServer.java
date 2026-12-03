@@ -6,7 +6,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
  * Kiln's stand-in for {@code MinecraftServer}: the integrated server Horizon runs, as a mod's code on Kiln's server
  * side reaches it ({@code level.getServer()}). Its recipes are the game's.
  */
-public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockableEventLoop<Runnable>
+public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockableEventLoop<TickTask>
         implements net.minecraft.commands.CommandSource, ServerInfo {
     /** The server as a command's source (the console): it is told of successes and failures, and the operators too. */
     public boolean acceptsSuccess() {
@@ -27,12 +27,33 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
         return 0;
     }
 
+    /**
+     * The game's logger of the server. Before {@link #KILN}: the server is made in this class's initialization, and a
+     * mod's mixin may use the logger in its fields' initializers (adventure-platform-fabric's {@code LOGGER::info},
+     * D-247); without it the class fails to initialize and every server call with it.
+     */
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     // Single player's server, as the window's game's Minecraft.getSingleplayerServer gives it too (D-167).
     private static final MinecraftServer KILN = net.minecraft.client.server.IntegratedServer.kiln$make();
     /** The open world's folder ({@code LevelStorageAccess.getLevelId}: a mod's per-world files, D-167). */
     public final net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess storageSource =
             new net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess();
-    private final RecipeManager recipes = new RecipeManager(null);
+    /**
+     * The server's recipe manager, made with the registries as the game's is (a mod hooks its constructor and looks up
+     * the recipe registry: Friends&Foes, D-314). Kiln's recipes are the game's, asked for by kind, so the recipe
+     * registry it is given lists none.
+     */
+    private final RecipeManager recipes = new RecipeManager(new net.minecraft.core.HolderLookup.Provider() {
+        @Override
+        @SuppressWarnings("unchecked")
+        public <T> java.util.Optional<? extends net.minecraft.core.HolderLookup.RegistryLookup<T>> lookup(
+                net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>> key) {
+            if (key.equals(net.minecraft.core.registries.Registries.RECIPE)) {
+                return java.util.Optional.of((net.minecraft.core.HolderLookup.RegistryLookup<T>) () -> key);
+            }
+            return net.minecraft.core.HolderLookup.Provider.super.lookup(key);
+        }
+    });
     private final net.minecraft.server.players.PlayerList players = new net.minecraft.server.players.PlayerList(this);
 
     protected MinecraftServer() {}
@@ -50,7 +71,27 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     public void tickServer(java.util.function.BooleanSupplier hasTimeLeft) {
         kiln$ticks++;
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_SERVER_TICK.invoker().onStartTick(this);
+        // The game's tick of its levels and connections, in its tick: Horizon ticks them, so it is empty; a mod's mixin
+        // goes before it (Carpet's MinecraftServer_coreMixin.onTick, D-313).
+        tickChildren(hasTimeLeft);
+        // The game's tick profiler names its next section here ("tallying"): Carpet's script tick goes in at this
+        // constant (MinecraftServer_scarpetMixin.tickTasks, which also carries its MinecraftServerInterface, D-313).
+        kiln$section = "tallying";
     }
+
+    /** The name of the tick section last begun (what the game's profiler pushes), for the mixins that find it by its constant. */
+    private String kiln$section = "";
+
+    private final net.minecraft.server.ServerTickRateManager tickRateManager =
+            new net.minecraft.server.ServerTickRateManager(this);
+
+    /** The server's tick rate and whether it is frozen: kept in Java, Horizon ticks at 20 a second (D-313). */
+    public net.minecraft.server.ServerTickRateManager tickRateManager() {
+        return tickRateManager;
+    }
+
+    /** The game's tick of the levels, the connections and the players: Horizon's own (D-313). */
+    protected void tickChildren(java.util.function.BooleanSupplier hasTimeLeft) {}
 
     public RecipeManager getRecipeManager() {
         return recipes;
@@ -85,14 +126,25 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     /**
      * Runs the task on the server's turn, as the next server call begins ({@link #kiln$runTasks}): Horizon's server
      * runs Kiln's Java only in its calls. A mod's thread (mezz_config's file watcher) hands its work to the server
-     * this way. One handed over during a call runs with the next one, not at once as vanilla's on its own thread.
+     * this way, and the game calls at its next tick for it (D-291). One handed over during a call runs with the next one,
+     * not at once as vanilla's on its own thread.
      */
     public void execute(Runnable task) {
         tasks.add(task);
+        // From a mod's own thread, between the server's calls: the game is to call at its next tick (D-291).
+        if (!kiln.Server.inCall()) {
+            kiln.Server.tasksWaiting();
+        }
+    }
+
+    /** Kiln's own: whether tasks handed to the server wait for its next call. */
+    public boolean kiln$tasksWaiting() {
+        return !tasks.isEmpty();
     }
 
     /** Kiln's own: the tasks handed to the server meanwhile, run as a server call begins. */
     public void kiln$runTasks() {
+        serverThread = Thread.currentThread();
         for (Runnable task; (task = tasks.poll()) != null; ) {
             try {
                 task.run();
@@ -100,6 +152,18 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
                 kiln.Native.log("a task handed to the server threw " + e);
             }
         }
+    }
+
+    /** The thread the server's calls last came on (Kiln runs a mod's server code only in them). */
+    private volatile Thread serverThread;
+
+    /**
+     * The server's thread (D-281): the one its calls come on, or the caller's before the first (spark watches it from
+     * its SERVER_STARTING listener).
+     */
+    public Thread getRunningThread() {
+        Thread thread = serverThread;
+        return thread != null ? thread : Thread.currentThread();
     }
 
     /** Whether this is the server's thread: Kiln runs a mod's server code only in the server's calls, there. */
@@ -119,6 +183,11 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     /** The names of the players on the server. */
     public String[] getPlayerNames() {
         return players.getPlayerNamesArray();
+    }
+
+    /** The registries as data packs reloaded them: Kiln's are the game's ({@link #registryAccess}). */
+    public net.minecraft.server.ReloadableServerRegistries.Holder reloadableRegistries() {
+        return net.minecraft.server.ReloadableServerRegistries.Holder.KILN;
     }
 
     /** The server's registries: Kiln's (what the mods register and the game's entries Kiln names, D-112). */
@@ -144,19 +213,60 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     /**
      * The integrated server loads its world: in Kiln, as a single-player world is joined, before the client's
      * connection to it is made ({@link #kiln$loadLevel}). Horizon loads the world itself; the mods' mixins in this run
-     * there (D-093).
+     * there (D-093). As the game's, it ends with {@link #prepareLevels}.
      */
-    protected void loadLevel() {}
+    protected void loadLevel() {
+        prepareLevels();
+    }
+
+    /**
+     * The game's preparation of the spawn chunks, the end of {@link #loadLevel}. Horizon prepares none (its
+     * {@code prepareLevels} ends at once, the spawn chunk radius gone from 26.3's rules): the body is empty, and the
+     * mods' mixins in it run (Ksyxis's, which would skip the same preparation, says so in the log, D-296).
+     */
+    protected void prepareLevels() {}
 
     /**
      * Kiln's own: {@link #loadLevel}, called by Kiln's runtime as a single-player world is joined, with Fabric's {@code
-     * SERVER_STARTING} before it and {@code SERVER_STARTED} after, as the game's server starts around its levels.
+     * SERVER_STARTING} before it and {@code SERVER_STARTED} after, as the game's server starts around its levels. The
+     * server's commands are made first, as the game makes them with the server's resources before it starts (Fabric's
+     * {@code CommandRegistrationCallback}): WorldEdit's platform is ready only once its commands are registered, and
+     * its SERVER_STARTED listener throws otherwise (D-317).
      */
     public void kiln$loadLevel() {
+        if (running) {
+            // Once per world: the runtime asks again at the join when single player was known only then (D-341).
+            return;
+        }
         running = true;
+        kiln.ServerCommands.commands();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.invoker().onServerStarting(this);
         loadLevel();
+        kiln$levels(true);
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.invoker().onServerStarted(this);
+    }
+
+    /**
+     * Fabric's {@code ServerLevelEvents.LOAD} (or {@code UNLOAD}) for each level, as the game's server raises them
+     * when it makes its levels (and closes them): Advanced Loot Info reads the loot tables there (D-341). A listener
+     * that fails is logged, so the server's start goes on.
+     */
+    private void kiln$levels(boolean load) {
+        kiln.Native.log("the integrated server " + (load ? "loads" : "unloads") + " its levels (Fabric's ServerLevelEvents)");
+        for (net.minecraft.server.level.ServerLevel level : getAllLevels()) {
+            if (level == null) {
+                continue;
+            }
+            try {
+                if (load) {
+                    net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents.LOAD.invoker().onLevelLoad(this, level);
+                } else {
+                    net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents.UNLOAD.invoker().onLevelUnload(this, level);
+                }
+            } catch (RuntimeException | LinkageError e) {
+                kiln.Native.log("a mod's level " + (load ? "load" : "unload") + " listener failed: " + e);
+            }
+        }
     }
 
     /** Whether the integrated server runs: from a single-player world's join to its leaving. */
@@ -172,13 +282,18 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
             return;
         }
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.invoker().onServerStopping(this);
+        kiln$levels(false);
         running = false;
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.invoker().onServerStopped(this);
     }
-    /** {@code BlockableEventLoop}'s one abstract method: Kiln's tasks are plain {@link Runnable}s (D-206: mods name the loop's type). */
+    /**
+     * {@code BlockableEventLoop}'s one abstract method: a task as the game's server keeps it, with the tick it was
+     * handed over in (D-235: the loop's type is the game's, {@code TickTask}, so a mod's call of this links: Open
+     * Parties and Claims').
+     */
     @Override
-    public Runnable wrapRunnable(Runnable task) {
-        return task;
+    public TickTask wrapRunnable(Runnable task) {
+        return new TickTask(getTickCount(), task);
     }
 
     @Override
@@ -214,6 +329,25 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
         return kiln.Players.level("minecraft:overworld");
     }
 
+    /**
+     * The world's saved data (D-281): in 26 it is the world's, not a dimension's, so the overworld's storage, which is
+     * the world's in Kiln (Waystones keeps its waystones there at SERVER_STARTED, which runs before the server's first
+     * call: then the world the window names, D-327).
+     */
+    public net.minecraft.world.level.storage.SavedDataStorage getDataStorage() {
+        net.minecraft.server.level.ServerLevel overworld = overworld();
+        net.minecraft.world.level.storage.SavedDataStorage storage = overworld == null ? null : overworld.getDataStorage();
+        return storage != null ? storage : kiln.Server.openStorage();
+    }
+
+    /**
+     * The server's resources (D-349): the game's and the mods' {@code data} files, read from their packs as the game's
+     * server would (Kiln's {@link kiln.Resources#DATA}); the world's datapacks are Horizon's.
+     */
+    public net.minecraft.server.packs.resources.ResourceManager getResourceManager() {
+        return kiln.Resources.DATA;
+    }
+
     /** The keys of the server's levels. */
     public java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> levelKeys() {
         return new java.util.LinkedHashSet<>(LEVELS);
@@ -228,8 +362,15 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
         return all;
     }
 
+    /** The server's data pack repository: one, never null; Horizon loads the packs, Java keeps what mods add. */
+    private final net.minecraft.server.packs.repository.PackRepository kiln$packs =
+            new net.minecraft.server.packs.repository.PackRepository();
+
+    public net.minecraft.server.packs.repository.PackRepository getPackRepository() {
+        return kiln$packs;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
-    public net.minecraft.server.ReloadableServerRegistries.Holder reloadableRegistries() { kiln.Missing.called("net.minecraft.server.MinecraftServer.reloadableRegistries"); return null; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public net.minecraft.world.level.gamerules.GameRules gameRules;
@@ -257,7 +398,8 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     public com.mojang.authlib.GameProfile getSingleplayerProfile() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getSingleplayerProfile"); return null; }
     public boolean isSingleplayer() { kiln.Missing.called("net.minecraft.server.MinecraftServer.isSingleplayer"); return false; }
     public void setDifficulty(net.minecraft.world.Difficulty p0, boolean p1) { kiln.Missing.called("net.minecraft.server.MinecraftServer.setDifficulty"); }
-    public boolean isDedicatedServer() { kiln.Missing.called("net.minecraft.server.MinecraftServer.isDedicatedServer"); return false; }
+    /** No (D-328): Kiln runs in the game's client, its server the client's own. */
+    public boolean isDedicatedServer() { return false; }
     public boolean usesAuthentication() { kiln.Missing.called("net.minecraft.server.MinecraftServer.usesAuthentication"); return false; }
     public void setUsesAuthentication(boolean p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.setUsesAuthentication"); }
     public java.lang.String getMotd() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getMotd"); return null; }
@@ -279,17 +421,24 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     public int getAbsoluteMaxWorldSize() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getAbsoluteMaxWorldSize"); return 0; }
     public boolean scheduleExecutables() { kiln.Missing.called("net.minecraft.server.MinecraftServer.scheduleExecutables"); return false; }
     public void executeIfPossible(java.lang.Runnable p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.executeIfPossible"); }
-    public java.lang.Thread getRunningThread() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getRunningThread"); return null; }
     public int getCompressionThreshold() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getCompressionThreshold"); return 0; }
     public com.mojang.datafixers.DataFixer getFixerUpper() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getFixerUpper"); return null; }
     public net.minecraft.server.ServerAdvancementManager getAdvancements() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getAdvancements"); return null; }
     public net.minecraft.server.ServerFunctionManager getFunctions() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getFunctions"); return null; }
     public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResources(java.util.Collection<java.lang.String> p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.reloadResources"); return null; }
     public void kickUnlistedPlayers() { kiln.Missing.called("net.minecraft.server.MinecraftServer.kickUnlistedPlayers"); }
-    public net.minecraft.server.packs.repository.PackRepository getPackRepository() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getPackRepository"); return null; }
     public net.minecraft.commands.CommandSourceStack createCommandSourceStack() { kiln.Missing.called("net.minecraft.server.MinecraftServer.createCommandSourceStack"); return null; }
     public net.minecraft.server.level.ServerLevel findRespawnDimension() { kiln.Missing.called("net.minecraft.server.MinecraftServer.findRespawnDimension"); return null; }
-    public net.minecraft.world.level.levelgen.WorldGenSettings getWorldGenSettings() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getWorldGenSettings"); return null; }
+    private net.minecraft.world.level.levelgen.WorldGenSettings kiln$worldGenSettings;
+
+    /** The world's generation settings as far as Kiln has them: seed 0, structures on, no dimensions (D-319; TerraBlender reads the seed at start). */
+    public net.minecraft.world.level.levelgen.WorldGenSettings getWorldGenSettings() {
+        if (kiln$worldGenSettings == null) {
+            kiln$worldGenSettings = new net.minecraft.world.level.levelgen.WorldGenSettings(
+                    new net.minecraft.world.level.levelgen.WorldOptions(0L, true, false), null);
+        }
+        return kiln$worldGenSettings;
+    }
     public net.minecraft.server.ServerScoreboard getScoreboard() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getScoreboard"); return null; }
     public net.minecraft.world.level.storage.CommandStorage getCommandStorage() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getCommandStorage"); return null; }
     public net.minecraft.server.bossevents.CustomBossEvents getCustomBossEvents() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getCustomBossEvents"); return null; }
@@ -299,7 +448,6 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     public void setEnforceWhitelist(boolean p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.setEnforceWhitelist"); }
     public void setUsingWhitelist(boolean p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.setUsingWhitelist"); }
     public float getCurrentSmoothedTickTime() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getCurrentSmoothedTickTime"); return 0.0F; }
-    public net.minecraft.server.ServerTickRateManager tickRateManager() { kiln.Missing.called("net.minecraft.server.MinecraftServer.tickRateManager"); return null; }
     public long getAverageTickTimeNanos() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getAverageTickTimeNanos"); return 0L; }
     public long[] getTickTimesNanos() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getTickTimesNanos"); return null; }
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager getStructureTemplateManager() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getStructureTemplateManager"); return null; }
@@ -313,9 +461,7 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
         }
         return kiln$worldData;
     }
-    public net.minecraft.server.packs.resources.ResourceManager getResourceManager() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getResourceManager"); return null; }
-    public net.minecraft.world.level.storage.SavedDataStorage getDataStorage() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getDataStorage"); return null; }
-    public net.minecraft.world.level.gamerules.GameRules getGameRules() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getGameRules"); return null; }
+    public net.minecraft.world.level.gamerules.GameRules getGameRules() { return net.minecraft.world.level.gamerules.GameRules.kiln$defaults(); }
     public void reportChunkLoadFailure(java.lang.Throwable p0, net.minecraft.world.level.chunk.storage.RegionStorageInfo p1, net.minecraft.world.level.ChunkPos p2) { kiln.Missing.called("net.minecraft.server.MinecraftServer.reportChunkLoadFailure"); }
     public void reportChunkSaveFailure(java.lang.Throwable p0, net.minecraft.world.level.chunk.storage.RegionStorageInfo p1, net.minecraft.world.level.ChunkPos p2) { kiln.Missing.called("net.minecraft.server.MinecraftServer.reportChunkSaveFailure"); }
     public net.minecraft.network.PacketProcessor packetProcessor() { kiln.Missing.called("net.minecraft.server.MinecraftServer.packetProcessor"); return null; }
@@ -335,6 +481,42 @@ public class MinecraftServer extends net.minecraft.util.thread.ReentrantBlockabl
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    protected net.minecraft.world.level.storage.PlayerDataStorage playerDataStorage;
+    public net.minecraft.server.notifications.NotificationManager notificationManager() { kiln.Missing.called("net.minecraft.server.MinecraftServer.notificationManager"); return null; }
+    public void setDifficultyLocked(boolean p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.setDifficultyLocked"); }
+    public void setPlayerList(net.minecraft.server.players.PlayerList p0) { kiln.Missing.called("net.minecraft.server.MinecraftServer.setPlayerList"); }
+    public net.minecraft.core.LayeredRegistryAccess<net.minecraft.server.RegistryLayer> registries() { kiln.Missing.called("net.minecraft.server.MinecraftServer.registries"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public int getMaxChainedNeighborUpdates() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getMaxChainedNeighborUpdates"); return 0; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public boolean saveEverything(boolean p0, boolean p1, boolean p2) { kiln.Missing.called("net.minecraft.server.MinecraftServer.saveEverything"); return false; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public net.minecraft.server.permissions.PermissionSet getFunctionCompilationPermissions() { kiln.Missing.called("net.minecraft.server.MinecraftServer.getFunctionCompilationPermissions"); return null; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

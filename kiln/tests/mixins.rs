@@ -208,7 +208,7 @@ fn mixins_apply_and_fire_where_the_game_runs_them() {
         in_world: false,
         ..m::Snapshot::default()
     };
-    let all = "Kiln's Mixin: 88 of 88 checks of accessors, invokers, injectors, overwrites and initializers passed";
+    let all = "Kiln's Mixin: 99 of 99 checks of accessors, invokers, injectors, overwrites and initializers passed";
     let read = || std::fs::read_to_string(kiln.join("java.log")).unwrap_or_default();
     let deadline = Instant::now() + Duration::from_secs(20);
     while !read()
@@ -234,7 +234,7 @@ fn mixins_apply_and_fire_where_the_game_runs_them() {
     let kept = KEPT.lock().unwrap().join("\n");
     println!("{kept}");
     assert!(
-        log.contains("Kiln's Mixin: 78 checks at start passed"),
+        log.contains("Kiln's Mixin: 83 checks at start passed"),
         "{log}"
     );
     assert!(log.contains(all), "{log}");
@@ -256,12 +256,13 @@ fn mixins_apply_and_fire_where_the_game_runs_them() {
         // In priority order (GadgetPriorityMixin's 1100 last), then as listed; NarrowOverwriteMixin left out.
         (
             "GadgetOverwriteMixin, GadgetSamePriorityMixin, GadgetValueMixin, GadgetWrapMixin, GadgetWrapOuterMixin, \
-             GadgetFieldsMixin, GadgetConformMixin, GadgetPriorityMixin",
+             GadgetFieldsMixin, GadgetInnerMixin, GadgetConformMixin, GadgetPriorityMixin",
             "kiln.proof.mixins.Gadget",
         ),
-        // MissingCallMixin left out, the class's other mixins kept.
+        // MissingCallMixin kept without its handler that finds no point (D-331).
         (
-            "SlotMixin, RedirectMixin, MissingShadowMixin, SlotWholeMixin, MissingOverwriteMixin, AddedMethodMixin",
+            "SlotMixin, RedirectMixin, MissingShadowMixin, SlotWholeMixin, MissingOverwriteMixin, MissingCallMixin, \
+             AddedMethodMixin, AddedLocalsMixin",
             "net.minecraft.world.inventory.Slot",
         ),
         ("HudMixin", "net.minecraft.client.gui.Hud"),
@@ -328,20 +329,24 @@ fn mixins_apply_and_fire_where_the_game_runs_them() {
         );
     }
     // Mixin's own rules, by its library: an @Overwrite that loses at the same priority is skipped, its mixin's rest
-    // applied; a mixin whose @Overwrite is less visible than its target, or whose @Inject finds no call it requires,
-    // is left out. Kiln adds what a mixin's @Shadow or @Accessor names and its own stand-in hasn't, and the methods
+    // applied; a mixin whose @Overwrite is less visible than its target is left out, one whose @Inject finds no call
+    // is kept without that handler (D-331). Kiln adds what a mixin's @Shadow or @Accessor names and its own stand-in hasn't, and the methods
     // an @Overwrite or an injector at the method's start or end names (D-093), one the stand-in inherits calling it.
     for said in [
         "Mixin: Method overwrite conflict for twice in kiln_proof_mixins.mixins.json:GadgetSamePriorityMixin from mod \
          kiln_proof_mixins, previously written by kiln.proof.mixins.mixin.GadgetOverwriteMixin. Skipping method.",
         "Kiln's Mixin leaves out kiln_proof_mixins's kiln.proof.mixins.mixin.NarrowOverwriteMixin on \
          kiln.proof.mixins.Gadget: PROTECTED @Overwrite method size in",
-        "Kiln's Mixin leaves out kiln_proof_mixins's kiln.proof.mixins.mixin.MissingCallMixin on \
-         net.minecraft.world.inventory.Slot: Critical injection failure:",
+        "Kiln's Mixin applies kiln_proof_mixins's kiln.proof.mixins.mixin.MissingCallMixin to \
+         net.minecraft.world.inventory.Slot without its handlers kiln$never: their points are not in Kiln's \
+         net.minecraft.world.inventory.Slot (D-331)",
         "Kiln's Mixin adds to Kiln's net.minecraft.world.inventory.Slot what the mods' mixins name and it hasn't: ",
         "noSuchField (a field, for kiln_proof_mixins's kiln.proof.mixins.mixin.MissingShadowMixin)",
+        "LOGGER (a field with a logger, for kiln_proof_mixins's kiln.proof.mixins.mixin.MissingShadowMixin)",
         "getNoSuchThing()I (a method, for kiln_proof_mixins's kiln.proof.mixins.mixin.MissingOverwriteMixin)",
         "getAddedCount()I (a method, for kiln_proof_mixins's kiln.proof.mixins.mixin.AddedMethodMixin)",
+        // D-350: an @Inject at its tail that captures locals (@Local by name and by type) gets them in the added method.
+        "extractAddedTail(I)V (a method, for kiln_proof_mixins's kiln.proof.mixins.mixin.AddedLocalsMixin)",
         "Kiln's Mixin adds to Kiln's net.minecraft.client.player.LocalPlayer what the mods' mixins name and it hasn't: \
          getInventory()Lnet/minecraft/world/entity/player/Inventory; (calling net.minecraft.world.entity.player.Player's, \
          for kiln_proof_mixins's kiln.proof.mixins.mixin.LocalPlayerMixin)",
@@ -350,6 +355,12 @@ fn mixins_apply_and_fire_where_the_game_runs_them() {
     ] {
         assert!(kept.contains(said), "{said}: {kept}");
     }
+    // Every other handler of the proof mod found its point: only MissingCallMixin's is said to go in nowhere (D-331).
+    let idle: std::collections::BTreeSet<&str> = kept
+        .lines()
+        .filter(|l| l.contains(" without its handlers "))
+        .collect();
+    assert_eq!(idle.len(), 1, "{idle:#?}");
     // Kiln's Mixin bridge (D-102): the window's hooks ran their methods' mixins in the order they fired, and Kiln's log
     // says which methods it runs at which hook for which mixins.
     assert!(
@@ -406,6 +417,7 @@ fn bridge_hooks(kiln: &Path) {
         "attack_entity",
         "mob_killed",
         "player_died",
+        "living_death",
         "entity_tick_pre",
         "item_picked_up",
         "experience_orb_pickup",
@@ -552,6 +564,19 @@ fn bridge_hooks(kiln: &Path) {
     )
     .expect("the death is Java's");
     assert!(told(&died, "died of in_fire"), "{died:?}");
+    // Fabric's ALLOW_DEATH (D-359): the proof mod keeps mob 77 alive, not mob 78.
+    for (id, kept) in [("77", "cancel true"), ("78", "cancel false")] {
+        let death = m::bridge(
+            &world,
+            20,
+            "living_death",
+            &strings(&[id, "minecraft:zombie", "minecraft:fall", "0", "21"]),
+            None,
+            &mut nothing,
+        )
+        .expect("the death is Java's to answer");
+        assert_eq!(outs(&death), [kept], "{death:?}");
+    }
     // D-145: a level's mobs ticked in one call after its tick, LivingEntity.tick for each: the proof mod's mixin there
     // plays a sound at x = each one's id.
     let ticks = m::bridge(
@@ -624,9 +649,10 @@ fn bridge_hooks(kiln: &Path) {
         .expect("the orb is Java's")
     };
     let (big, small) = (orb(23, "20"), orb(24, "3"));
-    assert_eq!(outs(&big), ["canceled 1"]);
+    // D-296: the row also says whether the mod's code discarded the orb ("taken"), as Clumps does.
+    assert_eq!(outs(&big), ["canceled 1", "taken false"]);
     assert!(!told(&big, "took an orb"), "{big:?}");
-    assert_eq!(outs(&small), ["canceled 0"]);
+    assert_eq!(outs(&small)[0], "canceled 0", "{small:?}");
     assert!(told(&small, "took an orb worth 3"), "{small:?}");
     // D-202: an anvil's result at Horizon's prepare_anvil, AnvilMenu.createResult on Kiln's menu with the inputs and
     // Horizon's result and cost. A stick with a prior work of 45 renamed "Kiln": the game caps a rename's cost at 39,
@@ -712,7 +738,45 @@ fn bridge_hooks(kiln: &Path) {
         )
     };
     assert_eq!(broken(29, "7"), ["canceled 1"]);
-    assert_eq!(broken(30, "8"), ["canceled 0"]);
+    // D-313: Fabric's PlayerBlockBreakEvents in it: the proof mod's BEFORE refuses 9 64 1; its AFTER at 8 64 1 breaks
+    // the block above as the player (ServerPlayerGameMode.destroyBlock called by a mod), which goes to the game.
+    let stone = |what: &[String]| {
+        if what.first().is_some_and(|w| w == "block") {
+            "minecraft:stone".to_owned()
+        } else {
+            String::new()
+        }
+    };
+    let vein = m::bridge(
+        &world,
+        30,
+        "destroy_block",
+        &strings(&["8", "64", "1", "minecraft:stone"]),
+        Some(&player),
+        &mut { stone },
+    )
+    .expect("the break is Java's");
+    assert_eq!(outs(&vein), ["canceled 0"], "{vein:?}");
+    assert!(
+        vein.effects.iter().any(|e| matches!(
+            e,
+            m::Effect::Destroy {
+                pos: [8, 65, 1],
+                ..
+            }
+        )),
+        "the listener's own break of the block above: {vein:?}"
+    );
+    let refused = m::bridge(
+        &world,
+        31,
+        "destroy_block",
+        &strings(&["9", "64", "1", "minecraft:stone"]),
+        Some(&player),
+        &mut { stone },
+    )
+    .expect("the break is Java's");
+    assert_eq!(outs(&refused), ["canceled 1"], "{refused:?}");
     // D-200: the server's tick through MinecraftServer.tickServer, called for its mixin with no tick event heard.
     assert!(
         m::hears("server_tick_start"),

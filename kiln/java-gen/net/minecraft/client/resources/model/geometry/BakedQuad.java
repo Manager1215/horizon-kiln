@@ -4,6 +4,14 @@
 package net.minecraft.client.resources.model.geometry;
 
 public record BakedQuad(org.joml.Vector3fc position0, org.joml.Vector3fc position1, org.joml.Vector3fc position2, org.joml.Vector3fc position3, long packedUV0, long packedUV1, long packedUV2, long packedUV3, net.minecraft.core.Direction direction, net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo materialInfo) {
+    public org.joml.Vector3fc position(int p0) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.BakedQuad.position"); return null; }
+    public long packedUV(int p0) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.BakedQuad.packedUV"); return 0L; }
+    public int hashCode() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.BakedQuad.hashCode"); return 0; }
     public static record MaterialInfo(net.minecraft.client.renderer.texture.TextureAtlasSprite sprite, net.minecraft.client.renderer.chunk.ChunkSectionLayer layer, net.minecraft.client.renderer.rendertype.RenderType itemRenderType, net.minecraft.client.renderer.rendertype.RenderType itemGlintRenderType, net.minecraft.client.renderer.rendertype.RenderType itemGlintSpecialRenderType, int tintIndex, net.minecraft.core.Direction shadeDirectionOverride, int lightEmission) {
+        public static net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo of(net.minecraft.client.resources.model.sprite.Material.Baked p0, com.mojang.blaze3d.platform.Transparency p1, int p2, net.minecraft.core.Direction p3, int p4) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo.of"); return new net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo((net.minecraft.client.renderer.texture.TextureAtlasSprite) null, (net.minecraft.client.renderer.chunk.ChunkSectionLayer) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (net.minecraft.client.renderer.rendertype.RenderType) null, (int) 0, (net.minecraft.core.Direction) null, (int) 0); }
+        public boolean isTinted() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo.isTinted"); return false; }
+        public int flags() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo.flags"); return 0; }
+    }
+    public static @interface MaterialFlags {
     }
 }

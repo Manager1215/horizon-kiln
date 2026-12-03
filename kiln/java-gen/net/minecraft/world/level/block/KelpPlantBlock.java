@@ -5,6 +5,7 @@ package net.minecraft.world.level.block;
 
 public class KelpPlantBlock extends net.minecraft.world.level.block.GrowingPlantBodyBlock implements net.minecraft.world.level.block.LiquidBlockContainer {
     public KelpPlantBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0, (net.minecraft.core.Direction) null, (net.minecraft.world.phys.shapes.VoxelShape) null, (boolean) false); }
+    protected net.minecraft.world.level.block.GrowingPlantHeadBlock getHeadBlock() { kiln.Missing.called("net.minecraft.world.level.block.KelpPlantBlock.getHeadBlock"); return null; }
     public boolean canPlaceLiquid(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.level.block.state.BlockState p3, net.minecraft.world.level.material.Fluid p4) { kiln.Missing.called("net.minecraft.world.level.block.KelpPlantBlock.canPlaceLiquid"); return false; }
     public boolean placeLiquid(net.minecraft.world.level.LevelAccessor p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.world.level.material.FluidState p3) { kiln.Missing.called("net.minecraft.world.level.block.KelpPlantBlock.placeLiquid"); return false; }
     protected KelpPlantBlock() { super(); }

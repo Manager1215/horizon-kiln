@@ -5,7 +5,7 @@ package net.minecraft.world.level.biome;
 
 public class FeatureSorter {
     public FeatureSorter() {  }
-    public static <T> java.util.List<net.minecraft.world.level.biome.FeatureSorter.StepFeatureData> buildFeaturesPerStep(java.util.List<T> p0, java.util.function.Function<T, java.util.List<net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.placement.PlacedFeature>>> p1, boolean p2) { kiln.Missing.called("net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep"); return null; }
+    public static <T> java.util.List<net.minecraft.world.level.biome.FeatureSorter.StepFeatureData> buildFeaturesPerStep(java.util.List<T> p0, java.util.function.Function<T, java.util.List<net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.placement.PlacedFeature>>> p1, boolean p2) { kiln.Missing.called("net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep"); return new java.util.ArrayList<>(); }
     public static record StepFeatureData(java.util.List<net.minecraft.world.level.levelgen.placement.PlacedFeature> features, java.util.function.ToIntFunction<net.minecraft.world.level.levelgen.placement.PlacedFeature> indexMapping) {
     }
 }

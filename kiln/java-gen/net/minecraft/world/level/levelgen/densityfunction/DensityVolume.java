@@ -10,4 +10,5 @@ public record DensityVolume(int sizeX, int sizeY, int sizeZ, int minBlockX, int 
     public int blockY(int p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensityVolume.blockY"); return 0; }
     public int blockZ(int p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensityVolume.blockZ"); return 0; }
     public int size() { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensityVolume.size"); return 0; }
+    public boolean intersects(net.minecraft.world.level.levelgen.structure.BoundingBox p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.densityfunction.DensityVolume.intersects"); return false; }
 }

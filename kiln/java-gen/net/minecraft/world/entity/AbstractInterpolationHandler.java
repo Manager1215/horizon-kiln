@@ -7,7 +7,6 @@ public abstract class AbstractInterpolationHandler implements net.minecraft.worl
     public AbstractInterpolationHandler(net.minecraft.world.entity.Entity p0, int p1) {  }
     public net.minecraft.core.PositionAndRotation target() { kiln.Missing.called("net.minecraft.world.entity.AbstractInterpolationHandler.target"); return null; }
     public boolean interpolateTo(net.minecraft.world.entity.PositionPath p0, float p1, float p2, boolean p3) { kiln.Missing.called("net.minecraft.world.entity.AbstractInterpolationHandler.interpolateTo"); return false; }
-    protected void interpolateTo(net.minecraft.world.entity.PositionPath p0, float p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.AbstractInterpolationHandler.interpolateTo"); }
     public void applyPredictedMovement(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.AbstractInterpolationHandler.applyPredictedMovement"); }
     public void interpolate() { kiln.Missing.called("net.minecraft.world.entity.AbstractInterpolationHandler.interpolate"); }
     protected AbstractInterpolationHandler() {  }

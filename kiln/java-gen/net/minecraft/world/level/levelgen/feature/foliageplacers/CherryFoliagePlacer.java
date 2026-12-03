@@ -4,6 +4,11 @@
 package net.minecraft.world.level.levelgen.feature.foliageplacers;
 
 public class CherryFoliagePlacer extends net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer {
+    private net.minecraft.util.valueproviders.IntProvider height;
+    private float wideBottomLayerHoleChance;
+    private float cornerHoleChance;
+    private float hangingLeavesChance;
+    private float hangingLeavesExtensionChance;
     public CherryFoliagePlacer(net.minecraft.util.valueproviders.IntProvider p0, net.minecraft.util.valueproviders.IntProvider p1, net.minecraft.util.valueproviders.IntProvider p2, float p3, float p4, float p5, float p6) { super(p0, p1); }
     protected CherryFoliagePlacer() { super(); }
 }

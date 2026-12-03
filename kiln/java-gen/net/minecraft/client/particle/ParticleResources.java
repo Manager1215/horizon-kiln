@@ -9,6 +9,7 @@ public class ParticleResources implements net.minecraft.server.packs.resources.P
     public ParticleResources() {  }
     public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T> p0, net.minecraft.client.particle.ParticleProvider<T> p1) { kiln.Missing.called("net.minecraft.client.particle.ParticleResources.register"); }
     public java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.server.packs.resources.PreparableReloadListener.SharedState p0, java.util.concurrent.Executor p1, net.minecraft.server.packs.resources.PreparableReloadListener.PreparationBarrier p2, java.util.concurrent.Executor p3) { kiln.Missing.called("net.minecraft.client.particle.ParticleResources.reload"); return null; }
+    public it.unimi.dsi.fastutil.ints.Int2ObjectMap<net.minecraft.client.particle.ParticleProvider<?>> getProviders() { kiln.Missing.called("net.minecraft.client.particle.ParticleResources.getProviders"); return null; }
     public static interface SpriteParticleRegistration<T extends net.minecraft.core.particles.ParticleOptions> {
         net.minecraft.client.particle.ParticleProvider<T> create(net.minecraft.client.particle.SpriteSet p0);
     }

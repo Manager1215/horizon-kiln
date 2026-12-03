@@ -4,6 +4,7 @@
 package net.minecraft.world.level.block.entity.trialspawner;
 
 public class TrialSpawnerStateData {
+    public java.util.Set<java.util.UUID> detectedPlayers;
     java.util.Set<java.util.UUID> currentMobs;
     public long cooldownEndsAt;
     public TrialSpawnerStateData() {  }

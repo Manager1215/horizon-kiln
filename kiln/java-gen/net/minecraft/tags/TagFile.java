@@ -3,6 +3,6 @@
 
 package net.minecraft.tags;
 
-public record TagFile(java.util.List<net.minecraft.tags.TagEntry> entries, boolean replace) {
+public record TagFile(java.util.List<net.minecraft.tags.TagEntry> entries, boolean replace) implements net.fabricmc.fabric.api.tag.v1.FabricTagFile {
     public static final com.mojang.serialization.Codec<net.minecraft.tags.TagFile> CODEC = kiln.Constants.codec("net.minecraft.tags.TagFile.CODEC");
 }

@@ -4,6 +4,8 @@
 package net.minecraft.world.level.levelgen.structure;
 
 public class PoolElementStructurePiece extends net.minecraft.world.level.levelgen.structure.StructurePiece {
+    protected net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement element;
+    protected net.minecraft.core.BlockPos position;
     protected net.minecraft.world.level.block.Rotation rotation;
     private net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager structureTemplateManager;
     public PoolElementStructurePiece(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager p0, net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement p1, net.minecraft.core.BlockPos p2, int p3, net.minecraft.world.level.block.Rotation p4, net.minecraft.world.level.levelgen.structure.BoundingBox p5, net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings p6) { super((net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType) null, p3, p5); }
@@ -15,6 +17,6 @@ public class PoolElementStructurePiece extends net.minecraft.world.level.levelge
     public net.minecraft.core.BlockPos getPosition() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece.getPosition"); return null; }
     public int getGroundLevelDelta() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece.getGroundLevelDelta"); return 0; }
     public void addJunction(net.minecraft.world.level.levelgen.structure.pools.JigsawJunction p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece.addJunction"); }
-    public java.util.List<net.minecraft.world.level.levelgen.structure.pools.JigsawJunction> getJunctions() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece.getJunctions"); return null; }
+    public java.util.List<net.minecraft.world.level.levelgen.structure.pools.JigsawJunction> getJunctions() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece.getJunctions"); return new java.util.ArrayList<>(); }
     protected PoolElementStructurePiece() { super(); }
 }

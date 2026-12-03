@@ -4,4 +4,6 @@
 package net.minecraft.world.item.component;
 
 public record DeathProtection(java.util.List<net.minecraft.world.item.consume_effects.ConsumeEffect> deathEffects) {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.DeathProtection> CODEC = kiln.Constants.codec("net.minecraft.world.item.component.DeathProtection.CODEC");
+    public static final net.minecraft.world.item.component.DeathProtection TOTEM_OF_UNDYING = new net.minecraft.world.item.component.DeathProtection((java.util.List) null);
 }

@@ -6,8 +6,14 @@ package net.minecraft.client.gui.screens.options;
 public class LanguageSelectScreen extends net.minecraft.client.gui.screens.options.OptionsSubScreen {
     public LanguageSelectScreen(net.minecraft.client.gui.screens.Screen p0, net.minecraft.client.Options p1, net.minecraft.client.resources.language.LanguageManager p2) { super(p0, p1, (net.minecraft.network.chat.Component) null); }
     protected LanguageSelectScreen() { super(); }
-    public class LanguageSelectionList {
-        public LanguageSelectionList(net.minecraft.client.Minecraft p0) {  }
-        protected LanguageSelectionList() {  }
+    public class LanguageSelectionList extends net.minecraft.client.gui.components.ObjectSelectionList<net.minecraft.client.gui.screens.options.LanguageSelectScreen.LanguageSelectionList.Entry> {
+        public LanguageSelectionList(net.minecraft.client.Minecraft p0) { super(p0, (int) 0, (int) 0, (int) 0, (int) 0); }
+        protected LanguageSelectionList() { super((net.minecraft.client.Minecraft) null, (int) 0, (int) 0, (int) 0, (int) 0); }
+        public class Entry extends net.minecraft.client.gui.components.ObjectSelectionList.Entry<net.minecraft.client.gui.screens.options.LanguageSelectScreen.LanguageSelectionList.Entry> {
+            public Entry(java.lang.String p0, net.minecraft.client.resources.language.LanguageInfo p1) { super(); }
+            public void extractContent(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, boolean p3, float p4) { kiln.Missing.called("net.minecraft.client.gui.screens.options.LanguageSelectScreen.LanguageSelectionList.Entry.extractContent"); }
+            public net.minecraft.network.chat.Component getNarration() { kiln.Missing.called("net.minecraft.client.gui.screens.options.LanguageSelectScreen.LanguageSelectionList.Entry.getNarration"); return null; }
+            protected Entry() { super(); }
+        }
     }
 }

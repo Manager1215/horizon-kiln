@@ -14,7 +14,6 @@ public interface FloatRangePredicate extends net.minecraft.world.level.storage.l
         public java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider>> max;
         public void validate(net.minecraft.world.level.storage.loot.ValidationContext p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.FloatRangePredicate.Line.validate"); }
         public boolean test(net.minecraft.world.level.storage.loot.LootContext p0, float p1) { kiln.Missing.called("net.minecraft.world.level.storage.loot.FloatRangePredicate.Line.test"); return false; }
-        public boolean test(net.minecraft.world.level.storage.loot.LootContext p0, net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider p1) { kiln.Missing.called("net.minecraft.world.level.storage.loot.FloatRangePredicate.Line.test"); return false; }
         protected Line() {  }
     }
 }

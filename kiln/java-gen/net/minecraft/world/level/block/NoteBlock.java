@@ -8,5 +8,6 @@ public class NoteBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty POWERED = net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty NOTE = net.minecraft.world.level.block.state.properties.BlockStateProperties.NOTE;
     public NoteBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.NoteBlock.INSTRUMENT, net.minecraft.world.level.block.NoteBlock.POWERED, net.minecraft.world.level.block.NoteBlock.NOTE); }
     protected NoteBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

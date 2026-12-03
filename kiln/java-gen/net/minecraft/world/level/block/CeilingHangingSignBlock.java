@@ -9,5 +9,6 @@ public class CeilingHangingSignBlock extends net.minecraft.world.level.block.Sig
     public float getYRotationDegrees(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CeilingHangingSignBlock.getYRotationDegrees"); return 0.0F; }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.CeilingHangingSignBlock.newBlockEntity"); return null; }
     public net.minecraft.world.level.block.HangingSignBlock.Attachment attachmentPoint(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CeilingHangingSignBlock.attachmentPoint"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.CeilingHangingSignBlock.ROTATION, net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACHED, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected CeilingHangingSignBlock() { super(); }
 }

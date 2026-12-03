@@ -3,6 +3,6 @@
 
 package net.fabricmc.fabric.impl.networking.client;
 
-public class ClientConfigurationNetworkAddon {
-    protected ClientConfigurationNetworkAddon() {  }
+public class ClientConfigurationNetworkAddon extends net.fabricmc.fabric.impl.networking.client.ClientCommonNetworkAddon<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking.ConfigurationPayloadHandler<?>, net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl> {
+    protected ClientConfigurationNetworkAddon() { super(); }
 }

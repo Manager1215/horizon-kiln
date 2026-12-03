@@ -6,5 +6,6 @@ package net.minecraft.world.level.levelgen.structure.templatesystem;
 public abstract class RuleTest {
     public static final com.mojang.serialization.Codec<net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest> CODEC = kiln.Constants.codec("net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest.CODEC");
     public RuleTest() {  }
+    public boolean testAgainstWorldState(net.minecraft.world.level.LevelReader p0, net.minecraft.core.BlockPos p1, net.minecraft.util.RandomSource p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest.testAgainstWorldState"); return false; }
     public abstract boolean test(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.core.BlockPos p1, net.minecraft.util.RandomSource p2);
 }

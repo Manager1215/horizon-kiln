@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class LightningRodBlock extends net.minecraft.world.level.block.RodBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty POWERED = net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
     public LightningRodBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.DirectionalBlock.FACING, net.minecraft.world.level.block.LightningRodBlock.POWERED, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected LightningRodBlock() { super(); }
 }

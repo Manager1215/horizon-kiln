@@ -7,6 +7,8 @@ public class FollowOwnerGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public FollowOwnerGoal(net.minecraft.world.entity.TamableAnimal p0, double p1, float p2, float p3) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.FollowOwnerGoal.canUse"); return false; }
     public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.FollowOwnerGoal.canContinueToUse"); return false; }
+    public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.FollowOwnerGoal.start"); }
+    public void stop() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.FollowOwnerGoal.stop"); }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.FollowOwnerGoal.tick"); }
     protected FollowOwnerGoal() { super(); }
 }

@@ -6,6 +6,7 @@ package net.minecraft.world.level.pathfinder;
 public class WalkNodeEvaluator extends net.minecraft.world.level.pathfinder.NodeEvaluator {
     public WalkNodeEvaluator() { super(); }
     public net.minecraft.world.level.pathfinder.Target getTarget(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getTarget"); return null; }
+    public static net.minecraft.world.level.pathfinder.PathType getPathTypeStatic(net.minecraft.world.entity.Mob p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic"); return null; }
     public static net.minecraft.world.level.pathfinder.PathType checkNeighbourBlocks(net.minecraft.world.level.pathfinder.PathfindingContext p0, int p1, int p2, int p3, net.minecraft.world.level.pathfinder.PathType p4) { kiln.Missing.called("net.minecraft.world.level.pathfinder.WalkNodeEvaluator.checkNeighbourBlocks"); return null; }
     public static net.minecraft.world.level.pathfinder.PathType getPathTypeFromState(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeFromState"); return null; }
 }

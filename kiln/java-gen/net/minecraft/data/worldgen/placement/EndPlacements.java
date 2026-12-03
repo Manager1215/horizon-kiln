@@ -4,7 +4,8 @@
 package net.minecraft.data.worldgen.placement;
 
 public class EndPlacements {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> END_GATEWAY_RETURN = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> CHORUS_PLANT = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> END_GATEWAY_RETURN = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("end_gateway_return"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> CHORUS_PLANT = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("chorus_plant"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> END_ISLAND_DECORATED = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("end_island_decorated"));
     public EndPlacements() {  }
 }

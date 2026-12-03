@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class ShotCrossbowTrigger {
-    public ShotCrossbowTrigger() {  }
+public class ShotCrossbowTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.ShotCrossbowTrigger.TriggerInstance> {
+    public ShotCrossbowTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.ShotCrossbowTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.ShotCrossbowTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.ShotCrossbowTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

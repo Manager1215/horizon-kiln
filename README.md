@@ -5,7 +5,7 @@ Minecraft: Java Edition 26.3, the way Proton runs Windows games on Linux: the mo
 its calls to Minecraft's classes and the Fabric API become calls into Horizon. Nothing in a mod is decompiled,
 translated or patched: the jar runs as it is.
 
-> **Status: 0.4.9** ([install](INSTALL.md)), on Horizon Nightly 2026-11-04. Kiln runs Fabric client mods that use
+> **Status: 0.5.0, a major release** ([install](INSTALL.md)), on Horizon Nightly 2026-11-04. Kiln runs Fabric client mods that use
 > what it stands in for, their mixins applied by the Mixin library itself; structure mods' structures; and the code
 > of mods Horizon's mod browser marks Partly, next to their data: Heart Crystals' items, SpongeSucc's lava sponge,
 > Tech Reborn's machines on energy, their cables and their output into the next machine. Mods' own packets go
@@ -99,6 +99,18 @@ To play with it, follow [INSTALL.md](INSTALL.md); `sh tools/package.sh` builds t
 The mods that work with Kiln, each tried in the game, and those that should work, are on
 [horizon-kiln.cc](https://horizon-kiln.cc/mods.html). That list is updated as each mod is tried, between
 releases, so this repository keeps none of its own.
+
+**Some mods work only in part.** A mod is listed as working when it starts and you can see its main feature in
+the game, even if other parts of it are missing or behave differently. Kiln runs a mod's own code against its own
+stand-ins for the game's and the Fabric API's classes, and some of them are stubs: a call is logged and answered
+with a default. For you that means: the mod's page on [horizon-kiln.cc](https://horizon-kiln.cc/mods.html) says what
+was seen working and what is missing; a mod can still crash, or do nothing in a menu you open; mods that change how
+the game is drawn (a faster renderer, connected textures, shaders) start and change nothing on screen, because
+Horizon draws the game itself, and they are not listed as working. If a part of a mod doesn't do what it should,
+tell us ([issues](https://github.com/Manager1215/horizon-kiln/issues)): the release after 0.5.0 is about those
+parts, not about more mods.
+
+Kiln is written for one Horizon build, Nightly 2026-11-04 · 3fb4c31 (build it with `--version nightly-2026-11-04-3fb4c31`, see INSTALL.md): it changes parts of Horizon's own code, which a newer Nightly can change, and Kiln can tell you only when the launcher's build folder names the commit (it then says so in chat, once per world). The `gaps/` folder holds the fixes it carries for what Horizon lacks; players do not install it, it is published as `horizon-gaps` for Horizon's developers.
 
 Structure mods work when their structures are data (pieces, pools, sets) built of vanilla blocks: Kiln hands their
 data to Horizon's world generator before a world opens. Pieces with the mod's own blocks, or placed by its code, come

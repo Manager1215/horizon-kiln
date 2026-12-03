@@ -3,6 +3,12 @@
 
 package net.minecraft.world.level.block.entity;
 
-public class CrafterBlockEntity {
-    protected CrafterBlockEntity() {}
+public class CrafterBlockEntity extends net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity implements net.minecraft.world.inventory.CraftingContainer {
+    public CrafterBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super((net.minecraft.world.level.block.entity.BlockEntityType) null, p0, p1); }
+    public boolean isSlotDisabled(int p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.CrafterBlockEntity.isSlotDisabled"); return false; }
+    public net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems() { kiln.Missing.called("net.minecraft.world.level.block.entity.CrafterBlockEntity.getItems"); return null; }
+    public int getWidth() { kiln.Missing.called("net.minecraft.world.level.block.entity.CrafterBlockEntity.getWidth"); return 0; }
+    public int getHeight() { kiln.Missing.called("net.minecraft.world.level.block.entity.CrafterBlockEntity.getHeight"); return 0; }
+    public void fillStackedContents(net.minecraft.world.entity.player.StackedItemContents p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.CrafterBlockEntity.fillStackedContents"); }
+    protected CrafterBlockEntity() { super(); }
 }

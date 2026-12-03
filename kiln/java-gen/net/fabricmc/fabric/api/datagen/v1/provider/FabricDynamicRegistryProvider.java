@@ -7,9 +7,11 @@ public abstract class FabricDynamicRegistryProvider implements net.minecraft.dat
     public FabricDynamicRegistryProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) {  }
     protected FabricDynamicRegistryProvider() {  }
     public static class Entries {
+        public <T> net.minecraft.core.HolderGetter<T> getLookup(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider.Entries.getLookup"); return null; }
         public <T> net.minecraft.core.Holder<T> add(net.minecraft.resources.ResourceKey<T> p0, T p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider.Entries.add"); return null; }
         public <T> net.minecraft.core.Holder<T> add(net.minecraft.resources.ResourceKey<T> p0, T p1, net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition... p2) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider.Entries.add"); return null; }
-        public <T> java.util.List<net.minecraft.core.Holder<T>> addAll(net.minecraft.core.HolderLookup.RegistryLookup<T> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider.Entries.addAll"); return null; }
+        public <T> void add(net.minecraft.core.Holder.Reference<T> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider.Entries.add"); }
+        public <T> java.util.List<net.minecraft.core.Holder<T>> addAll(net.minecraft.core.HolderLookup.RegistryLookup<T> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider.Entries.addAll"); return new java.util.ArrayList<>(); }
         protected Entries() {  }
     }
 }

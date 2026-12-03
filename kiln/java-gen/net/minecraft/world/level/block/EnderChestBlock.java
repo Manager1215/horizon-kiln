@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class EnderChestBlock extends net.minecraft.world.level.block.AbstractChestBlock<net.minecraft.world.level.block.entity.EnderChestBlockEntity> implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public EnderChestBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0, (java.util.function.Supplier) null); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.EnderChestBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected EnderChestBlock() { super(); }
 }

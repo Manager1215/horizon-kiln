@@ -4,6 +4,7 @@
 package net.minecraft.data.advancements;
 
 public abstract class AdvancementSubProvider {
+    protected net.minecraft.data.worldgen.BootstrapContext<net.minecraft.advancements.Advancement> output;
     protected AdvancementSubProvider(net.minecraft.data.worldgen.BootstrapContext<net.minecraft.advancements.Advancement> p0) {  }
     protected AdvancementSubProvider() {  }
 }

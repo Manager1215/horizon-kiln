@@ -5,7 +5,9 @@ package net.minecraft.world.item;
 
 public class MapItem extends net.minecraft.world.item.Item {
     public MapItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
+    public static net.minecraft.world.item.ItemStack create(net.minecraft.server.level.ServerLevel p0, int p1, int p2, byte p3, boolean p4, boolean p5) { kiln.Missing.called("net.minecraft.world.item.MapItem.create"); return null; }
     public static net.minecraft.world.level.saveddata.maps.MapItemSavedData getSavedData(net.minecraft.world.level.saveddata.maps.MapId p0, net.minecraft.world.level.Level p1) { kiln.Missing.called("net.minecraft.world.item.MapItem.getSavedData"); return null; }
     public static net.minecraft.world.level.saveddata.maps.MapItemSavedData getSavedData(net.minecraft.world.item.ItemStack p0, net.minecraft.world.level.Level p1) { kiln.Missing.called("net.minecraft.world.item.MapItem.getSavedData"); return null; }
-    protected MapItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    public static void renderBiomePreviewMap(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.item.MapItem.renderBiomePreviewMap"); }
+    protected MapItem() { super(kiln.Constants.itemProperties()); }
 }

@@ -6,6 +6,8 @@ package net.minecraft.world.entity.monster.illager;
 public abstract class AbstractIllager extends net.minecraft.world.entity.raid.Raider {
     protected AbstractIllager(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.illager.AbstractIllager> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.AbstractIllager.registerGoals"); }
+    public net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose getArmPose() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.AbstractIllager.getArmPose"); return null; }
+    public boolean canAttack(net.minecraft.world.entity.LivingEntity p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.AbstractIllager.canAttack"); return false; }
     public boolean considersEntityAsAlly(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.AbstractIllager.considersEntityAsAlly"); return false; }
     protected AbstractIllager() { super(); }
     public static enum IllagerArmPose {

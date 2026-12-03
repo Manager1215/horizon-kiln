@@ -4,12 +4,12 @@
 package net.minecraft.data.worldgen.placement;
 
 public class NetherPlacements {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> LARGE_BASALT_COLUMNS = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> GLOWSTONE_EXTRA = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> GLOWSTONE = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SPRING_CLOSED = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SPRING_OPEN = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> PATCH_SOUL_FIRE = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> PATCH_FIRE = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> LARGE_BASALT_COLUMNS = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("large_basalt_columns"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> GLOWSTONE_EXTRA = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("glowstone_extra"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> GLOWSTONE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("glowstone"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SPRING_CLOSED = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("spring_closed"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SPRING_OPEN = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("spring_open"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> PATCH_SOUL_FIRE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("patch_soul_fire"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> PATCH_FIRE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("patch_fire"));
     public NetherPlacements() {  }
 }

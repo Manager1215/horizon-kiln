@@ -4,11 +4,21 @@
 package net.minecraft.world.entity.ai.goal;
 
 public abstract class MoveToBlockGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.PathfinderMob mob;
+    public double speedModifier;
+    protected int nextStartTick;
+    protected int tryTicks;
+    protected net.minecraft.core.BlockPos blockPos;
+    protected int verticalSearchStart;
     public MoveToBlockGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, int p2) { super(); }
     public MoveToBlockGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, int p2, int p3) { super(); }
     public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.canUse"); return false; }
     public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.canContinueToUse"); return false; }
     public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.start"); }
+    public double acceptedDistance() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.acceptedDistance"); return 0.0; }
+    protected net.minecraft.core.BlockPos getMoveToTarget() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.getMoveToTarget"); return null; }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.tick"); }
+    public boolean shouldRecalculatePath() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.shouldRecalculatePath"); return false; }
+    protected boolean isReachedTarget() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.isReachedTarget"); return false; }
     protected MoveToBlockGoal() { super(); }
 }

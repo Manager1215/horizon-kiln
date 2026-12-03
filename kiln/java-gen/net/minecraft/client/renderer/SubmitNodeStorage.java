@@ -4,5 +4,18 @@
 package net.minecraft.client.renderer;
 
 public class SubmitNodeStorage {
-    protected SubmitNodeStorage() {}
+    public it.unimi.dsi.fastutil.ints.Int2ObjectAVLTreeMap<net.minecraft.client.renderer.SubmitNodeCollection> submitsPerOrder;
+    public SubmitNodeStorage() {  }
+    public net.minecraft.client.renderer.SubmitNodeCollection order(int p0) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.order"); return null; }
+    public void submitText(com.mojang.blaze3d.vertex.PoseStack p0, float p1, float p2, net.minecraft.util.FormattedCharSequence p3, boolean p4, net.minecraft.client.gui.Font.DisplayMode p5, int p6, int p7, int p8, int p9) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitText"); }
+    public void submitMovingBlock(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.block.MovingBlockRenderState p1, int p2) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitMovingBlock"); }
+    public void submitBlockModel(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.rendertype.RenderType p1, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p2, int[] p3, int p4, int p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitBlockModel"); }
+    public void submitBreakingBlockModel(com.mojang.blaze3d.vertex.PoseStack p0, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p1, int p2, boolean p3) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitBreakingBlockModel"); }
+    public void submitShapeOutline(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.client.renderer.rendertype.RenderType p2, int p3, float p4, boolean p5) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitShapeOutline"); }
+    public void submitItem(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.world.item.ItemDisplayContext p1, int p2, int p3, int p4, int[] p5, net.minecraft.client.resources.model.geometry.ItemQuads p6, net.minecraft.client.renderer.item.ItemStackRenderState.FoilType p7) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitItem"); }
+    public void submitCustomGeometry(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.rendertype.RenderType p1, net.minecraft.client.renderer.SubmitNodeCollector.CustomGeometryRenderer p2) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitCustomGeometry"); }
+    public void submitQuadParticleGroup(net.minecraft.client.renderer.state.level.QuadParticleRenderState p0) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitQuadParticleGroup"); }
+    public void submitGizmoPrimitives(net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives.Group p0, net.minecraft.client.renderer.state.level.CameraRenderState p1, boolean p2) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.submitGizmoPrimitives"); }
+    public it.unimi.dsi.fastutil.ints.Int2ObjectAVLTreeMap<net.minecraft.client.renderer.SubmitNodeCollection> getSubmitsPerOrder() { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.getSubmitsPerOrder"); return null; }
+    public void drainPhases(java.util.function.Consumer<net.minecraft.client.renderer.feature.phase.FeatureRenderPhase<?>> p0) { kiln.Missing.called("net.minecraft.client.renderer.SubmitNodeStorage.drainPhases"); }
 }

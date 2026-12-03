@@ -6,6 +6,7 @@ package net.minecraft.world.scores;
 public interface ScoreAccess {
     int get();
     void set(int p0);
+    default int add(int p0) { kiln.Missing.called("net.minecraft.world.scores.ScoreAccess.add"); return 0; }
     boolean locked();
     void unlock();
     void lock();

@@ -7,5 +7,7 @@ public class GlRenderPipeline implements com.mojang.renderpearl.backend.api.Back
     public GlRenderPipeline(com.mojang.renderpearl.backend.opengl.GlDevice p0, com.mojang.renderpearl.backend.api.BackendRenderPipeline.CreateInfo p1, com.mojang.renderpearl.backend.opengl.GlProgram p2, com.mojang.renderpearl.backend.opengl.VertexArray p3) {  }
     public boolean isClosed() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPipeline.isClosed"); return false; }
     public void close() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPipeline.close"); }
+    public com.mojang.renderpearl.backend.opengl.GlProgram program() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPipeline.program"); return null; }
+    public com.mojang.renderpearl.backend.opengl.VertexArray vertexArray() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlRenderPipeline.vertexArray"); return null; }
     protected GlRenderPipeline() {  }
 }

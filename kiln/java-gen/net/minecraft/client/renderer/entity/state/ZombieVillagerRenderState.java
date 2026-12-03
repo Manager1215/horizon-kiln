@@ -4,6 +4,7 @@
 package net.minecraft.client.renderer.entity.state;
 
 public class ZombieVillagerRenderState extends net.minecraft.client.renderer.entity.state.ZombieRenderState implements net.minecraft.client.renderer.entity.state.VillagerDataHolderRenderState {
+    public net.minecraft.world.entity.npc.villager.VillagerData villagerData;
     public ZombieVillagerRenderState() { super(); }
     public net.minecraft.world.entity.npc.villager.VillagerData getVillagerData() { kiln.Missing.called("net.minecraft.client.renderer.entity.state.ZombieVillagerRenderState.getVillagerData"); return new net.minecraft.world.entity.npc.villager.VillagerData((net.minecraft.core.Holder) null, (net.minecraft.core.Holder) null, (int) 0); }
 }

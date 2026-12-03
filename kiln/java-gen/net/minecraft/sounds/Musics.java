@@ -7,4 +7,5 @@ public class Musics {
     public static final net.minecraft.sounds.Music END_BOSS = new net.minecraft.sounds.Music((net.minecraft.core.Holder) null, (int) 0, (int) 0, (boolean) false);
     public static final net.minecraft.sounds.Music END = new net.minecraft.sounds.Music((net.minecraft.core.Holder) null, (int) 0, (int) 0, (boolean) false);
     public Musics() {  }
+    public static net.minecraft.sounds.Music createGameMusic(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> p0) { kiln.Missing.called("net.minecraft.sounds.Musics.createGameMusic"); return new net.minecraft.sounds.Music((net.minecraft.core.Holder) null, (int) 0, (int) 0, (boolean) false); }
 }

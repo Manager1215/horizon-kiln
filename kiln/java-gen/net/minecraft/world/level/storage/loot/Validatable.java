@@ -5,4 +5,6 @@ package net.minecraft.world.level.storage.loot;
 
 public interface Validatable {
     void validate(net.minecraft.world.level.storage.loot.ValidationContext p0);
+    static void validateHolder(net.minecraft.world.level.storage.loot.ValidationContext p0, java.lang.String p1, java.util.Optional<? extends net.minecraft.core.Holder<? extends net.minecraft.world.level.storage.loot.Validatable>> p2) { kiln.Missing.called("net.minecraft.world.level.storage.loot.Validatable.validateHolder"); }
+    static <T extends net.minecraft.world.level.storage.loot.Validatable> java.util.function.Function<java.util.List<T>, com.mojang.serialization.DataResult<java.util.List<T>>> listValidatorForContext(net.minecraft.util.context.ContextKeySet p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.Validatable.listValidatorForContext"); return kiln.Constants.nothing(java.util.function.Function.class); }
 }

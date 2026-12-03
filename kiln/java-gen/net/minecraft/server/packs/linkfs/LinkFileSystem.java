@@ -11,7 +11,7 @@ public class LinkFileSystem extends java.nio.file.FileSystem {
     public java.lang.String getSeparator() { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.getSeparator"); return null; }
     public java.lang.Iterable<java.nio.file.Path> getRootDirectories() { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.getRootDirectories"); return null; }
     public java.lang.Iterable<java.nio.file.FileStore> getFileStores() { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.getFileStores"); return null; }
-    public java.util.Set<java.lang.String> supportedFileAttributeViews() { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.supportedFileAttributeViews"); return null; }
+    public java.util.Set<java.lang.String> supportedFileAttributeViews() { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.supportedFileAttributeViews"); return new java.util.HashSet<>(); }
     public java.nio.file.Path getPath(java.lang.String p0, java.lang.String... p1) { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.getPath"); return null; }
     public java.nio.file.PathMatcher getPathMatcher(java.lang.String p0) { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.getPathMatcher"); return null; }
     public java.nio.file.attribute.UserPrincipalLookupService getUserPrincipalLookupService() { kiln.Missing.called("net.minecraft.server.packs.linkfs.LinkFileSystem.getUserPrincipalLookupService"); return null; }

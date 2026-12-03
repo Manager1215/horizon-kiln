@@ -4,8 +4,19 @@
 package net.minecraft.client.model;
 
 public abstract class Model<S> {
+    protected net.minecraft.client.model.geom.ModelPart root;
     public java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> renderType;
     public Model(net.minecraft.client.model.geom.ModelPart p0, java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> p1) {  }
+    public java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> renderType() { kiln.Missing.called("net.minecraft.client.model.Model.renderType"); return null; }
+    public net.minecraft.client.renderer.rendertype.RenderType renderType(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.client.model.Model.renderType"); return null; }
     public void renderToBuffer(com.mojang.blaze3d.vertex.PoseStack p0, com.mojang.blaze3d.vertex.VertexConsumer p1, int p2, int p3, int p4) { kiln.Missing.called("net.minecraft.client.model.Model.renderToBuffer"); }
+    public net.minecraft.client.model.geom.ModelPart root() { kiln.Missing.called("net.minecraft.client.model.Model.root"); return null; }
+    public java.util.List<net.minecraft.client.model.geom.ModelPart> allParts() { kiln.Missing.called("net.minecraft.client.model.Model.allParts"); return new java.util.ArrayList<>(); }
+    public void setupAnim(S p0) { kiln.Missing.called("net.minecraft.client.model.Model.setupAnim"); }
+    public void resetPose() { kiln.Missing.called("net.minecraft.client.model.Model.resetPose"); }
     protected Model() {  }
+    public static class Simple extends net.minecraft.client.model.Model<net.minecraft.util.Unit> {
+        public Simple(net.minecraft.client.model.geom.ModelPart p0, java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> p1) { super(p0, p1); }
+        protected Simple() { super(); }
+    }
 }

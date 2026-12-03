@@ -4,6 +4,7 @@
 package net.minecraft.client.renderer.block;
 
 public interface BlockAndTintGetter extends net.minecraft.world.level.BlockAndLightGetter {
+    public static final net.minecraft.client.renderer.block.BlockAndTintGetter EMPTY = null;
     net.minecraft.world.level.CardinalLighting cardinalLighting();
     int getBlockTint(net.minecraft.core.BlockPos p0, net.minecraft.world.level.ColorResolver p1);
 }

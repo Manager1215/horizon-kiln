@@ -4,5 +4,6 @@
 package com.mojang.renderpearl.api.pipeline;
 
 public record DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp depthTest, boolean writeDepth, float depthBiasScaleFactor, float depthBiasConstant) {
+    public static final com.mojang.renderpearl.api.pipeline.DepthStencilState DEFAULT = new com.mojang.renderpearl.api.pipeline.DepthStencilState((com.mojang.renderpearl.api.pipeline.CompareOp) null, (boolean) false, (float) 0.0F, (float) 0.0F);
     public DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp p0, boolean p1) { this(p0, p1, (float) 0.0F, (float) 0.0F); }
 }

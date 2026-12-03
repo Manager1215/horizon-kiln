@@ -6,6 +6,7 @@ package net.minecraft.world.entity.ai.village.poi;
 public class PoiSection {
     public PoiSection(java.lang.Runnable p0) {  }
     public java.util.stream.Stream<net.minecraft.world.entity.ai.village.poi.PoiRecord> getRecords(java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.ai.village.poi.PoiType>> p0, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy p1) { kiln.Missing.called("net.minecraft.world.entity.ai.village.poi.PoiSection.getRecords"); return null; }
+    public void remove(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.entity.ai.village.poi.PoiSection.remove"); }
     public boolean isValid() { kiln.Missing.called("net.minecraft.world.entity.ai.village.poi.PoiSection.isValid"); return false; }
     protected PoiSection() {  }
     public static record Packed(boolean isValid, java.util.List<net.minecraft.world.entity.ai.village.poi.PoiRecord.Packed> records) {

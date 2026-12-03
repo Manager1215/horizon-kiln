@@ -7,10 +7,15 @@ public class AreaEffectCloud extends net.minecraft.world.entity.Entity implement
     public AreaEffectCloud(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.AreaEffectCloud> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public AreaEffectCloud(net.minecraft.world.level.Level p0, double p1, double p2, double p3) { super((net.minecraft.world.entity.EntityType) null, p0); }
     public void setRadius(float p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setRadius"); }
+    public float getRadius() { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.getRadius"); return 0.0F; }
     public void setCustomParticle(net.minecraft.core.particles.ParticleOptions p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setCustomParticle"); }
     public void addEffect(net.minecraft.world.effect.MobEffectInstance p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.addEffect"); }
     public net.minecraft.core.particles.ParticleOptions getParticle() { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.getParticle"); return null; }
+    public int getDuration() { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.getDuration"); return 0; }
     public void setDuration(int p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setDuration"); }
+    public void setRadiusOnUse(float p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setRadiusOnUse"); }
+    public void setRadiusPerTick(float p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setRadiusPerTick"); }
+    public void setWaitTime(int p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setWaitTime"); }
     public void setOwner(net.minecraft.world.entity.LivingEntity p0) { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.setOwner"); }
     public net.minecraft.world.entity.LivingEntity getOwner() { kiln.Missing.called("net.minecraft.world.entity.AreaEffectCloud.getOwner"); return null; }
     protected AreaEffectCloud() { super(); }

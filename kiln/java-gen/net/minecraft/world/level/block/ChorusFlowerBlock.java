@@ -7,5 +7,6 @@ public class ChorusFlowerBlock extends net.minecraft.world.level.block.Block {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty AGE = net.minecraft.world.level.block.state.properties.BlockStateProperties.AGE_5;
     public ChorusFlowerBlock(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
     public static void generatePlant(net.minecraft.world.level.LevelAccessor p0, net.minecraft.core.BlockPos p1, net.minecraft.util.RandomSource p2, int p3) { kiln.Missing.called("net.minecraft.world.level.block.ChorusFlowerBlock.generatePlant"); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.ChorusFlowerBlock.AGE); }
     protected ChorusFlowerBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

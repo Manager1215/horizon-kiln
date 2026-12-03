@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.goal;
 
 public class SitWhenOrderedToGoal extends net.minecraft.world.entity.ai.goal.Goal {
     public SitWhenOrderedToGoal(net.minecraft.world.entity.TamableAnimal p0) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal.canUse"); return false; }
     protected SitWhenOrderedToGoal() { super(); }
 }

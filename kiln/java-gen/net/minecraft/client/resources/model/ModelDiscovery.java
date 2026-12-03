@@ -9,6 +9,10 @@ public class ModelDiscovery {
     public net.minecraft.client.resources.model.ResolvableModel.Resolver resolver;
     public ModelDiscovery(java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.resources.model.UnbakedModel> p0, net.minecraft.client.resources.model.UnbakedModel p1) {  }
     public net.minecraft.client.resources.model.ModelDiscovery.ModelWrapper createAndQueueWrapper(net.minecraft.resources.Identifier p0, net.minecraft.client.resources.model.UnbakedModel p1) { kiln.Missing.called("net.minecraft.client.resources.model.ModelDiscovery.createAndQueueWrapper"); return null; }
+    public void addRoot(net.minecraft.client.resources.model.ResolvableModel p0) { kiln.Missing.called("net.minecraft.client.resources.model.ModelDiscovery.addRoot"); }
+    public void addSpecialModel(net.minecraft.resources.Identifier p0, net.minecraft.client.resources.model.UnbakedModel p1) { kiln.Missing.called("net.minecraft.client.resources.model.ModelDiscovery.addSpecialModel"); }
+    public net.minecraft.client.resources.model.ResolvedModel missingModel() { kiln.Missing.called("net.minecraft.client.resources.model.ModelDiscovery.missingModel"); return null; }
+    public java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.resources.model.ResolvedModel> resolve() { kiln.Missing.called("net.minecraft.client.resources.model.ModelDiscovery.resolve"); return new java.util.HashMap<>(); }
     protected ModelDiscovery() {  }
     public static class ModelWrapper implements net.minecraft.client.resources.model.ResolvedModel {
         public boolean valid;

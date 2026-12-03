@@ -5,6 +5,9 @@ package net.minecraft.world.entity.monster.cubemob;
 
 public class Slime extends net.minecraft.world.entity.monster.cubemob.AbstractCubeMob implements net.minecraft.world.entity.monster.Enemy {
     public Slime(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.cubemob.Slime> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected net.minecraft.sounds.SoundEvent getJumpSound() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.Slime.getJumpSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    public static boolean checkSlimeSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.cubemob.Slime> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.Slime.checkSlimeSpawnRules"); return false; }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.Slime.finalizeSpawn"); return null; }
+    public void setSize(int p0, boolean p1) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.Slime.setSize"); }
     protected Slime() { super(); }
 }

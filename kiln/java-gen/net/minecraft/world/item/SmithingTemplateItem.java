@@ -4,30 +4,31 @@
 package net.minecraft.world.item;
 
 public class SmithingTemplateItem extends net.minecraft.world.item.Item {
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_HELMET = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_CHESTPLATE = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_LEGGINGS = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_BOOTS = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_HOE = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_AXE = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_SWORD = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_SHOVEL = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_SPEAR = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_PICKAXE = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_INGOT = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_REDSTONE_DUST = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_QUARTZ = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_EMERALD = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_DIAMOND = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_LAPIS_LAZULI = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_AMETHYST_SHARD = null;
-    public static final net.minecraft.resources.Identifier EMPTY_SLOT_NAUTILUS_ARMOR = null;
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_HELMET = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/helmet");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_CHESTPLATE = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/chestplate");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_LEGGINGS = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/leggings");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_BOOTS = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/boots");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_HOE = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/hoe");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_AXE = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/axe");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_SWORD = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/sword");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_SHOVEL = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/shovel");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_SPEAR = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/spear");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_PICKAXE = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/pickaxe");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_INGOT = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/ingot");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_REDSTONE_DUST = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/redstone_dust");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_QUARTZ = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/quartz");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_EMERALD = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/emerald");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_DIAMOND = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/diamond");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_LAPIS_LAZULI = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/lapis_lazuli");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_AMETHYST_SHARD = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/amethyst_shard");
+    public static final net.minecraft.resources.Identifier EMPTY_SLOT_NAUTILUS_ARMOR = net.minecraft.resources.Identifier.withDefaultNamespace("container/slot/nautilus_armor");
     public net.minecraft.network.chat.Component appliesTo;
     public net.minecraft.network.chat.Component ingredients;
     public SmithingTemplateItem(net.minecraft.network.chat.Component p0, net.minecraft.network.chat.Component p1, net.minecraft.network.chat.Component p2, net.minecraft.network.chat.Component p3, java.util.List<net.minecraft.resources.Identifier> p4, java.util.List<net.minecraft.resources.Identifier> p5, net.minecraft.world.item.Item.Properties p6) { super(p6); }
-    public static java.util.List<net.minecraft.resources.Identifier> createTrimmableArmorIconList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createTrimmableArmorIconList"); return null; }
-    public static java.util.List<net.minecraft.resources.Identifier> createTrimmableMaterialIconList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createTrimmableMaterialIconList"); return null; }
-    public static java.util.List<net.minecraft.resources.Identifier> createNetheriteUpgradeIconList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createNetheriteUpgradeIconList"); return null; }
-    public static java.util.List<net.minecraft.resources.Identifier> createNetheriteUpgradeMaterialList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createNetheriteUpgradeMaterialList"); return null; }
-    protected SmithingTemplateItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    public static net.minecraft.world.item.SmithingTemplateItem createArmorTrimTemplate(net.minecraft.world.item.Item.Properties p0) { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createArmorTrimTemplate"); return new net.minecraft.world.item.SmithingTemplateItem(); }
+    public static java.util.List<net.minecraft.resources.Identifier> createTrimmableArmorIconList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createTrimmableArmorIconList"); return new java.util.ArrayList<>(); }
+    public static java.util.List<net.minecraft.resources.Identifier> createTrimmableMaterialIconList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createTrimmableMaterialIconList"); return new java.util.ArrayList<>(); }
+    public static java.util.List<net.minecraft.resources.Identifier> createNetheriteUpgradeIconList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createNetheriteUpgradeIconList"); return new java.util.ArrayList<>(); }
+    public static java.util.List<net.minecraft.resources.Identifier> createNetheriteUpgradeMaterialList() { kiln.Missing.called("net.minecraft.world.item.SmithingTemplateItem.createNetheriteUpgradeMaterialList"); return new java.util.ArrayList<>(); }
+    protected SmithingTemplateItem() { super(kiln.Constants.itemProperties()); }
 }

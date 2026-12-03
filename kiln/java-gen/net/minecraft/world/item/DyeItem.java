@@ -6,5 +6,5 @@ package net.minecraft.world.item;
 public class DyeItem extends net.minecraft.world.item.Item implements net.minecraft.world.item.SignApplicator {
     public DyeItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
     public boolean tryApplyToSign(net.minecraft.world.level.Level p0, net.minecraft.world.level.block.entity.SignBlockEntity p1, net.minecraft.world.level.block.entity.SignTextSlot p2, net.minecraft.world.item.ItemStack p3, net.minecraft.world.entity.player.Player p4) { kiln.Missing.called("net.minecraft.world.item.DyeItem.tryApplyToSign"); return false; }
-    protected DyeItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected DyeItem() { super(kiln.Constants.itemProperties()); }
 }

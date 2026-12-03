@@ -6,6 +6,7 @@ package net.minecraft.world.level.block;
 public class CampfireBlock extends net.minecraft.world.level.block.BaseEntityBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty SIGNAL_FIRE = net.minecraft.world.level.block.state.properties.BlockStateProperties.SIGNAL_FIRE;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
     public CampfireBlock(boolean p0, int p1, net.minecraft.world.level.block.state.BlockBehaviour.Properties p2) { super(p2); }
     public static void douse(net.minecraft.world.entity.Entity p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2, net.minecraft.world.level.block.state.BlockState p3) { kiln.Missing.called("net.minecraft.world.level.block.CampfireBlock.douse"); }
@@ -13,5 +14,6 @@ public class CampfireBlock extends net.minecraft.world.level.block.BaseEntityBlo
     public static boolean isLitCampfire(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CampfireBlock.isLitCampfire"); return false; }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.CampfireBlock.newBlockEntity"); return null; }
     public static boolean canLight(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.CampfireBlock.canLight"); return false; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.CampfireBlock.LIT, net.minecraft.world.level.block.CampfireBlock.SIGNAL_FIRE, net.minecraft.world.level.block.CampfireBlock.WATERLOGGED, net.minecraft.world.level.block.CampfireBlock.FACING); }
     protected CampfireBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

@@ -6,5 +6,12 @@ package net.minecraft.world.level.storage.loot.functions;
 public class CopyBlockState extends net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction {
     public net.minecraft.core.Holder<net.minecraft.world.level.block.Block> block;
     public java.util.Set<net.minecraft.world.level.block.state.properties.Property<?>> properties;
+    public static net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder copyState(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.CopyBlockState.copyState"); return new net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder(); }
     protected CopyBlockState() { super(); }
+    public static class Builder extends net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction.Builder<net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder> {
+        public net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder copy(net.minecraft.world.level.block.state.properties.Property<?> p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder.copy"); return this; }
+        protected net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder getThis() { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder.getThis"); return this; }
+        public net.minecraft.world.level.storage.loot.functions.LootItemFunction build() { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.CopyBlockState.Builder.build"); return null; }
+        protected Builder() { super(); }
+    }
 }

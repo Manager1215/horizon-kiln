@@ -4,6 +4,6 @@
 package net.minecraft.util.datafix.fixes;
 
 public class CavesAndCliffsRenames {
-    public static final com.google.common.collect.ImmutableMap<java.lang.String, java.lang.String> RENAMES = null;
+    public static final com.google.common.collect.ImmutableMap<java.lang.String, java.lang.String> RENAMES = com.google.common.collect.ImmutableMap.of();
     protected CavesAndCliffsRenames() {  }
 }

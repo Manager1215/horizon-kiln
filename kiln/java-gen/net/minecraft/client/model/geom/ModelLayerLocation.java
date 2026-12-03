@@ -4,4 +4,5 @@
 package net.minecraft.client.model.geom;
 
 public record ModelLayerLocation(net.minecraft.resources.Identifier model, java.lang.String layer) {
+    public java.lang.String toString() { kiln.Missing.called("net.minecraft.client.model.geom.ModelLayerLocation.toString"); return kiln.Constants.stringOf(this); }
 }

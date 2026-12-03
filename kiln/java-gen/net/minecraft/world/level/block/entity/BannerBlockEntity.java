@@ -10,6 +10,7 @@ public class BannerBlockEntity extends net.minecraft.world.level.block.entity.Bl
     public net.minecraft.network.chat.Component getName() { kiln.Missing.called("net.minecraft.world.level.block.entity.BannerBlockEntity.getName"); return null; }
     public net.minecraft.network.chat.Component getCustomName() { kiln.Missing.called("net.minecraft.world.level.block.entity.BannerBlockEntity.getCustomName"); return null; }
     public net.minecraft.world.level.block.entity.BannerPatternLayers getPatterns() { kiln.Missing.called("net.minecraft.world.level.block.entity.BannerBlockEntity.getPatterns"); return new net.minecraft.world.level.block.entity.BannerPatternLayers((java.util.List) null); }
+    public net.minecraft.world.item.ItemStack getItem() { kiln.Missing.called("net.minecraft.world.level.block.entity.BannerBlockEntity.getItem"); return null; }
     public net.minecraft.world.item.DyeColor getBaseColor() { kiln.Missing.called("net.minecraft.world.level.block.entity.BannerBlockEntity.getBaseColor"); return null; }
     protected BannerBlockEntity() { super((net.minecraft.world.level.block.entity.BlockEntityType) null, (net.minecraft.core.BlockPos) null, (net.minecraft.world.level.block.state.BlockState) null); }
 }

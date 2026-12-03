@@ -4,7 +4,9 @@
 package net.minecraft.world.level.block;
 
 public class EndPortalFrameBlock extends net.minecraft.world.level.block.Block {
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty HAS_EYE = net.minecraft.world.level.block.state.properties.BlockStateProperties.EYE;
     public EndPortalFrameBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.EndPortalFrameBlock.FACING, net.minecraft.world.level.block.EndPortalFrameBlock.HAS_EYE); }
     protected EndPortalFrameBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

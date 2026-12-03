@@ -5,10 +5,13 @@ package net.minecraft.world.level.block;
 
 public class SculkSpreader {
     public SculkSpreader(boolean p0, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> p1, int p2, int p3, int p4, int p5) {  }
-    public java.util.List<net.minecraft.world.level.block.SculkSpreader.ChargeCursor> getCursors() { kiln.Missing.called("net.minecraft.world.level.block.SculkSpreader.getCursors"); return null; }
+    public int chargeDecayRate() { kiln.Missing.called("net.minecraft.world.level.block.SculkSpreader.chargeDecayRate"); return 0; }
+    public java.util.List<net.minecraft.world.level.block.SculkSpreader.ChargeCursor> getCursors() { kiln.Missing.called("net.minecraft.world.level.block.SculkSpreader.getCursors"); return new java.util.ArrayList<>(); }
     protected SculkSpreader() {  }
     public static class ChargeCursor {
         public ChargeCursor(net.minecraft.core.BlockPos p0, int p1) {  }
+        public net.minecraft.core.BlockPos getPos() { kiln.Missing.called("net.minecraft.world.level.block.SculkSpreader.ChargeCursor.getPos"); return null; }
+        public int getCharge() { kiln.Missing.called("net.minecraft.world.level.block.SculkSpreader.ChargeCursor.getCharge"); return 0; }
         protected ChargeCursor() {  }
     }
 }

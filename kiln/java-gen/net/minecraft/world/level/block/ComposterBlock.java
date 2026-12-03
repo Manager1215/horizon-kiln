@@ -7,5 +7,13 @@ public class ComposterBlock extends net.minecraft.world.level.block.Block implem
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty LEVEL = net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL_COMPOSTER;
     public ComposterBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.WorldlyContainer getContainer(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.ComposterBlock.getContainer"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.ComposterBlock.LEVEL); }
     protected ComposterBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
+    public static class InputContainer extends net.minecraft.world.SimpleContainer implements net.minecraft.world.WorldlyContainer {
+        public InputContainer(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2) { super((net.minecraft.world.item.ItemStack[]) null); }
+        public int[] getSlotsForFace(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.world.level.block.ComposterBlock.InputContainer.getSlotsForFace"); return new int[0]; }
+        public boolean canPlaceItemThroughFace(int p0, net.minecraft.world.item.ItemStack p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.ComposterBlock.InputContainer.canPlaceItemThroughFace"); return false; }
+        public boolean canTakeItemThroughFace(int p0, net.minecraft.world.item.ItemStack p1, net.minecraft.core.Direction p2) { kiln.Missing.called("net.minecraft.world.level.block.ComposterBlock.InputContainer.canTakeItemThroughFace"); return false; }
+        protected InputContainer() { super((net.minecraft.world.item.ItemStack[]) null); }
+    }
 }

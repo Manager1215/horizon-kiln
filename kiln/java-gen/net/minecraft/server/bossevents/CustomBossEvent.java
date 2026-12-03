@@ -7,6 +7,7 @@ public class CustomBossEvent extends net.minecraft.server.level.ServerBossEvent 
     public CustomBossEvent(java.util.UUID p0, net.minecraft.resources.Identifier p1, net.minecraft.network.chat.Component p2, java.lang.Runnable p3) { super(p0, p2, (net.minecraft.world.BossEvent.BossBarColor) null, (net.minecraft.world.BossEvent.BossBarOverlay) null); }
     public net.minecraft.resources.Identifier customId() { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvent.customId"); return null; }
     public void addPlayer(net.minecraft.server.level.ServerPlayer p0) { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvent.addPlayer"); }
+    public void removePlayer(net.minecraft.server.level.ServerPlayer p0) { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvent.removePlayer"); }
     public void removeAllPlayers() { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvent.removeAllPlayers"); }
     public int value() { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvent.value"); return 0; }
     public int max() { kiln.Missing.called("net.minecraft.server.bossevents.CustomBossEvent.max"); return 0; }

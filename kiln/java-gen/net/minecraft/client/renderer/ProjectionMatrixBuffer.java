@@ -6,6 +6,7 @@ package net.minecraft.client.renderer;
 public class ProjectionMatrixBuffer implements java.lang.AutoCloseable {
     public ProjectionMatrixBuffer(java.lang.String p0) {  }
     public com.mojang.renderpearl.api.buffers.GpuBufferSlice getBuffer(net.minecraft.client.renderer.Projection p0) { kiln.Missing.called("net.minecraft.client.renderer.ProjectionMatrixBuffer.getBuffer"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (long) 0L); }
+    public com.mojang.renderpearl.api.buffers.GpuBufferSlice getBuffer(org.joml.Matrix4f p0) { kiln.Missing.called("net.minecraft.client.renderer.ProjectionMatrixBuffer.getBuffer"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (long) 0L); }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.ProjectionMatrixBuffer.close"); }
     protected ProjectionMatrixBuffer() {  }
 }

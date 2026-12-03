@@ -4,11 +4,15 @@
 package net.minecraft.world.level.levelgen.structure;
 
 public abstract class TemplateStructurePiece extends net.minecraft.world.level.levelgen.structure.StructurePiece {
+    protected net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate template;
+    protected net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings placeSettings;
+    protected net.minecraft.core.BlockPos templatePosition;
     public TemplateStructurePiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, int p1, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager p2, net.minecraft.resources.Identifier p3, java.lang.String p4, net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings p5, net.minecraft.core.BlockPos p6) { super(p0, p1, (net.minecraft.world.level.levelgen.structure.BoundingBox) null); }
     public TemplateStructurePiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, net.minecraft.nbt.CompoundTag p1, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager p2, java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings> p3) { super(p0, p1); }
     protected void addAdditionalSaveData(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext p0, net.minecraft.nbt.CompoundTag p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.TemplateStructurePiece.addAdditionalSaveData"); }
     public void postProcess(net.minecraft.world.level.WorldGenLevel p0, net.minecraft.world.level.StructureManager p1, net.minecraft.world.level.chunk.ChunkGenerator p2, net.minecraft.util.RandomSource p3, net.minecraft.world.level.levelgen.structure.BoundingBox p4, net.minecraft.world.level.ChunkPos p5, net.minecraft.core.BlockPos p6) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.TemplateStructurePiece.postProcess"); }
     public net.minecraft.world.level.block.Rotation getRotation() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.TemplateStructurePiece.getRotation"); return null; }
+    public net.minecraft.core.BlockPos templatePosition() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.TemplateStructurePiece.templatePosition"); return null; }
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings placeSettings() { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.TemplateStructurePiece.placeSettings"); return null; }
     protected TemplateStructurePiece() { super(); }
 }

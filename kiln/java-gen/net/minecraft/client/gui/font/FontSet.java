@@ -7,6 +7,7 @@ public class FontSet implements java.lang.AutoCloseable {
     public net.minecraft.client.gui.font.CodepointMap<net.minecraft.client.gui.font.FontSet.SelectedGlyphs> glyphCache;
     public FontSet(net.minecraft.client.gui.font.GlyphStitcher p0) {  }
     public void close() { kiln.Missing.called("net.minecraft.client.gui.font.FontSet.close"); }
+    public net.minecraft.client.gui.GlyphSource source(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.font.FontSet.source"); return null; }
     protected FontSet() {  }
     public static record SelectedGlyphs(java.util.function.Supplier<net.minecraft.client.gui.font.glyphs.BakedGlyph> any, java.util.function.Supplier<net.minecraft.client.gui.font.glyphs.BakedGlyph> nonFishy) {
     }

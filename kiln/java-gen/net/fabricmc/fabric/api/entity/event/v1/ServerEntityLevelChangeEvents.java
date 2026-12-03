@@ -4,9 +4,13 @@
 package net.fabricmc.fabric.api.entity.event.v1;
 
 public class ServerEntityLevelChangeEvents {
+    public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AfterEntityChange> AFTER_ENTITY_CHANGE_LEVEL = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AfterEntityChange.class);
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AfterPlayerChange> AFTER_PLAYER_CHANGE_LEVEL = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AfterPlayerChange.class);
     protected ServerEntityLevelChangeEvents() {  }
     public static interface AfterPlayerChange {
         void afterChangeLevel(net.minecraft.server.level.ServerPlayer p0, net.minecraft.server.level.ServerLevel p1, net.minecraft.server.level.ServerLevel p2);
+    }
+    public static interface AfterEntityChange {
+        void afterChangeLevel(net.minecraft.world.entity.Entity p0, net.minecraft.world.entity.Entity p1, net.minecraft.server.level.ServerLevel p2, net.minecraft.server.level.ServerLevel p3);
     }
 }

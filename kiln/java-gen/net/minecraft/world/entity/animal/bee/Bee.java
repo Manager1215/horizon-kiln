@@ -10,6 +10,8 @@ public class Bee extends net.minecraft.world.entity.animal.Animal implements net
     public void resetTicksWithoutNectarSinceExitingHive() { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.resetTicksWithoutNectarSinceExitingHive"); }
     public long getPersistentAngerEndTime() { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.getPersistentAngerEndTime"); return 0L; }
     public void setPersistentAngerEndTime(long p0) { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.setPersistentAngerEndTime"); }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getPersistentAngerTarget() { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.getPersistentAngerTarget"); return null; }
+    public void setPersistentAngerTarget(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.setPersistentAngerTarget"); }
     public void startPersistentAngerTimer() { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.startPersistentAngerTimer"); }
     public boolean hasNectar() { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.hasNectar"); return false; }
     private void setHasNectar(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.setHasNectar"); }
@@ -26,6 +28,7 @@ public class Bee extends net.minecraft.world.entity.animal.Animal implements net
         public BeeGoToKnownFlowerGoal() { super(); }
     }
     abstract class BaseBeeGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.animal.bee.Bee.BaseBeeGoal.canUse"); return false; }
         protected BaseBeeGoal() { super(); }
     }
 }

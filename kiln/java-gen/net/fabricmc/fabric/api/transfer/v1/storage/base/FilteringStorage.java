@@ -4,6 +4,7 @@
 package net.fabricmc.fabric.api.transfer.v1.storage.base;
 
 public abstract class FilteringStorage<T> implements net.fabricmc.fabric.api.transfer.v1.storage.Storage<T> {
+    protected java.util.function.Supplier<net.fabricmc.fabric.api.transfer.v1.storage.Storage<T>> backingStorage;
     public FilteringStorage(net.fabricmc.fabric.api.transfer.v1.storage.Storage<T> p0) {  }
     public FilteringStorage(java.util.function.Supplier<net.fabricmc.fabric.api.transfer.v1.storage.Storage<T>> p0) {  }
     public java.util.Iterator<net.fabricmc.fabric.api.transfer.v1.storage.StorageView<T>> iterator() { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.FilteringStorage.iterator"); return null; }

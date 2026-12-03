@@ -6,7 +6,7 @@ package net.minecraft.world.level.block.piston;
 public class PistonStructureResolver {
     public PistonStructureResolver(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Direction p2, boolean p3) {  }
     public boolean resolve() { kiln.Missing.called("net.minecraft.world.level.block.piston.PistonStructureResolver.resolve"); return false; }
-    public java.util.List<net.minecraft.core.BlockPos> getToPush() { kiln.Missing.called("net.minecraft.world.level.block.piston.PistonStructureResolver.getToPush"); return null; }
-    public java.util.List<net.minecraft.core.BlockPos> getToDestroy() { kiln.Missing.called("net.minecraft.world.level.block.piston.PistonStructureResolver.getToDestroy"); return null; }
+    public java.util.List<net.minecraft.core.BlockPos> getToPush() { kiln.Missing.called("net.minecraft.world.level.block.piston.PistonStructureResolver.getToPush"); return new java.util.ArrayList<>(); }
+    public java.util.List<net.minecraft.core.BlockPos> getToDestroy() { kiln.Missing.called("net.minecraft.world.level.block.piston.PistonStructureResolver.getToDestroy"); return new java.util.ArrayList<>(); }
     protected PistonStructureResolver() {  }
 }

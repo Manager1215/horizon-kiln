@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `takeover`: a game's screen a mod swaps for its own as the game opens it (Key Binds, Advancements) stays
+# closed, and the mod is asked to open its own. README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-takeover"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "takeover"
+file = "crates/horizon-client-render/src/ui.rs"
+name = "gap_takeover"
+source = "gap_takeover.rs"
+visibility = "pub"
+
+[[injection]]
+id = "takeover-page"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::options_ui::OptionsUi::push"
+helper = "gap_takeover_page_hook.rs"
+bindings = [
+  { name = "page", ty = "Page", value = "page" },
+]
+
+[[injection]]
+id = "takeover-advancements"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::advancements_screen::Game<'_>::open_advancements"
+helper = "gap_takeover_advancements_hook.rs"
+bindings = [
+  { name = "from_pause", ty = "bool", value = "from_pause" },
+]

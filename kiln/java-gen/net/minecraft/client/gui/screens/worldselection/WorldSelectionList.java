@@ -3,9 +3,24 @@
 
 package net.minecraft.client.gui.screens.worldselection;
 
-public class WorldSelectionList {
+public class WorldSelectionList extends net.minecraft.client.gui.components.ObjectSelectionList<net.minecraft.client.gui.screens.worldselection.WorldSelectionList.Entry> {
     private java.util.List<net.minecraft.world.level.storage.LevelSummary> currentlyDisplayedLevels;
     public void clearEntries() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.clearEntries"); }
     private void fillLevels(java.lang.String p0, java.util.List<net.minecraft.world.level.storage.LevelSummary> p1) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.fillLevels"); }
-    protected WorldSelectionList() {  }
+    public void returnToScreen() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.returnToScreen"); }
+    protected WorldSelectionList() { super((net.minecraft.client.Minecraft) null, (int) 0, (int) 0, (int) 0, (int) 0); }
+    public static enum EntryType {
+        SINGLEPLAYER, UPLOAD_WORLD;
+    }
+    public class WorldListEntry extends net.minecraft.client.gui.screens.worldselection.WorldSelectionList.Entry implements net.minecraft.client.gui.components.SelectableEntry {
+        public WorldListEntry(net.minecraft.client.gui.screens.worldselection.WorldSelectionList p0, net.minecraft.world.level.storage.LevelSummary p1) { super(); }
+        public net.minecraft.network.chat.Component getNarration() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.WorldListEntry.getNarration"); return null; }
+        public void extractContent(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, boolean p3, float p4) { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.WorldListEntry.extractContent"); }
+        public void close() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.WorldListEntry.close"); }
+        protected WorldListEntry() { super(); }
+    }
+    public static abstract class Entry extends net.minecraft.client.gui.components.ObjectSelectionList.Entry<net.minecraft.client.gui.screens.worldselection.WorldSelectionList.Entry> implements java.lang.AutoCloseable {
+        public Entry() { super(); }
+        public net.minecraft.world.level.storage.LevelSummary getLevelSummary() { kiln.Missing.called("net.minecraft.client.gui.screens.worldselection.WorldSelectionList.Entry.getLevelSummary"); return null; }
+    }
 }

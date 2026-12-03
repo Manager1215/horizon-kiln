@@ -7,7 +7,9 @@ public class GlCommandEncoder implements com.mojang.renderpearl.backend.api.Comm
     public com.mojang.renderpearl.backend.opengl.GlProgram lastProgram;
     protected GlCommandEncoder(com.mojang.renderpearl.backend.opengl.GlDevice p0) {  }
     public void close() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.close"); }
+    public long currentSubmitIndex() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.currentSubmitIndex"); return 0L; }
     public void submit() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.submit"); }
+    public boolean awaitSubmit(long p0, long p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.awaitSubmit"); return false; }
     public com.mojang.renderpearl.api.buffers.TransientMemory transientMemory() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.transientMemory"); return null; }
     public com.mojang.renderpearl.backend.api.RenderPassBackend createRenderPass(com.mojang.renderpearl.api.commands.RenderPassDescriptor p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.createRenderPass"); return null; }
     public void clearColorTexture(com.mojang.renderpearl.api.textures.GpuTexture p0, org.joml.Vector4fc p1) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlCommandEncoder.clearColorTexture"); }

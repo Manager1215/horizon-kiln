@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `portal-exit`: which portal a trip through a Nether portal comes out of is a native mod's to decide, and
+# a native mod hears which portal a player went in by. README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-portal-exit"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "portal-exit"
+file = "crates/horizon-client/src/game.rs"
+name = "gap_portal_exit"
+source = "gap_portal_exit.rs"
+
+[[injection]]
+id = "portal-plan-return"
+kind = "RETURN"
+target = "horizon_client::game::nether_portal::Game<'_>::portal_plan"
+helper = "gap_portal_plan_return.rs"
+bindings = [
+  { name = "value", ty = "Plan", value = "$value" },
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "entry", ty = "BlockPos", value = "entry" },
+]
+
+[[injection]]
+id = "player-portal-head"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_portal"
+helper = "gap_player_portal_head.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "from", ty = "&str", value = "from_dimension" },
+  { name = "to", ty = "&str", value = "to_dimension" },
+  { name = "cause", ty = "&str", value = "cause" },
+]
+
+[[injection]]
+id = "nether-exit-head"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::nether_portal::Game<'_>::nether_exit_portal"
+helper = "gap_nether_exit_head.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "plan", ty = "&Plan", value = "plan" },
+]

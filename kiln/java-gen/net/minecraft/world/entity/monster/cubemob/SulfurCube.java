@@ -6,11 +6,13 @@ package net.minecraft.world.entity.monster.cubemob;
 public class SulfurCube extends net.minecraft.world.entity.monster.cubemob.AbstractCubeMob implements net.minecraft.world.entity.Bucketable, net.minecraft.world.entity.Shearable {
     public SulfurCube(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.cubemob.SulfurCube> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public boolean fromBucket() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.fromBucket"); return false; }
+    public boolean isPrimed() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.isPrimed"); return false; }
     public void setFromBucket(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.setFromBucket"); }
     public net.minecraft.sounds.SoundEvent getPickupSound() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.getPickupSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     public void saveToBucketTag(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.saveToBucketTag"); }
     public void loadFromBucketTag(net.minecraft.nbt.CompoundTag p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.loadFromBucketTag"); }
     public net.minecraft.world.item.ItemStack getBucketItemStack() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.getBucketItemStack"); return null; }
+    public static boolean checkSulfurCubeSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.monster.cubemob.SulfurCube> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.checkSulfurCubeSpawnRules"); return false; }
     public void shear(net.minecraft.server.level.ServerLevel p0, net.minecraft.sounds.SoundSource p1, net.minecraft.world.item.ItemStack p2) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.shear"); }
     public boolean readyForShearing() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.SulfurCube.readyForShearing"); return false; }
     protected SulfurCube() { super(); }

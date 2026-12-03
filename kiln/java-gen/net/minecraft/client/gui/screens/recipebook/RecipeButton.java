@@ -6,5 +6,6 @@ package net.minecraft.client.gui.screens.recipebook;
 public class RecipeButton extends net.minecraft.client.gui.components.AbstractWidget {
     public RecipeButton(net.minecraft.client.gui.screens.recipebook.SlotSelectTime p0) { super(); }
     public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2, float p3) { kiln.Missing.called("net.minecraft.client.gui.screens.recipebook.RecipeButton.extractWidgetRenderState"); }
+    public int getWidth() { kiln.Missing.called("net.minecraft.client.gui.screens.recipebook.RecipeButton.getWidth"); return 0; }
     protected RecipeButton() { super(); }
 }

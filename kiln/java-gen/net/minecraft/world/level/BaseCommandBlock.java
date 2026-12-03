@@ -6,6 +6,8 @@ package net.minecraft.world.level;
 public abstract class BaseCommandBlock {
     private boolean updateLastExecution;
     public BaseCommandBlock() {  }
+    public int getSuccessCount() { kiln.Missing.called("net.minecraft.world.level.BaseCommandBlock.getSuccessCount"); return 0; }
+    public void setSuccessCount(int p0) { kiln.Missing.called("net.minecraft.world.level.BaseCommandBlock.setSuccessCount"); }
     public net.minecraft.network.chat.Component getLastOutput() { kiln.Missing.called("net.minecraft.world.level.BaseCommandBlock.getLastOutput"); return null; }
     public void setCommand(java.lang.String p0) { kiln.Missing.called("net.minecraft.world.level.BaseCommandBlock.setCommand"); }
     public java.lang.String getCommand() { kiln.Missing.called("net.minecraft.world.level.BaseCommandBlock.getCommand"); return null; }

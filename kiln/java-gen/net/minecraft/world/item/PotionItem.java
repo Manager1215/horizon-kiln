@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class PotionItem extends net.minecraft.world.item.Item {
     public PotionItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
-    protected PotionItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected PotionItem() { super(kiln.Constants.itemProperties()); }
 }

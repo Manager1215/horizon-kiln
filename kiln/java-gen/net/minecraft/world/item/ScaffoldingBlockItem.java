@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class ScaffoldingBlockItem extends net.minecraft.world.item.BlockItem {
     public ScaffoldingBlockItem(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item.Properties p1) { super(p0, p1); }
-    protected ScaffoldingBlockItem() { super((net.minecraft.world.level.block.Block) null, (net.minecraft.world.item.Item.Properties) null); }
+    protected ScaffoldingBlockItem() { super((net.minecraft.world.level.block.Block) null, kiln.Constants.itemProperties()); }
 }

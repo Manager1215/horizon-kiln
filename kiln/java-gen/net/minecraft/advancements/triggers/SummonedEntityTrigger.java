@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class SummonedEntityTrigger {
-    public SummonedEntityTrigger() {  }
+public class SummonedEntityTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.SummonedEntityTrigger.TriggerInstance> {
+    public SummonedEntityTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.SummonedEntityTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.SummonedEntityTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.SummonedEntityTrigger.codec"); }
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.advancements.triggers.SummonedEntityTrigger.trigger"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> entity) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {

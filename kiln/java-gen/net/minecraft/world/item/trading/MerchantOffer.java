@@ -4,6 +4,7 @@
 package net.minecraft.world.item.trading;
 
 public class MerchantOffer {
+    public static final com.mojang.serialization.Codec<net.minecraft.world.item.trading.MerchantOffer> CODEC = kiln.Constants.codec("net.minecraft.world.item.trading.MerchantOffer.CODEC");
     public int uses;
     public int maxUses;
     public int demand;
@@ -18,7 +19,15 @@ public class MerchantOffer {
     public java.util.Optional<net.minecraft.world.item.trading.ItemCost> getItemCostB() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getItemCostB"); return java.util.Optional.empty(); }
     public net.minecraft.world.item.ItemStack getResult() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getResult"); return null; }
     public int getUses() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getUses"); return 0; }
+    public void resetUses() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.resetUses"); }
+    public int getMaxUses() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getMaxUses"); return 0; }
+    public void increaseUses() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.increaseUses"); }
+    public int getDemand() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getDemand"); return 0; }
+    public void setSpecialPriceDiff(int p0) { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.setSpecialPriceDiff"); }
+    public float getPriceMultiplier() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getPriceMultiplier"); return 0.0F; }
+    public int getXp() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.getXp"); return 0; }
     public boolean isOutOfStock() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.isOutOfStock"); return false; }
+    public boolean shouldRewardExp() { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.shouldRewardExp"); return false; }
     public boolean satisfiedBy(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.item.trading.MerchantOffer.satisfiedBy"); return false; }
     protected MerchantOffer() {  }
 }

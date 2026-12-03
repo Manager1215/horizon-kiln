@@ -8,6 +8,7 @@ public interface PacketContext {
     <T> void set(net.fabricmc.fabric.api.networking.v1.context.PacketContext.Key<T> p0, T p1);
     static net.fabricmc.fabric.api.networking.v1.context.PacketContext get() { kiln.Missing.called("net.fabricmc.fabric.api.networking.v1.context.PacketContext.get"); return kiln.Constants.nothing(net.fabricmc.fabric.api.networking.v1.context.PacketContext.class); }
     static void runWithContext(net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider p0, java.lang.Runnable p1) { kiln.Missing.called("net.fabricmc.fabric.api.networking.v1.context.PacketContext.runWithContext"); }
+    static <T> net.fabricmc.fabric.api.networking.v1.context.PacketContext.Key<T> key(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.fabricmc.fabric.api.networking.v1.context.PacketContext.key"); return kiln.Constants.nothing(net.fabricmc.fabric.api.networking.v1.context.PacketContext.Key.class); }
     public static interface ReadKey<T> {
     }
     public static interface Key<T> extends net.fabricmc.fabric.api.networking.v1.context.PacketContext.ReadKey<T> {

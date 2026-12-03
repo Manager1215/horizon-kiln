@@ -6,10 +6,14 @@ package net.fabricmc.fabric.api.entity.event.v1;
 public class EntitySleepEvents {
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowSleeping> ALLOW_SLEEPING = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowSleeping.class);
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.StopSleeping> STOP_SLEEPING = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.StopSleeping.class);
+    public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowNearbyMonsters> ALLOW_NEARBY_MONSTERS = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowNearbyMonsters.class);
     public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowSettingSpawn> ALLOW_SETTING_SPAWN = kiln.Constants.event(net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowSettingSpawn.class);
     protected EntitySleepEvents() {  }
     public static interface AllowSettingSpawn {
         boolean allowSettingSpawn(net.minecraft.world.entity.player.Player p0, net.minecraft.core.BlockPos p1);
+    }
+    public static interface AllowNearbyMonsters {
+        net.fabricmc.fabric.api.util.EventResult allowNearbyMonsters(net.minecraft.world.entity.player.Player p0, net.minecraft.core.BlockPos p1, boolean p2);
     }
     public static interface StopSleeping {
         void onStopSleeping(net.minecraft.world.entity.LivingEntity p0, net.minecraft.core.BlockPos p1);

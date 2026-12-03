@@ -5,14 +5,20 @@ package net.minecraft.world.entity.raid;
 
 public abstract class Raider extends net.minecraft.world.entity.monster.PatrollingMonster {
     protected Raider(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.raid.Raider> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.defineSynchedData"); }
     public boolean canJoinRaid() { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.canJoinRaid"); return false; }
     public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.aiStep"); }
+    public void die(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.die"); }
     public int getWave() { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.getWave"); return 0; }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.readAdditionalSaveData"); }
+    protected void pickUpItem(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.item.ItemEntity p1) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.pickUpItem"); }
     public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.hurtServer"); return false; }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.finalizeSpawn"); return null; }
     protected Raider() { super(); }
     public class ObtainRaidLeaderBannerGoal<T extends net.minecraft.world.entity.raid.Raider> extends net.minecraft.world.entity.ai.goal.Goal {
         public ObtainRaidLeaderBannerGoal(T p0) { super(); }
+        public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.raid.Raider.ObtainRaidLeaderBannerGoal.canUse"); return false; }
         protected ObtainRaidLeaderBannerGoal() { super(); }
     }
 }

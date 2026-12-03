@@ -5,5 +5,5 @@ package net.minecraft.world.item;
 
 public class ItemStackLinkedSet {
     public ItemStackLinkedSet() {  }
-    public static java.util.Set<net.minecraft.world.item.ItemStack> createTypeAndComponentsSet() { kiln.Missing.called("net.minecraft.world.item.ItemStackLinkedSet.createTypeAndComponentsSet"); return null; }
+    public static java.util.Set<net.minecraft.world.item.ItemStack> createTypeAndComponentsSet() { kiln.Missing.called("net.minecraft.world.item.ItemStackLinkedSet.createTypeAndComponentsSet"); return new java.util.HashSet<>(); }
 }

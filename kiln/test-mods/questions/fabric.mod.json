@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "kiln_test_questions",
+  "version": "0.0.1",
+  "name": "Kiln Test Questions",
+  "description": "A mod for Kiln's tests (D-305): a language adapter that copies default options, and mixins that take the game's questions away (an experimental world's backup, experimental data packs, a pack for another version), shaped as Yeetus Experimentus', No Resource Pack Warnings' and YOSBR's; and a pack source, a VarInt and an address resolver, shaped as Global Packs', Krypton's and Fast IP Ping's.",
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "languageAdapters": {"kiln_test_questions": "kiln.test.questions.DefaultOptions"},
+  "mixins": ["kiln_test_questions.mixins.json"]
+}

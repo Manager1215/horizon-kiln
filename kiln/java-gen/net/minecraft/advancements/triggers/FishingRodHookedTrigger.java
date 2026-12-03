@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class FishingRodHookedTrigger {
-    public FishingRodHookedTrigger() {  }
+public class FishingRodHookedTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.FishingRodHookedTrigger.TriggerInstance> {
+    public FishingRodHookedTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.FishingRodHookedTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.FishingRodHookedTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.FishingRodHookedTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> rod, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> entity, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

@@ -4,6 +4,7 @@
 package net.minecraft.client.gui.screens;
 
 public class LoadingOverlay extends net.minecraft.client.gui.screens.Overlay {
+    public static final net.minecraft.resources.Identifier MOJANG_STUDIOS_LOGO_LOCATION = net.minecraft.resources.Identifier.withDefaultNamespace("textures/gui/title/mojangstudios.png");
     private static final java.util.function.IntSupplier BRAND_BACKGROUND = null;
     public float currentProgress;
     public long fadeOutStart;

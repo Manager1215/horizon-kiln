@@ -7,9 +7,14 @@ public class SensorType<U extends net.minecraft.world.entity.ai.sensing.Sensor<?
     public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.NearestItemSensor> NEAREST_ITEMS = new net.minecraft.world.entity.ai.sensing.SensorType<>();
     public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.NearestLivingEntitySensor<net.minecraft.world.entity.LivingEntity>> NEAREST_LIVING_ENTITIES = new net.minecraft.world.entity.ai.sensing.SensorType<>();
     public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.PlayerSensor> NEAREST_PLAYERS = new net.minecraft.world.entity.ai.sensing.SensorType<>();
+    public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.NearestBedSensor> NEAREST_BED = new net.minecraft.world.entity.ai.sensing.SensorType<>();
     public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.HurtBySensor> HURT_BY = new net.minecraft.world.entity.ai.sensing.SensorType<>();
+    public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor> VILLAGER_HOSTILES = new net.minecraft.world.entity.ai.sensing.SensorType<>();
     public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.VillagerBabiesSensor> VILLAGER_BABIES = new net.minecraft.world.entity.ai.sensing.SensorType<>();
+    public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.SecondaryPoiSensor> SECONDARY_POIS = new net.minecraft.world.entity.ai.sensing.SensorType<>();
+    public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.GolemSensor> GOLEM_DETECTED = new net.minecraft.world.entity.ai.sensing.SensorType<>();
     public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.AdultSensor> NEAREST_ADULT = new net.minecraft.world.entity.ai.sensing.SensorType<>();
+    public static final net.minecraft.world.entity.ai.sensing.SensorType<net.minecraft.world.entity.ai.sensing.IsInWaterSensor> IS_IN_WATER = new net.minecraft.world.entity.ai.sensing.SensorType<>();
     public SensorType(java.util.function.Supplier<U> p0) {  }
     protected SensorType() {  }
 }

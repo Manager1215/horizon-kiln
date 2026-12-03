@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+# horizon-gaps `worldgen`: structures whose types, placements, pool elements or processors are a mod's own code
+# generate as what Horizon reads beneath them. README.md says what Horizon lacks and how this fills it.
+[mod]
+id = "gap-worldgen"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497"
+
+[[module]]
+id = "worldgen"
+file = "crates/horizon-world/src/worldgen/overrides.rs"
+name = "gap_worldgen"
+source = "gap_worldgen.rs"
+visibility = "pub"
+
+[[injection]]
+id = "worldgen-overrides-hook"
+kind = "RETURN"
+target = "horizon_client::game::world_loading::worldgen_overrides_of"
+helper = "gap_worldgen_hook.rs"
+bindings = [
+  { name = "value", ty = "(horizon_world::worldgen::overrides::WorldgenOverrides, Vec<String>,)", value = "$value" },
+  { name = "world_root", ty = "&std::path::Path", value = "world_root" },
+  { name = "resources", ty = "&std::path::Path", value = "resources" },
+  { name = "enabled_features", ty = "&[String]", value = "enabled_features" },
+]
+
+[[injection]]
+id = "worldgen-creation-hook"
+kind = "RETURN"
+target = "horizon_client::game::world_loading::creation_worldgen_overrides"
+helper = "gap_worldgen_creation_hook.rs"
+bindings = [
+  { name = "value", ty = "horizon_world::worldgen::overrides::WorldgenOverrides", value = "$value" },
+  { name = "pack_dir", ty = "Option<&std::path::Path>", value = "pack_dir" },
+  { name = "resources", ty = "&std::path::Path", value = "resources" },
+  { name = "data_packs", ty = "&[String]", value = "data_packs" },
+]

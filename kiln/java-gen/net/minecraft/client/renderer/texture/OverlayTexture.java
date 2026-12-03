@@ -7,4 +7,8 @@ public class OverlayTexture implements java.lang.AutoCloseable {
     public static final int NO_OVERLAY = 0;
     public OverlayTexture() {  }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.texture.OverlayTexture.close"); }
+    public static int u(float p0) { kiln.Missing.called("net.minecraft.client.renderer.texture.OverlayTexture.u"); return 0; }
+    public static int v(boolean p0) { kiln.Missing.called("net.minecraft.client.renderer.texture.OverlayTexture.v"); return 0; }
+    public static int pack(int p0, int p1) { kiln.Missing.called("net.minecraft.client.renderer.texture.OverlayTexture.pack"); return 0; }
+    public com.mojang.renderpearl.api.textures.GpuTextureView getTextureView() { kiln.Missing.called("net.minecraft.client.renderer.texture.OverlayTexture.getTextureView"); return null; }
 }

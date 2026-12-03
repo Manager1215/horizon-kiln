@@ -5,4 +5,5 @@ package com.mojang.blaze3d;
 
 public enum ProjectionType {
     PERSPECTIVE, ORTHOGRAPHIC;
+    public com.mojang.blaze3d.vertex.VertexSorting vertexSorting() { kiln.Missing.called("com.mojang.blaze3d.ProjectionType.vertexSorting"); return null; }
 }

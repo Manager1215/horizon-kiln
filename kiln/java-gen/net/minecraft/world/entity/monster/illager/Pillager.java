@@ -5,9 +5,16 @@ package net.minecraft.world.entity.monster.illager;
 
 public class Pillager extends net.minecraft.world.entity.monster.illager.AbstractIllager implements net.minecraft.world.entity.monster.CrossbowAttackMob, net.minecraft.world.entity.npc.InventoryCarrier {
     public Pillager(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.illager.Pillager> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.registerGoals"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.defineSynchedData"); }
     public void setChargingCrossbow(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.setChargingCrossbow"); }
     public void onCrossbowAttackPerformed() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.onCrossbowAttackPerformed"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.readAdditionalSaveData"); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.finalizeSpawn"); return null; }
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.performRangedAttack"); }
     public net.minecraft.world.SimpleContainer getInventory() { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.getInventory"); return null; }
+    protected void pickUpItem(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.item.ItemEntity p1) { kiln.Missing.called("net.minecraft.world.entity.monster.illager.Pillager.pickUpItem"); }
     protected Pillager() { super(); }
 }

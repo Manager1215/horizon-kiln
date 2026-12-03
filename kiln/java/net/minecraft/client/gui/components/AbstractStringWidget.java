@@ -21,11 +21,33 @@ public abstract class AbstractStringWidget extends AbstractWidget {
         kiln$drawText(graphics);
     }
 
-    /** Kiln's own: its text, as the widget lays it out. */
-    protected abstract void kiln$drawText(GuiGraphicsExtractor graphics);
+    /**
+     * Kiln's own: its text, as the widget lays it out. A mod's widget that only has 26.3's {@link #visitLines} (Fzzy
+     * Config's) draws its lines through the game's text renderer.
+     */
+    protected void kiln$drawText(GuiGraphicsExtractor graphics) {
+        visitLines(graphics.textRenderer());
+    }
+
+    /** Its lines, to a collector, which draws them (26.3's way); Kiln's widgets draw through {@link #kiln$drawText}. */
+    public void visitLines(net.minecraft.client.gui.ActiveTextCollector collector) {}
 
     @Override
-    public void onClick(MouseButtonEvent event, boolean doubleClick) {}
+    public void onClick(MouseButtonEvent event, boolean doubleClick) {
+        if (componentClickHandler != null && getMessage() != null) {
+            componentClickHandler.accept(getMessage().getStyle());
+        }
+    }
+
+    private java.util.function.Consumer<net.minecraft.network.chat.Style> componentClickHandler;
+
+    /** What a click on its text does with the text's style (a click event runs through it). */
+    public AbstractStringWidget setComponentClickHandler(
+            java.util.function.Consumer<net.minecraft.network.chat.Style> handler) {
+        this.componentClickHandler = handler;
+        this.active = handler != null;
+        return this;
+    }
 
     protected final Font getFont() {
         return font;

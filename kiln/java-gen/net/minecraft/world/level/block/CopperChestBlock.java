@@ -4,7 +4,7 @@
 package net.minecraft.world.level.block;
 
 public class CopperChestBlock extends net.minecraft.world.level.block.ChestBlock {
-    public CopperChestBlock(net.minecraft.world.level.block.WeatheringCopper.WeatherState p0, net.minecraft.sounds.SoundEvent p1, net.minecraft.sounds.SoundEvent p2, net.minecraft.world.level.block.state.BlockBehaviour.Properties p3) { super(); }
+    public CopperChestBlock(net.minecraft.world.level.block.WeatheringCopper.WeatherState p0, net.minecraft.sounds.SoundEvent p1, net.minecraft.sounds.SoundEvent p2, net.minecraft.world.level.block.state.BlockBehaviour.Properties p3) { super((java.util.function.Supplier) null, p1, p2, p3); }
     public net.minecraft.world.level.block.WeatheringCopper.WeatherState getState() { kiln.Missing.called("net.minecraft.world.level.block.CopperChestBlock.getState"); return null; }
     protected CopperChestBlock() { super(); }
 }

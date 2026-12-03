@@ -3,8 +3,8 @@
 
 package net.minecraft.client.model.monster.dragon;
 
-public class EnderDragonModel {
+public class EnderDragonModel extends net.minecraft.client.model.EntityModel<net.minecraft.client.renderer.entity.state.EnderDragonRenderState> {
     private net.minecraft.client.model.geom.ModelPart head;
-    public EnderDragonModel(net.minecraft.client.model.geom.ModelPart p0) {  }
-    protected EnderDragonModel() {  }
+    public EnderDragonModel(net.minecraft.client.model.geom.ModelPart p0) { super(p0); }
+    protected EnderDragonModel() { super(); }
 }

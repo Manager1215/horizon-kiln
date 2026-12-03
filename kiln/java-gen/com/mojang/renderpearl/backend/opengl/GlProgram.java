@@ -5,6 +5,8 @@ package com.mojang.renderpearl.backend.opengl;
 
 public class GlProgram implements com.mojang.renderpearl.util.UncheckedAutoCloseable {
     public GlProgram(int p0, java.lang.String p1) {  }
+    public void setupBindGroupLayouts(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout.UniformDescription> p0) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlProgram.setupBindGroupLayouts"); }
     public void close() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlProgram.close"); }
+    public int getProgramId() { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.GlProgram.getProgramId"); return 0; }
     protected GlProgram() {  }
 }

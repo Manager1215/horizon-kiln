@@ -4,5 +4,6 @@
 package net.minecraft.core.component.predicates;
 
 public class DataComponentPredicates {
+    public static final net.minecraft.core.component.predicates.DataComponentPredicate.Type<net.minecraft.core.component.predicates.EnchantmentsPredicate.Enchantments> ENCHANTMENTS = null;
     public DataComponentPredicates() {  }
 }

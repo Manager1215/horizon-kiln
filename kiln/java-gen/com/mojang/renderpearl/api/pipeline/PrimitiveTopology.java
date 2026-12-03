@@ -5,4 +5,5 @@ package com.mojang.renderpearl.api.pipeline;
 
 public enum PrimitiveTopology {
     LINES, DEBUG_LINES, DEBUG_LINE_STRIP, POINTS, TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN, QUADS;
+    public int indexCount(int p0) { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.PrimitiveTopology.indexCount"); return 0; }
 }

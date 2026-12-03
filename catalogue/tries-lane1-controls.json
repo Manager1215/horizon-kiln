@@ -1,0 +1,203 @@
+{
+ "mods": [
+  {
+   "id": "ctl_berry",
+   "name": "control no_berry_damage",
+   "version": "1.0",
+   "feature": "Standing and moving in sweet berry bushes does no damage.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/Z8pAzvfg/versions/TffbAOx3/easyAutoRestart-1.0.0.jar",
+    "sha256": "89eac376816047d7a1a59a1cdbaa40f88a06307058f7e4f2962ad28fcbb96c7b"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "effect give @s minecraft:fire_resistance 600 0 true"
+      ],
+      [
+       "command",
+       "setblock 3 200 4 minecraft:sweet_berry_bush[age=3]"
+      ],
+      [
+       "command",
+       "setblock 4 200 4 minecraft:sweet_berry_bush[age=3]"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "tp @s 3.2 200 4.2"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "tp @s 3.6 200 4.7"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "tp @s 4.2 200 4.4"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "tp @s 3.4 200 4.6"
+      ],
+      [
+       "wait",
+       2
+      ],
+      [
+       "command",
+       "execute if entity @s[nbt={Health:20.0f}] run tellraw @s \"kiln-check: no berry damage\""
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: no berry damage"
+      }
+     ]
+    }
+   },
+   "kind": "other",
+   "content": false
+  },
+  {
+   "id": "ctl_chorus",
+   "name": "control chorusfruitdropsnearby",
+   "version": "1.0",
+   "feature": "Breaking a chorus plant drops all its chorus fruit at the base.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/Z8pAzvfg/versions/TffbAOx3/easyAutoRestart-1.0.0.jar",
+    "sha256": "89eac376816047d7a1a59a1cdbaa40f88a06307058f7e4f2962ad28fcbb96c7b"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "gamemode survival"
+      ],
+      [
+       "command",
+       "setblock 0 200 4 minecraft:end_stone"
+      ],
+      [
+       "command",
+       "setblock 0 201 4 minecraft:chorus_plant"
+      ],
+      [
+       "command",
+       "setblock 0 202 4 minecraft:chorus_plant"
+      ],
+      [
+       "command",
+       "setblock 0 203 4 minecraft:chorus_flower"
+      ],
+      [
+       "command",
+       "kill @e[type=minecraft:item]"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "ctl",
+       "break",
+       0,
+       202,
+       4
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "execute if entity @e[type=minecraft:item,nbt={Item:{id:\"minecraft:chorus_fruit\"}}] run tellraw @s \"kiln-check: chorus fruit dropped\""
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: chorus fruit dropped"
+      }
+     ]
+    }
+   },
+   "kind": "other",
+   "content": false
+  }
+ ]
+}

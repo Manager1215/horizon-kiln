@@ -74,10 +74,43 @@ public class TransferableSelectionList extends ObjectSelectionList<TransferableS
             return title == null ? Component.literal(pack.getId()) : title;
         }
 
+        /**
+         * Kiln's own (D-305): the compatibility the questions read. Horizon draws the packs' rows and asks their
+         * question in Rust; Kiln's run before the game asks the game's methods here with one made for another version.
+         */
+        public static net.minecraft.server.packs.repository.PackCompatibility kiln$compatibility =
+                net.minecraft.server.packs.repository.PackCompatibility.TOO_OLD;
+
+        /** Kiln's own: whether the last {@code handlePackSelection} asked to confirm. */
+        public static boolean kiln$asked;
+
+        /**
+         * Kiln's own: whether selecting a pack made for another version asks to confirm (the game: it does); a mod's
+         * mixin may say it doesn't.
+         */
+        public static boolean kiln$asksIncompatible() {
+            kiln$asked = false;
+            kiln.Gaps.bare(PackEntry.class).handlePackSelection();
+            return kiln$asked;
+        }
+
+        /** The game's, as far as its question goes: a pack for another version asks to confirm before it moves. */
+        private boolean handlePackSelection() {
+            if (!kiln$compatibility.isCompatible()) {
+                kiln$asked = true;
+                return false;
+            }
+            return true;
+        }
+
         @Override
         public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered,
                 float partialTick) {
-            graphics.text(minecraft.font, getNarration(), getContentX() + ICON_SIZE + 2, getContentY() + 1, -1);
+            // The game marks a pack for another version here (its label, its frame): Kiln's row greys its title, and
+            // asks as the game does, where the mods' mixins go.
+            boolean compatible = kiln$compatibility.isCompatible();
+            graphics.text(minecraft.font, getNarration(), getContentX() + ICON_SIZE + 2, getContentY() + 1,
+                    compatible ? -1 : 0xFFAAAAAA);
         }
 
         @Override

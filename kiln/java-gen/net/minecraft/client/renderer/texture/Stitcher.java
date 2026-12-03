@@ -14,4 +14,7 @@ public class Stitcher<T extends net.minecraft.client.renderer.texture.Stitcher.E
         int height();
         net.minecraft.resources.Identifier name();
     }
+    public static interface SpriteLoader<T extends net.minecraft.client.renderer.texture.Stitcher.Entry> {
+        void load(T p0, int p1, int p2, int p3);
+    }
 }

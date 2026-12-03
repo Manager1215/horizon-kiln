@@ -8,6 +8,7 @@ public interface TransientMemory {
     com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView allocateStaging(long p0, long p1, int p2, long p3, long p4);
     com.mojang.renderpearl.api.buffers.GpuBufferSlice allocateGpu(long p0, long p1, int p2, long p3, long p4);
     com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView allocateGpuMapped(long p0, long p1, int p2, long p3, long p4);
+    default com.mojang.renderpearl.api.buffers.GpuBufferSlice uploadStaging(java.nio.ByteBuffer p0, long p1, int p2) { kiln.Missing.called("com.mojang.renderpearl.api.buffers.TransientMemory.uploadStaging"); return new com.mojang.renderpearl.api.buffers.GpuBufferSlice((com.mojang.renderpearl.api.buffers.GpuBuffer) null, (long) 0L, (long) 0L); }
     com.mojang.renderpearl.api.buffers.GpuBufferSlice uploadStaging(java.util.List<java.nio.ByteBuffer> p0, long p1, int p2, long p3, long p4);
     com.mojang.renderpearl.api.buffers.GpuBufferSlice uploadGpu(java.util.List<java.nio.ByteBuffer> p0, long p1, int p2, long p3, long p4);
     java.util.List<com.mojang.renderpearl.api.buffers.GpuBufferSlice> multiUploadStaging(java.util.List<java.nio.ByteBuffer> p0, long p1, int p2);

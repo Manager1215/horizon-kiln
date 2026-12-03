@@ -8,4 +8,10 @@ public record CuboidRotation(org.joml.Vector3fc origin, net.minecraft.client.res
     public static interface RotationValue {
         org.joml.Matrix4f transformation();
     }
+    public static record EulerXYZRotation(float x, float y, float z) implements net.minecraft.client.resources.model.cuboid.CuboidRotation.RotationValue {
+        public org.joml.Matrix4f transformation() { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.CuboidRotation.EulerXYZRotation.transformation"); return null; }
+    }
+    public static record SingleAxisRotation(net.minecraft.core.Direction.Axis axis, float angle) implements net.minecraft.client.resources.model.cuboid.CuboidRotation.RotationValue {
+        public org.joml.Matrix4f transformation() { kiln.Missing.called("net.minecraft.client.resources.model.cuboid.CuboidRotation.SingleAxisRotation.transformation"); return null; }
+    }
 }

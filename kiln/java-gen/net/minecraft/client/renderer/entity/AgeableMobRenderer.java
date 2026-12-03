@@ -6,5 +6,7 @@ package net.minecraft.client.renderer.entity;
 public abstract class AgeableMobRenderer<T extends net.minecraft.world.entity.Mob, S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel<? super S>> extends net.minecraft.client.renderer.entity.MobRenderer<T, S, M> {
     public M adultModel;
     public M babyModel;
+    public void submit(S p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.SubmitNodeCollector p2, net.minecraft.client.renderer.state.level.CameraRenderState p3) { kiln.Missing.called("net.minecraft.client.renderer.entity.AgeableMobRenderer.submit"); }
+    public AgeableMobRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context p0, M p1, M p2, float p3) { super(p0, p1, p3); this.adultModel = p1; this.babyModel = p2; }
     protected AgeableMobRenderer() { super(); }
 }

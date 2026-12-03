@@ -5,6 +5,7 @@ package net.minecraft.world.entity.animal.fish;
 
 public class Pufferfish extends net.minecraft.world.entity.animal.fish.AbstractFish {
     public Pufferfish(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.fish.Pufferfish> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public int getPuffState() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.Pufferfish.getPuffState"); return 0; }
     public void setPuffState(int p0) { kiln.Missing.called("net.minecraft.world.entity.animal.fish.Pufferfish.setPuffState"); }
     public net.minecraft.world.item.ItemStack getBucketItemStack() { kiln.Missing.called("net.minecraft.world.entity.animal.fish.Pufferfish.getBucketItemStack"); return null; }
     protected Pufferfish() { super(); }

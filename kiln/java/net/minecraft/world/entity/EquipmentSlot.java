@@ -15,6 +15,10 @@ public enum EquipmentSlot implements StringRepresentable {
 
     /** Every slot, in order. */
     public static final java.util.List<EquipmentSlot> VALUES = java.util.List.of(values());
+    /** The slot by its serialized name, as a data pack or a mod's codec reads one (Apoli, Filament: {@code CODEC}). */
+    public static final StringRepresentable.EnumCodec<EquipmentSlot> CODEC = StringRepresentable.fromEnum(EquipmentSlot::values);
+    public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, EquipmentSlot> STREAM_CODEC =
+            net.minecraft.network.codec.ByteBufCodecs.idMapper(i -> values()[i], Enum::ordinal);
 
     private final Type type;
     private final int index;

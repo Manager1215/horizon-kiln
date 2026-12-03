@@ -6,6 +6,9 @@ package net.minecraft.world.entity;
 public class EntityFluidInteraction {
     public it.unimi.dsi.fastutil.objects.Reference2ObjectMap<net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid>, net.minecraft.world.entity.EntityFluidInteraction.CurrentAccumulator> currentAccumulators;
     public EntityFluidInteraction(java.util.Set<net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid>> p0) {  }
+    public void applyCurrentTo(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> p0, net.minecraft.world.entity.Entity p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.EntityFluidInteraction.applyCurrentTo"); }
+    public double getFluidHeight(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> p0) { kiln.Missing.called("net.minecraft.world.entity.EntityFluidInteraction.getFluidHeight"); return 0.0; }
+    public boolean isEyeInFluid(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> p0) { kiln.Missing.called("net.minecraft.world.entity.EntityFluidInteraction.isEyeInFluid"); return false; }
     protected EntityFluidInteraction() {  }
     public static class CurrentAccumulator {
         public double height;

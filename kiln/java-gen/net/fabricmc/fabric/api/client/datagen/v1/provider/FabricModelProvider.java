@@ -5,5 +5,7 @@ package net.fabricmc.fabric.api.client.datagen.v1.provider;
 
 public abstract class FabricModelProvider extends net.minecraft.client.data.models.ModelProvider {
     public FabricModelProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0) { super(); }
+    public abstract void generateBlockStateModels(net.minecraft.client.data.models.BlockModelGenerators p0);
+    public abstract void generateItemModels(net.minecraft.client.data.models.ItemModelGenerators p0);
     protected FabricModelProvider() { super(); }
 }

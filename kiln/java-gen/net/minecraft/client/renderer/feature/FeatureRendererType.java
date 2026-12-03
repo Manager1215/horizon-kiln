@@ -4,4 +4,5 @@
 package net.minecraft.client.renderer.feature;
 
 public record FeatureRendererType<Submit extends net.minecraft.client.renderer.feature.submit.SubmitNode>(int id, java.lang.String name) {
+    public static <Submit extends net.minecraft.client.renderer.feature.submit.SubmitNode> net.minecraft.client.renderer.feature.FeatureRendererType<Submit> create(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRendererType.create"); return new net.minecraft.client.renderer.feature.FeatureRendererType<>((int) 0, (java.lang.String) null); }
 }

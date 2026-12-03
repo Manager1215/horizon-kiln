@@ -156,6 +156,10 @@ public final class ServerCommands {
      * the rest of the line where nothing follows it.
      */
     static String kind(ArgumentType<?> type, boolean last) {
+        // An argument type Kiln has only the name of (a generated stand-in's null, Carpet's BlockPosArgument.blockPos).
+        if (type == null) {
+            return last ? "text" : "word";
+        }
         if (type instanceof StringArgumentType s) {
             return switch (s.getType()) {
                 case SINGLE_WORD -> "word";

@@ -7,5 +7,11 @@ public class RangeSelectItemModel implements net.minecraft.client.renderer.item.
     public void update(net.minecraft.client.renderer.item.ItemStackRenderState p0, net.minecraft.world.item.ItemStack p1, net.minecraft.client.renderer.item.ItemModelResolver p2, net.minecraft.world.item.ItemDisplayContext p3, net.minecraft.client.multiplayer.ClientLevel p4, net.minecraft.world.entity.ItemOwner p5, int p6) { kiln.Missing.called("net.minecraft.client.renderer.item.RangeSelectItemModel.update"); }
     protected RangeSelectItemModel() {  }
     public static record Entry(float threshold, net.minecraft.client.renderer.item.ItemModel.Unbaked model) {
+        public static final java.util.Comparator<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> BY_THRESHOLD = null;
+    }
+    public static record Unbaked(java.util.Optional<com.mojang.math.Transformation> transformation, net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty property, float scale, java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> entries, java.util.Optional<net.minecraft.client.renderer.item.ItemModel.Unbaked> fallback) implements net.minecraft.client.renderer.item.ItemModel.Unbaked {
+        public com.mojang.serialization.MapCodec<net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked> type() { kiln.Missing.called("net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked.type"); return kiln.Constants.mapCodec("net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked.type"); }
+        public net.minecraft.client.renderer.item.ItemModel bake(net.minecraft.client.renderer.item.ItemModel.BakingContext p0, org.joml.Matrix4fc p1) { kiln.Missing.called("net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked.bake"); return null; }
+        public void resolveDependencies(net.minecraft.client.resources.model.ResolvableModel.Resolver p0) { kiln.Missing.called("net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked.resolveDependencies"); }
     }
 }

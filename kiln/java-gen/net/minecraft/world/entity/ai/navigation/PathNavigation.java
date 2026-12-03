@@ -4,23 +4,34 @@
 package net.minecraft.world.entity.ai.navigation;
 
 public abstract class PathNavigation {
+    protected net.minecraft.world.entity.Mob mob;
+    protected net.minecraft.world.level.Level level;
+    protected net.minecraft.world.level.pathfinder.Path path;
+    protected double speedModifier;
+    protected int tick;
+    protected float maxDistanceToWaypoint;
     public PathNavigation(net.minecraft.world.entity.Mob p0, net.minecraft.world.level.Level p1) {  }
     public void setRequiredPathLength(float p0) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.setRequiredPathLength"); }
     public void setSpeedModifier(double p0) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.setSpeedModifier"); }
+    public void recomputePath() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.recomputePath"); }
     public net.minecraft.world.level.pathfinder.Path createPath(double p0, double p1, double p2, int p3) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.createPath"); return null; }
     public net.minecraft.world.level.pathfinder.Path createPath(net.minecraft.core.BlockPos p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.createPath"); return null; }
+    public net.minecraft.world.level.pathfinder.Path createPath(net.minecraft.core.BlockPos p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.createPath"); return null; }
     public net.minecraft.world.level.pathfinder.Path createPath(net.minecraft.world.entity.Entity p0, int p1) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.createPath"); return null; }
     public boolean moveTo(double p0, double p1, double p2, double p3) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo"); return false; }
     public boolean moveTo(net.minecraft.world.entity.Entity p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo"); return false; }
     public boolean moveTo(net.minecraft.world.level.pathfinder.Path p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.moveTo"); return false; }
     public net.minecraft.world.level.pathfinder.Path getPath() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.getPath"); return null; }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.tick"); }
+    protected void doStuckDetection(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.doStuckDetection"); }
     public boolean isDone() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.isDone"); return false; }
     public boolean isInProgress() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.isInProgress"); return false; }
     public void stop() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.stop"); }
     public net.minecraft.world.level.pathfinder.NodeEvaluator getNodeEvaluator() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.getNodeEvaluator"); return null; }
     public void setCanFloat(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.setCanFloat"); }
+    public boolean canFloat() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.canFloat"); return false; }
     public boolean shouldRecomputePath(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.shouldRecomputePath"); return false; }
+    public float getMaxVerticalDistanceToWaypoint() { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.getMaxVerticalDistanceToWaypoint"); return 0.0F; }
     public void setCanOpenDoors(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.ai.navigation.PathNavigation.setCanOpenDoors"); }
     protected PathNavigation() {  }
 }

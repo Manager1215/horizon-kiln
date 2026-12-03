@@ -5,4 +5,6 @@ package net.minecraft.world.entity.npc;
 
 public interface InventoryCarrier {
     net.minecraft.world.SimpleContainer getInventory();
+    default void readInventoryFromTag(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.npc.InventoryCarrier.readInventoryFromTag"); }
+    default void writeInventoryToTag(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.npc.InventoryCarrier.writeInventoryToTag"); }
 }

@@ -5,7 +5,10 @@ package net.minecraft.client.renderer.texture;
 
 public class SpriteLoader {
     public SpriteLoader(net.minecraft.resources.Identifier p0, int p1) {  }
+    public static net.minecraft.client.renderer.texture.SpriteLoader create(net.minecraft.client.renderer.texture.TextureAtlas p0) { kiln.Missing.called("net.minecraft.client.renderer.texture.SpriteLoader.create"); return new net.minecraft.client.renderer.texture.SpriteLoader(); }
+    public net.minecraft.client.renderer.texture.SpriteLoader.Preparations stitch(java.util.List<net.minecraft.client.renderer.texture.SpriteContents> p0, int p1, java.util.concurrent.Executor p2) { kiln.Missing.called("net.minecraft.client.renderer.texture.SpriteLoader.stitch"); return new net.minecraft.client.renderer.texture.SpriteLoader.Preparations((int) 0, (int) 0, (int) 0, (net.minecraft.client.renderer.texture.TextureAtlasSprite) null, (java.util.Map) null, (java.util.concurrent.CompletableFuture) null); }
     protected SpriteLoader() {  }
-    public static record Preparations(int width, int height, int mipLevel, net.minecraft.client.renderer.texture.TextureAtlasSprite missing, java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureAtlasSprite> regions, java.util.concurrent.CompletableFuture<java.lang.Void> readyForUpload) {
+    public static record Preparations(int width, int height, int mipLevel, net.minecraft.client.renderer.texture.TextureAtlasSprite missing, java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureAtlasSprite> regions, java.util.concurrent.CompletableFuture<java.lang.Void> readyForUpload) implements net.fabricmc.fabric.api.client.renderer.v1.sprite.FabricPreparations {
+        public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite(net.minecraft.resources.Identifier p0) { kiln.Missing.called("net.minecraft.client.renderer.texture.SpriteLoader.Preparations.getSprite"); return null; }
     }
 }

@@ -5,5 +5,7 @@ package net.minecraft.client.gui.screens.recipebook;
 
 public class RecipeCollection {
     public RecipeCollection(java.util.List<net.minecraft.world.item.crafting.display.RecipeDisplayEntry> p0) {  }
+    public void selectRecipes(net.minecraft.world.entity.player.StackedItemContents p0, java.util.function.Predicate<net.minecraft.world.item.crafting.display.RecipeDisplay> p1) { kiln.Missing.called("net.minecraft.client.gui.screens.recipebook.RecipeCollection.selectRecipes"); }
+    public java.util.List<net.minecraft.world.item.crafting.display.RecipeDisplayEntry> getRecipes() { kiln.Missing.called("net.minecraft.client.gui.screens.recipebook.RecipeCollection.getRecipes"); return new java.util.ArrayList<>(); }
     protected RecipeCollection() {  }
 }

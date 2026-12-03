@@ -3,6 +3,8 @@
 
 package net.minecraft.network;
 
-public class Varint21FrameDecoder {
-    protected Varint21FrameDecoder() {}
+public class Varint21FrameDecoder extends io.netty.handler.codec.ByteToMessageDecoder {
+    public Varint21FrameDecoder(net.minecraft.network.BandwidthDebugMonitor p0) {  }
+    public void decode(io.netty.channel.ChannelHandlerContext p0, io.netty.buffer.ByteBuf p1, java.util.List<java.lang.Object> p2) { kiln.Missing.called("net.minecraft.network.Varint21FrameDecoder.decode"); }
+    protected Varint21FrameDecoder() {  }
 }

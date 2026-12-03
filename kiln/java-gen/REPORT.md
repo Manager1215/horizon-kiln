@@ -1,113 +1,103 @@
 # What the generator couldn't make (tools/kiln-stubs.py)
 
-Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lacked, inside them. Made for: 3dskinlayers.jar, BetterThanMending-2.3.0-merged.jar, RoughlyEnoughItems-26.3.824.jar, SpongeSucc (Lava Sponge)-3.1.2-1.26.3.jar, TechReborn-6.2.1.jar, adorabuild-structures.jar, advanced-loot-info.jar, advanced-netherite.jar, advancement-plaques.jar, almanac.jar, alternate-current.jar, ambient-environment.jar, ambientsounds.jar, animal_feeding_trough.jar, appleskin.jar, architectury-api.jar, architectury-fabric-22.0.6.jar, armour-durability-1.11.26+mc26.3.jar, asyncparticles.jar, athena-ctm.jar, attributefix.jar, auth-me.jar, axiom.jar, azurelib.jar, badoptimizations.jar, badpackets.jar, balm.jar, bartering-station.jar, bclib.jar, beautify-refabricated.jar, better-advancements.jar, better-archeology.jar, better-block-entities.jar, better-combat.jar, better-compatibility-checker.jar, better-mount-hud.jar, better-selection.jar, better-stats.jar, betterend.jar, betterf3.jar, bettergrassify.jar, betternether.jar, biomes-o-plenty.jar, bisect-mod.jar, blur-plus.jar, boat-item-view.jar, bobby.jar, bonecane-fabric-26.3-1.6.1.0.jar, bookshelf-lib.jar, c2me-fabric.jar, capes.jar, cardinal-components-api.jar, carpet.jar, carry-on.jar, chat-heads.jar, chatanimation.jar, chatpatches.jar, chefs-delight.jar, cherished-worlds.jar, chunky.jar, cicada.jar, client-tweaks.jar, cloth-config-fabric-26.3.159.jar, cloth-config.jar, clumps.jar, collective.jar, configmanager.jar, continuity.jar, controlify.jar, controlling.jar, coolrain.jar, crafting-tweaks.jar, craftpresence.jar, crash-assistant.jar, crawl.jar, creativecore.jar, cristel-lib.jar, crop-harvest-1.0.0+26.3-fabric.jar, ct-overhaul-village.jar, cubes-without-borders.jar, cull-leaves.jar, customskinloader.jar, cut-through.jar, debugify.jar, default-options.jar, diagonal-fences.jar, distanthorizons.jar, do-a-barrel-roll.jar, double-doors.jar, doubledoorslite-fabric-0.2.0.jar, drippy-loading-screen.jar, dripsounds.jar, dungeons-and-taverns.jar, durability-tooltip.jar, dynamic-fps.jar, dynamiccrosshair.jar, dynamicsurroundingsfabric.jar, e4mc.jar, easy-anvils.jar, easy-magic.jar, easyreplant-26.3.jar, emotecraft.jar, enchanting-infuser.jar, enchantment-descriptions.jar, enhancedvisuals.jar, entity-model-features.jar, entityculling.jar, entitytexturefeatures.jar, essential.jar, euphoria-patches.jar, explorers-compass.jar, explorify.jar, explosive-enhancement.jar, fabric-api.jar, fabric-language-kotlin.jar, fabrishot.jar, fallingleaves.jar, fallingtree.jar, fancymenu.jar, farmers-delight-refabricated.jar, fast-ip-ping.jar, fastquit.jar, ferrite-core.jar, first-person-model.jar, flashback.jar, forcecloseworldloadingscreen.jar, forge-config-api-port.jar, formations.jar, fps-reducer.jar, freecam.jar, friends-and-foes.jar, full-brightness-toggle.jar, fusion-connected-textures.jar, fzzy-config.jar, gamma-utils.jar, geckolib.jar, geophilic.jar, glitchcore.jar, globalpacks.jar, hardcore-revival.jar, highlight.jar, iceberg.jar, imblocker-original.jar, immediatelyfast.jar, incendium.jar, inventory-profiles-next.jar, inventoryhudplus.jar, invmove.jar, iris.jar, item-borders.jar, item-highlighter.jar, ixeris.jar, jade.jar, jamlib.jar, jei-26.3-fabric-31.17.0.113.jar, jei.jar, jei.jar, journeymap.jar, just-enough-resources-jer.jar, just-zoom.jar, justenoughbreeding.jar, justenoughcharacters.jar, kiwi.jar, konkrete.jar, krypton.jar, ksyxis.jar, lambdynamiclights.jar, language-reload.jar, leaves-be-gone.jar, legendary-tooltips.jar, libipn.jar, libjf.jar, litematica.jar, lithium.jar, lithostitched.jar, lmd.jar, lootr.jar, macaws-bridges.jar, macaws-doors.jar, macaws-fences-and-walls.jar, macaws-furniture.jar, macaws-roofs.jar, macaws-stairs.jar, macaws-windows.jar, magnum-torch.jar, main-menu-credits.jar, make_bubbles_pop.jar, malilib.jar, mcwifipnp.jar, melody.jar, mes-moogs-end-structures.jar, midnightlib.jar, modernfix-mvus.jar, modmenu.jar, moogs-voyager-structures.jar, morechathistory.jar, moreculling.jar, mouse-tweaks.jar, mru.jar, naturalist.jar, natures-compass.jar, neruina.jar, netherportalfix.jar, no-chat-reports.jar, no-resource-pack-warnings.jar, not-enough-animations.jar, notenoughcrashes.jar, notenoughrecipebook.jar, noxesium.jar, nuit-interop.jar, nuit.jar, nvidium.jar, oh-the-trees-youll-grow.jar, open-parties-and-claims.jar, optigui.jar, overflowing-bars.jar, packet-fixer.jar, paginatedadvancements.jar, particle-core.jar, particle-effects.jar, particle-rain.jar, physicsmod.jar, pick-up-notifier.jar, ping-wheel.jar, placeholder-api.jar, polytone.jar, presence-footsteps.jar, prickle.jar, prism-lib.jar, puzzle.jar, puzzles-lib.jar, rechiseled.jar, reeses-sodium-options.jar, rei.jar, repairablesanvil-fabric-26.3-26.3-0.1.jar, replaymod.jar, repurposed-structures-fabric.jar, resource-pack-overrides.jar, resourceful-config.jar, resourceful-lib.jar, resourcify.jar, respackopts.jar, rightclickharvest.jar, rrls.jar, scalablelux.jar, searchables.jar, serene-seasons.jar, servercore.jar, shatterbyte-lib.jar, shoulder-surfing-reloaded.jar, showfps-2.0.0.jar, shulkerboxtooltip.jar, simple-voice-chat.jar, skyboxify.jar, smooth-scroll.jar, smooth-swapping.jar, snow-real-magic.jar, sodium-extra.jar, sodium-shadowy-path-blocks.jar, sodium.jar, sound-physics-remastered.jar, sound.jar, spark.jar, sparsestructures.jar, spawn-animations.jar, srdp.jar, starter-kit.jar, status-effect-bars.jar, stendhal.jar, stoneworks.jar, structory-towers.jar, structory.jar, structure-layout-optimizer.jar, subtle-effects.jar, supermartijn642s-config-lib.jar, supermartijn642s-core-lib.jar, tcdcommons.jar, tectonic.jar, terrablender.jar, terralith.jar, the-lost-cities.jar, toms-storage.jar, towns-and-towers.jar, trading-post.jar, travelersbackpack.jar, tree-harvester.jar, trek.jar, tslatentitystatus.jar, tweakeroo.jar, ukulib.jar, ukus-armor-hud.jar, unilib.jar, veinminer-client.jar, veinminer-enchantment.jar, veinminer.jar, viafabricplus.jar, villager-names-serilum.jar, villagersplus.jar, villages-and-pillages.jar, visual-workbench.jar, visuality.jar, vmp-fabric.jar, voxy.jar, wakes.jar, wavey-capes.jar, waystones.jar, worldedit.jar, xaeroplus.jar, xaeros-minimap.jar, xaeros-world-map.jar, yacl.jar, yeetus-experimentus.jar, yosbr.jar, zfastnoise.jar, zoomify.jar.
+Generated: 5273 classes in kiln/java-gen, and what 69 hand-written stand-ins lacked, inside them. Made for: 0377e8a2e1da4d1c944c2e18d0307d637acc12c6.jar, 044b6a773fae40f42acf4bc62a5e028e009eb671.jar, 080993405df602096bc0aa4258375f2f6409e947.jar, 082dd1a143875968ac8c81165f67cf0ec269fc9f.jar, 0986d0555a31d51a7e613d6146d83b1cf13fcc82.jar, 099f724599022ac9232f265d62907fdde6ad48a7.jar, 09c066e1c60d8edd3929a5dd26550fb8dee803f0.jar, 0cb7fa56a348faf06e2f0a058850ab95dd27f3b8.jar, 0cc2defeee9425ee8d9c614a635f955502eee078.jar, 0f0f7b2fd47a412db0117356b06744b2e08b50f9.jar, 106c5824f9c60bf4c2b1f6655e7cb155672f0acb.jar, 107a297d867286b79da86b99549e89960ec810ef.jar, 113a5bfdf36c28b4989d96e5af543ff8fcab25df.jar, 1237432c9544daa0dd4c6d11e6c078acd59e32cb.jar, 124c0a2233e6d56e528611b119e6f651ab0aa0e2.jar, 1460cbb932e8f39c00bc7f980322696107c96509.jar, 15899e9506c98887a5c4fb0f92251b81e9cf6c30.jar, 16b32dbb748d74e110f13d0b7189ed9618786472.jar, 171eee5de9a90cc47f01ce8c4794afcbdaa80340.jar, 18702ca8841af5079f1db03e7c53046a38c33177.jar, 18b398fedf13ec696a76374973ef21d021968666.jar, 18cafa75a62e0b5b735610516fc84e5942c79665.jar, 199f6feb45013efe575995c55c95528551abe3fe.jar, 1a897335ff27930564e4d555e674588ce5cf9231.jar, 1b4d1208382f4568f83341c7cc412354beb5c360.jar, 1b8a461ca5d01436beac8510ff8f645ecf81b591.jar, 1c4ba4338c11f57f4a36f85ce4cddeb54c110152.jar, 1c5bc8e46a3575847584bb6993034dbe7d8060be.jar, 1cf423e979c444766dc97eed74a0c18fb12f2dd5.jar, 1d3c2c5d4ff5f3fc248dee91e6bca0eb662701e1.jar, 1dbc0741c6b52cfbdf58de7c10bb505825e3b5a5.jar, 1fb2246b22ede4c2771521c7c3e84ce36e0bd8c3.jar, 2133453ed6531b210110d860a440905f7abf2e45.jar, 22850e0460d2abe4bad3a87b58c7d0ff265c2366.jar, 24ba5047f6fbe32696f5e19f9a9eac8262750dbe.jar, 267808f3cedaa9d6491853f0b6440291ac0e9259.jar, 26fbf824391fd4acf3a2e91d660705c745c6bf14.jar, 27404c7c3e4f07949800948aed736f2907749045.jar, 279e7c011bf5fe0392317ccac79500f24795f1d4.jar, 2bad819dbdfa007b89357cd2faf1d1d34d96b398.jar, 2bb4386ee6f8d9101ee3361353b28c2c7788c41a.jar, 2cd3c1022b4042f0487fa9258d47eb36fdec09e5.jar, 2ebd787cfd2ba0622c44ab853b8daeae7039f1e7.jar, 2eec5ebbbf47e3cb59fabc77cd9f2b4d820b7aaa.jar, 2ef01811569e16ee9a0dd995203be8780403e23e.jar, 3126d21f7107f742d891eb38e757655868110bcf.jar, 32bbef86213a03846a36f1629d232f371da8c6c5.jar, 3492f709c682e6b3e047cbf1b4303deeafa0a7d6.jar, 3721e9f7009dbae1bcc0a1e9abfcd4bb098472e3.jar, 3c7d87b12f71a0b0cd2e3b79d952dd8208f5c3ba.jar, 3db8a12e4d2010bc16108a49108c413e0b8b1035.jar, 3dskinlayers.jar, 42b5bdd44fcdafd6e9e38a5057c3a7ddc8ea1eb9.jar, 475dcccd64299555e596b5375f9284c8d7d4defb.jar, 478de033fac4b2deae86ec0624004216d73295f1.jar, 48b53b0f35ff58841c7f193e3bad17408d6fcc76.jar, 4b2f97e776ffc1f5d89b31c2a9b938eec38212e0.jar, 4b43ef04c5c7037b9160f4184b0c77404de8b711.jar, 4fa6c6aa23c08639438ceab4bfcc875cb94affd0.jar, 4fb1c2e4483570a9484ed338d797304e7232afab.jar, 5155f1d7090f99930c4dd39e28a5f9d60d57cf37.jar, 51a166b161006f6a8f7400f5ec45a3ca34173b89.jar, 524ac249674133df70ba3352aabc402bd2384868.jar, 539f633f354fbf5cad840f42b145a276390484f2.jar, 55142f99ece90e2c91d7071a467691cdbcb82912.jar, 5732c98bf3d1e6aa3c76cf23db77301065dd96f0.jar, 575705b0198198a5a2ce904f12adcf68d0ab6340.jar, 578cc278ed241e2af984473eef7036c29054a1bd.jar, 584ac5aa3e7e8a30ba1c4b591a04d4fab59ea5ae.jar, 597f7583970b419ae735a0161b2751bb17a0c4fc.jar, 5b1402e7562577bf7c6425a1156355beb1b9de28.jar, 5bbb8568493148119baf212913050fc518425b10.jar, 5bcea93afd4fec00b2a7ac0b27e1b3a37e05b24c.jar, 5d16e830108a06bde3e197f451e1e0642ed38089.jar, 5d400267e40bd95e87e1329d7d8c2126637f564f.jar, 5da970d57a5cf7e90d032c3bd316519048a9e3f1.jar, 61dbd482bdda0407524e808060d2a75af0e9a95c.jar, 62c209637f8fad6588caf39ce2357672b3fffdd0.jar, 640892d0a808fcc74159f987d39973b458256f60.jar, 677780d6030842da3f25a92dd041d5783f126ef5.jar, 6a2694fd58e6fc0fa08df86fa277c907892fb87e.jar, 6aab7679a4aa1afeb535d0684383ef0f0aca468f.jar, 6f1559b39ffefdc21aeb05503c83456741e14bca.jar, 766cc948ea608f91e37d7c1dc4bad208fd2c4485.jar, 769af1e7daa57003bb60d837c83479093619f80f.jar, 7dc22bf2f063b2b2be6eb4d91198f5012f5e9a99.jar, 7dd234a260a166955ac1a0179be6886aaf23166a.jar, 7fb475c4a7e7bdf8d0aca4b5798a58a354c51443.jar, 80e1763a3e0f2746aaa27da4d20837f62f5bea22.jar, 80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aa.jar, 828b77af1b5752ebc1972a5a6501beb3f1f4b197.jar, 85088a6c8477e4986c1201d26678d6df33349bc0.jar, 85214b9a3063ae5c3ef5eb68a3b349c6bef0a475.jar, 852d28fa817766bcaabc589c53dd98fee0ac0921.jar, 8924e19d41845096724fa10f3717bc51964a0edb.jar, 89d76a774476d742e85c4973550ce7c85ab1e5a2.jar, 8b2644fb5e593cd85d4859c2e78aefa494a818f6.jar, 8b4a38ccab1f75643a1a443abcf84f92ce3bb2fb.jar, 8bc35249ec8d3b65f5cdd52822ecf9339a849e6e.jar, 8c3d40e9d6268c3bd6fc0aff676add842119357d.jar, 8f0ddc1c008132e8ed69cdd064689b0538c23ba2.jar, 8f17a5d70cb2f461aeb540f4a99de01c3351f8d3.jar, 8fedbf5d805966cd1ed91ea91055863479a6e613.jar, 918b232df7a855bae89c7fa85affb5ce134e236c.jar, 9295e15ad08fd25e834eaa4c8135cb3626680b23.jar, 93baa2572d88372dc4877269645f7a86213eb3aa.jar, 94a2aeafe1eab605836d368b6b13faaea0e467e0.jar, 953d568f15c5d82dbb12d6dee12dd4947fa977f5.jar, 95f8f8fcff3851bf1b92e2ab8465e551506fe819.jar, 960f78cfa3f02cf71460909acaa3fa721cbed6a2.jar, 9657b0a2e5f330906fbcbdf5c3f2011c571dfe38.jar, 96be2f2d7fbf83b7cf597decf2c5de93c0d37671.jar, 98a8665ca74804b429ef4bb963c45f7b1ea64cb2.jar, 98c3ce53f06871d1d735efd6fd4a3e968f48808d.jar, 99cd2f32a2e2cd76daab1bbee7802f4d17023d9b.jar, AdvancedCoreInfo-fabric-26.3-1.5.0.jar, AdvancedLootInfo-fabric-26.3-2.5.0.jar, BetterThanMending-2.3.0-merged.jar, RoughlyEnoughItems-26.3.824.jar, RoughlyEnoughItems-26.3.824.jar, TechReborn-6.2.1.jar, a0329163c3d20f484e9a61191d75a06afb604843.jar, a032b757bd5a2af26d1ae745233bc70693f3f084.jar, a1db1261533f257701d47d6f2b5357820ad747b5.jar, a28a3b758f2fc776005ecac14410c2d84bae17cf.jar, a376b10ac755b7fcea7cab5ac9205f1cbf44ce60.jar, a407b0098963846cdf9f89e9d9b78048f4d23acc.jar, a49172e5f27f0c4d19aa6aee1edadac845c56287.jar, a5130dddc2fb6b50e1f335cbaf4607d51a7b25bc.jar, a552663b412ae94ad5c5838fdee4b3a21aff8df1.jar, aa00fe9293464298c2ecbf67869545bc6a55ccde.jar, aa01a5ad6e641da577cba1040ce74bd310583353.jar, aa3506212617c31ad1f10f4049daf9bc161e688d.jar, aaf07f5b94f7015c87df7b242f3f45f0729fb3f7.jar, abfb29da6ca373ba3310e94604f98c4cae6ff75c.jar, ad44e59b3f8022150c9abfafc6b240c04ebb284c.jar, adorabuild-structures.jar, advanced-loot-info.jar, advanced-netherite.jar, advancement-plaques.jar, almanac.jar, alternate-current.jar, ambient-environment.jar, ambientsounds.jar, animal_feeding_trough.jar, appleskin.jar, architectury-api.jar, architectury-fabric-22.0.6.jar, architectury-fabric-22.0.6.jar, armour-durability-1.11.26+mc26.3.jar, asyncparticles.jar, athena-ctm.jar, attributefix.jar, auth-me.jar, axiom.jar, azurelib.jar, b00a98e28a41fe8af2e1a751c4e07fadde79f2e2.jar, b11cdb670d126a6ee4f3de07d893d130a520bdae.jar, b17934788f3a99b89f1aaf3875055537c7600d6c.jar, b1c1cf514430aa7099553c206e9bb4215a9b457a.jar, b2acbe48ed6c8319a4ac93e13dc6afdfda7ccc3b.jar, b302e94420ab0b651ec4e239823cbede475c4f4b.jar, b345517cb935cb758b87602e7d9be2a5d73ca428.jar, b3d33d9555f3b98a0d6cd13426321fef6bb148ae.jar, b5c2906fa4aec3352c4c0ef908781339eda7b486.jar, b69be5c0bf722365ee72ae517697e062298e0dc5.jar, b6e9e1b0e6b5e2b51912385d0a0af79eab911bed.jar, b7a7b028e8e16be9c2425b56599a6b38ce7b2d89.jar, b8615daa7160428609be4f503400dfa76d663d24.jar, b9339c21e14beec2eae0ca215317284bcaacef72.jar, badoptimizations.jar, badpackets.jar, bae145cc2c540e610ec1fdf52326d6655bfce3a9.jar, balm.jar, bartering-station.jar, bclib.jar, bde1b3cb761236dbb6281b3dc9caa567494d35d8.jar, beautify-refabricated.jar, better-advancements.jar, better-archeology.jar, better-block-entities.jar, better-combat.jar, better-compatibility-checker.jar, better-mount-hud.jar, better-selection.jar, better-stats.jar, betterend.jar, betterf3.jar, bettergrassify.jar, betternether.jar, bfc9cb3cf35e4ec3b478d4540f773592624ec5df.jar, biomes-o-plenty.jar, bisect-mod.jar, blur-plus.jar, boat-item-view.jar, bobby.jar, bonecane-fabric-26.3-1.6.1.0.jar, bookshelf-lib.jar, c03c1e17957d62b5d14ea14e1e0496a2afba72b5.jar, c0b1310ad54eab6f872f10de781a62098ef0de57.jar, c16d22decf7f3efcd6e08dc77cff889807fe077f.jar, c2me-fabric.jar, c3e55ff2a9e4fe40bf044d8f3c4f0aaf8b782824.jar, c3fb5f8a264c6d3f7c6ddde5306dbb48aae70cae.jar, c41fce1c34513af030defa4c6ae5f917a10a2041.jar, c500699ec9b9059b2e7a40f216694dadd9d7d54c.jar, c6e603d6c90645d7b3500495611f89a890b37c1b.jar, c9938242d4190465a0a4a091af234aa9ef8d1d22.jar, capes.jar, cardinal-components-api.jar, carpet.jar, carry-on.jar, ccf495329a6afc5cf73f18e1b1a6c7eecf74378c.jar, ce26a0b6b7f859acc90b65172fe53c364724ce05.jar, chat-heads.jar, chatanimation.jar, chatpatches.jar, chefs-delight.jar, cherished-worlds.jar, chunky.jar, cicada.jar, client-tweaks.jar, cloth-config-fabric-26.3.159.jar, cloth-config-fabric-26.3.159.jar, cloth-config.jar, clumps.jar, collective.jar, configmanager.jar, continuity.jar, controlify.jar, controlling.jar, coolrain.jar, crafting-tweaks.jar, craftpresence.jar, crash-assistant.jar, crawl.jar, creativecore.jar, cristel-lib.jar, crop-harvest-1.0.0+26.3-fabric.jar, ct-overhaul-village.jar, cubes-without-borders.jar, cull-leaves.jar, customskinloader.jar, cut-through.jar, d00d52d5342728da13a6237f76c50fc5fd1c62d8.jar, d0469adce423cd4fdc86ffbbe063a5fa086b7058.jar, d14bb3c2553f35b5adfdc0f548971017c65642ff.jar, d166e24021f196f22fbe71f8723b35f5aafc0966.jar, d2e5b2689b8364612bf55a81a24ec5901be0a9f4.jar, d519f1df621f69aac02336d4c1600620db6338f1.jar, d7ac9a3768de20e4082f84f1d883defabc17dbaf.jar, d7ffe9bb3ea653ae70317f8621c546e3331369c0.jar, da5430de91bbc30abf8cedcbec2269c5be59e335.jar, dc1f31b68c517a174e7f8b868a2545c1dcd70a13.jar, dd1dbdafc8ef9797d969783b8da658a82111a4cd.jar, ddb21bdf6937e01d18c0b61fcc6954ef17a62416.jar, de8c9c62743653779f5055243faa479bb385a2c0.jar, debugify.jar, default-options.jar, dfe71e0e2004e4de7c1f55a6a5616f6583d1a00a.jar, diagonal-fences.jar, distanthorizons.jar, do-a-barrel-roll.jar, double-doors.jar, doubledoorslite-fabric-0.2.0.jar, drippy-loading-screen.jar, dripsounds.jar, dungeons-and-taverns.jar, durability-tooltip.jar, dynamic-fps.jar, dynamiccrosshair.jar, dynamicsurroundingsfabric.jar, e10f448950aa64f3ac1161f18a713946f4cf3747.jar, e33ee40c3996cd6e61c417068cb9c39de8487e2a.jar, e41c2320471c278182ebadb524ce0bc1ae92af1e.jar, e4mc.jar, e80a37ab21598f9fee5d6e286eb911ecedb4ba10.jar, e9988e031aca82ea8f9171df706cd4307a4ccc66.jar, e998fe6807d262424fba876d408caf1eea4658f3.jar, eac658033ceba8952639c56a03204f5f972b431b.jar, easy-anvils.jar, easy-magic.jar, easyreplant-26.3.jar, ed2f56f08979b16928ec86cf9fc58d027b1bb5a8.jar, ed5267000486426ae4b64e5d0835b213ad53aa95.jar, ed8d62e153d1ff7fd20956f0580c0669f42b8ded.jar, emotecraft.jar, enchanting-infuser.jar, enchantment-descriptions.jar, enhancedvisuals.jar, entity-model-features.jar, entityculling.jar, entitytexturefeatures.jar, essential.jar, euphoria-patches.jar, explorers-compass.jar, explorify.jar, explosive-enhancement.jar, f050b6360b188a82ca7e3fbb0d00eff4c02b9b39.jar, f205880244785041e6e0d29f8c695c964b9dab66.jar, f2839d64c5a9355a162139a2331d207833833c1c.jar, f2de66761c0f249bb0f9a4b348f98b97ab4e89d3.jar, f3957028dd31cae78f08aee3e768f61bd12c4c84.jar, f458e48119f6d716548e95b96b1249406e53547e.jar, f47192b3e95f96ef1e54df19afb4fdd7486b175c.jar, f5d8fd0a4ef515f2195c6c014b5d58827c39cf46.jar, f71eee5546b29efe5771d997ac8a8c3d76f35a34.jar, f870ebce00a6135c28333f71960f6eb6110d58e6.jar, f98122d6450ade549de12845bc2884baf3efd667.jar, fa352cb223aee80d4e1ba935adb96b64e6837e18.jar, fabric-api.jar, fabric-language-kotlin.jar, fabrishot.jar, fadd482b9ca70930a319542b36e376413fa5d6d3.jar, fallingleaves.jar, fallingtree.jar, fancymenu.jar, farmers-delight-refabricated.jar, fast-ip-ping.jar, fastquit.jar, fb686a9fa923248328107a12498229d6951e3162.jar, fde8c4b2e87bc36a3e174ff264d411a2356810df.jar, ferrite-core.jar, ffe46c71fda1eda7da59a6e1f62b4052e30bc47c.jar, first-person-model.jar, flashback.jar, forcecloseworldloadingscreen.jar, forge-config-api-port.jar, formations.jar, fps-reducer.jar, freecam.jar, friends-and-foes.jar, full-brightness-toggle.jar, fusion-connected-textures.jar, fzzy-config.jar, gamma-utils.jar, geckolib.jar, geophilic.jar, glitchcore.jar, globalpacks.jar, hardcore-revival.jar, highlight.jar, iceberg.jar, imblocker-original.jar, immediatelyfast.jar, incendium.jar, inventory-profiles-next.jar, inventoryhudplus.jar, invmove.jar, iris.jar, item-borders.jar, item-highlighter.jar, ixeris.jar, jade.jar, jamlib.jar, jei-26.3-fabric-31.17.0.113.jar, jei.jar, jei.jar, journeymap.jar, just-enough-resources-jer.jar, just-zoom.jar, justenoughbreeding.jar, justenoughcharacters.jar, kiln-hello.jar, kiln-hello.jar, kiln-proof-blocks.jar, kiln-proof-blocks.jar, kiln-proof-loot.jar, kiln-proof-loot.jar, kiln-proof-mixins.jar, kiln-proof-mixins.jar, kiln-proof-net.jar, kiln-proof-net.jar, kiln-test-attachments.jar, kiln-test-attachments.jar, kiln-test-blocks.jar, kiln-test-blocks.jar, kiln-test-chunks.jar, kiln-test-chunks.jar, kiln-test-clocks.jar, kiln-test-clocks.jar, kiln-test-command-errors.jar, kiln-test-command-errors.jar, kiln-test-commands.jar, kiln-test-commands.jar, kiln-test-crash.jar, kiln-test-crash.jar, kiln-test-exits.jar, kiln-test-exits.jar, kiln-test-fails.jar, kiln-test-fails.jar, kiln-test-fov.jar, kiln-test-fov.jar, kiln-test-handshake.jar, kiln-test-handshake.jar, kiln-test-keys.jar, kiln-test-keys.jar, kiln-test-late.jar, kiln-test-late.jar, kiln-test-libraries.jar, kiln-test-libraries.jar, kiln-test-loader.jar, kiln-test-loader.jar, kiln-test-mixinonly.jar, kiln-test-mixinonly.jar, kiln-test-paths.jar, kiln-test-paths.jar, kiln-test-player-slots.jar, kiln-test-player-slots.jar, kiln-test-player-state.jar, kiln-test-player.jar, kiln-test-player.jar, kiln-test-questions.jar, kiln-test-soft.jar, kiln-test-soft.jar, kiln-test-start-values.jar, kiln-test-teleports.jar, kiln-test-teleports.jar, kiln-test-widener.jar, kiln-test-widener.jar, kiwi.jar, konkrete.jar, krypton.jar, ksyxis.jar, lambdynamiclights.jar, language-reload.jar, leaves-be-gone.jar, legendary-tooltips.jar, libipn.jar, libjf.jar, litematica.jar, lithium.jar, lithostitched.jar, lmd.jar, lootr.jar, macaws-bridges.jar, macaws-doors.jar, macaws-fences-and-walls.jar, macaws-furniture.jar, macaws-roofs.jar, macaws-stairs.jar, macaws-windows.jar, magnum-torch.jar, main-menu-credits.jar, make_bubbles_pop.jar, malilib.jar, mcwifipnp.jar, melody.jar, mes-moogs-end-structures.jar, midnightlib.jar, modernfix-mvus.jar, modmenu.jar, moogs-voyager-structures.jar, morechathistory.jar, moreculling.jar, mouse-tweaks.jar, mru.jar, naturalist.jar, natures-compass.jar, neruina.jar, netherportalfix.jar, no-chat-reports.jar, no-resource-pack-warnings.jar, not-enough-animations.jar, notenoughcrashes.jar, notenoughrecipebook.jar, noxesium.jar, nuit-interop.jar, nuit.jar, nvidium.jar, oh-the-trees-youll-grow.jar, open-parties-and-claims.jar, optigui.jar, overflowing-bars.jar, packet-fixer.jar, paginatedadvancements.jar, pandorical-15.35.3.jar, particle-core.jar, particle-effects.jar, particle-rain.jar, physicsmod.jar, pick-up-notifier.jar, ping-wheel.jar, placeholder-api.jar, polytone.jar, presence-footsteps.jar, prickle.jar, prism-lib.jar, puzzle.jar, puzzles-lib.jar, rechiseled.jar, reeses-sodium-options.jar, rei.jar, repairablesanvil-fabric-26.3-26.3-0.1.jar, replaymod.jar, repurposed-structures-fabric.jar, resource-pack-overrides.jar, resourceful-config.jar, resourceful-lib.jar, resourcify.jar, respackopts.jar, rightclickharvest.jar, rrls.jar, scalablelux.jar, searchables.jar, serene-seasons.jar, servercore.jar, shatterbyte-lib.jar, shoulder-surfing-reloaded.jar, showfps-2.0.0.jar, shulkerboxtooltip.jar, simple-voice-chat.jar, skyboxify.jar, smooth-scroll.jar, smooth-swapping.jar, snow-real-magic.jar, sodium-extra.jar, sodium-shadowy-path-blocks.jar, sodium.jar, sound-physics-remastered.jar, sound.jar, spark.jar, sparsestructures.jar, spawn-animations.jar, srdp.jar, starter-kit.jar, status-effect-bars.jar, stendhal.jar, stoneworks.jar, structory-towers.jar, structory.jar, structure-layout-optimizer.jar, subtle-effects.jar, supermartijn642s-config-lib.jar, supermartijn642s-core-lib.jar, tcdcommons.jar, tectonic.jar, terrablender.jar, terralith.jar, the-lost-cities.jar, toms-storage.jar, towns-and-towers.jar, trading-post.jar, travelersbackpack.jar, tree-harvester.jar, trek.jar, tslatentitystatus.jar, tweakeroo.jar, ukulib.jar, ukus-armor-hud.jar, unilib.jar, veinminer-client.jar, veinminer-enchantment.jar, veinminer.jar, viafabricplus.jar, villager-names-serilum.jar, villagersplus.jar, villages-and-pillages.jar, visual-workbench.jar, visuality.jar, vmp-fabric.jar, voxy.jar, wakes.jar, wavey-capes.jar, waystones.jar, worldedit.jar, xaeroplus.jar, xaeros-minimap.jar, xaeros-world-map.jar, yacl.jar, yeetus-experimentus.jar, yosbr.jar, zfastnoise.jar, zoomify.jar.
 
-## Members the mods use that Kiln's hand-written stand-ins lack (62)
-- `net.minecraft.advancements.AdvancementHolder.<init>` `(Lnet/minecraft/resources/Identifier;Lnet/minecraft/advancements/Advancement;)V`
-- `net.minecraft.client.OptionInstance.<init>` `(Ljava/lang/String;Lnet/minecraft/client/OptionInstance$TooltipSupplier;Lnet/minecraft/client/OptionInstance$CaptionBasedToString;Lnet/minecraft/client/OptionInstance$ValueSet;Lcom/mojang/serialization/Codec;Ljava/lang/Object;Lnet/minecraft/client/OptionInstance$ValueUpdateListener;)V`
-- `net.minecraft.client.OptionInstance.<init>` `(Ljava/lang/String;Lnet/minecraft/client/OptionInstance$TooltipSupplier;Lnet/minecraft/client/OptionInstance$CaptionBasedToString;Lnet/minecraft/client/OptionInstance$ValueSet;Ljava/lang/Object;Lnet/minecraft/client/OptionInstance$ValueUpdateListener;)V`
-- `net.minecraft.client.StringSplitter.<init>` `(Lnet/minecraft/client/StringSplitter$WidthProvider;)V`
-- `net.minecraft.client.gui.GuiGraphicsExtractor.<init>` `(Lnet/minecraft/client/Minecraft;Lorg/joml/Matrix3x2fStack;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;II)V`
+## Members the mods use that Kiln's hand-written stand-ins lack (26)
+- `net.minecraft.client.gui.GuiGraphicsExtractor.ScissorStack.<init>` `(Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V`
 - `net.minecraft.client.gui.components.CycleButton.<init>` `(IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;ILjava/lang/Object;Ljava/util/function/Supplier;Lnet/minecraft/client/gui/components/CycleButton$ValueListSupplier;Ljava/util/function/Function;Ljava/util/function/Function;Lnet/minecraft/client/gui/components/CycleButton$OnValueChange;Lnet/minecraft/client/OptionInstance$TooltipSupplier;Lnet/minecraft/client/gui/components/CycleButton$DisplayState;Lnet/minecraft/client/gui/components/CycleButton$SpriteSupplier;)V`
 - `net.minecraft.client.gui.components.Tooltip.<init>` `(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V`
 - `net.minecraft.client.gui.components.Tooltip.<init>` `(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Ljava/util/Optional;Lnet/minecraft/resources/Identifier;)V`
-- `net.minecraft.client.multiplayer.ClientLevel.<init>` `(Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/minecraft/client/multiplayer/ClientLevel$ClientLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/Holder;IILnet/minecraft/client/renderer/extract/LevelExtractor;ZJI)V`
-- `net.minecraft.client.multiplayer.PlayerInfo.<init>` `(Lcom/mojang/authlib/GameProfile;Z)V`
-- `net.minecraft.client.player.LocalPlayer.<init>` `(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/minecraft/stats/StatsCounter;Lnet/minecraft/client/ClientRecipeBook;Lnet/minecraft/world/entity/player/Input;ZLnet/minecraft/client/multiplayer/chat/ChatAbilities;Lnet/minecraft/client/player/ItemActivation;)V`
+- `net.minecraft.client.gui.components.tabs.TabNavigationBar.<init>` `(ILnet/minecraft/client/gui/components/tabs/TabManager;Ljava/lang/Iterable;)V`
+- `net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen.<init>` `(Lnet/minecraft/world/inventory/AbstractFurnaceMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Ljava/util/List;)V`
+- `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.<init>` `(Lnet/minecraft/world/inventory/RecipeBookMenu;Ljava/util/List;)V`
+- `net.minecraft.client.renderer.texture.SpriteContents.<init>` `(Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/resources/metadata/animation/FrameSize;Lcom/mojang/blaze3d/platform/NativeImage;)V`
+- `net.minecraft.client.renderer.texture.SpriteContents.<init>` `(Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/resources/metadata/animation/FrameSize;Lcom/mojang/blaze3d/platform/NativeImage;Ljava/util/Optional;Ljava/util/List;Ljava/util/Optional;)V`
 - `net.minecraft.client.server.IntegratedServer.<init>` `(Ljava/lang/Thread;Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/server/packs/repository/PackRepository;Lnet/minecraft/server/WorldStem;Ljava/util/Optional;Lnet/minecraft/server/Services;Lnet/minecraft/server/level/progress/LevelLoadListener;)V`
 - `net.minecraft.core.DefaultedMappedRegistry.<init>` `(Ljava/lang/String;Lnet/minecraft/resources/ResourceKey;Lcom/mojang/serialization/Lifecycle;Z)V`
-- `net.minecraft.core.Holder.Direct.<init>` `(Ljava/lang/Object;Lnet/minecraft/core/component/DataComponentMap;)V`
-- `net.minecraft.core.Holder.Reference.<init>` `(Lnet/minecraft/core/Holder$Reference$Type;Lnet/minecraft/core/HolderOwner;Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;)V`
-- `net.minecraft.core.MappedRegistry.<init>` `(Lnet/minecraft/resources/ResourceKey;Lcom/mojang/serialization/Lifecycle;)V`
-- `net.minecraft.core.MappedRegistry.<init>` `(Lnet/minecraft/resources/ResourceKey;Lcom/mojang/serialization/Lifecycle;Z)V`
-- `net.minecraft.network.FriendlyByteBuf.readNullable` `(Lio/netty/buffer/ByteBuf;Lnet/minecraft/network/codec/StreamDecoder;)Ljava/lang/Object;`
-- `net.minecraft.network.FriendlyByteBuf.readNullable` `(Lnet/minecraft/network/codec/StreamDecoder;)Ljava/lang/Object;`
-- `net.minecraft.network.FriendlyByteBuf.writeNullable` `(Lio/netty/buffer/ByteBuf;Ljava/lang/Object;Lnet/minecraft/network/codec/StreamEncoder;)V`
-- `net.minecraft.network.FriendlyByteBuf.writeNullable` `(Ljava/lang/Object;Lnet/minecraft/network/codec/StreamEncoder;)V`
+- `net.minecraft.core.HolderSet.Named.<init>` `(Lnet/minecraft/core/HolderOwner;Lnet/minecraft/tags/TagKey;)V`
 - `net.minecraft.network.chat.ClickEvent.<init>` `(Lnet/minecraft/network/chat/ClickEvent$Action;Ljava/lang/String;)V`
 - `net.minecraft.network.chat.HoverEvent.<init>` `(Lnet/minecraft/network/chat/HoverEvent$Action;Ljava/lang/Object;)V`
-- `net.minecraft.network.chat.MutableComponent.<init>` `(Lnet/minecraft/network/chat/ComponentContents;Ljava/util/List;Lnet/minecraft/network/chat/Style;)V`
-- `net.minecraft.network.chat.TextColor.<init>` `(I)V`
 - `net.minecraft.server.MinecraftServer.<init>` `(Ljava/lang/Thread;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/server/packs/repository/PackRepository;Lnet/minecraft/server/WorldStem;Ljava/util/Optional;Ljava/net/Proxy;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/server/Services;Lnet/minecraft/server/level/progress/LevelLoadListener;ZLnet/minecraft/server/notifications/NotificationManager;)V`
-- `net.minecraft.server.level.ServerLevel.<init>` `(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;ZJLjava/util/List;Z)V`
-- `net.minecraft.server.level.ServerPlayer.gameMode` `Lnet/minecraft/server/level/ServerPlayerGameMode;`
-- `net.minecraft.server.level.ServerPlayer.<init>` `(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/level/ServerLevel;Lcom/mojang/authlib/GameProfile;Lnet/minecraft/server/level/ClientInformation;)V`
-- `net.minecraft.server.network.ServerGamePacketListenerImpl.<init>` `(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/network/Connection;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/server/network/CommonListenerCookie;)V`
-- `net.minecraft.server.players.NameAndId.<init>` `(Lcom/mojang/authlib/GameProfile;)V`
+- `net.minecraft.server.packs.repository.Pack.Metadata.<init>` `(Lnet/minecraft/network/chat/Component;Lnet/minecraft/server/packs/repository/PackCompatibility;Lnet/minecraft/world/flag/FeatureFlagSet;Ljava/util/List;Z)V`
+- `net.minecraft.server.packs.resources.Resource.<init>` `(Lnet/minecraft/server/packs/PackResources;Lnet/minecraft/server/packs/resources/IoSupplier;Lnet/minecraft/server/packs/resources/IoSupplier;)V`
 - `net.minecraft.server.players.PlayerList.<init>` `(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/core/LayeredRegistryAccess;Lnet/minecraft/world/level/storage/PlayerDataStorage;Lnet/minecraft/server/notifications/NotificationService;)V`
-- `net.minecraft.world.InteractionResult.SwingSource.PREDICTED` `Lnet/minecraft/world/InteractionResult$SwingSource;`
-- `net.minecraft.world.InteractionResult.SwingSource.SERVER_ONLY` `Lnet/minecraft/world/InteractionResult$SwingSource;`
-- `net.minecraft.world.entity.EntityDimensions.<init>` `(FFFLnet/minecraft/world/entity/EntityAttachments;Z)V`
-- `net.minecraft.world.entity.player.Player.<init>` `(Lnet/minecraft/world/level/Level;Lcom/mojang/authlib/GameProfile;)V`
-- `net.minecraft.world.inventory.AnvilMenu.<init>` `(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V`
-- `net.minecraft.world.inventory.BrewingStandMenu.<init>` `(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;Lnet/minecraft/world/inventory/ContainerData;)V`
+- `net.minecraft.world.entity.EntityType.<init>` `(Lnet/minecraft/world/entity/EntityType$EntityFactory;Lnet/minecraft/world/entity/MobCategory;ZZZZLnet/minecraft/tags/TagKey;Lnet/minecraft/world/entity/EntityDimensions;FIILjava/lang/String;Ljava/util/Optional;Lnet/minecraft/world/flag/FeatureFlagSet;ZZ)V`
+- `net.minecraft.world.entity.ai.attributes.AttributeInstance.<init>` `(Lnet/minecraft/core/Holder;Ljava/util/function/Consumer;)V`
+- `net.minecraft.world.inventory.AbstractFurnaceMenu.<init>` `(Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/inventory/RecipeBookType;ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;Lnet/minecraft/world/inventory/ContainerData;)V`
 - `net.minecraft.world.inventory.ChestMenu.<init>` `(Lnet/minecraft/world/inventory/MenuType;ILnet/minecraft/world/entity/player/Inventory;I)V`
-- `net.minecraft.world.inventory.CraftingMenu.<init>` `(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V`
-- `net.minecraft.world.inventory.FurnaceMenu.<init>` `(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;Lnet/minecraft/world/inventory/ContainerData;)V`
-- `net.minecraft.world.inventory.ItemCombinerMenu.<init>` `(Lnet/minecraft/world/inventory/MenuType;ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;Lnet/minecraft/world/inventory/ItemCombinerMenuSlotDefinition;)V`
-- `net.minecraft.world.item.ItemStack.<init>` `(Lnet/minecraft/core/Holder;I)V`
-- `net.minecraft.world.item.ItemStack.<init>` `(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V`
-- `net.minecraft.world.item.component.Compostable.<init>` `(Lnet/minecraft/resources/ResourceKey;)V`
-- `net.minecraft.world.item.component.CookingFuel.<init>` `(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)V`
-- `net.minecraft.world.item.context.BlockPlaceContext.<init>` `(Lnet/minecraft/world/item/context/UseOnContext;)V`
-- `net.minecraft.world.item.context.BlockPlaceContext.<init>` `(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V`
-- `net.minecraft.world.item.context.UseOnContext.<init>` `(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V`
-- `net.minecraft.world.item.enchantment.ItemEnchantments.<init>` `(Lit/unimi/dsi/fastutil/objects/Object2IntOpenHashMap;)V`
-- `net.minecraft.world.level.Level.recipeAccess` `()Lnet/minecraft/world/item/crafting/RecipeAccess;`
-- `net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase.<init>` `(Lnet/minecraft/world/level/block/Block;[Lnet/minecraft/world/level/block/state/properties/Property;[Ljava/lang/Comparable;)V`
-- `net.minecraft.world.level.block.state.BlockState.<init>` `(Lnet/minecraft/world/level/block/Block;[Lnet/minecraft/world/level/block/state/properties/Property;[Ljava/lang/Comparable;)V`
-- `net.minecraft.world.level.block.state.StateHolder.<init>` `(Ljava/lang/Object;[Lnet/minecraft/world/level/block/state/properties/Property;[Ljava/lang/Comparable;)V`
-- `net.minecraft.world.level.chunk.ChunkAccess.<init>` `(Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/world/level/chunk/UpgradeData;Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/chunk/PalettedContainerFactory;J[Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/world/level/levelgen/blending/BlendingData;)V`
 - `net.minecraft.world.level.chunk.LevelChunk.<init>` `(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/chunk/ProtoChunk;Lnet/minecraft/world/level/chunk/LevelChunk$PostLoadProcessor;)V`
-- `net.minecraft.world.level.chunk.LevelChunk.<init>` `(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/world/level/chunk/UpgradeData;Lnet/minecraft/world/ticks/LevelChunkTicks;Lnet/minecraft/world/ticks/LevelChunkTicks;J[Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/world/level/chunk/LevelChunk$PostLoadProcessor;Lnet/minecraft/world/level/levelgen/blending/BlendingData;)V`
 - `net.minecraft.world.level.chunk.PalettedContainer.<init>` `(Lnet/minecraft/world/level/chunk/Strategy;Lnet/minecraft/world/level/chunk/Configuration;Lnet/minecraft/util/BitStorage;Lnet/minecraft/world/level/chunk/Palette;)V`
-- `net.minecraft.world.level.dimension.DimensionType.<init>` `(ZZZZDIIILnet/minecraft/core/HolderSet;FLnet/minecraft/world/level/dimension/DimensionType$MonsterSettings;Lnet/minecraft/world/level/dimension/DimensionType$Skybox;Lnet/minecraft/world/level/CardinalLighting$Type;Lnet/minecraft/world/attribute/EnvironmentAttributeMap;Lnet/minecraft/core/HolderSet;Ljava/util/Optional;)V`
-- `net.minecraft.world.level.storage.loot.LootPool.<init>` `(Ljava/util/List;Ljava/util/Optional;Ljava/util/Optional;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;)V`
-- `net.minecraft.world.phys.BlockHitResult.<init>` `(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;ZZ)V`
-- `net.minecraft.world.phys.Vec3.<init>` `(Lorg/joml/Vector3fc;)V`
+- `net.minecraft.world.level.storage.SavedDataStorage.<init>` `(Ljava/nio/file/Path;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/core/HolderLookup$Provider;)V`
+- `net.minecraft.world.level.storage.loot.entries.LootItem.<init>` `(Lnet/minecraft/core/Holder;IILjava/util/Optional;Ljava/util/Optional;)V`
 
-## Hand-written members the mods' access wideners make public: check they are (4598)
+## Hand-written members the mods' access wideners make public: check they are (4955)
+- `com.mojang.blaze3d.platform.FramerateLimitTracker.AFK_LIMIT` `I`
+- `com.mojang.blaze3d.platform.FramerateLimitTracker.AFK_THRESHOLD_MS` `J`
+- `com.mojang.blaze3d.platform.FramerateLimitTracker.ICONIFIED_WINDOW_LIMIT` `I`
+- `com.mojang.blaze3d.platform.FramerateLimitTracker.LONG_AFK_LIMIT` `I`
+- `com.mojang.blaze3d.platform.FramerateLimitTracker.LONG_AFK_THRESHOLD_MS` `J`
 - `com.mojang.blaze3d.platform.NativeImage.size` `J`
 - `com.mojang.blaze3d.platform.NativeImage.writeToChannel` `(Ljava/nio/channels/WritableByteChannel;)Z`
 - `com.mojang.blaze3d.platform.Window.framebufferHeight` `I`
 - `com.mojang.blaze3d.platform.Window.framebufferWidth` `I`
 - `com.mojang.blaze3d.platform.Window.height` `I`
+- `com.mojang.blaze3d.platform.Window.monitorManager` `Lcom/mojang/blaze3d/platform/MonitorManager;`
 - `com.mojang.blaze3d.platform.Window.width` `I`
 - `com.mojang.blaze3d.platform.Window.x` `I`
 - `com.mojang.blaze3d.platform.Window.y` `I`
+- `com.mojang.blaze3d.systems.RenderSystem.BACKEND` `Lcom/mojang/renderpearl/api/device/GpuBackend;`
 - `net.minecraft.ChatFormatting.code` `C`
+- `net.minecraft.SharedConstants.DEBUG_PRINT_PROPERTIES` `Z`
+- `net.minecraft.SharedConstants.debugFlag` `(Ljava/lang/String;)Z`
+- `net.minecraft.advancements.predicates.StatePropertiesPredicate.<init>` `(Ljava/util/List;)V`
 - `net.minecraft.client.Camera.eyeHeight` `F`
+- `net.minecraft.client.Camera.xRot` `F`
+- `net.minecraft.client.Camera.yRot` `F`
 - `net.minecraft.client.Camera.setPosition` `(DDD)V`
+- `net.minecraft.client.Camera.setRotation` `(FF)V`
+- `net.minecraft.client.Camera.NearPlane.forward` `Lnet/minecraft/world/phys/Vec3;`
 - `net.minecraft.client.DeltaTracker.Timer.deltaTickResidual` `F`
 - `net.minecraft.client.DeltaTracker.Timer.deltaTicks` `F`
 - `net.minecraft.client.DeltaTracker.Timer.pausedDeltaTickResidual` `F`
 - `net.minecraft.client.DeltaTracker.Timer.realtimeDeltaTicks` `F`
+- `net.minecraft.client.GameNarrator.logNarratedMessage` `(Ljava/lang/String;)V`
+- `net.minecraft.client.GameNarrator.narrateMessage` `(Ljava/lang/String;Z)V`
 - `net.minecraft.client.KeyMapping.ALL` `Ljava/util/Map;`
 - `net.minecraft.client.KeyMapping.clickCount` `I`
+- `net.minecraft.client.KeyMapping.defaultKey` `Lcom/mojang/blaze3d/platform/InputConstants$Key;`
 - `net.minecraft.client.KeyMapping.isDown` `Z`
 - `net.minecraft.client.KeyMapping.key` `Lcom/mojang/blaze3d/platform/InputConstants$Key;`
 - `net.minecraft.client.KeyMapping.release` `()V`
 - `net.minecraft.client.Minecraft.clientTickCount` `J`
 - `net.minecraft.client.Minecraft.deltaTracker` `Lnet/minecraft/client/DeltaTracker$Timer;`
+- `net.minecraft.client.Minecraft.fontManager` `Lnet/minecraft/client/gui/font/FontManager;`
 - `net.minecraft.client.Minecraft.fps` `I`
 - `net.minecraft.client.Minecraft.missTime` `I`
 - `net.minecraft.client.Minecraft.musicManager` `Lnet/minecraft/client/sounds/MusicManager;`
 - `net.minecraft.client.Minecraft.options` `Lnet/minecraft/client/Options;`
 - `net.minecraft.client.Minecraft.resourcePackRepository` `Lnet/minecraft/server/packs/repository/PackRepository;`
+- `net.minecraft.client.Minecraft.sdlEventHandler` `Lcom/mojang/blaze3d/platform/SDLEventHandler;`
+- `net.minecraft.client.Minecraft.isMultiplayerServer` `()Z`
 - `net.minecraft.client.Minecraft.pick` `(F)V`
+- `net.minecraft.client.Minecraft.startUseItem` `()V`
 - `net.minecraft.client.MouseHandler.activeButton` `Lnet/minecraft/client/input/MouseButtonInfo;`
 - `net.minecraft.client.MouseHandler.lastClick` `Lnet/minecraft/client/MouseHandler$LastClick;`
 - `net.minecraft.client.MouseHandler.lastClickButton` `I`
 - `net.minecraft.client.MouseHandler.LastClick.<init>` `(JLnet/minecraft/client/gui/screens/Screen;)V`
 - `net.minecraft.client.OptionInstance.caption` `Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.OptionInstance.toString` `Ljava/util/function/Function;`
+- `net.minecraft.client.OptionInstance.value` `Ljava/lang/Object;`
 - `net.minecraft.client.Options.KEY_HOLD` `Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.Options.KEY_TOGGLE` `Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.Options.gamma` `Lnet/minecraft/client/OptionInstance;`
 - `net.minecraft.client.Options.keyMappings` `[Lnet/minecraft/client/KeyMapping;`
 - `net.minecraft.client.Options.serverRenderDistance` `I`
 - `net.minecraft.client.StringSplitter.widthProvider` `Lnet/minecraft/client/StringSplitter$WidthProvider;`
+- `net.minecraft.client.color.ColorLerper.Type.colorByDye` `Ljava/util/Map;`
+- `net.minecraft.client.gui.Font.provider` `Lnet/minecraft/client/gui/Font$Provider;`
 - `net.minecraft.client.gui.Font.splitter` `Lnet/minecraft/client/StringSplitter;`
+- `net.minecraft.client.gui.Font.getGlyph` `(ILnet/minecraft/network/chat/Style;)Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;`
+- `net.minecraft.client.gui.Font.getGlyphSource` `(Lnet/minecraft/network/chat/FontDescription;)Lnet/minecraft/client/gui/GlyphSource;`
 - `net.minecraft.client.gui.Font.PreparedTextBuilder.backgroundBottom` `F`
 - `net.minecraft.client.gui.Font.PreparedTextBuilder.backgroundColor` `I`
 - `net.minecraft.client.gui.Font.PreparedTextBuilder.backgroundLeft` `F`
@@ -133,7 +123,9 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.GuiGraphicsExtractor.pendingCursor` `Lcom/mojang/blaze3d/platform/cursor/CursorType;`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.pose` `Lorg/joml/Matrix3x2fStack;`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.preeditOverlay` `Lnet/minecraft/client/gui/components/Renderable;`
+- `net.minecraft.client.gui.GuiGraphicsExtractor.scissorStack` `Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.sprites` `Lnet/minecraft/client/resources/model/sprite/SpriteGetter;`
+- `net.minecraft.client.gui.GuiGraphicsExtractor.<init>` `(Lnet/minecraft/client/Minecraft;Lorg/joml/Matrix3x2fStack;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;II)V`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.blitNineSliceInnerSegment` `(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/resources/metadata/gui/GuiSpriteScaling$NineSlice;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIIIIIIIII)V`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.blitNineSlicedSprite` `(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/resources/metadata/gui/GuiSpriteScaling$NineSlice;IIIII)V`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.blitSprite` `(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIIIIIII)V`
@@ -149,10 +141,12 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.GuiGraphicsExtractor.itemCount` `(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.setTooltipForNextFrameInternal` `(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.setTooltipForNextFrameInternal` `(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZZ)V`
-- `net.minecraft.client.gui.GuiGraphicsExtractor.ScissorStack.<init>` `(Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V`
 - `net.minecraft.client.gui.GuiGraphicsExtractor.ScissorStack.peek` `()Lnet/minecraft/client/gui/navigation/ScreenRectangle;`
+- `net.minecraft.client.gui.Hud.AIR_BUBBLE_POPPING_DURATION` `I`
+- `net.minecraft.client.gui.Hud.NUM_AIR_BUBBLES` `I`
 - `net.minecraft.client.gui.Hud.displayHealth` `I`
 - `net.minecraft.client.gui.Hud.minecraft` `Lnet/minecraft/client/Minecraft;`
+- `net.minecraft.client.gui.Hud.tabList` `Lnet/minecraft/client/gui/components/PlayerTabOverlay;`
 - `net.minecraft.client.gui.Hud.getCameraPlayer` `()Lnet/minecraft/world/entity/player/Player;`
 - `net.minecraft.client.gui.Hud.getPlayerVehicleWithHealth` `()Lnet/minecraft/world/entity/LivingEntity;`
 - `net.minecraft.client.gui.Hud.getVehicleMaxHearts` `(Lnet/minecraft/world/entity/LivingEntity;)I`
@@ -167,9 +161,11 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.Hud.HeartType.hardcoreHalfBlinking` `Lnet/minecraft/resources/Identifier;`
 - `net.minecraft.client.gui.Hud.HeartType.forPlayer` `(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/client/gui/Hud$HeartType;`
 - `net.minecraft.client.gui.components.AbstractButton.extractDefaultSprite` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V`
+- `net.minecraft.client.gui.components.AbstractButton.handleCursor` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V`
 - `net.minecraft.client.gui.components.AbstractScrollArea.scrolling` `Z`
 - `net.minecraft.client.gui.components.AbstractSelectionList.INWORLD_MENU_LIST_BACKGROUND` `Lnet/minecraft/resources/Identifier;`
 - `net.minecraft.client.gui.components.AbstractSelectionList.MENU_LIST_BACKGROUND` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.components.AbstractSelectionList.children` `Ljava/util/List;`
 - `net.minecraft.client.gui.components.AbstractSelectionList.hovered` `Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;`
 - `net.minecraft.client.gui.components.AbstractSelectionList.selected` `Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;`
 - `net.minecraft.client.gui.components.AbstractSelectionList.children` `()Ljava/util/List;`
@@ -183,6 +179,7 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.components.AbstractSliderButton.getSprite` `()Lnet/minecraft/resources/Identifier;`
 - `net.minecraft.client.gui.components.AbstractStringWidget.getFont` `()Lnet/minecraft/client/gui/Font;`
 - `net.minecraft.client.gui.components.AbstractWidget.height` `I`
+- `net.minecraft.client.gui.components.AbstractWidget.tooltip` `Lnet/minecraft/client/gui/components/WidgetTooltipHolder;`
 - `net.minecraft.client.gui.components.AbstractWidget.extractRenderState` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V`
 - `net.minecraft.client.gui.components.AbstractWidget.onDrag` `(Lnet/minecraft/client/input/MouseButtonEvent;DD)V`
 - `net.minecraft.client.gui.components.AbstractWidget.WithInactiveMessage.inactiveMessage` `Lnet/minecraft/network/chat/Component;`
@@ -203,6 +200,7 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.components.CycleButton.createLabelForValue` `(Ljava/lang/Object;)Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.gui.components.DebugScreenOverlay.renderFpsCharts` `Z`
 - `net.minecraft.client.gui.components.DebugScreenOverlay.renderProfilerChart` `Z`
+- `net.minecraft.client.gui.components.EditBox.SPRITES` `Lnet/minecraft/client/gui/components/WidgetSprites;`
 - `net.minecraft.client.gui.components.EditBox.bordered` `Z`
 - `net.minecraft.client.gui.components.EditBox.canLoseFocus` `Z`
 - `net.minecraft.client.gui.components.EditBox.cursorPos` `I`
@@ -233,11 +231,16 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.components.EditBox.onValueChange` `(Ljava/lang/String;)V`
 - `net.minecraft.client.gui.components.EditBox.scrollTo` `(I)V`
 - `net.minecraft.client.gui.components.EditBox.updateTextPosition` `()V`
+- `net.minecraft.client.gui.components.ImageButton.sprites` `Lnet/minecraft/client/gui/components/WidgetSprites;`
 - `net.minecraft.client.gui.components.Tooltip.MAX_WIDTH` `I`
 - `net.minecraft.client.gui.components.Tooltip.cachedTooltip` `Ljava/util/List;`
 - `net.minecraft.client.gui.components.Tooltip.message` `Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.gui.components.Tooltip.narration` `Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.gui.components.Tooltip.splitWithLanguage` `Lnet/minecraft/locale/Language;`
+- `net.minecraft.client.gui.components.WidgetTooltipHolder.delay` `Ljava/time/Duration;`
+- `net.minecraft.client.gui.components.WidgetTooltipHolder.displayStartTime` `J`
+- `net.minecraft.client.gui.components.WidgetTooltipHolder.wasDisplayed` `Z`
+- `net.minecraft.client.gui.components.WidgetTooltipHolder.createTooltipPositioner` `(Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;`
 - `net.minecraft.client.gui.components.debug.DebugScreenEntries.ENTRIES_BY_ID` `Ljava/util/Map;`
 - `net.minecraft.client.gui.components.debug.DebugScreenEntries.PROFILES` `Ljava/util/Map;`
 - `net.minecraft.client.gui.components.debug.DebugScreenEntries.register` `(Ljava/lang/String;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/Identifier;`
@@ -245,11 +248,18 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.components.debug.DebugScreenEntryList.allStatuses` `Ljava/util/Map;`
 - `net.minecraft.client.gui.components.debug.DebugScreenEntryList.currentlyEnabled` `Ljava/util/List;`
 - `net.minecraft.client.gui.components.debug.DebugScreenEntryList.isOverlayVisible` `Z`
+- `net.minecraft.client.gui.components.tabs.MenuTabBar.HEIGHT` `I`
+- `net.minecraft.client.gui.components.tabs.MenuTabBar.MARGIN` `I`
+- `net.minecraft.client.gui.components.toasts.AdvancementToast.advancement` `Lnet/minecraft/advancements/AdvancementHolder;`
 - `net.minecraft.client.gui.components.toasts.SystemToast.LINE_SPACING` `I`
 - `net.minecraft.client.gui.components.toasts.SystemToast.MAX_LINE_SIZE` `I`
 - `net.minecraft.client.gui.components.toasts.ToastManager.SLOT_COUNT` `I`
 - `net.minecraft.client.gui.components.toasts.ToastManager.visibleToasts` `Ljava/util/List;`
 - `net.minecraft.client.gui.components.toasts.ToastManager.freeSlotCount` `()I`
+- `net.minecraft.client.gui.layouts.FrameLayout.children` `Ljava/util/List;`
+- `net.minecraft.client.gui.layouts.GridLayout.children` `Ljava/util/List;`
+- `net.minecraft.client.gui.layouts.HeaderAndFooterLayout.headerFrame` `Lnet/minecraft/client/gui/layouts/FrameLayout;`
+- `net.minecraft.client.gui.layouts.LinearLayout.wrapped` `Lnet/minecraft/client/gui/layouts/GridLayout;`
 - `net.minecraft.client.gui.screens.ChatScreen.input` `Lnet/minecraft/client/gui/components/EditBox;`
 - `net.minecraft.client.gui.screens.Screen.INWORLD_MENU_BACKGROUND` `Lnet/minecraft/resources/Identifier;`
 - `net.minecraft.client.gui.screens.Screen.children` `Ljava/util/List;`
@@ -276,6 +286,7 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.leftPos` `I`
 - `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.quickCraftingRemainder` `I`
 - `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.topPos` `I`
+- `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.addItemSlotMouseAction` `(Lnet/minecraft/client/gui/ItemSlotMouseAction;)V`
 - `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.getContainerClickButton` `(Lnet/minecraft/client/input/MouseButtonEvent;)I`
 - `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.getHoveredSlot` `(DD)Lnet/minecraft/world/inventory/Slot;`
 - `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.isHovering` `(IIIIDD)Z`
@@ -289,8 +300,29 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.selectedTab` `Lnet/minecraft/world/item/CreativeModeTab;`
 - `net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.slotClicked` `(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V`
 - `net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.SlotWrapper.target` `Lnet/minecraft/world/inventory/Slot;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.DISABLED_LEVEL_SPRITES` `[Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.ENABLED_LEVEL_SPRITES` `[Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.ENCHANTING_TABLE_LOCATION` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.ENCHANTMENT_SLOT_DISABLED_SPRITE` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.ENCHANTMENT_SLOT_HIGHLIGHTED_SPRITE` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.ENCHANTMENT_SLOT_SPRITE` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.extractBook` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V`
 - `net.minecraft.client.gui.screens.inventory.InventoryScreen.extractRenderState` `(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.scrollOff` `I`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.shopItem` `I`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.tradeOfferButtons` `[Lnet/minecraft/client/gui/screens/inventory/MerchantScreen$TradeOfferButton;`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.extractButtonArrows` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/item/trading/MerchantOffer;II)V`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.extractProgressBar` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/world/item/trading/MerchantOffer;)V`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.extractScroller` `(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILnet/minecraft/world/item/trading/MerchantOffers;)V`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.postButtonClick` `()V`
+- `net.minecraft.client.gui.screens.inventory.MerchantScreen.TradeOfferButton.index` `I`
 - `net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip.text` `Lnet/minecraft/util/FormattedCharSequence;`
+- `net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.BACKGROUND_SPRITE` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.FRAME_SPRITE` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.getBackgroundSprite` `(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.getFrameSprite` `(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.client.gui.screens.options.OptionsSubScreen.list` `Lnet/minecraft/client/gui/components/OptionsList;`
+- `net.minecraft.client.gui.screens.packs.TransferableSelectionList.screen` `Lnet/minecraft/client/gui/screens/packs/PackSelectionScreen;`
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.SEARCH_HINT` `Lnet/minecraft/network/chat/Component;`
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.height` `I`
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.searchBox` `Lnet/minecraft/client/gui/components/EditBox;`
@@ -299,7 +331,29 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.xOffset` `I`
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.getXOrigin` `()I`
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.getYOrigin` `()I`
+- `net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.tabManager` `Lnet/minecraft/client/gui/components/tabs/TabManager;`
+- `net.minecraft.client.model.geom.EntityModelSet.roots` `Ljava/util/Map;`
+- `net.minecraft.client.model.geom.ModelLayers.ALL_MODELS` `Ljava/util/Set;`
+- `net.minecraft.client.model.geom.ModelPart.children` `Ljava/util/Map;`
+- `net.minecraft.client.model.geom.ModelPart.cubes` `Ljava/util/List;`
+- `net.minecraft.client.model.geom.ModelPart.initialPose` `Lnet/minecraft/client/model/geom/PartPose;`
+- `net.minecraft.client.model.geom.ModelPart.addAllChildren` `(Ljava/util/function/BiConsumer;)V`
+- `net.minecraft.client.model.geom.ModelPart.compile` `(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V`
+- `net.minecraft.client.model.geom.ModelPart.Cube.maxX` `F`
+- `net.minecraft.client.model.geom.ModelPart.Cube.maxY` `F`
+- `net.minecraft.client.model.geom.ModelPart.Cube.maxZ` `F`
+- `net.minecraft.client.model.geom.ModelPart.Cube.minX` `F`
+- `net.minecraft.client.model.geom.ModelPart.Cube.minY` `F`
+- `net.minecraft.client.model.geom.ModelPart.Cube.minZ` `F`
+- `net.minecraft.client.model.geom.ModelPart.Cube.polygons` `[Lnet/minecraft/client/model/geom/ModelPart$Polygon;`
+- `net.minecraft.client.model.geom.ModelPart.Polygon.vertices` `[Lnet/minecraft/client/model/geom/ModelPart$Vertex;`
+- `net.minecraft.client.model.geom.builders.LayerDefinition.material` `Lnet/minecraft/client/model/geom/builders/MaterialDefinition;`
+- `net.minecraft.client.model.geom.builders.LayerDefinition.mesh` `Lnet/minecraft/client/model/geom/builders/MeshDefinition;`
+- `net.minecraft.client.model.geom.builders.LayerDefinition.<init>` `(Lnet/minecraft/client/model/geom/builders/MeshDefinition;Lnet/minecraft/client/model/geom/builders/MaterialDefinition;)V`
+- `net.minecraft.client.model.geom.builders.PartDefinition.children` `Ljava/util/Map;`
+- `net.minecraft.client.model.geom.builders.PartDefinition.<init>` `(Ljava/util/List;Lnet/minecraft/client/model/geom/PartPose;)V`
 - `net.minecraft.client.multiplayer.ClientLevel.connection` `Lnet/minecraft/client/multiplayer/ClientPacketListener;`
+- `net.minecraft.client.multiplayer.ClientLevel.entityStorage` `Lnet/minecraft/world/level/entity/TransientEntitySectionManager;`
 - `net.minecraft.client.multiplayer.ClientLevel.environmentAttributes` `Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;`
 - `net.minecraft.client.multiplayer.ClientLevel.lightUpdateQueue` `Ljava/util/Deque;`
 - `net.minecraft.client.multiplayer.ClientLevel.mapData` `Ljava/util/Map;`
@@ -323,6 +377,74 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.multiplayer.MultiPlayerGameMode.startPrediction` `(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/multiplayer/prediction/PredictiveAction;)V`
 - `net.minecraft.client.multiplayer.PlayerInfo.setGameMode` `(Lnet/minecraft/world/level/GameType;)V`
 - `net.minecraft.client.multiplayer.PlayerInfo.setLatency` `(I)V`
+- `net.minecraft.client.particle.DripParticle.getType` `()Lnet/minecraft/world/level/material/Fluid;`
+- `net.minecraft.client.particle.DripParticle.CoolingDripHangParticle.<init>` `(Lnet/minecraft/client/multiplayer/ClientLevel;DDDLnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V`
+- `net.minecraft.client.particle.DripParticle.DripHangParticle.<init>` `(Lnet/minecraft/client/multiplayer/ClientLevel;DDDLnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V`
+- `net.minecraft.client.particle.DripParticle.DripLandParticle.<init>` `(Lnet/minecraft/client/multiplayer/ClientLevel;DDDLnet/minecraft/world/level/material/Fluid;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V`
+- `net.minecraft.client.particle.DripParticle.FallAndLandParticle.<init>` `(Lnet/minecraft/client/multiplayer/ClientLevel;DDDLnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V`
+- `net.minecraft.client.particle.Particle.age` `I`
+- `net.minecraft.client.particle.Particle.bbHeight` `F`
+- `net.minecraft.client.particle.Particle.bbWidth` `F`
+- `net.minecraft.client.particle.Particle.friction` `F`
+- `net.minecraft.client.particle.Particle.gravity` `F`
+- `net.minecraft.client.particle.Particle.hasPhysics` `Z`
+- `net.minecraft.client.particle.Particle.level` `Lnet/minecraft/client/multiplayer/ClientLevel;`
+- `net.minecraft.client.particle.Particle.lifetime` `I`
+- `net.minecraft.client.particle.Particle.onGround` `Z`
+- `net.minecraft.client.particle.Particle.random` `Lnet/minecraft/util/RandomSource;`
+- `net.minecraft.client.particle.Particle.removed` `Z`
+- `net.minecraft.client.particle.Particle.speedUpWhenYMotionIsBlocked` `Z`
+- `net.minecraft.client.particle.Particle.stoppedByCollision` `Z`
+- `net.minecraft.client.particle.Particle.x` `D`
+- `net.minecraft.client.particle.Particle.xd` `D`
+- `net.minecraft.client.particle.Particle.xo` `D`
+- `net.minecraft.client.particle.Particle.y` `D`
+- `net.minecraft.client.particle.Particle.yd` `D`
+- `net.minecraft.client.particle.Particle.yo` `D`
+- `net.minecraft.client.particle.Particle.z` `D`
+- `net.minecraft.client.particle.Particle.zd` `D`
+- `net.minecraft.client.particle.Particle.zo` `D`
+- `net.minecraft.client.particle.ParticleEngine.particles` `Ljava/util/Map;`
+- `net.minecraft.client.particle.ParticleEngine.particlesToAdd` `Ljava/util/Queue;`
+- `net.minecraft.client.particle.ParticleEngine.resourceManager` `Lnet/minecraft/client/particle/ParticleResources;`
+- `net.minecraft.client.particle.ParticleEngine.trackingEmitters` `Ljava/util/Queue;`
+- `net.minecraft.client.particle.ParticleEngine.clearParticles` `()V`
+- `net.minecraft.client.particle.ParticleEngine.makeParticle` `(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)Lnet/minecraft/client/particle/Particle;`
+- `net.minecraft.client.particle.ParticleEngine.updateCount` `(Lnet/minecraft/core/particles/ParticleLimit;I)V`
+- `net.minecraft.client.particle.ParticleGroup.particles` `Ljava/util/Queue;`
+- `net.minecraft.client.particle.ParticleGroup.tickParticle` `(Lnet/minecraft/client/particle/Particle;)V`
+- `net.minecraft.client.particle.SingleQuadParticle.alpha` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.bCol` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.gCol` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.oRoll` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.quadSize` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.rCol` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.roll` `F`
+- `net.minecraft.client.particle.SingleQuadParticle.sprite` `Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;`
+- `net.minecraft.client.particle.SingleQuadParticle.getLayer` `()Lnet/minecraft/client/particle/SingleQuadParticle$Layer;`
+- `net.minecraft.client.player.AbstractClientPlayer.getPlayerInfo` `()Lnet/minecraft/client/multiplayer/PlayerInfo;`
+- `net.minecraft.client.player.ClientInput.moveVector` `Lnet/minecraft/world/phys/Vec2;`
+- `net.minecraft.client.player.FirstPersonHandsAndItems.mainHandHeight` `F`
+- `net.minecraft.client.player.FirstPersonHandsAndItems.mainHandItem` `Lnet/minecraft/world/item/ItemStack;`
+- `net.minecraft.client.player.FirstPersonHandsAndItems.offHandHeight` `F`
+- `net.minecraft.client.player.FirstPersonHandsAndItems.offHandItem` `Lnet/minecraft/world/item/ItemStack;`
+- `net.minecraft.client.player.LocalPlayer.autoJumpTime` `I`
+- `net.minecraft.client.renderer.BiomeColors.DRY_FOLIAGE_COLOR_RESOLVER` `Lnet/minecraft/world/level/ColorResolver;`
+- `net.minecraft.client.renderer.BiomeColors.FOLIAGE_COLOR_RESOLVER` `Lnet/minecraft/world/level/ColorResolver;`
+- `net.minecraft.client.renderer.BiomeColors.GRASS_COLOR_RESOLVER` `Lnet/minecraft/world/level/ColorResolver;`
+- `net.minecraft.client.renderer.BiomeColors.WATER_COLOR_RESOLVER` `Lnet/minecraft/world/level/ColorResolver;`
+- `net.minecraft.client.renderer.GameRenderer.fogRenderer` `Lnet/minecraft/client/renderer/fog/FogRenderer;`
+- `net.minecraft.client.renderer.GameRenderer.guiRenderer` `Lnet/minecraft/client/gui/render/GuiRenderer;`
+- `net.minecraft.client.renderer.GameRenderer.mainRenderTarget` `Lcom/mojang/blaze3d/pipeline/RenderTarget;`
+- `net.minecraft.client.renderer.GameRenderer.renderBuffers` `Lnet/minecraft/client/renderer/RenderBuffers;`
+- `net.minecraft.client.renderer.GameRenderer.setSpectatedEntityPostEffect` `(Lnet/minecraft/resources/Identifier;)V`
+- `net.minecraft.client.renderer.block.FluidStateModelSet.LAVA_MODEL` `Lnet/minecraft/client/renderer/block/FluidModel$Unbaked;`
+- `net.minecraft.client.renderer.block.FluidStateModelSet.WATER_MODEL` `Lnet/minecraft/client/renderer/block/FluidModel$Unbaked;`
+- `net.minecraft.client.renderer.item.ItemModels.ID_MAPPER` `Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;`
+- `net.minecraft.client.renderer.state.gui.GuiRenderState.current` `Lnet/minecraft/client/renderer/state/gui/GuiRenderState$Node;`
+- `net.minecraft.client.renderer.state.gui.GuiRenderState.Node.<init>` `(Lnet/minecraft/client/renderer/state/gui/GuiRenderState$Node;)V`
+- `net.minecraft.client.renderer.state.gui.GuiTextRenderState.bounds` `Lnet/minecraft/client/gui/navigation/ScreenRectangle;`
+- `net.minecraft.client.renderer.state.gui.GuiTextRenderState.preparedText` `Lnet/minecraft/client/gui/Font$PreparedText;`
 - `net.minecraft.client.renderer.texture.SpriteContents.additionalMetadata` `Ljava/util/List;`
 - `net.minecraft.client.renderer.texture.SpriteContents.alphaCutoffBias` `F`
 - `net.minecraft.client.renderer.texture.SpriteContents.byMipLevel` `[Lcom/mojang/blaze3d/platform/NativeImage;`
@@ -348,6 +470,7 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.renderer.texture.TextureAtlasSprite.v1` `F`
 - `net.minecraft.client.renderer.texture.TextureAtlasSprite.<init>` `(Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/renderer/texture/SpriteContents;IIIII)V`
 - `net.minecraft.client.renderer.texture.TextureAtlasSprite.isAnimated` `()Z`
+- `net.minecraft.client.renderer.texture.TextureManager.byPath` `Ljava/util/Map;`
 - `net.minecraft.client.renderer.texture.TextureManager.resourceManager` `Lnet/minecraft/server/packs/resources/ResourceManager;`
 - `net.minecraft.client.renderer.texture.TextureManager.loadContentsSafe` `(Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/renderer/texture/ReloadableTexture;)Lnet/minecraft/client/renderer/texture/TextureContents;`
 - `net.minecraft.client.renderer.texture.TextureManager.scheduleLoad` `(Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/client/renderer/texture/ReloadableTexture;Ljava/util/concurrent/Executor;)Lnet/minecraft/client/renderer/texture/TextureManager$PendingReload;`
@@ -357,12 +480,15 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.client.resources.model.sprite.AtlasManager.maxMipmapLevels` `I`
 - `net.minecraft.client.resources.model.sprite.AtlasManager.spriteLookup` `Ljava/util/Map;`
 - `net.minecraft.client.resources.model.sprite.AtlasManager.AtlasEntry.scheduleLoad` `(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/concurrent/Executor;I)Ljava/util/concurrent/CompletableFuture;`
+- `net.minecraft.client.resources.sounds.AbstractSoundInstance.identifier` `Lnet/minecraft/resources/Identifier;`
 - `net.minecraft.client.resources.sounds.AbstractSoundInstance.pitch` `F`
 - `net.minecraft.client.resources.sounds.AbstractSoundInstance.volume` `F`
 - `net.minecraft.client.sounds.SoundEngine.channelAccess` `Lnet/minecraft/client/sounds/ChannelAccess;`
 - `net.minecraft.client.sounds.SoundEngine.executor` `Lnet/minecraft/client/sounds/SoundEngineExecutor;`
 - `net.minecraft.client.sounds.SoundEngine.instanceToChannel` `Ljava/util/Map;`
 - `net.minecraft.client.sounds.SoundEngine.loaded` `Z`
+- `net.minecraft.client.sounds.SoundEngine.soundDeleteTime` `Ljava/util/Map;`
+- `net.minecraft.client.sounds.SoundEngine.tickCount` `I`
 - `net.minecraft.client.sounds.SoundManager.soundEngine` `Lnet/minecraft/client/sounds/SoundEngine;`
 - `net.minecraft.commands.CommandSourceStack.namesProvider` `Lnet/minecraft/commands/CommandSourceStack$NamesProvider;`
 - `net.minecraft.core.Direction.YXZ_AXIS_ORDER` `Lcom/google/common/collect/ImmutableList;`
@@ -376,7 +502,10 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.core.MappedRegistry.frozen` `Z`
 - `net.minecraft.core.MappedRegistry.registrationInfos` `Ljava/util/Map;`
 - `net.minecraft.core.MappedRegistry.toId` `Lit/unimi/dsi/fastutil/objects/Reference2IntMap;`
+- `net.minecraft.core.MappedRegistry.getOrCreateHolderOrThrow` `(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;`
+- `net.minecraft.core.Registry.register` `(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/Identifier;Ljava/lang/Object;)Ljava/lang/Object;`
 - `net.minecraft.core.RegistryAccess.ImmutableRegistryAccess.registries` `Ljava/util/Map;`
+- `net.minecraft.core.RegistrySetBuilder.BuildState.<init>` `(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/core/HolderLookup$Provider;Ljava/util/Map;Ljava/util/List;)V`
 - `net.minecraft.core.component.DataComponentMap.Builder.map` `Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;`
 - `net.minecraft.core.component.DataComponentMap.Builder.<init>` `()V`
 - `net.minecraft.core.component.DataComponentPatch.map` `Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;`
@@ -490,6 +619,7 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.core.component.DataComponents.WRITABLE_BOOK_CONTENT` `Lnet/minecraft/core/component/DataComponentType;`
 - `net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT` `Lnet/minecraft/core/component/DataComponentType;`
 - `net.minecraft.core.component.DataComponents.ZOMBIE_NAUTILUS_VARIANT` `Lnet/minecraft/core/component/DataComponentType;`
+- `net.minecraft.core.component.PatchedDataComponentMap.copyOnWrite` `Z`
 - `net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER` `Lnet/minecraft/core/particles/SimpleParticleType;`
 - `net.minecraft.core.particles.ParticleTypes.ASH` `Lnet/minecraft/core/particles/SimpleParticleType;`
 - `net.minecraft.core.particles.ParticleTypes.BLOCK` `Lnet/minecraft/core/particles/ParticleType;`
@@ -617,20 +747,27 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.core.particles.ParticleTypes.WITCH` `Lnet/minecraft/core/particles/SimpleParticleType;`
 - `net.minecraft.core.particles.SimpleParticleType.<init>` `(Z)V`
 - `net.minecraft.core.registries.BuiltInRegistries.LOADERS` `Ljava/util/Map;`
+- `net.minecraft.core.registries.BuiltInRegistries.freeze` `()V`
 - `net.minecraft.core.registries.BuiltInRegistries.registerSimple` `(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/registries/BuiltInRegistries$RegistryBootstrap;)Lnet/minecraft/core/Registry;`
+- `net.minecraft.data.registries.VanillaRegistries.validateThatAllBiomeFeaturesHaveBiomeFilter` `(Lnet/minecraft/core/HolderLookup$Provider;)V`
 - `net.minecraft.locale.Language.GSON` `Lcom/google/gson/Gson;`
 - `net.minecraft.locale.Language.UNSUPPORTED_FORMAT_PATTERN` `Ljava/util/regex/Pattern;`
 - `net.minecraft.nbt.CompoundTag.tags` `Ljava/util/Map;`
 - `net.minecraft.nbt.CompoundTag.<init>` `(Ljava/util/Map;)V`
 - `net.minecraft.nbt.ListTag.<init>` `(Ljava/util/List;)V`
+- `net.minecraft.network.Connection.channel` `Lio/netty/channel/Channel;`
 - `net.minecraft.network.Connection.pendingActions` `Ljava/util/Queue;`
 - `net.minecraft.network.chat.MutableComponent.contents` `Lnet/minecraft/network/chat/ComponentContents;`
+- `net.minecraft.network.chat.MutableComponent.<init>` `(Lnet/minecraft/network/chat/ComponentContents;Ljava/util/List;Lnet/minecraft/network/chat/Style;)V`
 - `net.minecraft.network.chat.TextColor.NAMED_COLORS` `Ljava/util/Map;`
 - `net.minecraft.network.chat.TextColor.name` `Ljava/lang/String;`
 - `net.minecraft.network.chat.TextColor.value` `I`
+- `net.minecraft.network.chat.TextColor.<init>` `(I)V`
 - `net.minecraft.network.chat.TextColor.<init>` `(ILjava/lang/String;)V`
 - `net.minecraft.network.chat.TextColor.formatValue` `()Ljava/lang/String;`
 - `net.minecraft.network.chat.contents.TranslatableContents.args` `[Ljava/lang/Object;`
+- `net.minecraft.network.chat.contents.objects.ObjectInfos.ID_MAPPER` `Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;`
+- `net.minecraft.resources.RegistryDataLoader.RegistryData.<init>` `(Lnet/minecraft/resources/ResourceKey;Lcom/mojang/serialization/Codec;)V`
 - `net.minecraft.resources.RegistryOps.lookupProvider` `Lnet/minecraft/resources/RegistryOps$RegistryInfoLookup;`
 - `net.minecraft.resources.RegistryOps.HolderLookupAdapter.lookupProvider` `Lnet/minecraft/core/HolderLookup$Provider;`
 - `net.minecraft.resources.ResourceKey.<init>` `(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)V`
@@ -644,9 +781,28 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.server.MinecraftServer.worldData` `Lnet/minecraft/world/level/storage/WorldData;`
 - `net.minecraft.server.MinecraftServer.haveTime` `()Z`
 - `net.minecraft.server.MinecraftServer.ReloadableResources.<init>` `(Lnet/minecraft/server/packs/resources/CloseableResourceManager;Lnet/minecraft/server/ReloadableServerResources;)V`
+- `net.minecraft.server.level.ServerLevel.entityManager` `Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;`
 - `net.minecraft.server.level.ServerPlayer.server` `Lnet/minecraft/server/MinecraftServer;`
 - `net.minecraft.server.level.ServerPlayer.bedInRange` `(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z`
+- `net.minecraft.server.level.ServerPlayerGameMode.level` `Lnet/minecraft/server/level/ServerLevel;`
+- `net.minecraft.server.level.WorldGenRegion.generatingStep` `Lnet/minecraft/world/level/chunk/status/ChunkStep;`
+- `net.minecraft.server.level.WorldGenRegion.writeRadius` `I`
+- `net.minecraft.server.network.ServerConfigurationPacketListenerImpl.currentTask` `Lnet/minecraft/server/network/ConfigurationTask;`
 - `net.minecraft.server.network.ServerConfigurationPacketListenerImpl.finishCurrentTask` `(Lnet/minecraft/server/network/ConfigurationTask$Type;)V`
+- `net.minecraft.server.packs.FilePackResources.LOGGER` `Lorg/slf4j/Logger;`
+- `net.minecraft.server.packs.FilePackResources.zipFileAccess` `Lnet/minecraft/server/packs/FilePackResources$SharedZipFileAccess;`
+- `net.minecraft.server.packs.FilePackResources.FileResourcesSupplier.content` `Ljava/io/File;`
+- `net.minecraft.server.packs.FilePackResources.SharedZipFileAccess.file` `Ljava/io/File;`
+- `net.minecraft.server.packs.FilePackResources.SharedZipFileAccess.getOrCreateZipFile` `()Ljava/util/zip/ZipFile;`
+- `net.minecraft.server.packs.PathPackResources.LOGGER` `Lorg/slf4j/Logger;`
+- `net.minecraft.server.packs.PathPackResources.returnFileIfExists` `(Ljava/nio/file/Path;)Lnet/minecraft/server/packs/resources/IoSupplier;`
+- `net.minecraft.server.packs.repository.Pack.location` `Lnet/minecraft/server/packs/PackLocationInfo;`
+- `net.minecraft.server.packs.repository.Pack.metadata` `Lnet/minecraft/server/packs/repository/Pack$Metadata;`
+- `net.minecraft.server.packs.repository.Pack.resources` `Lnet/minecraft/server/packs/repository/Pack$ResourcesSupplier;`
+- `net.minecraft.server.packs.repository.Pack.selectionConfig` `Lnet/minecraft/server/packs/PackSelectionConfig;`
+- `net.minecraft.server.packs.repository.PackRepository.sources` `Ljava/util/Set;`
+- `net.minecraft.server.packs.repository.ServerPacksSource.createVanillaPackSource` `()Lnet/minecraft/server/packs/VanillaPackResources;`
+- `net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener.<init>` `(Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/Codec;Lnet/minecraft/resources/FileToIdConverter;)V`
 - `net.minecraft.sounds.SoundEvent.createFixedRangeEvent` `(Lnet/minecraft/resources/Identifier;F)Lnet/minecraft/sounds/SoundEvent;`
 - `net.minecraft.sounds.SoundEvent.createVariableRangeEvent` `(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/sounds/SoundEvent;`
 - `net.minecraft.sounds.SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM` `Lnet/minecraft/sounds/SoundEvent;`
@@ -2318,11 +2474,18 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.stats.Stats.ITEM_DROPPED` `Lnet/minecraft/stats/StatType;`
 - `net.minecraft.stats.Stats.ITEM_PICKED_UP` `Lnet/minecraft/stats/StatType;`
 - `net.minecraft.stats.Stats.ITEM_USED` `Lnet/minecraft/stats/StatType;`
+- `net.minecraft.tags.TagEntry.CODEC` `Lcom/mojang/serialization/Codec;`
+- `net.minecraft.tags.TagEntry.id` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.tags.TagEntry.required` `Z`
+- `net.minecraft.tags.TagEntry.tag` `Z`
+- `net.minecraft.tags.TagEntry.<init>` `(Lnet/minecraft/resources/Identifier;ZZ)V`
 - `net.minecraft.util.ARGB.from8BitChannel` `(I)F`
 - `net.minecraft.util.Mth.SIN` `[F`
+- `net.minecraft.util.StringDecomposer.feedChar` `(Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;IC)Z`
 - `net.minecraft.util.Util.onThreadException` `(Ljava/lang/Thread;Ljava/lang/Throwable;)V`
 - `net.minecraft.util.context.ContextMap.params` `Ljava/util/Map;`
 - `net.minecraft.util.context.ContextMap.<init>` `(Ljava/util/Map;)V`
+- `net.minecraft.util.datafix.DataFixTypes.type` `Lcom/mojang/datafixers/DSL$TypeReference;`
 - `net.minecraft.world.SimpleContainer.items` `Lnet/minecraft/core/NonNullList;`
 - `net.minecraft.world.SimpleContainer.size` `I`
 - `net.minecraft.world.attribute.EnvironmentAttribute.fullResolutionBiomes` `Z`
@@ -2336,40 +2499,84 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.effect.MobEffectInstance.hiddenEffect` `Lnet/minecraft/world/effect/MobEffectInstance;`
 - `net.minecraft.world.entity.Avatar.DATA_PLAYER_MAIN_HAND` `Lnet/minecraft/network/syncher/EntityDataAccessor;`
 - `net.minecraft.world.entity.Avatar.DATA_PLAYER_MODE_CUSTOMISATION` `Lnet/minecraft/network/syncher/EntityDataAccessor;`
+- `net.minecraft.world.entity.Entity.DATA_POSE` `Lnet/minecraft/network/syncher/EntityDataAccessor;`
 - `net.minecraft.world.entity.Entity.dimensions` `Lnet/minecraft/world/entity/EntityDimensions;`
 - `net.minecraft.world.entity.Entity.eyeHeight` `F`
+- `net.minecraft.world.entity.Entity.firstTick` `Z`
 - `net.minecraft.world.entity.Entity.levelCallback` `Lnet/minecraft/world/level/entity/EntityInLevelCallback;`
 - `net.minecraft.world.entity.Entity.wasTouchingWater` `Z`
 - `net.minecraft.world.entity.Entity.xRot` `F`
 - `net.minecraft.world.entity.Entity.yRot` `F`
+- `net.minecraft.world.entity.Entity.collideWithShapes` `(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;`
 - `net.minecraft.world.entity.Entity.considersEntityAsAlly` `(Lnet/minecraft/world/entity/Entity;)Z`
 - `net.minecraft.world.entity.Entity.getEncodeId` `()Ljava/lang/String;`
 - `net.minecraft.world.entity.Entity.lerpPositionAndRotationStep` `(IDDDDD)V`
 - `net.minecraft.world.entity.Entity.moveOrInterpolateTo` `(Lnet/minecraft/world/phys/Vec3;FF)V`
 - `net.minecraft.world.entity.Entity.setRot` `(FF)V`
 - `net.minecraft.world.entity.Entity.setSharedFlag` `(IZ)V`
+- `net.minecraft.world.entity.Entity.updateFluidInteraction` `()Z`
+- `net.minecraft.world.entity.Entity.walkingStepSound` `(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V`
+- `net.minecraft.world.entity.EntityType.allowedInPeaceful` `Z`
+- `net.minecraft.world.entity.EntityType.canSpawnFarFromPlayer` `Z`
+- `net.minecraft.world.entity.EntityType.category` `Lnet/minecraft/world/entity/MobCategory;`
+- `net.minecraft.world.entity.EntityType.clientTrackingRange` `I`
 - `net.minecraft.world.entity.EntityType.dimensions` `Lnet/minecraft/world/entity/EntityDimensions;`
 - `net.minecraft.world.entity.EntityType.factory` `Lnet/minecraft/world/entity/EntityType$EntityFactory;`
+- `net.minecraft.world.entity.EntityType.fireImmune` `Z`
+- `net.minecraft.world.entity.EntityType.immuneTo` `Lnet/minecraft/tags/TagKey;`
+- `net.minecraft.world.entity.EntityType.requiredFeatures` `Lnet/minecraft/world/flag/FeatureFlagSet;`
+- `net.minecraft.world.entity.EntityType.serialize` `Z`
+- `net.minecraft.world.entity.EntityType.spawnDimensionsScale` `F`
+- `net.minecraft.world.entity.EntityType.summon` `Z`
+- `net.minecraft.world.entity.EntityType.updateInterval` `I`
 - `net.minecraft.world.entity.EntityType.Builder.dimensions` `Lnet/minecraft/world/entity/EntityDimensions;`
+- `net.minecraft.world.entity.EntityTypes.boatFactory` `(Ljava/util/function/Supplier;)Lnet/minecraft/world/entity/EntityType$EntityFactory;`
+- `net.minecraft.world.entity.EntityTypes.chestBoatFactory` `(Ljava/util/function/Supplier;)Lnet/minecraft/world/entity/EntityType$EntityFactory;`
+- `net.minecraft.world.entity.EntityTypes.chestRaftFactory` `(Ljava/util/function/Supplier;)Lnet/minecraft/world/entity/EntityType$EntityFactory;`
+- `net.minecraft.world.entity.EntityTypes.raftFactory` `(Ljava/util/function/Supplier;)Lnet/minecraft/world/entity/EntityType$EntityFactory;`
+- `net.minecraft.world.entity.EntityTypes.register` `(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType$Builder;)Lnet/minecraft/world/entity/EntityType;`
 - `net.minecraft.world.entity.LivingEntity.DATA_HEALTH_ID` `Lnet/minecraft/network/syncher/EntityDataAccessor;`
+- `net.minecraft.world.entity.LivingEntity.dead` `Z`
 - `net.minecraft.world.entity.LivingEntity.fallFlyTicks` `I`
 - `net.minecraft.world.entity.LivingEntity.jumping` `Z`
 - `net.minecraft.world.entity.LivingEntity.lastEquipmentItems` `Ljava/util/Map;`
 - `net.minecraft.world.entity.LivingEntity.lerpHeadSteps` `I`
 - `net.minecraft.world.entity.LivingEntity.lerpYHeadRot` `D`
 - `net.minecraft.world.entity.LivingEntity.swingState` `Lnet/minecraft/world/entity/LivingEntity$SwingState;`
+- `net.minecraft.world.entity.LivingEntity.canBreatheUnderwater` `()Z`
 - `net.minecraft.world.entity.LivingEntity.createItemStackToDrop` `(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;`
+- `net.minecraft.world.entity.LivingEntity.jumpOutOfFluid` `(D)V`
 - `net.minecraft.world.entity.LivingEntity.lerpHeadRotationStep` `(ID)V`
+- `net.minecraft.world.entity.LivingEntity.setLastHurtByPlayer` `(Lnet/minecraft/world/entity/EntityReference;I)V`
 - `net.minecraft.world.entity.LivingEntity.shouldDropLoot` `(Lnet/minecraft/server/level/ServerLevel;)Z`
+- `net.minecraft.world.entity.LivingEntity.SwingState.currentSwing` `Lnet/minecraft/world/entity/LivingEntity$SwingDescription;`
 - `net.minecraft.world.entity.LivingEntity.SwingState.ticks` `I`
+- `net.minecraft.world.entity.Mob.EQUIPMENT_POPULATION_ORDER` `Ljava/util/List;`
+- `net.minecraft.world.entity.Mob.goalSelector` `Lnet/minecraft/world/entity/ai/goal/GoalSelector;`
+- `net.minecraft.world.entity.Mob.lootTable` `Ljava/util/Optional;`
+- `net.minecraft.world.entity.Mob.targetSelector` `Lnet/minecraft/world/entity/ai/goal/GoalSelector;`
+- `net.minecraft.world.entity.Mob.xpReward` `I`
+- `net.minecraft.world.entity.Mob.getLootTable` `()Ljava/util/Optional;`
+- `net.minecraft.world.entity.ai.attributes.AttributeMap.attributes` `Ljava/util/Map;`
+- `net.minecraft.world.entity.ai.attributes.AttributeMap.onAttributeModified` `(Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;)V`
+- `net.minecraft.world.entity.ai.village.poi.PoiTypes.TYPE_BY_STATE` `Ljava/util/Map;`
+- `net.minecraft.world.entity.ai.village.poi.PoiTypes.getBlockStates` `(Lnet/minecraft/world/level/block/Block;)Ljava/util/Set;`
+- `net.minecraft.world.entity.ai.village.poi.PoiTypes.register` `(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/ResourceKey;Ljava/util/Set;II)Lnet/minecraft/world/entity/ai/village/poi/PoiType;`
 - `net.minecraft.world.entity.item.ItemEntity.age` `I`
 - `net.minecraft.world.entity.item.ItemEntity.pickupDelay` `I`
+- `net.minecraft.world.entity.npc.villager.Villager.lastRestockGameTime` `J`
+- `net.minecraft.world.entity.npc.villager.Villager.numberOfRestocksToday` `I`
+- `net.minecraft.world.entity.npc.villager.Villager.updateSpecialPrices` `(Lnet/minecraft/world/entity/player/Player;)V`
+- `net.minecraft.world.entity.npc.villager.VillagerType.BY_BIOME` `Ljava/util/Map;`
 - `net.minecraft.world.entity.player.Inventory.equipment` `Lnet/minecraft/world/entity/EntityEquipment;`
+- `net.minecraft.world.entity.player.Inventory.items` `Lnet/minecraft/core/NonNullList;`
 - `net.minecraft.world.entity.player.Inventory.addResource` `(Lnet/minecraft/world/item/ItemStack;)I`
 - `net.minecraft.world.entity.player.Player.enchantmentSeed` `I`
 - `net.minecraft.world.entity.player.Player.inventoryMenu` `Lnet/minecraft/world/inventory/InventoryMenu;`
 - `net.minecraft.world.entity.player.Player.closeContainer` `()V`
 - `net.minecraft.world.entity.projectile.FishingHook.biting` `Z`
+- `net.minecraft.world.flag.FeatureFlags.CODEC` `Lcom/mojang/serialization/Codec;`
+- `net.minecraft.world.flag.FeatureFlags.REGISTRY` `Lnet/minecraft/world/flag/FeatureFlagRegistry;`
 - `net.minecraft.world.inventory.AbstractContainerMenu.containerId` `I`
 - `net.minecraft.world.inventory.AbstractContainerMenu.containerListeners` `Ljava/util/List;`
 - `net.minecraft.world.inventory.AbstractContainerMenu.lastSlots` `Lnet/minecraft/core/NonNullList;`
@@ -2427,8 +2634,13 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.item.BlockItem.block` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.item.BlockItem.getPlacementState` `(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;`
 - `net.minecraft.world.item.BucketItem.content` `Lnet/minecraft/world/level/material/Fluid;`
+- `net.minecraft.world.item.CreativeModeTab.DEFAULT_BACKGROUND` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.world.item.CreativeModeTab.alignedRight` `Z`
+- `net.minecraft.world.item.CreativeModeTab.backgroundTexture` `Lnet/minecraft/resources/Identifier;`
+- `net.minecraft.world.item.CreativeModeTab.canScroll` `Z`
 - `net.minecraft.world.item.CreativeModeTab.displayItems` `Ljava/util/Collection;`
 - `net.minecraft.world.item.CreativeModeTab.displayItemsGenerator` `Lnet/minecraft/world/item/CreativeModeTab$DisplayItemsGenerator;`
+- `net.minecraft.world.item.CreativeModeTab.showTitle` `Z`
 - `net.minecraft.world.item.CreativeModeTab.<init>` `(Lnet/minecraft/world/item/CreativeModeTab$Row;ILnet/minecraft/world/item/CreativeModeTab$Type;Lnet/minecraft/network/chat/Component;Ljava/util/function/Supplier;Lnet/minecraft/world/item/CreativeModeTab$DisplayItemsGenerator;)V`
 - `net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS` `Lnet/minecraft/resources/ResourceKey;`
 - `net.minecraft.world.item.CreativeModeTabs.CACHED_PARAMETERS` `Lnet/minecraft/world/item/CreativeModeTab$ItemDisplayParameters;`
@@ -2458,8 +2670,11 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.item.DyeColor.textureDiffuseColor` `I`
 - `net.minecraft.world.item.Item.descriptionId` `Ljava/lang/String;`
 - `net.minecraft.world.item.Item.getDescriptionId` `()Ljava/lang/String;`
+- `net.minecraft.world.item.Item.Properties.componentInitializer` `Lnet/minecraft/core/component/DataComponentInitializers$Initializer;`
 - `net.minecraft.world.item.Item.Properties.id` `Lnet/minecraft/resources/ResourceKey;`
 - `net.minecraft.world.item.Item.Properties.finalizeInitializer` `(Lnet/minecraft/network/chat/Component;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;`
+- `net.minecraft.world.item.ItemStack.item` `Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.ItemStack.<init>` `(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V`
 - `net.minecraft.world.item.Items.ACACIA_BOAT` `Lnet/minecraft/world/item/Item;`
 - `net.minecraft.world.item.Items.ACACIA_BUTTON` `Lnet/minecraft/world/item/Item;`
 - `net.minecraft.world.item.Items.ACACIA_CHEST_BOAT` `Lnet/minecraft/world/item/Item;`
@@ -3637,12 +3852,28 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.item.Items.ZOMBIE_SPAWN_EGG` `Lnet/minecraft/world/item/Item;`
 - `net.minecraft.world.item.Items.ZOMBIE_VILLAGER_SPAWN_EGG` `Lnet/minecraft/world/item/Item;`
 - `net.minecraft.world.item.Items.ZOMBIFIED_PIGLIN_SPAWN_EGG` `Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.createBlockItemWithCustomItemName` `(Lnet/minecraft/world/level/block/Block;)Ljava/util/function/Function;`
+- `net.minecraft.world.item.Items.registerBlock` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerBlock` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/BiFunction;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerBlock` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/BiFunction;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerBlock` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/UnaryOperator;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerBlock` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerBlock` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;[Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerItem` `(Lnet/minecraft/references/BlockItemId;Ljava/util/function/Function;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerItem` `(Lnet/minecraft/references/BlockItemId;Ljava/util/function/Function;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerItem` `(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerItem` `(Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerItem` `(Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerItem` `(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;`
+- `net.minecraft.world.item.Items.registerSpawnEgg` `(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/world/item/Item;`
 - `net.minecraft.world.item.alchemy.Potion.name` `Ljava/lang/String;`
 - `net.minecraft.world.item.alchemy.PotionContents.BASE_POTION_COLOR` `I`
+- `net.minecraft.world.item.component.BlockTransformers.axeStrippables` `()Lnet/minecraft/core/component/BlockTransformer$BlockTransformData;`
 - `net.minecraft.world.item.component.BundleContents.items` `Ljava/util/List;`
 - `net.minecraft.world.item.component.CustomData.tag` `Lnet/minecraft/nbt/CompoundTag;`
 - `net.minecraft.world.item.component.ItemContainerContents.items` `Ljava/util/List;`
 - `net.minecraft.world.item.context.UseOnContext.<init>` `(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)V`
+- `net.minecraft.world.item.context.UseOnContext.<init>` `(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V`
 - `net.minecraft.world.item.context.UseOnContext.getHitResult` `()Lnet/minecraft/world/phys/BlockHitResult;`
 - `net.minecraft.world.item.crafting.FireworkRocketRecipe.fuel` `Lnet/minecraft/world/item/crafting/Ingredient;`
 - `net.minecraft.world.item.crafting.FireworkRocketRecipe.result` `Lnet/minecraft/world/item/ItemStackTemplate;`
@@ -3688,14 +3919,34 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.item.enchantment.Enchantment.Builder.effectMapBuilder` `Lnet/minecraft/core/component/DataComponentMap$Builder;`
 - `net.minecraft.world.item.enchantment.Enchantment.Builder.getEffectsList` `(Lnet/minecraft/core/component/DataComponentType;)Ljava/util/List;`
 - `net.minecraft.world.item.enchantment.EnchantmentHelper.getComponentType` `(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/core/component/DataComponentType;`
+- `net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem` `(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentInSlotVisitor;)V`
 - `net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem` `(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentVisitor;)V`
+- `net.minecraft.world.item.enchantment.ItemEnchantments.enchantments` `Lit/unimi/dsi/fastutil/objects/Object2IntOpenHashMap;`
+- `net.minecraft.world.item.enchantment.ItemEnchantments.<init>` `(Lit/unimi/dsi/fastutil/objects/Object2IntOpenHashMap;)V`
+- `net.minecraft.world.level.ClipContext.collisionContext` `Lnet/minecraft/world/phys/shapes/CollisionContext;`
+- `net.minecraft.world.level.ClipContext.from` `Lnet/minecraft/world/phys/Vec3;`
+- `net.minecraft.world.level.ClipContext.to` `Lnet/minecraft/world/phys/Vec3;`
+- `net.minecraft.world.level.Level.DEFAULT_EXPLOSION_BLOCK_PARTICLES` `Lnet/minecraft/util/random/WeightedList;`
 - `net.minecraft.world.level.Level.blockEntityTickers` `Ljava/util/List;`
 - `net.minecraft.world.level.Level.random` `Lnet/minecraft/util/RandomSource;`
 - `net.minecraft.world.level.Level.soundSeedGenerator` `Lnet/minecraft/util/RandomSource;`
+- `net.minecraft.world.level.biome.Biome.attributes` `Lnet/minecraft/world/attribute/EnvironmentAttributeMap;`
+- `net.minecraft.world.level.biome.Biome.climateSettings` `Lnet/minecraft/world/level/biome/Biome$ClimateSettings;`
+- `net.minecraft.world.level.biome.Biome.generationSettings` `Lnet/minecraft/world/level/biome/BiomeGenerationSettings;`
+- `net.minecraft.world.level.biome.Biome.specialEffects` `Lnet/minecraft/world/level/biome/BiomeSpecialEffects;`
+- `net.minecraft.world.level.biome.Biome.getHeightAdjustedTemperature` `(Lnet/minecraft/core/BlockPos;I)F`
+- `net.minecraft.world.level.biome.Biome.getTemperature` `(Lnet/minecraft/core/BlockPos;I)F`
+- `net.minecraft.world.level.biome.Biome.ClimateSettings.downfall` `F`
+- `net.minecraft.world.level.biome.Biome.ClimateSettings.hasPrecipitation` `Z`
+- `net.minecraft.world.level.biome.Biome.ClimateSettings.temperature` `F`
+- `net.minecraft.world.level.biome.Biome.ClimateSettings.temperatureModifier` `Lnet/minecraft/world/level/biome/Biome$TemperatureModifier;`
+- `net.minecraft.world.level.biome.Biome.ClimateSettings.<init>` `(ZFLnet/minecraft/world/level/biome/Biome$TemperatureModifier;F)V`
+- `net.minecraft.world.level.block.BasePressurePlateBlock.type` `Lnet/minecraft/world/level/block/state/properties/BlockSetType;`
 - `net.minecraft.world.level.block.Block.OCCLUSION_CACHE` `Ljava/lang/ThreadLocal;`
 - `net.minecraft.world.level.block.Block.builtInRegistryHolder` `Lnet/minecraft/core/Holder$Reference;`
 - `net.minecraft.world.level.block.Block.item` `Lnet/minecraft/world/item/Item;`
 - `net.minecraft.world.level.block.Block.getShapeForEachState` `(Ljava/util/function/Function;[Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.Block.registerDefaultState` `(Lnet/minecraft/world/level/block/state/BlockState;)V`
 - `net.minecraft.world.level.block.Block.ShapePairKey.<init>` `(Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;)V`
 - `net.minecraft.world.level.block.Blocks.ACACIA_BUTTON` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.ACACIA_DOOR` `Lnet/minecraft/world/level/block/Block;`
@@ -4154,6 +4405,7 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.block.Blocks.MUD_BRICK_WALL` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.MUSHROOM_STEM` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.MYCELIUM` `Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.NEAR_PLANE_INTERSECTS_OUTLINE` `Lnet/minecraft/world/level/block/state/BlockBehaviour$StateArgumentPredicate;`
 - `net.minecraft.world.level.block.Blocks.NETHERITE_BLOCK` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.NETHERRACK` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.NETHER_BRICKS` `Lnet/minecraft/world/level/block/Block;`
@@ -4168,6 +4420,8 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.block.Blocks.NETHER_WART` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.NETHER_WART_BLOCK` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.NOTE_BLOCK` `Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.NOT_CLOSED_SHULKER` `Lnet/minecraft/world/level/block/state/BlockBehaviour$StatePredicate;`
+- `net.minecraft.world.level.block.Blocks.NOT_EXTENDED_PISTON` `Lnet/minecraft/world/level/block/state/BlockBehaviour$StatePredicate;`
 - `net.minecraft.world.level.block.Blocks.OAK_BUTTON` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.OAK_DOOR` `Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.OAK_FENCE` `Lnet/minecraft/world/level/block/Block;`
@@ -4562,19 +4816,57 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.block.Blocks.never` `(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntityType;)Ljava/lang/Boolean;`
 - `net.minecraft.world.level.block.Blocks.ocelotOrParrot` `(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntityType;)Ljava/lang/Boolean;`
 - `net.minecraft.world.level.block.Blocks.pistonProperties` `()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;`
+- `net.minecraft.world.level.block.Blocks.postProcessAbove` `(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;`
+- `net.minecraft.world.level.block.Blocks.postProcessSelf` `(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;`
+- `net.minecraft.world.level.block.Blocks.register` `(Lnet/minecraft/references/BlockItemId;Ljava/util/function/Function;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.register` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.registerLegacyStair` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.registerSlab` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.registerStair` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.Blocks.registerWall` `(Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/Block;`
 - `net.minecraft.world.level.block.Blocks.shulkerBoxProperties` `(Lnet/minecraft/world/level/material/MapColor;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;`
 - `net.minecraft.world.level.block.Blocks.wallVariant` `(Lnet/minecraft/world/level/block/Block;Z)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;`
 - `net.minecraft.world.level.block.Blocks.waterloggedMapColor` `(Lnet/minecraft/world/level/material/MapColor;)Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.ButtonBlock.type` `Lnet/minecraft/world/level/block/state/properties/BlockSetType;`
+- `net.minecraft.world.level.block.ButtonBlock.<init>` `(Lnet/minecraft/world/level/block/state/properties/BlockSetType;ILnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.ButtonBlock.getSound` `(Z)Lnet/minecraft/sounds/SoundEvent;`
 - `net.minecraft.world.level.block.CropBlock.<init>` `(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
 - `net.minecraft.world.level.block.CropBlock.getAgeProperty` `()Lnet/minecraft/world/level/block/state/properties/IntegerProperty;`
+- `net.minecraft.world.level.block.CrossCollisionBlock.collisionShapes` `Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.CrossCollisionBlock.shapes` `Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.CrossCollisionBlock.makeShapes` `(FFFFF)Ljava/util/function/Function;`
 - `net.minecraft.world.level.block.DoorBlock.type` `Lnet/minecraft/world/level/block/state/properties/BlockSetType;`
 - `net.minecraft.world.level.block.DoorBlock.<init>` `(Lnet/minecraft/world/level/block/state/properties/BlockSetType;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.FenceBlock.occlusionShapes` `Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.FenceGateBlock.type` `Lnet/minecraft/world/level/block/state/properties/WoodType;`
+- `net.minecraft.world.level.block.FireBlock.getBurnOdds` `(Lnet/minecraft/world/level/block/state/BlockState;)I`
+- `net.minecraft.world.level.block.FireBlock.getIgniteOdds` `(Lnet/minecraft/world/level/block/state/BlockState;)I`
+- `net.minecraft.world.level.block.FireBlock.setFlammable` `(Lnet/minecraft/world/level/block/Block;II)V`
+- `net.minecraft.world.level.block.IronBarsBlock.<init>` `(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.LecternBlock.<init>` `(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
 - `net.minecraft.world.level.block.LiquidBlock.fluid` `Lnet/minecraft/world/level/material/FlowingFluid;`
 - `net.minecraft.world.level.block.LiquidBlock.<init>` `(Lnet/minecraft/world/level/material/FlowingFluid;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.PressurePlateBlock.<init>` `(Lnet/minecraft/world/level/block/state/properties/BlockSetType;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.RedstoneWireBlock.COLORS` `[I`
+- `net.minecraft.world.level.block.StairBlock.base` `Lnet/minecraft/world/level/block/Block;`
+- `net.minecraft.world.level.block.StairBlock.baseState` `Lnet/minecraft/world/level/block/state/BlockState;`
+- `net.minecraft.world.level.block.StairBlock.<init>` `(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
 - `net.minecraft.world.level.block.SugarCaneBlock.<init>` `(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.TrapDoorBlock.type` `Lnet/minecraft/world/level/block/state/properties/BlockSetType;`
+- `net.minecraft.world.level.block.TrapDoorBlock.<init>` `(Lnet/minecraft/world/level/block/state/properties/BlockSetType;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V`
+- `net.minecraft.world.level.block.TrapDoorBlock.getType` `()Lnet/minecraft/world/level/block/state/properties/BlockSetType;`
+- `net.minecraft.world.level.block.WallBlock.collisionShapes` `Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.WallBlock.shapes` `Ljava/util/function/Function;`
+- `net.minecraft.world.level.block.WeatheringCopper.NEXT_BY_BLOCK` `Ljava/util/function/Supplier;`
+- `net.minecraft.world.level.block.WeatheringCopper.PREVIOUS_BY_BLOCK` `Ljava/util/function/Supplier;`
+- `net.minecraft.world.level.block.entity.BaseContainerBlockEntity.lockKey` `Lnet/minecraft/world/LockCode;`
+- `net.minecraft.world.level.block.entity.BeaconBlockEntity.VALID_EFFECTS` `Ljava/util/Set;`
+- `net.minecraft.world.level.block.entity.BeaconBlockEntity.levels` `I`
 - `net.minecraft.world.level.block.entity.BlockEntity.saveMetadata` `(Lnet/minecraft/world/level/storage/ValueOutput;)V`
 - `net.minecraft.world.level.block.entity.BlockEntityType.validBlocks` `Ljava/util/Set;`
 - `net.minecraft.world.level.block.entity.BlockEntityType.<init>` `(Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V`
+- `net.minecraft.world.level.block.entity.BrushableBlockEntity.lootTable` `Lnet/minecraft/resources/ResourceKey;`
+- `net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.lootTable` `Lnet/minecraft/resources/ResourceKey;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.UPDATE_SHAPE_ORDER` `[Lnet/minecraft/core/Direction;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.descriptionId` `Ljava/lang/String;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.drops` `Ljava/util/Optional;`
@@ -4599,6 +4891,8 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.drops` `Lnet/minecraft/resources/DependantName;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.dynamicShape` `Z`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.explosionResistance` `F`
+- `net.minecraft.world.level.block.state.BlockBehaviour.Properties.forceSolidOff` `Z`
+- `net.minecraft.world.level.block.state.BlockBehaviour.Properties.forceSolidOn` `Z`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.friction` `F`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.hasCollision` `Z`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.id` `Lnet/minecraft/resources/ResourceKey;`
@@ -4612,19 +4906,25 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.isViewBlocking` `Lnet/minecraft/world/level/block/state/BlockBehaviour$StateArgumentPredicate;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.jumpFactor` `F`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.lightEmission` `Ljava/util/function/ToIntFunction;`
+- `net.minecraft.world.level.block.state.BlockBehaviour.Properties.liquid` `Z`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.mapColor` `Ljava/util/function/Function;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.offsetFunction` `Lnet/minecraft/world/level/block/state/BlockBehaviour$OffsetFunction;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.pushReaction` `Lnet/minecraft/world/level/material/PushReaction;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.replaceable` `Z`
+- `net.minecraft.world.level.block.state.BlockBehaviour.Properties.requiredFeatures` `Lnet/minecraft/world/flag/FeatureFlagSet;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.requiresCorrectToolForDrops` `Z`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.soundType` `Lnet/minecraft/world/level/block/SoundType;`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.spawnTerrainParticles` `Z`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.speedFactor` `F`
 - `net.minecraft.world.level.block.state.BlockBehaviour.Properties.<init>` `()V`
 - `net.minecraft.world.level.block.state.StateDefinition.appendPropertyCodec` `(Lcom/mojang/serialization/MapCodec;Ljava/util/function/Supplier;Ljava/lang/String;Lnet/minecraft/world/level/block/state/properties/Property;)Lcom/mojang/serialization/MapCodec;`
+- `net.minecraft.world.level.block.state.StateHolder.propertyKeys` `[Lnet/minecraft/world/level/block/state/properties/Property;`
+- `net.minecraft.world.level.block.state.properties.BlockSetType.TYPES` `Ljava/util/Map;`
 - `net.minecraft.world.level.block.state.properties.BlockSetType.register` `(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;`
 - `net.minecraft.world.level.block.state.properties.IntegerProperty.max` `I`
 - `net.minecraft.world.level.block.state.properties.IntegerProperty.min` `I`
+- `net.minecraft.world.level.block.state.properties.WoodType.TYPES` `Ljava/util/Map;`
+- `net.minecraft.world.level.block.state.properties.WoodType.register` `(Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;`
 - `net.minecraft.world.level.border.WorldBorder.getListeners` `()Ljava/util/List;`
 - `net.minecraft.world.level.chunk.ChunkAccess.blockEntities` `Ljava/util/Map;`
 - `net.minecraft.world.level.chunk.ChunkAccess.pendingBlockEntities` `Ljava/util/Map;`
@@ -4632,16 +4932,24 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.chunk.LevelChunk.updateBlockEntityTicker` `(Lnet/minecraft/world/level/block/entity/BlockEntity;)V`
 - `net.minecraft.world.level.chunk.LevelChunkSection.biomes` `Lnet/minecraft/world/level/chunk/PalettedContainerRO;`
 - `net.minecraft.world.level.chunk.LevelChunkSection.states` `Lnet/minecraft/world/level/chunk/PalettedContainer;`
+- `net.minecraft.world.level.chunk.PalettedContainer.data` `Lnet/minecraft/world/level/chunk/PalettedContainer$Data;`
 - `net.minecraft.world.level.chunk.PalettedContainer.strategy` `Lnet/minecraft/world/level/chunk/Strategy;`
 - `net.minecraft.world.level.chunk.PalettedContainer.get` `(I)Ljava/lang/Object;`
 - `net.minecraft.world.level.chunk.PalettedContainer.Data.palette` `Lnet/minecraft/world/level/chunk/Palette;`
 - `net.minecraft.world.level.chunk.PalettedContainer.Data.storage` `Lnet/minecraft/util/BitStorage;`
+- `net.minecraft.world.level.gamerules.GameRule.defaultValue` `Ljava/lang/Object;`
+- `net.minecraft.world.level.levelgen.blockpredicates.StateTestingPredicate.offset` `Lnet/minecraft/core/Vec3i;`
+- `net.minecraft.world.level.levelgen.synth.NoiseStack.<init>` `([Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;)V`
+- `net.minecraft.world.level.levelgen.synth.NoiseStack.Layer.<init>` `(Lnet/minecraft/world/level/levelgen/synth/Noise;DF)V`
+- `net.minecraft.world.level.levelgen.synth.NoiseStack.Perlin.<init>` `([Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;)V`
+- `net.minecraft.world.level.levelgen.synth.NoiseStack.SmearedPerlin.<init>` `([Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;)V`
 - `net.minecraft.world.level.material.Fluid.isEmpty` `()Z`
 - `net.minecraft.world.level.material.Fluids.EMPTY` `Lnet/minecraft/world/level/material/Fluid;`
 - `net.minecraft.world.level.material.Fluids.FLOWING_LAVA` `Lnet/minecraft/world/level/material/FlowingFluid;`
 - `net.minecraft.world.level.material.Fluids.FLOWING_WATER` `Lnet/minecraft/world/level/material/FlowingFluid;`
 - `net.minecraft.world.level.material.Fluids.LAVA` `Lnet/minecraft/world/level/material/FlowingFluid;`
 - `net.minecraft.world.level.material.Fluids.WATER` `Lnet/minecraft/world/level/material/FlowingFluid;`
+- `net.minecraft.world.level.storage.LevelResource.id` `Ljava/lang/String;`
 - `net.minecraft.world.level.storage.LevelResource.<init>` `(Ljava/lang/String;)V`
 - `net.minecraft.world.level.storage.SavedDataStorage.dataFolder` `Ljava/nio/file/Path;`
 - `net.minecraft.world.level.storage.loot.LootContext.params` `Lnet/minecraft/world/level/storage/loot/LootParams;`
@@ -4650,252 +4958,122 @@ Generated: 4622 classes in kiln/java-gen, and what 97 hand-written stand-ins lac
 - `net.minecraft.world.level.storage.loot.LootPool.condition` `Ljava/util/Optional;`
 - `net.minecraft.world.level.storage.loot.LootPool.entries` `Ljava/util/List;`
 - `net.minecraft.world.level.storage.loot.LootPool.modifier` `Ljava/util/Optional;`
+- `net.minecraft.world.level.storage.loot.LootPool.rolls` `Lnet/minecraft/core/Holder;`
+- `net.minecraft.world.level.storage.loot.LootPool.<init>` `(Ljava/util/List;Ljava/util/Optional;Ljava/util/Optional;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;)V`
+- `net.minecraft.world.level.storage.loot.LootPool.Builder.bonusRolls` `Lnet/minecraft/core/Holder;`
+- `net.minecraft.world.level.storage.loot.LootPool.Builder.conditions` `Lcom/google/common/collect/ImmutableList$Builder;`
+- `net.minecraft.world.level.storage.loot.LootPool.Builder.functions` `Lcom/google/common/collect/ImmutableList$Builder;`
+- `net.minecraft.world.level.storage.loot.LootPool.Builder.rolls` `Lnet/minecraft/core/Holder;`
 - `net.minecraft.world.level.storage.loot.LootTable.modifier` `Ljava/util/Optional;`
 - `net.minecraft.world.level.storage.loot.LootTable.paramSet` `Lnet/minecraft/util/context/ContextKeySet;`
 - `net.minecraft.world.level.storage.loot.LootTable.pools` `Ljava/util/List;`
 - `net.minecraft.world.level.storage.loot.LootTable.randomSequence` `Ljava/util/Optional;`
+- `net.minecraft.world.level.storage.loot.LootTable.Builder.functions` `Lcom/google/common/collect/ImmutableList$Builder;`
+- `net.minecraft.world.level.storage.loot.LootTable.Builder.paramSet` `Lnet/minecraft/util/context/ContextKeySet;`
+- `net.minecraft.world.level.storage.loot.LootTable.Builder.randomSequence` `Ljava/util/Optional;`
+- `net.minecraft.world.level.storage.loot.entries.LootItem.item` `Lnet/minecraft/core/Holder;`
 - `net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.condition` `Ljava/util/Optional;`
 - `net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.modifier` `Ljava/util/Optional;`
+- `net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.<init>` `(Ljava/util/Optional;Ljava/util/Optional;)V`
+- `net.minecraft.world.level.storage.loot.entries.SingleEntryContainerBase.entry` `Lnet/minecraft/world/level/storage/loot/entries/LootPoolEntry;`
 - `net.minecraft.world.level.storage.loot.entries.UniformContainerBase.quality` `I`
 - `net.minecraft.world.level.storage.loot.entries.UniformContainerBase.weight` `I`
 - `net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction.condition` `Ljava/util/Optional;`
 - `net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.add` `Z`
+- `net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.count` `Lnet/minecraft/core/Holder;`
 - `net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.compostable` `(Lnet/minecraft/core/HolderGetter;I)Lnet/minecraft/world/level/storage/loot/providers/number/ints/ContextIntProvider;`
 - `net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.cooking` `(Lnet/minecraft/core/HolderGetter;Lnet/minecraft/core/Holder$Reference;Lnet/minecraft/core/Holder$Reference;I)Lnet/minecraft/world/level/storage/loot/providers/number/ints/ContextIntProvider;`
 - `net.minecraft.world.phys.shapes.Shapes.findBits` `(DD)I`
 - `net.minecraft.world.phys.shapes.VoxelShape.shape` `Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;`
 - `net.minecraft.world.phys.shapes.VoxelShape.findIndex` `(Lnet/minecraft/core/Direction$Axis;D)I`
 
-## What the mods' Mixin accessors and invokers name that the stand-ins can't have (25)
-They name 1021 members of the game's classes: 605 generated (unless dropped below), 329 written by hand, 62 in classes Kiln has no stand-in for.
+## What the mods' Mixin accessors and invokers name that the stand-ins can't have (16)
+They name 1152 members of the game's classes: 583 generated (unless dropped below), 533 written by hand, 20 in classes Kiln has no stand-in for.
 - `com.mojang.blaze3d.platform.NativeImage.pixels` `J`: Kiln's hand-written stand-in has a field of that name, of another type
 - `com.mojang.brigadier.builder.RequiredArgumentBuilder.type` `Lcom/mojang/brigadier/arguments/ArgumentType;`: the game has no such class
-- `net.minecraft.client.KeyMapping.defaultKey` `Lcom/mojang/blaze3d/platform/InputConstants$Key;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.client.Minecraft.fontManager` `Lnet/minecraft/client/gui/font/FontManager;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.client.Minecraft.playerSocialManager` `Lnet/minecraft/client/gui/screens/social/PlayerSocialManager;`: Kiln's hand-written stand-in has a field of that name, of another type
+- `net.minecraft.client.KeyMapping.noSuchField` `Ljava/lang/String;`: the game's class doesn't declare it
 - `net.minecraft.client.Minecraft.remoteFriendListUpdateHandler` `Lnet/minecraft/client/gui/screens/social/RemoteFriendListUpdateHandler;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.client.OptionInstance.value` `Ljava/lang/Object;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.client.gui.GuiGraphicsExtractor.scissorStack` `Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.client.gui.components.AbstractButton.SPRITES` `Lnet/minecraft/client/gui/components/WidgetSprites;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.client.gui.components.AbstractWidget.tooltip` `Lnet/minecraft/client/gui/components/WidgetTooltipHolder;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.client.gui.components.EditBox.SPRITES` `Lnet/minecraft/client/gui/components/WidgetSprites;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.ghostSlots` `Lnet/minecraft/client/gui/screens/recipebook/GhostSlots;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.recipeBookPage` `Lnet/minecraft/client/gui/screens/recipebook/RecipeBookPage;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.client.renderer.texture.SpriteContents.animatedTexture` `Lnet/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.network.Connection.channel` `Lio/netty/channel/Channel;`: Kiln's hand-written stand-in has a field of that name, of another type
+- `net.minecraft.core.Holder.Reference.tags` `Ljava/util/Set;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.stats.StatsCounter.stats` `Lit/unimi/dsi/fastutil/objects/Object2IntMap;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.world.item.ItemStack.components` `Lnet/minecraft/core/component/PatchedDataComponentMap;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.world.item.crafting.RecipeMap.byType` `Lcom/google/common/collect/Multimap;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.world.item.crafting.RecipeMap.<init>` `(Lcom/google/common/collect/Multimap;Ljava/util/Map;)V`: a constructor of a hand-written stand-in: write it by hand
-- `net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock.canSurvive` `(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z`: Kiln writes it by hand in net.minecraft.world.level.block.Block, which the target extends
 - `net.minecraft.world.level.block.FlowerPotBlock.getCloneItemStack` `(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/item/ItemStack;`: Kiln writes it by hand in net.minecraft.world.level.block.Block, which the target extends
 - `net.minecraft.world.level.levelgen.SingleThreadedRandomSource.setSeed` `(J)V`: Kiln writes it by hand in net.minecraft.util.RandomSource, which the target extends
-- `net.minecraft.world.level.storage.loot.LootPool.rolls` `Lnet/minecraft/core/Holder;`: Kiln's hand-written stand-in has a field of that name, of another type
-- `net.minecraft.world.level.storage.loot.entries.LootItem.item` `Lnet/minecraft/core/Holder;`: Kiln's hand-written stand-in has a field of that name, of another type
+- `net.minecraft.world.level.storage.loot.LootTable.Builder.pools` `Lcom/google/common/collect/ImmutableList$Builder;`: Kiln's hand-written stand-in has a field of that name, of another type
 - `net.minecraft.world.level.storage.loot.entries.LootItem.<init>` `(Lnet/minecraft/core/Holder;IILjava/util/Optional;Ljava/util/Optional;)V`: a constructor of a hand-written stand-in: write it by hand
 
 ## Classes nested in hand-written stand-ins (0)
 
-## Rendering classes not made (D-205: 1328)
+## Rendering classes not made (D-205: 348)
 - `com.mojang.blaze3d.ProjectionType`
 - `com.mojang.blaze3d.audio.Channel`
-- `com.mojang.blaze3d.audio.Library`
-- `com.mojang.blaze3d.audio.Library.Pool`
-- `com.mojang.blaze3d.audio.Listener`
-- `com.mojang.blaze3d.audio.ListenerTransform`
 - `com.mojang.blaze3d.audio.SoundBuffer`
-- `com.mojang.blaze3d.buffers.Std140Builder`
-- `com.mojang.blaze3d.buffers.Std140SizeCalculator`
-- `com.mojang.blaze3d.font.GlyphBitmap`
 - `com.mojang.blaze3d.font.GlyphInfo`
-- `com.mojang.blaze3d.font.GlyphProvider`
-- `com.mojang.blaze3d.font.UnbakedGlyph`
 - `com.mojang.blaze3d.framegraph.FrameGraphBuilder`
 - `com.mojang.blaze3d.framegraph.FramePass`
-- `com.mojang.blaze3d.pipeline.PipelineCache`
-- `com.mojang.blaze3d.pipeline.RenderPipeline`
 - `com.mojang.blaze3d.pipeline.RenderTarget`
-- `com.mojang.blaze3d.pipeline.TextureTarget`
-- `com.mojang.blaze3d.platform.ClientShutdownWatchdog`
 - `com.mojang.blaze3d.platform.FramerateLimitTracker`
 - `com.mojang.blaze3d.platform.InputConstants`
 - `com.mojang.blaze3d.platform.InputConstants.Key`
 - `com.mojang.blaze3d.platform.InputConstants.Type`
-- `com.mojang.blaze3d.platform.Lighting`
-- `com.mojang.blaze3d.platform.Lighting.Entry`
 - `com.mojang.blaze3d.platform.MacosUtil`
-- `com.mojang.blaze3d.platform.Monitor`
-- `com.mojang.blaze3d.platform.MonitorManager`
 - `com.mojang.blaze3d.platform.NativeImage`
 - `com.mojang.blaze3d.platform.NativeImage.Format`
-- `com.mojang.blaze3d.platform.SDLEventHandler`
 - `com.mojang.blaze3d.platform.TextInputManager`
-- `com.mojang.blaze3d.platform.TextureUtil`
-- `com.mojang.blaze3d.platform.Transparency`
-- `com.mojang.blaze3d.platform.VideoMode`
 - `com.mojang.blaze3d.platform.Window`
-- `com.mojang.blaze3d.platform.Window.FramebufferSize`
-- `com.mojang.blaze3d.platform.WindowEventHandler`
-- `com.mojang.blaze3d.platform.cursor.CursorType`
 - `com.mojang.blaze3d.platform.cursor.CursorTypes`
-- `com.mojang.blaze3d.resource.CrossFrameResourcePool`
-- `com.mojang.blaze3d.resource.GraphicsResourceAllocator`
-- `com.mojang.blaze3d.resource.ResourceDescriptor`
 - `com.mojang.blaze3d.resource.ResourceHandle`
 - `com.mojang.blaze3d.systems.RenderSystem`
 - `com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer`
 - `com.mojang.blaze3d.systems.SamplerCache`
 - `com.mojang.blaze3d.systems.ScissorState`
-- `com.mojang.blaze3d.systems.TimerQuery`
-- `com.mojang.blaze3d.systems.TimerQuery.Status`
 - `com.mojang.blaze3d.vertex.BufferBuilder`
 - `com.mojang.blaze3d.vertex.ByteBufferBuilder`
 - `com.mojang.blaze3d.vertex.ByteBufferBuilder.Result`
-- `com.mojang.blaze3d.vertex.CompactVectorArray`
 - `com.mojang.blaze3d.vertex.MeshData`
 - `com.mojang.blaze3d.vertex.MeshData.DrawState`
 - `com.mojang.blaze3d.vertex.MeshData.SortState`
 - `com.mojang.blaze3d.vertex.PoseStack`
 - `com.mojang.blaze3d.vertex.PoseStack.Pose`
-- `com.mojang.blaze3d.vertex.QuadInstance`
-- `com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator`
-- `com.mojang.blaze3d.vertex.StagingBuffer`
-- `com.mojang.blaze3d.vertex.StagingBuffer.Uploader`
-- `com.mojang.blaze3d.vertex.TlsfAllocator`
-- `com.mojang.blaze3d.vertex.TlsfAllocator.Allocation`
-- `com.mojang.blaze3d.vertex.UberGpuBuffer`
-- `com.mojang.blaze3d.vertex.UberGpuBuffer.UploadCallback`
 - `com.mojang.blaze3d.vertex.VertexConsumer`
 - `com.mojang.blaze3d.vertex.VertexSorting`
-- `com.mojang.blaze3d.vertex.VertexSorting.DistanceFunction`
 - `com.mojang.renderpearl.api.GpuFormat`
-- `com.mojang.renderpearl.api.GpuFormat.ComponentType`
 - `com.mojang.renderpearl.api.buffers.GpuBuffer`
-- `com.mojang.renderpearl.api.buffers.GpuBuffer.Usage`
 - `com.mojang.renderpearl.api.buffers.GpuBufferSlice`
-- `com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView`
-- `com.mojang.renderpearl.api.buffers.TransientMemory`
 - `com.mojang.renderpearl.api.commands.CommandEncoder`
-- `com.mojang.renderpearl.api.commands.GpuFence`
-- `com.mojang.renderpearl.api.commands.GpuQueryPool`
 - `com.mojang.renderpearl.api.commands.RenderPass`
-- `com.mojang.renderpearl.api.commands.RenderPass.Draw`
 - `com.mojang.renderpearl.api.commands.RenderPass.RenderArea`
-- `com.mojang.renderpearl.api.commands.RenderPass.UniformUploader`
 - `com.mojang.renderpearl.api.commands.RenderPassDescriptor`
-- `com.mojang.renderpearl.api.commands.RenderPassDescriptor.Attachment`
 - `com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder`
-- `com.mojang.renderpearl.api.device.BackendCreationException`
-- `com.mojang.renderpearl.api.device.BackendCreationException.Reason`
-- `com.mojang.renderpearl.api.device.DeviceFeatures`
 - `com.mojang.renderpearl.api.device.DeviceInfo`
-- `com.mojang.renderpearl.api.device.DeviceLimits`
-- `com.mojang.renderpearl.api.device.DeviceType`
-- `com.mojang.renderpearl.api.device.GpuBackend`
 - `com.mojang.renderpearl.api.device.GpuDevice`
-- `com.mojang.renderpearl.api.device.GpuOutOfMemoryException`
-- `com.mojang.renderpearl.api.device.GpuSurface`
-- `com.mojang.renderpearl.api.device.GpuSurface.Configuration`
-- `com.mojang.renderpearl.api.device.GpuSurface.PresentMode`
-- `com.mojang.renderpearl.api.device.SurfaceException`
 - `com.mojang.renderpearl.api.pipeline.BindGroupLayout`
-- `com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder`
-- `com.mojang.renderpearl.api.pipeline.BindGroupLayout.UniformDescription`
-- `com.mojang.renderpearl.api.pipeline.BlendEquation`
 - `com.mojang.renderpearl.api.pipeline.BlendFactor`
-- `com.mojang.renderpearl.api.pipeline.BlendFunction`
 - `com.mojang.renderpearl.api.pipeline.ColorTargetState`
 - `com.mojang.renderpearl.api.pipeline.CompareOp`
 - `com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline`
-- `com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline.Pending`
 - `com.mojang.renderpearl.api.pipeline.DepthStencilState`
 - `com.mojang.renderpearl.api.pipeline.IndexType`
-- `com.mojang.renderpearl.api.pipeline.PolygonMode`
 - `com.mojang.renderpearl.api.pipeline.PrimitiveTopology`
-- `com.mojang.renderpearl.api.pipeline.ShaderSource`
-- `com.mojang.renderpearl.api.pipeline.ShaderSource.CachedIncludeSource`
-- `com.mojang.renderpearl.api.pipeline.ShaderType`
-- `com.mojang.renderpearl.api.pipeline.UniformType`
-- `com.mojang.renderpearl.api.textures.AddressMode`
 - `com.mojang.renderpearl.api.textures.FilterMode`
 - `com.mojang.renderpearl.api.textures.GpuSampler`
 - `com.mojang.renderpearl.api.textures.GpuTexture`
-- `com.mojang.renderpearl.api.textures.GpuTexture.Usage`
 - `com.mojang.renderpearl.api.textures.GpuTextureView`
 - `com.mojang.renderpearl.api.vertex.VertexFormat`
-- `com.mojang.renderpearl.api.vertex.VertexFormat.Builder`
 - `com.mojang.renderpearl.api.vertex.VertexFormatElement`
-- `com.mojang.renderpearl.backend.api.BackendRenderPipeline`
-- `com.mojang.renderpearl.backend.api.BackendRenderPipeline.CreateInfo`
-- `com.mojang.renderpearl.backend.api.BackendRenderPipeline.CreateInfo.AttribBinding`
-- `com.mojang.renderpearl.backend.api.BackendRenderPipeline.CreateInfo.VertexBuffer`
-- `com.mojang.renderpearl.backend.api.CommandEncoderBackend`
-- `com.mojang.renderpearl.backend.api.GpuDeviceBackend`
-- `com.mojang.renderpearl.backend.api.RenderPassBackend`
-- `com.mojang.renderpearl.backend.common.BaseGpuBuffer`
-- `com.mojang.renderpearl.backend.common.BaseGpuTexture`
-- `com.mojang.renderpearl.backend.opengl.BufferStorage`
-- `com.mojang.renderpearl.backend.opengl.DirectStateAccess`
-- `com.mojang.renderpearl.backend.opengl.FrameBufferAttachment`
-- `com.mojang.renderpearl.backend.opengl.FrameBufferCache`
-- `com.mojang.renderpearl.backend.opengl.GlBackend`
-- `com.mojang.renderpearl.backend.opengl.GlBuffer`
-- `com.mojang.renderpearl.backend.opengl.GlCommandEncoder`
-- `com.mojang.renderpearl.backend.opengl.GlConst`
-- `com.mojang.renderpearl.backend.opengl.GlDebug`
-- `com.mojang.renderpearl.backend.opengl.GlDebug.LogEntry`
-- `com.mojang.renderpearl.backend.opengl.GlDevice`
-- `com.mojang.renderpearl.backend.opengl.GlProgram`
-- `com.mojang.renderpearl.backend.opengl.GlRenderPass`
-- `com.mojang.renderpearl.backend.opengl.GlRenderPipeline`
-- `com.mojang.renderpearl.backend.opengl.GlSampler`
-- `com.mojang.renderpearl.backend.opengl.GlStateManager`
-- `com.mojang.renderpearl.backend.opengl.GlStateManager.BlendState`
-- `com.mojang.renderpearl.backend.opengl.GlStateManager.BooleanState`
-- `com.mojang.renderpearl.backend.opengl.GlStateManager.DepthState`
-- `com.mojang.renderpearl.backend.opengl.GlStateManager.TextureState`
-- `com.mojang.renderpearl.backend.opengl.GlTexture`
-- `com.mojang.renderpearl.backend.opengl.GlTextureView`
-- `com.mojang.renderpearl.backend.opengl.Uniform`
-- `com.mojang.renderpearl.backend.opengl.Uniform.Sampler`
-- `com.mojang.renderpearl.backend.opengl.Uniform.Ubo`
-- `com.mojang.renderpearl.backend.opengl.Uniform.Utb`
-- `com.mojang.renderpearl.backend.opengl.VertexArray`
-- `com.mojang.renderpearl.backend.vulkan.Destroyable`
-- `com.mojang.renderpearl.backend.vulkan.VulkanBackend`
-- `com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder`
-- `com.mojang.renderpearl.backend.vulkan.VulkanConst`
-- `com.mojang.renderpearl.backend.vulkan.VulkanDebug`
-- `com.mojang.renderpearl.backend.vulkan.VulkanDevice`
-- `com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer`
-- `com.mojang.renderpearl.backend.vulkan.VulkanGpuSampler`
-- `com.mojang.renderpearl.backend.vulkan.VulkanGpuTexture`
-- `com.mojang.renderpearl.backend.vulkan.VulkanGpuTextureView`
-- `com.mojang.renderpearl.backend.vulkan.VulkanInstance`
-- `com.mojang.renderpearl.backend.vulkan.VulkanQueue`
-- `com.mojang.renderpearl.backend.vulkan.VulkanTransientMemory`
-- `com.mojang.renderpearl.backend.vulkan.VulkanUtils`
-- `com.mojang.renderpearl.frontend.FrontendCommandEncoder`
-- `com.mojang.renderpearl.frontend.FrontendGpuDevice`
-- `com.mojang.renderpearl.frontend.FrontendRenderPass`
-- `com.mojang.renderpearl.frontend.FrontendRenderPipeline`
-- `com.mojang.renderpearl.util.TextureViewAndSampler`
 - `com.mojang.renderpearl.util.UncheckedAutoCloseable`
 - `net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet`
-- `net.fabricmc.fabric.api.client.particle.v1.ParticleGroupRegistry`
 - `net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry`
-- `net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.PendingParticleProvider`
 - `net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer`
 - `net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry`
 - `net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry`
-- `net.fabricmc.fabric.api.client.rendering.v1.BlockTintsFactory`
-- `net.fabricmc.fabric.api.client.rendering.v1.BuiltInBlockModelsCallback`
 - `net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback`
-- `net.fabricmc.fabric.api.client.rendering.v1.ColorResolverRegistry`
 - `net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry`
-- `net.fabricmc.fabric.api.client.rendering.v1.ExtractItemDecorationsCallback`
 - `net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState`
-- `net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback`
 - `net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback`
 - `net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper`
 - `net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry`
@@ -4904,660 +5082,78 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry.Context`
 - `net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry.Factory`
 - `net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey`
-- `net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry`
-- `net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement`
 - `net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry`
-- `net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry`
-- `net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider`
 - `net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements`
 - `net.fabricmc.fabric.api.client.rendering.v1.level.AbstractLevelRenderContext`
 - `net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext`
 - `net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents`
-- `net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.AfterBlockOutlineExtraction`
 - `net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.EndExtraction`
 - `net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext`
 - `net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents`
-- `net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos`
-- `net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.CollectSubmits`
-- `net.fabricmc.fabric.impl.client.rendering.ColorResolverRegistryImpl`
-- `net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl`
-- `net.minecraft.client.gui.ActiveTextCollector`
-- `net.minecraft.client.gui.ActiveTextCollector.ClickableStyleFinder`
-- `net.minecraft.client.gui.ActiveTextCollector.Parameters`
-- `net.minecraft.client.gui.ComponentPath`
-- `net.minecraft.client.gui.ComponentPath.Path`
-- `net.minecraft.client.gui.Font`
-- `net.minecraft.client.gui.Font.DisplayMode`
-- `net.minecraft.client.gui.Font.GlyphVisitor`
-- `net.minecraft.client.gui.Font.PreparedText`
-- `net.minecraft.client.gui.Font.PreparedTextBuilder`
-- `net.minecraft.client.gui.Font.Provider`
-- `net.minecraft.client.gui.GlyphSource`
-- `net.minecraft.client.gui.Gui`
-- `net.minecraft.client.gui.GuiGraphicsExtractor`
-- `net.minecraft.client.gui.GuiGraphicsExtractor.HoveredTextEffects`
-- `net.minecraft.client.gui.GuiGraphicsExtractor.ScissorStack`
-- `net.minecraft.client.gui.GuiPipeline`
-- `net.minecraft.client.gui.Hud`
-- `net.minecraft.client.gui.Hud.ContextualInfo`
-- `net.minecraft.client.gui.Hud.HeartType`
-- `net.minecraft.client.gui.ItemSlotMouseAction`
-- `net.minecraft.client.gui.TextAlignment`
-- `net.minecraft.client.gui.components.AbstractButton`
-- `net.minecraft.client.gui.components.AbstractContainerWidget`
-- `net.minecraft.client.gui.components.AbstractOptionSliderButton`
-- `net.minecraft.client.gui.components.AbstractScrollArea`
-- `net.minecraft.client.gui.components.AbstractSelectionList`
-- `net.minecraft.client.gui.components.AbstractSelectionList.Entry`
-- `net.minecraft.client.gui.components.AbstractSliderButton`
-- `net.minecraft.client.gui.components.AbstractStringWidget`
-- `net.minecraft.client.gui.components.AbstractTextAreaWidget`
-- `net.minecraft.client.gui.components.AbstractWidget`
-- `net.minecraft.client.gui.components.AbstractWidget.WithInactiveMessage`
-- `net.minecraft.client.gui.components.BossHealthOverlay`
-- `net.minecraft.client.gui.components.Button`
-- `net.minecraft.client.gui.components.Button.Builder`
-- `net.minecraft.client.gui.components.Button.CreateNarration`
-- `net.minecraft.client.gui.components.Button.OnPress`
-- `net.minecraft.client.gui.components.Button.Plain`
-- `net.minecraft.client.gui.components.ChatComponent`
-- `net.minecraft.client.gui.components.ChatComponent.ChatGraphicsAccess`
-- `net.minecraft.client.gui.components.ChatComponent.ChatMethod`
-- `net.minecraft.client.gui.components.ChatComponent.DisplayMode`
-- `net.minecraft.client.gui.components.Checkbox`
-- `net.minecraft.client.gui.components.Checkbox.Builder`
-- `net.minecraft.client.gui.components.CommandSuggestions`
-- `net.minecraft.client.gui.components.CommandSuggestions.SuggestionsList`
-- `net.minecraft.client.gui.components.ComponentRenderUtils`
-- `net.minecraft.client.gui.components.ContainerObjectSelectionList`
-- `net.minecraft.client.gui.components.ContainerObjectSelectionList.Entry`
-- `net.minecraft.client.gui.components.CycleButton`
-- `net.minecraft.client.gui.components.CycleButton.Builder`
-- `net.minecraft.client.gui.components.CycleButton.DisplayState`
-- `net.minecraft.client.gui.components.CycleButton.OnValueChange`
-- `net.minecraft.client.gui.components.CycleButton.SpriteSupplier`
-- `net.minecraft.client.gui.components.CycleButton.ValueListSupplier`
-- `net.minecraft.client.gui.components.DebugScreenOverlay`
-- `net.minecraft.client.gui.components.EditBox`
-- `net.minecraft.client.gui.components.FittingMultiLineTextWidget`
-- `net.minecraft.client.gui.components.FocusableTextWidget`
-- `net.minecraft.client.gui.components.FocusableTextWidget.BackgroundFill`
-- `net.minecraft.client.gui.components.FocusableTextWidget.Builder`
-- `net.minecraft.client.gui.components.IMEPreeditOverlay`
-- `net.minecraft.client.gui.components.ImageButton`
-- `net.minecraft.client.gui.components.ImageWidget`
-- `net.minecraft.client.gui.components.LerpingBossEvent`
-- `net.minecraft.client.gui.components.LockIconButton`
-- `net.minecraft.client.gui.components.LogoRenderer`
-- `net.minecraft.client.gui.components.MultiLineEditBox`
-- `net.minecraft.client.gui.components.MultiLineEditBox.Builder`
-- `net.minecraft.client.gui.components.MultiLineLabel`
-- `net.minecraft.client.gui.components.MultiLineTextWidget`
-- `net.minecraft.client.gui.components.MultilineTextField`
-- `net.minecraft.client.gui.components.MultilineTextField.StringView`
-- `net.minecraft.client.gui.components.ObjectSelectionList`
-- `net.minecraft.client.gui.components.ObjectSelectionList.Entry`
-- `net.minecraft.client.gui.components.OptionsList`
-- `net.minecraft.client.gui.components.OptionsList.AbstractEntry`
-- `net.minecraft.client.gui.components.PlainTextButton`
-- `net.minecraft.client.gui.components.PlayerFaceExtractor`
-- `net.minecraft.client.gui.components.PlayerTabOverlay`
-- `net.minecraft.client.gui.components.PopupScreen`
-- `net.minecraft.client.gui.components.PopupScreen.Builder`
-- `net.minecraft.client.gui.components.Renderable`
-- `net.minecraft.client.gui.components.ResettableOptionWidget`
-- `net.minecraft.client.gui.components.ScrollableLayout`
-- `net.minecraft.client.gui.components.ScrollableLayout.ReserveStrategy`
-- `net.minecraft.client.gui.components.SplashRenderer`
-- `net.minecraft.client.gui.components.SpriteIconButton`
-- `net.minecraft.client.gui.components.SpriteIconButton.Builder`
-- `net.minecraft.client.gui.components.SpriteIconButton.CenteredIcon`
-- `net.minecraft.client.gui.components.StringWidget`
-- `net.minecraft.client.gui.components.StringWidget.TextOverflow`
-- `net.minecraft.client.gui.components.TabButton`
-- `net.minecraft.client.gui.components.TabOrderedElement`
-- `net.minecraft.client.gui.components.TextCursorUtils`
-- `net.minecraft.client.gui.components.Tooltip`
-- `net.minecraft.client.gui.components.Whence`
-- `net.minecraft.client.gui.components.WidgetSprites`
-- `net.minecraft.client.gui.components.WidgetTooltipHolder`
-- `net.minecraft.client.gui.components.debug.DebugEntryCategory`
-- `net.minecraft.client.gui.components.debug.DebugEntryHeightmap`
-- `net.minecraft.client.gui.components.debug.DebugEntryNoop`
-- `net.minecraft.client.gui.components.debug.DebugEntrySystemSpecs`
-- `net.minecraft.client.gui.components.debug.DebugScreenDisplayer`
-- `net.minecraft.client.gui.components.debug.DebugScreenEntries`
-- `net.minecraft.client.gui.components.debug.DebugScreenEntry`
-- `net.minecraft.client.gui.components.debug.DebugScreenEntryList`
-- `net.minecraft.client.gui.components.debug.DebugScreenEntryStatus`
-- `net.minecraft.client.gui.components.debug.DebugScreenProfile`
-- `net.minecraft.client.gui.components.events.AbstractContainerEventHandler`
-- `net.minecraft.client.gui.components.events.ContainerEventHandler`
-- `net.minecraft.client.gui.components.events.GuiEventListener`
-- `net.minecraft.client.gui.components.spectator.SpectatorGui`
-- `net.minecraft.client.gui.components.tabs.GridLayoutTab`
-- `net.minecraft.client.gui.components.tabs.MenuTabBar`
-- `net.minecraft.client.gui.components.tabs.MenuTabBar.Builder`
-- `net.minecraft.client.gui.components.tabs.MenuTabBar.MenuTabButton`
-- `net.minecraft.client.gui.components.tabs.Tab`
-- `net.minecraft.client.gui.components.tabs.TabManager`
-- `net.minecraft.client.gui.components.tabs.TabNavigationBar`
-- `net.minecraft.client.gui.components.tabs.TabNavigationBar.Builder`
-- `net.minecraft.client.gui.components.toasts.AdvancementToast`
-- `net.minecraft.client.gui.components.toasts.RecipeToast`
-- `net.minecraft.client.gui.components.toasts.SystemToast`
-- `net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId`
-- `net.minecraft.client.gui.components.toasts.Toast.Visibility`
-- `net.minecraft.client.gui.components.toasts.ToastManager`
-- `net.minecraft.client.gui.components.toasts.TutorialToast`
-- `net.minecraft.client.gui.components.toasts.TutorialToast.Icons`
-- `net.minecraft.client.gui.font.CodepointMap`
-- `net.minecraft.client.gui.font.EmptyArea`
-- `net.minecraft.client.gui.font.FontManager`
-- `net.minecraft.client.gui.font.FontManager.CachedFontProvider`
-- `net.minecraft.client.gui.font.FontSet`
-- `net.minecraft.client.gui.font.FontSet.SelectedGlyphs`
-- `net.minecraft.client.gui.font.GlyphRenderTypes`
-- `net.minecraft.client.gui.font.GlyphStitcher`
-- `net.minecraft.client.gui.font.PlainTextRenderable`
-- `net.minecraft.client.gui.font.SingleSpriteSource`
-- `net.minecraft.client.gui.font.TextFieldHelper`
-- `net.minecraft.client.gui.font.TextRenderable`
-- `net.minecraft.client.gui.font.TextRenderable.Styled`
-- `net.minecraft.client.gui.font.glyphs.BakedGlyph`
-- `net.minecraft.client.gui.font.glyphs.BakedSheetGlyph`
-- `net.minecraft.client.gui.font.glyphs.BakedSheetGlyph.EffectInstance`
-- `net.minecraft.client.gui.font.glyphs.EffectGlyph`
-- `net.minecraft.client.gui.font.providers.GlyphProviderDefinition`
-- `net.minecraft.client.gui.font.providers.GlyphProviderDefinition.Loader`
-- `net.minecraft.client.gui.font.providers.GlyphProviderDefinition.Reference`
-- `net.minecraft.client.gui.font.providers.GlyphProviderType`
-- `net.minecraft.client.gui.font.providers.UnihexProvider`
-- `net.minecraft.client.gui.font.providers.UnihexProvider.LineData`
-- `net.minecraft.client.gui.layouts.AbstractLayout`
-- `net.minecraft.client.gui.layouts.AbstractLayout.AbstractChildWrapper`
-- `net.minecraft.client.gui.layouts.EqualSpacingLayout`
-- `net.minecraft.client.gui.layouts.EqualSpacingLayout.Orientation`
-- `net.minecraft.client.gui.layouts.FrameLayout`
-- `net.minecraft.client.gui.layouts.FrameLayout.ChildContainer`
-- `net.minecraft.client.gui.layouts.GridLayout`
-- `net.minecraft.client.gui.layouts.GridLayout.ChildContainer`
-- `net.minecraft.client.gui.layouts.GridLayout.RowHelper`
-- `net.minecraft.client.gui.layouts.HeaderAndFooterLayout`
-- `net.minecraft.client.gui.layouts.Layout`
-- `net.minecraft.client.gui.layouts.LayoutElement`
-- `net.minecraft.client.gui.layouts.LayoutSettings`
-- `net.minecraft.client.gui.layouts.LinearLayout`
-- `net.minecraft.client.gui.layouts.LinearLayout.Orientation`
-- `net.minecraft.client.gui.layouts.SpacerElement`
-- `net.minecraft.client.gui.narration.NarratableEntry`
-- `net.minecraft.client.gui.narration.NarratableEntry.NarrationPriority`
-- `net.minecraft.client.gui.narration.NarratedElementType`
-- `net.minecraft.client.gui.narration.NarrationElementOutput`
-- `net.minecraft.client.gui.narration.NarrationSupplier`
-- `net.minecraft.client.gui.narration.NarrationThunk`
-- `net.minecraft.client.gui.narration.NarrationTrigger`
-- `net.minecraft.client.gui.navigation.FocusNavigationEvent`
-- `net.minecraft.client.gui.navigation.FocusNavigationEvent.ArrowNavigation`
-- `net.minecraft.client.gui.navigation.FocusNavigationEvent.InitialFocus`
-- `net.minecraft.client.gui.navigation.FocusNavigationEvent.TabNavigation`
-- `net.minecraft.client.gui.navigation.ScreenAxis`
-- `net.minecraft.client.gui.navigation.ScreenDirection`
-- `net.minecraft.client.gui.navigation.ScreenPosition`
-- `net.minecraft.client.gui.navigation.ScreenRectangle`
-- `net.minecraft.client.gui.render.DynamicAtlasAllocator`
-- `net.minecraft.client.gui.render.DynamicAtlasAllocator.Slot`
-- `net.minecraft.client.gui.render.GuiItemAtlas`
-- `net.minecraft.client.gui.render.GuiItemAtlas.SlotView`
-- `net.minecraft.client.gui.render.GuiRenderer`
-- `net.minecraft.client.gui.render.TextureSetup`
-- `net.minecraft.client.gui.render.pip.PictureInPictureRenderer`
-- `net.minecraft.client.gui.screens.AccessibilityOnboardingScreen`
-- `net.minecraft.client.gui.screens.AlertScreen`
-- `net.minecraft.client.gui.screens.BackupConfirmScreen`
-- `net.minecraft.client.gui.screens.ChatScreen`
-- `net.minecraft.client.gui.screens.ChatScreen.ChatConstructor`
-- `net.minecraft.client.gui.screens.ConfirmLinkScreen`
-- `net.minecraft.client.gui.screens.ConfirmScreen`
-- `net.minecraft.client.gui.screens.ConnectScreen`
-- `net.minecraft.client.gui.screens.CreateBuffetWorldScreen`
-- `net.minecraft.client.gui.screens.CreateFlatWorldScreen`
-- `net.minecraft.client.gui.screens.CreditsAndAttributionScreen`
-- `net.minecraft.client.gui.screens.DatapackLoadFailureScreen`
-- `net.minecraft.client.gui.screens.DeathScreen`
-- `net.minecraft.client.gui.screens.DeathScreen.TitleConfirmScreen`
-- `net.minecraft.client.gui.screens.DirectJoinServerScreen`
-- `net.minecraft.client.gui.screens.DisconnectedScreen`
-- `net.minecraft.client.gui.screens.ErrorScreen`
-- `net.minecraft.client.gui.screens.FaviconTexture`
-- `net.minecraft.client.gui.screens.GenericMessageScreen`
-- `net.minecraft.client.gui.screens.GenericWaitingScreen`
-- `net.minecraft.client.gui.screens.InBedChatScreen`
-- `net.minecraft.client.gui.screens.LevelLoadingScreen`
-- `net.minecraft.client.gui.screens.LevelLoadingScreen.Reason`
-- `net.minecraft.client.gui.screens.LoadingDotsText`
-- `net.minecraft.client.gui.screens.LoadingOverlay`
-- `net.minecraft.client.gui.screens.ManageServerScreen`
-- `net.minecraft.client.gui.screens.MenuScreens`
-- `net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor`
-- `net.minecraft.client.gui.screens.OutOfMemoryScreen`
-- `net.minecraft.client.gui.screens.Overlay`
-- `net.minecraft.client.gui.screens.PauseScreen`
-- `net.minecraft.client.gui.screens.PresetFlatWorldScreen`
-- `net.minecraft.client.gui.screens.PrivacyConfirmLinkScreen`
-- `net.minecraft.client.gui.screens.ProgressScreen`
-- `net.minecraft.client.gui.screens.Screen`
-- `net.minecraft.client.gui.screens.Screen.NarratableSearchResult`
-- `net.minecraft.client.gui.screens.TitleScreen`
-- `net.minecraft.client.gui.screens.WinScreen`
-- `net.minecraft.client.gui.screens.WorldOptionsScreen`
-- `net.minecraft.client.gui.screens.achievement.StatsScreen`
-- `net.minecraft.client.gui.screens.advancements.AdvancementTab`
-- `net.minecraft.client.gui.screens.advancements.AdvancementTabType`
-- `net.minecraft.client.gui.screens.advancements.AdvancementWidget`
-- `net.minecraft.client.gui.screens.advancements.AdvancementWidgetType`
-- `net.minecraft.client.gui.screens.advancements.AdvancementsScreen`
-- `net.minecraft.client.gui.screens.debug.DebugOptionsScreen`
-- `net.minecraft.client.gui.screens.debug.DebugOptionsScreen.AbstractOptionEntry`
-- `net.minecraft.client.gui.screens.debug.DebugOptionsScreen.OptionEntry`
-- `net.minecraft.client.gui.screens.debug.GameModeSwitcherScreen`
-- `net.minecraft.client.gui.screens.debug.GameModeSwitcherScreen.GameModeIcon`
-- `net.minecraft.client.gui.screens.friends.FriendsOverlayScreen`
-- `net.minecraft.client.gui.screens.inventory.AbstractCommandBlockEditScreen`
-- `net.minecraft.client.gui.screens.inventory.AbstractContainerScreen`
-- `net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen`
-- `net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen`
-- `net.minecraft.client.gui.screens.inventory.AnvilScreen`
-- `net.minecraft.client.gui.screens.inventory.BeaconScreen`
-- `net.minecraft.client.gui.screens.inventory.BookEditScreen`
-- `net.minecraft.client.gui.screens.inventory.BookSignScreen`
-- `net.minecraft.client.gui.screens.inventory.BookViewScreen`
-- `net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess`
-- `net.minecraft.client.gui.screens.inventory.CartographyTableScreen`
-- `net.minecraft.client.gui.screens.inventory.CommandBlockEditScreen`
-- `net.minecraft.client.gui.screens.inventory.ContainerScreen`
-- `net.minecraft.client.gui.screens.inventory.CraftingScreen`
-- `net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen`
-- `net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.ItemPickerMenu`
-- `net.minecraft.client.gui.screens.inventory.DispenserScreen`
-- `net.minecraft.client.gui.screens.inventory.EffectsInInventory`
-- `net.minecraft.client.gui.screens.inventory.EnchantmentNames`
-- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen`
-- `net.minecraft.client.gui.screens.inventory.HangingSignEditScreen`
-- `net.minecraft.client.gui.screens.inventory.HopperScreen`
-- `net.minecraft.client.gui.screens.inventory.HorseInventoryScreen`
-- `net.minecraft.client.gui.screens.inventory.InventoryScreen`
-- `net.minecraft.client.gui.screens.inventory.ItemCombinerScreen`
-- `net.minecraft.client.gui.screens.inventory.JigsawBlockEditScreen`
-- `net.minecraft.client.gui.screens.inventory.LecternScreen`
-- `net.minecraft.client.gui.screens.inventory.LoomScreen`
-- `net.minecraft.client.gui.screens.inventory.MenuAccess`
-- `net.minecraft.client.gui.screens.inventory.MerchantScreen`
-- `net.minecraft.client.gui.screens.inventory.MerchantScreen.TradeOfferButton`
-- `net.minecraft.client.gui.screens.inventory.MinecartCommandBlockEditScreen`
-- `net.minecraft.client.gui.screens.inventory.PageButton`
-- `net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen`
-- `net.minecraft.client.gui.screens.inventory.SignEditScreen`
-- `net.minecraft.client.gui.screens.inventory.StonecutterScreen`
-- `net.minecraft.client.gui.screens.inventory.StructureBlockEditScreen`
-- `net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner`
-- `net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip`
-- `net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent`
-- `net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner`
-- `net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner`
-- `net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner`
-- `net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil`
-- `net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen`
-- `net.minecraft.client.gui.screens.multiplayer.RestrictionsScreen`
-- `net.minecraft.client.gui.screens.multiplayer.SafetyScreen`
-- `net.minecraft.client.gui.screens.multiplayer.ServerReconfigScreen`
-- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList`
-- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.Entry`
-- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.LANHeader`
-- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.NetworkServerEntry`
-- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.OnlineServerEntry`
-- `net.minecraft.client.gui.screens.multiplayer.WarningScreen`
-- `net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen`
-- `net.minecraft.client.gui.screens.options.ChatOptionsScreen`
-- `net.minecraft.client.gui.screens.options.HasDifficultyReaction`
-- `net.minecraft.client.gui.screens.options.HasGamemasterPermissionReaction`
-- `net.minecraft.client.gui.screens.options.InWorldGameRulesScreen`
-- `net.minecraft.client.gui.screens.options.LanguageSelectScreen`
-- `net.minecraft.client.gui.screens.options.LanguageSelectScreen.LanguageSelectionList`
-- `net.minecraft.client.gui.screens.options.MouseSettingsScreen`
-- `net.minecraft.client.gui.screens.options.OnlineOptionsScreen`
-- `net.minecraft.client.gui.screens.options.OptionsScreen`
-- `net.minecraft.client.gui.screens.options.OptionsSubScreen`
-- `net.minecraft.client.gui.screens.options.SkinCustomizationScreen`
-- `net.minecraft.client.gui.screens.options.SoundOptionsScreen`
-- `net.minecraft.client.gui.screens.options.VideoSettingsScreen`
-- `net.minecraft.client.gui.screens.options.controls.ControlsScreen`
-- `net.minecraft.client.gui.screens.options.controls.KeyBindsList`
-- `net.minecraft.client.gui.screens.options.controls.KeyBindsList.Entry`
-- `net.minecraft.client.gui.screens.options.controls.KeyBindsList.KeyEntry`
-- `net.minecraft.client.gui.screens.options.controls.KeyBindsScreen`
-- `net.minecraft.client.gui.screens.packs.PackSelectionModel`
-- `net.minecraft.client.gui.screens.packs.PackSelectionModel.Entry`
-- `net.minecraft.client.gui.screens.packs.PackSelectionModel.EntryBase`
-- `net.minecraft.client.gui.screens.packs.PackSelectionScreen`
-- `net.minecraft.client.gui.screens.packs.PackSelectionScreen.Watcher`
-- `net.minecraft.client.gui.screens.packs.TransferableSelectionList`
-- `net.minecraft.client.gui.screens.packs.TransferableSelectionList.Entry`
-- `net.minecraft.client.gui.screens.packs.TransferableSelectionList.PackEntry`
-- `net.minecraft.client.gui.screens.recipebook.GhostSlots`
-- `net.minecraft.client.gui.screens.recipebook.GhostSlots.GhostSlot`
-- `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent`
-- `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.TabInfo`
-- `net.minecraft.client.gui.screens.recipebook.RecipeBookPage`
-- `net.minecraft.client.gui.screens.recipebook.RecipeButton`
-- `net.minecraft.client.gui.screens.recipebook.RecipeCollection`
-- `net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener`
-- `net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory`
-- `net.minecraft.client.gui.screens.recipebook.SlotSelectTime`
-- `net.minecraft.client.gui.screens.reporting.ChatReportScreen`
-- `net.minecraft.client.gui.screens.reporting.ChatSelectionScreen`
-- `net.minecraft.client.gui.screens.reporting.ReportReasonSelectionScreen`
-- `net.minecraft.client.gui.screens.social.PlayerSocialManager`
-- `net.minecraft.client.gui.screens.social.PresenceHandler`
-- `net.minecraft.client.gui.screens.social.RemoteFriendListUpdateHandler`
-- `net.minecraft.client.gui.screens.social.SocialInteractionsScreen`
-- `net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget`
-- `net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget.Content`
-- `net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget.ContentBuilder`
-- `net.minecraft.client.gui.screens.telemetry.TelemetryInfoScreen`
-- `net.minecraft.client.gui.screens.worldselection.ConfirmExperimentalFeaturesScreen`
-- `net.minecraft.client.gui.screens.worldselection.CreateWorldScreen`
-- `net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.GameTab`
-- `net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.MoreTab`
-- `net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.WorldTab`
-- `net.minecraft.client.gui.screens.worldselection.EditWorldScreen`
-- `net.minecraft.client.gui.screens.worldselection.ExperimentsScreen`
-- `net.minecraft.client.gui.screens.worldselection.OptimizeWorldScreen`
-- `net.minecraft.client.gui.screens.worldselection.SelectWorldScreen`
-- `net.minecraft.client.gui.screens.worldselection.SwitchGrid`
-- `net.minecraft.client.gui.screens.worldselection.SwitchGrid.SwitchBuilder`
-- `net.minecraft.client.gui.screens.worldselection.WorldCreationContext`
-- `net.minecraft.client.gui.screens.worldselection.WorldCreationGameRulesScreen`
-- `net.minecraft.client.gui.screens.worldselection.WorldCreationUiState`
-- `net.minecraft.client.gui.screens.worldselection.WorldCreationUiState.SelectedGameMode`
-- `net.minecraft.client.gui.screens.worldselection.WorldCreationUiState.WorldTypeEntry`
-- `net.minecraft.client.gui.screens.worldselection.WorldOpenFlows`
-- `net.minecraft.client.gui.screens.worldselection.WorldSelectionList`
-- `net.minecraft.client.gui.screens.worldselection.WorldSelectionList.Entry`
-- `net.minecraft.client.gui.screens.worldselection.WorldSelectionList.EntryType`
-- `net.minecraft.client.gui.screens.worldselection.WorldSelectionList.WorldListEntry`
-- `net.minecraft.client.gui.spectator.PlayerMenuItem`
-- `net.minecraft.client.gui.spectator.SpectatorMenu`
-- `net.minecraft.client.gui.spectator.SpectatorMenuCategory`
-- `net.minecraft.client.gui.spectator.SpectatorMenuItem`
-- `net.minecraft.client.model.AdultAndBabyModelPair`
-- `net.minecraft.client.model.ArmedModel`
-- `net.minecraft.client.model.HeadedModel`
 - `net.minecraft.client.model.HumanoidModel`
-- `net.minecraft.client.model.HumanoidModel.ArmPose`
 - `net.minecraft.client.model.Model`
-- `net.minecraft.client.model.Model.Simple`
-- `net.minecraft.client.model.QuadrupedModel`
-- `net.minecraft.client.model.VillagerLikeModel`
-- `net.minecraft.client.model.ambient.BatModel`
-- `net.minecraft.client.model.animal.allay.AllayModel`
-- `net.minecraft.client.model.animal.armadillo.ArmadilloModel`
-- `net.minecraft.client.model.animal.armadillo.BabyArmadilloModel`
-- `net.minecraft.client.model.animal.axolotl.AdultAxolotlModel`
-- `net.minecraft.client.model.animal.axolotl.BabyAxolotlModel`
-- `net.minecraft.client.model.animal.bee.BeeModel`
-- `net.minecraft.client.model.animal.camel.BabyCamelModel`
-- `net.minecraft.client.model.animal.camel.CamelModel`
-- `net.minecraft.client.model.animal.chicken.AdultChickenModel`
-- `net.minecraft.client.model.animal.chicken.BabyChickenModel`
-- `net.minecraft.client.model.animal.chicken.ChickenModel`
-- `net.minecraft.client.model.animal.cow.BabyCowModel`
-- `net.minecraft.client.model.animal.cow.CowModel`
-- `net.minecraft.client.model.animal.dolphin.DolphinModel`
-- `net.minecraft.client.model.animal.equine.AbstractEquineModel`
-- `net.minecraft.client.model.animal.equine.BabyDonkeyModel`
-- `net.minecraft.client.model.animal.equine.DonkeyModel`
-- `net.minecraft.client.model.animal.equine.HorseModel`
-- `net.minecraft.client.model.animal.feline.AbstractFelineModel`
-- `net.minecraft.client.model.animal.feline.AdultFelineModel`
-- `net.minecraft.client.model.animal.fish.CodModel`
-- `net.minecraft.client.model.animal.fish.PufferfishBigModel`
-- `net.minecraft.client.model.animal.fish.PufferfishMidModel`
-- `net.minecraft.client.model.animal.fish.PufferfishSmallModel`
-- `net.minecraft.client.model.animal.fish.SalmonModel`
-- `net.minecraft.client.model.animal.fish.TropicalFishLargeModel`
-- `net.minecraft.client.model.animal.fish.TropicalFishSmallModel`
-- `net.minecraft.client.model.animal.fox.AdultFoxModel`
-- `net.minecraft.client.model.animal.fox.BabyFoxModel`
-- `net.minecraft.client.model.animal.frog.FrogModel`
-- `net.minecraft.client.model.animal.frog.TadpoleModel`
-- `net.minecraft.client.model.animal.ghast.HappyGhastModel`
-- `net.minecraft.client.model.animal.goat.BabyGoatModel`
-- `net.minecraft.client.model.animal.goat.GoatModel`
-- `net.minecraft.client.model.animal.golem.CopperGolemModel`
-- `net.minecraft.client.model.animal.golem.IronGolemModel`
-- `net.minecraft.client.model.animal.golem.SnowGolemModel`
-- `net.minecraft.client.model.animal.llama.BabyLlamaModel`
-- `net.minecraft.client.model.animal.llama.LlamaModel`
-- `net.minecraft.client.model.animal.nautilus.NautilusModel`
-- `net.minecraft.client.model.animal.panda.PandaModel`
-- `net.minecraft.client.model.animal.parrot.ParrotModel`
-- `net.minecraft.client.model.animal.parrot.ParrotModel.Pose`
-- `net.minecraft.client.model.animal.pig.BabyPigModel`
-- `net.minecraft.client.model.animal.pig.PigModel`
-- `net.minecraft.client.model.animal.rabbit.AdultRabbitModel`
-- `net.minecraft.client.model.animal.rabbit.BabyRabbitModel`
-- `net.minecraft.client.model.animal.rabbit.RabbitModel`
-- `net.minecraft.client.model.animal.sheep.BabySheepModel`
-- `net.minecraft.client.model.animal.sheep.SheepModel`
-- `net.minecraft.client.model.animal.sniffer.SnifferModel`
-- `net.minecraft.client.model.animal.squid.SquidModel`
-- `net.minecraft.client.model.animal.turtle.BabyTurtleModel`
-- `net.minecraft.client.model.animal.wolf.AdultWolfModel`
-- `net.minecraft.client.model.animal.wolf.BabyWolfModel`
-- `net.minecraft.client.model.animal.wolf.WolfModel`
 - `net.minecraft.client.model.geom.EntityModelSet`
-- `net.minecraft.client.model.geom.LayerDefinitions`
 - `net.minecraft.client.model.geom.ModelLayerLocation`
 - `net.minecraft.client.model.geom.ModelLayers`
 - `net.minecraft.client.model.geom.ModelPart`
 - `net.minecraft.client.model.geom.ModelPart.Cube`
-- `net.minecraft.client.model.geom.ModelPart.Polygon`
-- `net.minecraft.client.model.geom.ModelPart.Vertex`
-- `net.minecraft.client.model.geom.ModelPart.Visitor`
 - `net.minecraft.client.model.geom.PartNames`
 - `net.minecraft.client.model.geom.PartPose`
-- `net.minecraft.client.model.geom.builders.CubeDefinition`
 - `net.minecraft.client.model.geom.builders.CubeDeformation`
-- `net.minecraft.client.model.geom.builders.CubeListBuilder`
 - `net.minecraft.client.model.geom.builders.LayerDefinition`
 - `net.minecraft.client.model.geom.builders.MeshDefinition`
-- `net.minecraft.client.model.geom.builders.MeshTransformer`
 - `net.minecraft.client.model.geom.builders.PartDefinition`
-- `net.minecraft.client.model.geom.builders.UVPair`
-- `net.minecraft.client.model.monster.blaze.BlazeModel`
-- `net.minecraft.client.model.monster.breeze.BreezeModel`
-- `net.minecraft.client.model.monster.creaking.CreakingModel`
 - `net.minecraft.client.model.monster.creeper.CreeperModel`
-- `net.minecraft.client.model.monster.dragon.EnderDragonModel`
-- `net.minecraft.client.model.monster.enderman.EndermanModel`
-- `net.minecraft.client.model.monster.endermite.EndermiteModel`
-- `net.minecraft.client.model.monster.ghast.GhastModel`
-- `net.minecraft.client.model.monster.guardian.GuardianModel`
-- `net.minecraft.client.model.monster.hoglin.BabyHoglinModel`
-- `net.minecraft.client.model.monster.hoglin.HoglinModel`
-- `net.minecraft.client.model.monster.illager.IllagerModel`
-- `net.minecraft.client.model.monster.phantom.PhantomModel`
-- `net.minecraft.client.model.monster.piglin.AbstractPiglinModel`
-- `net.minecraft.client.model.monster.piglin.BabyPiglinModel`
-- `net.minecraft.client.model.monster.piglin.BabyZombifiedPiglinModel`
-- `net.minecraft.client.model.monster.ravager.RavagerModel`
-- `net.minecraft.client.model.monster.shulker.ShulkerModel`
-- `net.minecraft.client.model.monster.silverfish.SilverfishModel`
-- `net.minecraft.client.model.monster.skeleton.BoggedModel`
-- `net.minecraft.client.model.monster.skeleton.SkeletonModel`
-- `net.minecraft.client.model.monster.slime.MagmaCubeModel`
-- `net.minecraft.client.model.monster.slime.SlimeModel`
-- `net.minecraft.client.model.monster.slime.SulfurCubeModel`
-- `net.minecraft.client.model.monster.spider.SpiderModel`
-- `net.minecraft.client.model.monster.strider.AdultStriderModel`
-- `net.minecraft.client.model.monster.strider.BabyStriderModel`
-- `net.minecraft.client.model.monster.strider.StriderModel`
-- `net.minecraft.client.model.monster.vex.VexModel`
-- `net.minecraft.client.model.monster.warden.WardenModel`
-- `net.minecraft.client.model.monster.witch.WitchModel`
-- `net.minecraft.client.model.monster.wither.WitherBossModel`
-- `net.minecraft.client.model.monster.zombie.BabyDrownedModel`
-- `net.minecraft.client.model.monster.zombie.BabyZombieModel`
-- `net.minecraft.client.model.monster.zombie.BabyZombieVillagerModel`
-- `net.minecraft.client.model.monster.zombie.DrownedModel`
-- `net.minecraft.client.model.monster.zombie.ZombieVillagerModel`
-- `net.minecraft.client.model.npc.BabyVillagerModel`
-- `net.minecraft.client.model.npc.VillagerModel`
-- `net.minecraft.client.model.object.armorstand.ArmorStandArmorModel`
-- `net.minecraft.client.model.object.armorstand.ArmorStandModel`
-- `net.minecraft.client.model.object.banner.BannerFlagModel`
-- `net.minecraft.client.model.object.banner.BannerModel`
 - `net.minecraft.client.model.object.boat.BoatModel`
-- `net.minecraft.client.model.object.book.BookModel`
-- `net.minecraft.client.model.object.book.BookModel.State`
-- `net.minecraft.client.model.object.cart.MinecartModel`
-- `net.minecraft.client.model.object.chest.ChestModel`
-- `net.minecraft.client.model.object.equipment.ElytraModel`
-- `net.minecraft.client.model.object.leash.LeashKnotModel`
-- `net.minecraft.client.model.object.projectile.ShulkerBulletModel`
-- `net.minecraft.client.model.object.projectile.TridentModel`
-- `net.minecraft.client.model.object.skull.SkullModel`
 - `net.minecraft.client.model.object.skull.SkullModelBase`
-- `net.minecraft.client.model.object.skull.SkullModelBase.State`
-- `net.minecraft.client.model.player.PlayerCapeModel`
 - `net.minecraft.client.model.player.PlayerModel`
-- `net.minecraft.client.particle.BaseAshSmokeParticle`
-- `net.minecraft.client.particle.BubbleColumnUpParticle`
-- `net.minecraft.client.particle.BubbleColumnUpParticle.Provider`
-- `net.minecraft.client.particle.BubbleParticle`
-- `net.minecraft.client.particle.BubbleParticle.Provider`
-- `net.minecraft.client.particle.BubblePopParticle`
-- `net.minecraft.client.particle.DripParticle`
-- `net.minecraft.client.particle.DripParticle.DripHangParticle`
-- `net.minecraft.client.particle.DripParticle.DripLandParticle`
 - `net.minecraft.client.particle.DripParticle.DripstoneWaterFallProvider`
 - `net.minecraft.client.particle.DripParticle.DripstoneWaterHangProvider`
-- `net.minecraft.client.particle.DripParticle.FallAndLandParticle`
 - `net.minecraft.client.particle.DripParticle.WaterFallProvider`
 - `net.minecraft.client.particle.DripParticle.WaterHangProvider`
-- `net.minecraft.client.particle.DustColorTransitionParticle`
-- `net.minecraft.client.particle.FallingLeavesParticle`
-- `net.minecraft.client.particle.FallingLeavesParticle.CherryProvider`
 - `net.minecraft.client.particle.FireflyParticle`
-- `net.minecraft.client.particle.FireworkParticles`
-- `net.minecraft.client.particle.FireworkParticles.OverlayParticle`
-- `net.minecraft.client.particle.FireworkParticles.SparkParticle`
-- `net.minecraft.client.particle.FireworkParticles.Starter`
-- `net.minecraft.client.particle.FlameParticle`
-- `net.minecraft.client.particle.FlameParticle.Provider`
-- `net.minecraft.client.particle.FlyTowardsPositionParticle`
-- `net.minecraft.client.particle.FlyTowardsPositionParticle.EnchantProvider`
-- `net.minecraft.client.particle.FlyTowardsPositionParticle.VaultConnectionProvider`
-- `net.minecraft.client.particle.HeartParticle`
-- `net.minecraft.client.particle.HeartParticle.Provider`
 - `net.minecraft.client.particle.HugeExplosionParticle`
-- `net.minecraft.client.particle.LargeSmokeParticle`
-- `net.minecraft.client.particle.LargeSmokeParticle.Provider`
-- `net.minecraft.client.particle.NoRenderParticle`
 - `net.minecraft.client.particle.Particle`
-- `net.minecraft.client.particle.Particle.LifetimeAlpha`
-- `net.minecraft.client.particle.ParticleDescription`
 - `net.minecraft.client.particle.ParticleEngine`
 - `net.minecraft.client.particle.ParticleGroup`
 - `net.minecraft.client.particle.ParticleProvider`
 - `net.minecraft.client.particle.ParticleRenderType`
 - `net.minecraft.client.particle.ParticleResources`
 - `net.minecraft.client.particle.ParticleResources.MutableSpriteSet`
-- `net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration`
-- `net.minecraft.client.particle.QuadParticleGroup`
-- `net.minecraft.client.particle.RisingParticle`
 - `net.minecraft.client.particle.SimpleAnimatedParticle`
-- `net.minecraft.client.particle.SingleQuadParticle`
-- `net.minecraft.client.particle.SingleQuadParticle.FacingCameraMode`
 - `net.minecraft.client.particle.SingleQuadParticle.Layer`
-- `net.minecraft.client.particle.SmokeParticle`
-- `net.minecraft.client.particle.SmokeParticle.Provider`
 - `net.minecraft.client.particle.SonicBoomParticle`
 - `net.minecraft.client.particle.SpellParticle`
-- `net.minecraft.client.particle.SpellParticle.MobEffectProvider`
 - `net.minecraft.client.particle.SpriteSet`
-- `net.minecraft.client.particle.SuspendedParticle`
-- `net.minecraft.client.particle.SuspendedTownParticle`
-- `net.minecraft.client.particle.SuspendedTownParticle.HappyVillagerProvider`
 - `net.minecraft.client.particle.TerrainParticle`
-- `net.minecraft.client.particle.TerrainParticle.Provider`
-- `net.minecraft.client.particle.TrackingEmitter`
-- `net.minecraft.client.particle.TrialSpawnerDetectionParticle`
-- `net.minecraft.client.particle.TrialSpawnerDetectionParticle.Provider`
-- `net.minecraft.client.particle.WaterCurrentDownParticle`
-- `net.minecraft.client.particle.WaterCurrentDownParticle.Provider`
-- `net.minecraft.client.particle.WaterDropParticle`
-- `net.minecraft.client.particle.WaterDropParticle.Provider`
-- `net.minecraft.client.renderer.BindGroupLayouts`
 - `net.minecraft.client.renderer.BiomeColors`
-- `net.minecraft.client.renderer.CloudRenderer`
-- `net.minecraft.client.renderer.CloudRenderer.RelativeCameraPos`
-- `net.minecraft.client.renderer.CloudRenderer.TextureData`
-- `net.minecraft.client.renderer.DebugCrosshairRenderer`
 - `net.minecraft.client.renderer.DynamicGpuData`
-- `net.minecraft.client.renderer.DynamicGpuData.ChunkSectionInfo`
-- `net.minecraft.client.renderer.DynamicGpuData.Transform`
-- `net.minecraft.client.renderer.DynamicGpuDataStorage`
-- `net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData`
-- `net.minecraft.client.renderer.DynamicGpuDataStorageMapped`
 - `net.minecraft.client.renderer.EndFlashState`
-- `net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer`
 - `net.minecraft.client.renderer.GameRenderer`
-- `net.minecraft.client.renderer.GlobalSettingsUniform`
 - `net.minecraft.client.renderer.LevelRenderer`
 - `net.minecraft.client.renderer.LevelTargetBundle`
 - `net.minecraft.client.renderer.Lightmap`
 - `net.minecraft.client.renderer.MapRenderer`
-- `net.minecraft.client.renderer.MappableRingBuffer`
-- `net.minecraft.client.renderer.MultiblockChestResources`
 - `net.minecraft.client.renderer.OrderedSubmitNodeCollector`
 - `net.minecraft.client.renderer.PlayerSkinRenderCache`
 - `net.minecraft.client.renderer.PlayerSkinRenderCache.RenderInfo`
 - `net.minecraft.client.renderer.PostChain`
-- `net.minecraft.client.renderer.PostChain.TargetBundle`
-- `net.minecraft.client.renderer.PostPass`
-- `net.minecraft.client.renderer.PostPass.Input`
-- `net.minecraft.client.renderer.PostPass.TargetInput`
 - `net.minecraft.client.renderer.Projection`
 - `net.minecraft.client.renderer.ProjectionMatrixBuffer`
 - `net.minecraft.client.renderer.Rect2i`
 - `net.minecraft.client.renderer.RenderBuffers`
 - `net.minecraft.client.renderer.RenderPipelines`
 - `net.minecraft.client.renderer.SectionBufferBuilderPack`
-- `net.minecraft.client.renderer.SectionBufferBuilderPool`
-- `net.minecraft.client.renderer.SectionOcclusionGraph`
-- `net.minecraft.client.renderer.ShaderDefines`
-- `net.minecraft.client.renderer.ShaderDefines.Builder`
 - `net.minecraft.client.renderer.ShaderManager`
 - `net.minecraft.client.renderer.ShaderManager.Configs`
 - `net.minecraft.client.renderer.ShaderManager.PostChainCache`
 - `net.minecraft.client.renderer.Sheets`
-- `net.minecraft.client.renderer.SkyRenderer`
-- `net.minecraft.client.renderer.SpriteCoordinateExpander`
-- `net.minecraft.client.renderer.SpriteMapper`
-- `net.minecraft.client.renderer.StagedVertexBuffer`
-- `net.minecraft.client.renderer.StagedVertexBuffer.Draw`
-- `net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo`
-- `net.minecraft.client.renderer.SubmitNodeCollection`
 - `net.minecraft.client.renderer.SubmitNodeCollector`
 - `net.minecraft.client.renderer.SubmitNodeCollector.CustomGeometryRenderer`
 - `net.minecraft.client.renderer.SubmitNodeStorage`
-- `net.minecraft.client.renderer.ViewArea`
 - `net.minecraft.client.renderer.WeatherEffectRenderer`
 - `net.minecraft.client.renderer.WeatherEffectRenderer.ColumnInstance`
 - `net.minecraft.client.renderer.block.BlockAndTintGetter`
-- `net.minecraft.client.renderer.block.BlockModelLighter`
 - `net.minecraft.client.renderer.block.BlockModelRenderState`
 - `net.minecraft.client.renderer.block.BlockModelResolver`
 - `net.minecraft.client.renderer.block.BlockModelSet`
@@ -5566,7 +5162,6 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.block.BuiltInBlockModels`
 - `net.minecraft.client.renderer.block.BuiltInBlockModels.Builder`
 - `net.minecraft.client.renderer.block.BuiltInBlockModels.ModelFactory`
-- `net.minecraft.client.renderer.block.BuiltInBlockModels.SpecialModelFactory`
 - `net.minecraft.client.renderer.block.FluidModel`
 - `net.minecraft.client.renderer.block.FluidModel.Unbaked`
 - `net.minecraft.client.renderer.block.FluidRenderer`
@@ -5575,7 +5170,6 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.block.ModelBlockRenderer`
 - `net.minecraft.client.renderer.block.MovingBlockRenderState`
 - `net.minecraft.client.renderer.block.dispatch.BlockModelRotation`
-- `net.minecraft.client.renderer.block.dispatch.BlockModelRotation.WithUvLock`
 - `net.minecraft.client.renderer.block.dispatch.BlockStateModel`
 - `net.minecraft.client.renderer.block.dispatch.BlockStateModel.Unbaked`
 - `net.minecraft.client.renderer.block.dispatch.BlockStateModel.UnbakedRoot`
@@ -5584,7 +5178,6 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.block.dispatch.BlockStateModelPart`
 - `net.minecraft.client.renderer.block.dispatch.ModelState`
 - `net.minecraft.client.renderer.block.dispatch.SingleVariant`
-- `net.minecraft.client.renderer.block.dispatch.SingleVariant.Unbaked`
 - `net.minecraft.client.renderer.block.dispatch.Variant`
 - `net.minecraft.client.renderer.block.dispatch.Variant.SimpleModelState`
 - `net.minecraft.client.renderer.block.dispatch.VariantMutator`
@@ -5594,239 +5187,61 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.block.dispatch.multipart.KeyValueCondition`
 - `net.minecraft.client.renderer.block.dispatch.multipart.KeyValueCondition.Term`
 - `net.minecraft.client.renderer.block.dispatch.multipart.KeyValueCondition.Terms`
-- `net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel`
-- `net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel.Selector`
-- `net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel.SharedBakedState`
 - `net.minecraft.client.renderer.block.dispatch.multipart.Selector`
 - `net.minecraft.client.renderer.block.model.BlockDisplayContext`
 - `net.minecraft.client.renderer.block.model.BlockModel`
 - `net.minecraft.client.renderer.block.model.BlockModel.Unbaked`
-- `net.minecraft.client.renderer.block.model.BlockStateModelWrapper`
-- `net.minecraft.client.renderer.block.model.ConditionalBlockModel`
-- `net.minecraft.client.renderer.block.model.ConditionalBlockModel.Unbaked`
-- `net.minecraft.client.renderer.block.model.properties.conditional.ConditionalBlockModelProperty`
-- `net.minecraft.client.renderer.block.model.properties.conditional.IsXmas`
-- `net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer`
-- `net.minecraft.client.renderer.blockentity.BannerRenderer`
-- `net.minecraft.client.renderer.blockentity.BeaconRenderer`
-- `net.minecraft.client.renderer.blockentity.BellRenderer`
-- `net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher`
 - `net.minecraft.client.renderer.blockentity.BlockEntityRenderer`
 - `net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider`
 - `net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context`
 - `net.minecraft.client.renderer.blockentity.BlockEntityRenderers`
 - `net.minecraft.client.renderer.blockentity.BrushableBlockRenderer`
-- `net.minecraft.client.renderer.blockentity.ChestRenderer`
-- `net.minecraft.client.renderer.blockentity.CopperGolemStatueBlockRenderer`
-- `net.minecraft.client.renderer.blockentity.DecoratedPotRenderer`
-- `net.minecraft.client.renderer.blockentity.DecoratedPotRenderer.SideSprite`
-- `net.minecraft.client.renderer.blockentity.EnchantTableRenderer`
-- `net.minecraft.client.renderer.blockentity.HangingSignRenderer`
-- `net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer`
 - `net.minecraft.client.renderer.blockentity.SkullBlockRenderer`
-- `net.minecraft.client.renderer.blockentity.StandingSignRenderer`
-- `net.minecraft.client.renderer.blockentity.TheEndPortalRenderer`
-- `net.minecraft.client.renderer.blockentity.WallAndGroundTransformations`
-- `net.minecraft.client.renderer.blockentity.state.BeaconRenderState`
-- `net.minecraft.client.renderer.blockentity.state.BeaconRenderState.Section`
 - `net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState`
-- `net.minecraft.client.renderer.blockentity.state.BrushableBlockRenderState`
-- `net.minecraft.client.renderer.blockentity.state.ChestRenderState`
-- `net.minecraft.client.renderer.blockentity.state.ChestRenderState.ChestMaterialType`
-- `net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState`
-- `net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState`
-- `net.minecraft.client.renderer.blockentity.state.EndPortalRenderState`
 - `net.minecraft.client.renderer.blockentity.state.PistonHeadRenderState`
-- `net.minecraft.client.renderer.blockentity.state.ShulkerBoxRenderState`
-- `net.minecraft.client.renderer.blockentity.state.SignRenderState`
 - `net.minecraft.client.renderer.chunk.ChunkSectionLayer`
-- `net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup`
-- `net.minecraft.client.renderer.chunk.ChunkSectionsToRender`
-- `net.minecraft.client.renderer.chunk.CompiledSectionMesh`
-- `net.minecraft.client.renderer.chunk.RenderRegionCache`
 - `net.minecraft.client.renderer.chunk.RenderSectionRegion`
 - `net.minecraft.client.renderer.chunk.SectionCompiler`
 - `net.minecraft.client.renderer.chunk.SectionCompiler.Results`
-- `net.minecraft.client.renderer.chunk.SectionMesh`
-- `net.minecraft.client.renderer.chunk.SectionMesh.SectionDraw`
-- `net.minecraft.client.renderer.chunk.SectionRenderDispatcher`
-- `net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection`
-- `net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSectionBufferSlice`
-- `net.minecraft.client.renderer.chunk.VisGraph`
-- `net.minecraft.client.renderer.chunk.VisibilitySet`
 - `net.minecraft.client.renderer.culling.Frustum`
 - `net.minecraft.client.renderer.debug.DebugRenderer`
 - `net.minecraft.client.renderer.debug.DebugRenderer.SimpleDebugRenderer`
-- `net.minecraft.client.renderer.debug.GameTestBlockHighlightRenderer`
-- `net.minecraft.client.renderer.debug.GameTestBlockHighlightRenderer.Marker`
-- `net.minecraft.client.renderer.entity.AbstractBoatRenderer`
-- `net.minecraft.client.renderer.entity.AbstractMinecartRenderer`
-- `net.minecraft.client.renderer.entity.AbstractSkeletonRenderer`
-- `net.minecraft.client.renderer.entity.AgeableMobRenderer`
 - `net.minecraft.client.renderer.entity.ArmorModelSet`
-- `net.minecraft.client.renderer.entity.AxolotlRenderer`
-- `net.minecraft.client.renderer.entity.BeeRenderer`
 - `net.minecraft.client.renderer.entity.BoatRenderer`
-- `net.minecraft.client.renderer.entity.CatRenderer`
-- `net.minecraft.client.renderer.entity.ChickenRenderer`
-- `net.minecraft.client.renderer.entity.CowRenderer`
-- `net.minecraft.client.renderer.entity.CreeperRenderer`
 - `net.minecraft.client.renderer.entity.DisplayRenderer`
-- `net.minecraft.client.renderer.entity.EndCrystalRenderer`
-- `net.minecraft.client.renderer.entity.EnderDragonRenderer`
-- `net.minecraft.client.renderer.entity.EntityRenderDispatcher`
 - `net.minecraft.client.renderer.entity.EntityRenderer`
 - `net.minecraft.client.renderer.entity.EntityRendererProvider`
 - `net.minecraft.client.renderer.entity.EntityRendererProvider.Context`
-- `net.minecraft.client.renderer.entity.EntityRenderers`
-- `net.minecraft.client.renderer.entity.FishingHookRenderer`
-- `net.minecraft.client.renderer.entity.FoxRenderer`
-- `net.minecraft.client.renderer.entity.FrogRenderer`
-- `net.minecraft.client.renderer.entity.GhastRenderer`
-- `net.minecraft.client.renderer.entity.GuardianRenderer`
-- `net.minecraft.client.renderer.entity.HorseRenderer`
 - `net.minecraft.client.renderer.entity.HumanoidMobRenderer`
-- `net.minecraft.client.renderer.entity.IllagerRenderer`
-- `net.minecraft.client.renderer.entity.ItemEntityRenderer`
-- `net.minecraft.client.renderer.entity.ItemFrameRenderer`
-- `net.minecraft.client.renderer.entity.LeashKnotRenderer`
-- `net.minecraft.client.renderer.entity.LightningBoltRenderer`
-- `net.minecraft.client.renderer.entity.LlamaRenderer`
-- `net.minecraft.client.renderer.entity.MinecartRenderer`
 - `net.minecraft.client.renderer.entity.MobRenderer`
-- `net.minecraft.client.renderer.entity.MushroomCowRenderer`
-- `net.minecraft.client.renderer.entity.PandaRenderer`
-- `net.minecraft.client.renderer.entity.ParrotRenderer`
-- `net.minecraft.client.renderer.entity.PigRenderer`
-- `net.minecraft.client.renderer.entity.PufferfishRenderer`
-- `net.minecraft.client.renderer.entity.RabbitRenderer`
 - `net.minecraft.client.renderer.entity.RenderLayerParent`
-- `net.minecraft.client.renderer.entity.SalmonRenderer`
-- `net.minecraft.client.renderer.entity.ShulkerBulletRenderer`
-- `net.minecraft.client.renderer.entity.ShulkerRenderer`
-- `net.minecraft.client.renderer.entity.StriderRenderer`
-- `net.minecraft.client.renderer.entity.ThrownItemRenderer`
-- `net.minecraft.client.renderer.entity.ThrownTridentRenderer`
-- `net.minecraft.client.renderer.entity.TropicalFishRenderer`
-- `net.minecraft.client.renderer.entity.UndeadHorseRenderer`
-- `net.minecraft.client.renderer.entity.VexRenderer`
-- `net.minecraft.client.renderer.entity.VillagerRenderer`
-- `net.minecraft.client.renderer.entity.WitherBossRenderer`
-- `net.minecraft.client.renderer.entity.WitherSkullRenderer`
-- `net.minecraft.client.renderer.entity.WolfRenderer`
-- `net.minecraft.client.renderer.entity.ZombieRenderer`
-- `net.minecraft.client.renderer.entity.ZombieVillagerRenderer`
-- `net.minecraft.client.renderer.entity.layers.ArrowLayer`
-- `net.minecraft.client.renderer.entity.layers.BeeStingerLayer`
-- `net.minecraft.client.renderer.entity.layers.CapeLayer`
-- `net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer`
 - `net.minecraft.client.renderer.entity.layers.CustomHeadLayer`
-- `net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer`
 - `net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer`
 - `net.minecraft.client.renderer.entity.layers.EyesLayer`
 - `net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer`
-- `net.minecraft.client.renderer.entity.layers.ItemInHandLayer`
-- `net.minecraft.client.renderer.entity.layers.LivingEntityEmissiveLayer`
-- `net.minecraft.client.renderer.entity.layers.LivingEntityEmissiveLayer.AlphaFunction`
-- `net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer`
 - `net.minecraft.client.renderer.entity.layers.RenderLayer`
-- `net.minecraft.client.renderer.entity.layers.SimpleEquipmentLayer`
-- `net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer`
-- `net.minecraft.client.renderer.entity.layers.StuckInBodyLayer`
-- `net.minecraft.client.renderer.entity.layers.StuckInBodyLayer.PlacementStyle`
-- `net.minecraft.client.renderer.entity.layers.WingsLayer`
 - `net.minecraft.client.renderer.entity.player.AvatarRenderer`
-- `net.minecraft.client.renderer.entity.state.ArmadilloRenderState`
 - `net.minecraft.client.renderer.entity.state.ArmedEntityRenderState`
 - `net.minecraft.client.renderer.entity.state.ArmorStandRenderState`
-- `net.minecraft.client.renderer.entity.state.BatRenderState`
-- `net.minecraft.client.renderer.entity.state.BoatRenderState`
-- `net.minecraft.client.renderer.entity.state.CamelRenderState`
-- `net.minecraft.client.renderer.entity.state.ChickenRenderState`
-- `net.minecraft.client.renderer.entity.state.CowRenderState`
-- `net.minecraft.client.renderer.entity.state.CreeperRenderState`
-- `net.minecraft.client.renderer.entity.state.EndCrystalRenderState`
-- `net.minecraft.client.renderer.entity.state.EnderDragonRenderState`
 - `net.minecraft.client.renderer.entity.state.EntityRenderState`
-- `net.minecraft.client.renderer.entity.state.EntityRenderState.LeashState`
-- `net.minecraft.client.renderer.entity.state.EntityRenderState.ShadowPiece`
-- `net.minecraft.client.renderer.entity.state.EquineRenderState`
-- `net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState`
-- `net.minecraft.client.renderer.entity.state.FrogRenderState`
-- `net.minecraft.client.renderer.entity.state.GoatRenderState`
-- `net.minecraft.client.renderer.entity.state.GuardianRenderState`
 - `net.minecraft.client.renderer.entity.state.HumanoidRenderState`
-- `net.minecraft.client.renderer.entity.state.IllagerRenderState`
-- `net.minecraft.client.renderer.entity.state.ItemClusterRenderState`
-- `net.minecraft.client.renderer.entity.state.ItemEntityRenderState`
-- `net.minecraft.client.renderer.entity.state.ItemFrameRenderState`
-- `net.minecraft.client.renderer.entity.state.LightningBoltRenderState`
-- `net.minecraft.client.renderer.entity.state.MinecartRenderState`
 - `net.minecraft.client.renderer.entity.state.MushroomCowRenderState`
 - `net.minecraft.client.renderer.entity.state.PaintingRenderState`
-- `net.minecraft.client.renderer.entity.state.ParrotRenderState`
-- `net.minecraft.client.renderer.entity.state.PigRenderState`
-- `net.minecraft.client.renderer.entity.state.SkeletonRenderState`
 - `net.minecraft.client.renderer.entity.state.SlimeRenderState`
-- `net.minecraft.client.renderer.entity.state.SquidRenderState`
-- `net.minecraft.client.renderer.entity.state.SulfurCubeRenderState`
-- `net.minecraft.client.renderer.entity.state.ThrownItemRenderState`
-- `net.minecraft.client.renderer.entity.state.WitherRenderState`
-- `net.minecraft.client.renderer.entity.state.WolfRenderState`
-- `net.minecraft.client.renderer.entity.state.ZombieRenderState`
-- `net.minecraft.client.renderer.entity.state.ZombieVillagerRenderState`
 - `net.minecraft.client.renderer.extract.LevelExtractor`
-- `net.minecraft.client.renderer.feature.BlockModelFeatureRenderer`
-- `net.minecraft.client.renderer.feature.BlockModelFeatureRenderer.Submit`
-- `net.minecraft.client.renderer.feature.CustomFeatureRenderer`
-- `net.minecraft.client.renderer.feature.CustomFeatureRenderer.Submit`
-- `net.minecraft.client.renderer.feature.FeatureFrameContext`
 - `net.minecraft.client.renderer.feature.FeatureRenderDispatcher`
 - `net.minecraft.client.renderer.feature.FeatureRenderDispatcher.PreparedFrame`
-- `net.minecraft.client.renderer.feature.FeatureRenderer`
-- `net.minecraft.client.renderer.feature.FeatureRendererMap`
-- `net.minecraft.client.renderer.feature.FeatureRendererType`
-- `net.minecraft.client.renderer.feature.FlameFeatureRenderer`
-- `net.minecraft.client.renderer.feature.FlameFeatureRenderer.Submit`
-- `net.minecraft.client.renderer.feature.ItemFeatureRenderer`
-- `net.minecraft.client.renderer.feature.ItemFeatureRenderer.Submit`
 - `net.minecraft.client.renderer.feature.ModelFeatureRenderer`
 - `net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay`
 - `net.minecraft.client.renderer.feature.ModelFeatureRenderer.Submit`
-- `net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer`
-- `net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer`
-- `net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.PreparedGroup`
-- `net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer.Submit`
 - `net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer`
-- `net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer.Group`
-- `net.minecraft.client.renderer.feature.ShadowFeatureRenderer`
-- `net.minecraft.client.renderer.feature.ShadowFeatureRenderer.Submit`
-- `net.minecraft.client.renderer.feature.TextFeatureRenderer`
-- `net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit`
-- `net.minecraft.client.renderer.feature.phase.FeatureRenderPhase`
-- `net.minecraft.client.renderer.feature.phase.FeatureRenderPhase.Output`
-- `net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase`
-- `net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase.FeatureSubmits`
-- `net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase`
-- `net.minecraft.client.renderer.feature.submit.BatchableSubmit`
-- `net.minecraft.client.renderer.feature.submit.SubmitNode`
-- `net.minecraft.client.renderer.feature.submit.TranslucentSubmit`
 - `net.minecraft.client.renderer.fog.FogData`
-- `net.minecraft.client.renderer.fog.FogRenderer`
-- `net.minecraft.client.renderer.fog.FogRenderer.FogMode`
-- `net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment`
-- `net.minecraft.client.renderer.fog.environment.FogEnvironment`
 - `net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives`
-- `net.minecraft.client.renderer.item.BundleSelectedItemSpecialRenderer`
-- `net.minecraft.client.renderer.item.BundleSelectedItemSpecialRenderer.Unbaked`
 - `net.minecraft.client.renderer.item.ClientItem`
 - `net.minecraft.client.renderer.item.ClientItem.Properties`
 - `net.minecraft.client.renderer.item.CompositeModel`
 - `net.minecraft.client.renderer.item.CompositeModel.Unbaked`
-- `net.minecraft.client.renderer.item.ConditionalItemModel`
-- `net.minecraft.client.renderer.item.ConditionalItemModel.Unbaked`
 - `net.minecraft.client.renderer.item.CuboidItemModelWrapper`
-- `net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked`
 - `net.minecraft.client.renderer.item.EmptyModel`
 - `net.minecraft.client.renderer.item.EmptyModel.Unbaked`
 - `net.minecraft.client.renderer.item.ItemModel`
@@ -5837,50 +5252,22 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.item.ItemStackRenderState`
 - `net.minecraft.client.renderer.item.ItemStackRenderState.FoilType`
 - `net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState`
-- `net.minecraft.client.renderer.item.MissingItemModel`
 - `net.minecraft.client.renderer.item.ModelRenderProperties`
-- `net.minecraft.client.renderer.item.RangeSelectItemModel`
-- `net.minecraft.client.renderer.item.RangeSelectItemModel.Entry`
-- `net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked`
-- `net.minecraft.client.renderer.item.SelectItemModel`
-- `net.minecraft.client.renderer.item.SelectItemModel.SwitchCase`
-- `net.minecraft.client.renderer.item.SelectItemModel.Unbaked`
-- `net.minecraft.client.renderer.item.SelectItemModel.UnbakedSwitch`
 - `net.minecraft.client.renderer.item.SpecialModelWrapper`
 - `net.minecraft.client.renderer.item.SpecialModelWrapper.Unbaked`
 - `net.minecraft.client.renderer.item.TrackingItemStackRenderState`
-- `net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties`
 - `net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty`
-- `net.minecraft.client.renderer.item.properties.conditional.CustomModelDataProperty`
-- `net.minecraft.client.renderer.item.properties.conditional.ItemModelPropertyTest`
-- `net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty`
-- `net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper`
-- `net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper.Wobbler`
-- `net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties`
 - `net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty`
-- `net.minecraft.client.renderer.item.properties.select.CustomModelDataProperty`
 - `net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties`
 - `net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty`
 - `net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty.Type`
-- `net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty`
 - `net.minecraft.client.renderer.oit.OitPipelineSet`
-- `net.minecraft.client.renderer.oit.OitPipelineSet.Builder`
-- `net.minecraft.client.renderer.oit.OitRenderPassProvider`
-- `net.minecraft.client.renderer.oit.OitRenderPassProvider.Parameters`
-- `net.minecraft.client.renderer.oit.OitStage`
 - `net.minecraft.client.renderer.rendertype.LayeringTransform`
-- `net.minecraft.client.renderer.rendertype.PreparedRenderType`
-- `net.minecraft.client.renderer.rendertype.PreparedRenderType.Texture`
 - `net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty`
 - `net.minecraft.client.renderer.rendertype.RenderSetup.TextureBinding`
 - `net.minecraft.client.renderer.rendertype.RenderType`
 - `net.minecraft.client.renderer.rendertype.RenderTypes`
-- `net.minecraft.client.renderer.rendertype.TextureTransform`
-- `net.minecraft.client.renderer.special.ChestSpecialRenderer`
-- `net.minecraft.client.renderer.special.ChestSpecialRenderer.Unbaked`
 - `net.minecraft.client.renderer.special.NoDataSpecialModelRenderer`
-- `net.minecraft.client.renderer.special.ShieldSpecialRenderer`
-- `net.minecraft.client.renderer.special.SkullSpecialRenderer`
 - `net.minecraft.client.renderer.special.SpecialModelRenderer`
 - `net.minecraft.client.renderer.special.SpecialModelRenderer.BakingContext`
 - `net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked`
@@ -5888,55 +5275,34 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.state.GameRenderState`
 - `net.minecraft.client.renderer.state.LightmapRenderState`
 - `net.minecraft.client.renderer.state.MapRenderState`
-- `net.minecraft.client.renderer.state.MapRenderState.MapDecorationRenderState`
 - `net.minecraft.client.renderer.state.OptionsRenderState`
 - `net.minecraft.client.renderer.state.WindowRenderState`
 - `net.minecraft.client.renderer.state.gui.BlitRenderState`
 - `net.minecraft.client.renderer.state.gui.GuiElementRenderState`
 - `net.minecraft.client.renderer.state.gui.GuiItemRenderState`
 - `net.minecraft.client.renderer.state.gui.GuiRenderState`
-- `net.minecraft.client.renderer.state.gui.GuiRenderState.Node`
-- `net.minecraft.client.renderer.state.gui.GuiRenderState.TraverseRange`
 - `net.minecraft.client.renderer.state.gui.GuiTextRenderState`
-- `net.minecraft.client.renderer.state.gui.ScreenArea`
 - `net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState`
 - `net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState`
-- `net.minecraft.client.renderer.state.level.BlockBreakingRenderState`
 - `net.minecraft.client.renderer.state.level.BlockOutlineRenderState`
 - `net.minecraft.client.renderer.state.level.CameraEntityRenderState`
 - `net.minecraft.client.renderer.state.level.CameraRenderState`
-- `net.minecraft.client.renderer.state.level.ChunkLoadingRenderState`
-- `net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState`
-- `net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState.HandRenderSelection`
 - `net.minecraft.client.renderer.state.level.LevelRenderState`
-- `net.minecraft.client.renderer.state.level.ParticleGroupRenderState`
-- `net.minecraft.client.renderer.state.level.ParticlesRenderState`
 - `net.minecraft.client.renderer.state.level.PlayerRenderState`
-- `net.minecraft.client.renderer.state.level.PlayerRenderState.BlockOverlay`
-- `net.minecraft.client.renderer.state.level.PlayerRenderState.WaterOverlay`
 - `net.minecraft.client.renderer.state.level.QuadParticleRenderState`
-- `net.minecraft.client.renderer.state.level.QuadParticleRenderState.ParticleConsumer`
 - `net.minecraft.client.renderer.state.level.SkyRenderState`
 - `net.minecraft.client.renderer.texture.AbstractTexture`
-- `net.minecraft.client.renderer.texture.Dumpable`
 - `net.minecraft.client.renderer.texture.DynamicTexture`
-- `net.minecraft.client.renderer.texture.MipmapStrategy`
 - `net.minecraft.client.renderer.texture.MissingTextureAtlasSprite`
 - `net.minecraft.client.renderer.texture.OverlayTexture`
 - `net.minecraft.client.renderer.texture.ReloadableTexture`
 - `net.minecraft.client.renderer.texture.SimpleTexture`
 - `net.minecraft.client.renderer.texture.SkinTextureDownloader`
 - `net.minecraft.client.renderer.texture.SpriteContents`
-- `net.minecraft.client.renderer.texture.SpriteContents.AnimatedTexture`
-- `net.minecraft.client.renderer.texture.SpriteContents.AnimationState`
-- `net.minecraft.client.renderer.texture.SpriteContents.FrameInfo`
 - `net.minecraft.client.renderer.texture.SpriteLoader`
 - `net.minecraft.client.renderer.texture.SpriteLoader.Preparations`
 - `net.minecraft.client.renderer.texture.Stitcher`
 - `net.minecraft.client.renderer.texture.Stitcher.Entry`
-- `net.minecraft.client.renderer.texture.Stitcher.Holder`
-- `net.minecraft.client.renderer.texture.Stitcher.SpriteLoader`
-- `net.minecraft.client.renderer.texture.StitcherException`
 - `net.minecraft.client.renderer.texture.TextureAtlas`
 - `net.minecraft.client.renderer.texture.TextureAtlasSprite`
 - `net.minecraft.client.renderer.texture.TextureContents`
@@ -5944,14 +5310,9 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.renderer.texture.TextureManager.PendingReload`
 - `net.minecraft.client.renderer.texture.TickableTexture`
 - `net.minecraft.client.renderer.texture.UvMapping`
-- `net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader`
 - `net.minecraft.client.renderer.texture.atlas.SpriteSource`
-- `net.minecraft.client.renderer.texture.atlas.SpriteSource.DiscardableLoader`
-- `net.minecraft.client.renderer.texture.atlas.SpriteSource.Output`
-- `net.minecraft.client.renderer.texture.atlas.SpriteSourceList`
 - `net.minecraft.client.renderer.texture.atlas.sources.DirectoryLister`
 - `net.minecraft.client.renderer.texture.atlas.sources.SingleFile`
-- `net.minecraft.client.resources.model.BlockStateDefinitions`
 - `net.minecraft.client.resources.model.BlockStateModelLoader`
 - `net.minecraft.client.resources.model.BlockStateModelLoader.LoadedBlockStateModelDispatcher`
 - `net.minecraft.client.resources.model.BlockStateModelLoader.LoadedModels`
@@ -5966,44 +5327,22 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.resources.model.EquipmentClientInfo.TrimOverride`
 - `net.minecraft.client.resources.model.EquipmentClientInfo.TrimPredicate`
 - `net.minecraft.client.resources.model.ModelBaker`
-- `net.minecraft.client.resources.model.ModelBaker.Interner`
-- `net.minecraft.client.resources.model.ModelBaker.SharedOperationKey`
 - `net.minecraft.client.resources.model.ModelBakery`
 - `net.minecraft.client.resources.model.ModelBakery.BakingResult`
-- `net.minecraft.client.resources.model.ModelBakery.InternerImpl`
-- `net.minecraft.client.resources.model.ModelBakery.MissingModels`
 - `net.minecraft.client.resources.model.ModelBakery.ModelBakerImpl`
 - `net.minecraft.client.resources.model.ModelDebugName`
 - `net.minecraft.client.resources.model.ModelDiscovery`
-- `net.minecraft.client.resources.model.ModelDiscovery.ModelWrapper`
 - `net.minecraft.client.resources.model.ModelManager`
-- `net.minecraft.client.resources.model.ModelManager.ResolvedModels`
 - `net.minecraft.client.resources.model.ResolvableModel`
 - `net.minecraft.client.resources.model.ResolvableModel.Resolver`
 - `net.minecraft.client.resources.model.ResolvedModel`
 - `net.minecraft.client.resources.model.SimpleModelWrapper`
 - `net.minecraft.client.resources.model.UnbakedModel`
 - `net.minecraft.client.resources.model.UnbakedModel.GuiLight`
-- `net.minecraft.client.resources.model.cuboid.CuboidFace`
-- `net.minecraft.client.resources.model.cuboid.CuboidFace.UVs`
-- `net.minecraft.client.resources.model.cuboid.CuboidModel`
-- `net.minecraft.client.resources.model.cuboid.CuboidModel.Deserializer`
-- `net.minecraft.client.resources.model.cuboid.CuboidModelElement`
-- `net.minecraft.client.resources.model.cuboid.CuboidModelElement.Deserializer`
-- `net.minecraft.client.resources.model.cuboid.CuboidRotation`
-- `net.minecraft.client.resources.model.cuboid.CuboidRotation.EulerXYZRotation`
-- `net.minecraft.client.resources.model.cuboid.CuboidRotation.RotationValue`
-- `net.minecraft.client.resources.model.cuboid.CuboidRotation.SingleAxisRotation`
-- `net.minecraft.client.resources.model.cuboid.FaceBakery`
-- `net.minecraft.client.resources.model.cuboid.ItemModelGenerator`
-- `net.minecraft.client.resources.model.cuboid.ItemModelGenerator.SideDirection`
 - `net.minecraft.client.resources.model.cuboid.ItemTransform`
 - `net.minecraft.client.resources.model.cuboid.ItemTransform.Deserializer`
 - `net.minecraft.client.resources.model.cuboid.ItemTransforms`
-- `net.minecraft.client.resources.model.cuboid.MissingCuboidModel`
-- `net.minecraft.client.resources.model.cuboid.UnbakedCuboidGeometry`
 - `net.minecraft.client.resources.model.geometry.BakedQuad`
-- `net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags`
 - `net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo`
 - `net.minecraft.client.resources.model.geometry.ItemQuads`
 - `net.minecraft.client.resources.model.geometry.QuadCollection`
@@ -6012,22 +5351,16 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.client.resources.model.sprite.AtlasManager`
 - `net.minecraft.client.resources.model.sprite.AtlasManager.AtlasConfig`
 - `net.minecraft.client.resources.model.sprite.AtlasManager.AtlasEntry`
-- `net.minecraft.client.resources.model.sprite.AtlasManager.PendingStitchResults`
-- `net.minecraft.client.resources.model.sprite.Material`
 - `net.minecraft.client.resources.model.sprite.Material.Baked`
-- `net.minecraft.client.resources.model.sprite.MaterialBaker`
 - `net.minecraft.client.resources.model.sprite.SpriteGetter`
-- `net.minecraft.client.resources.model.sprite.SpriteId`
 - `net.minecraft.client.resources.model.sprite.TextureSlots`
 - `net.minecraft.client.resources.model.sprite.TextureSlots.Data`
 - `net.minecraft.client.resources.model.sprite.TextureSlots.Data.Builder`
-- `net.minecraft.client.resources.model.sprite.TextureSlots.Reference`
 - `net.minecraft.client.resources.model.sprite.TextureSlots.Resolver`
-- `net.minecraft.client.resources.model.sprite.TextureSlots.SlotContents`
-- `net.minecraft.client.resources.model.sprite.TextureSlots.Value`
 
-## Classes the game's jars don't have (53)
+## Classes the game's jars don't have (83)
 - `com.mojang.blaze3d.opengl.GlCommandEncoder`
+- `com.mojang.blaze3d.pipeline.RenderPipeline`
 - `com.mojang.jtracy.MemoryPool`
 - `com.mojang.jtracy.TracyClient`
 - `com.mojang.jtracy.Zone`
@@ -6035,38 +5368,63 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `com.mojang.text2speech.Narrator.InitializeException`
 - `com.mojang.text2speech.NarratorLinux`
 - `com.mojang.text2speech.OperatingSystem`
-- `io.netty.channel.Channel`
-- `io.netty.channel.ChannelDuplexHandler`
-- `io.netty.channel.ChannelHandlerContext`
-- `io.netty.channel.ChannelOutboundHandlerAdapter`
-- `io.netty.channel.EventLoopGroup`
+- `kiln.test.widener.Checks.Hidden`
+- `net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.EndExtraction`
 - `net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback`
+- `net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries`
+- `net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents`
+- `net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries`
 - `net.minecraft.class_1041`
 - `net.minecraft.class_1132`
 - `net.minecraft.class_124`
 - `net.minecraft.class_156`
 - `net.minecraft.class_156.class_158`
+- `net.minecraft.class_1747`
+- `net.minecraft.class_1792`
+- `net.minecraft.class_1792.class_1793`
 - `net.minecraft.class_1928`
 - `net.minecraft.class_1928.class_4310`
 - `net.minecraft.class_1928.class_4313`
 - `net.minecraft.class_1928.class_4315`
+- `net.minecraft.class_1935`
 - `net.minecraft.class_1937`
 - `net.minecraft.class_2168`
 - `net.minecraft.class_2170`
+- `net.minecraft.class_2248`
+- `net.minecraft.class_2378`
+- `net.minecraft.class_2431`
+- `net.minecraft.class_2498`
+- `net.minecraft.class_2558`
+- `net.minecraft.class_2558.class_2559`
 - `net.minecraft.class_2561`
+- `net.minecraft.class_2583`
+- `net.minecraft.class_2893`
+- `net.minecraft.class_2893.class_2895`
 - `net.minecraft.class_2960`
 - `net.minecraft.class_310`
 - `net.minecraft.class_327`
 - `net.minecraft.class_332`
+- `net.minecraft.class_3620`
 - `net.minecraft.class_364`
 - `net.minecraft.class_407`
 - `net.minecraft.class_437`
+- `net.minecraft.class_4970`
+- `net.minecraft.class_4970.class_2251`
 - `net.minecraft.class_5219`
 - `net.minecraft.class_5250`
 - `net.minecraft.class_5321`
 - `net.minecraft.class_5348`
+- `net.minecraft.class_6017`
+- `net.minecraft.class_6019`
+- `net.minecraft.class_634`
 - `net.minecraft.class_638`
+- `net.minecraft.class_746`
+- `net.minecraft.class_7706`
+- `net.minecraft.class_7922`
+- `net.minecraft.class_7923`
+- `net.minecraft.class_7924`
 - `net.minecraft.class_8028`
+- `net.minecraft.client.gui.GuiPipeline`
 - `net.minecraft.client.particle.ParticleEngine.SpriteParticleRegistration`
 - `net.minecraft.launchwrapper.IClassTransformer`
 - `net.minecraft.launchwrapper.LaunchClassLoader`
@@ -6074,19 +5432,29 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.world.level.GameRules`
 - `net.minecraft.world.level.GameRules.BooleanValue`
 - `org.lwjgl.PointerBuffer`
+- `org.lwjgl.opengl.GLCapabilities`
 - `org.lwjgl.sdl.SDL_DisplayMode`
+- `org.lwjgl.system.MemoryStack`
 - `org.lwjgl.system.Struct`
 - `org.lwjgl.vulkan.VkCommandBuffer`
 - `org.lwjgl.vulkan.VkDevice`
+- `org.lwjgl.vulkan.VkInstance`
+- `org.lwjgl.vulkan.VkInstanceCreateInfo`
 - `org.lwjgl.vulkan.VkPhysicalDevice`
 - `org.lwjgl.vulkan.VkQueue`
 
-## Dropped because they didn't compile (371)
+## Dropped because they didn't compile (260)
 - `net.minecraft.world.level.dimension.DimensionType.skybox` Lnet/minecraft/world/level/dimension/DimensionType$Skybox;: field declaration must be static
 - `net.minecraft.world.level.dimension.DimensionType.cardinalLightType` Lnet/minecraft/world/level/CardinalLighting$Type;: field declaration must be static
 - `net.minecraft.world.level.dimension.DimensionType.attributes` Lnet/minecraft/world/attribute/EnvironmentAttributeMap;: field declaration must be static
+- `net.minecraft.advancements.predicates.MobEffectsPredicate.effectMap` Ljava/util/Map;: field declaration must be static
+- `net.minecraft.client.gui.components.MultilineTextField.StringView.beginIndex` I: field declaration must be static
+- `net.minecraft.client.gui.components.MultilineTextField.StringView.endIndex` I: field declaration must be static
+- `net.minecraft.client.gui.render.GuiRenderer.Draw.draw` Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;: field declaration must be static
+- `net.minecraft.client.gui.render.GuiRenderer.Draw.pipeline` Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;: field declaration must be static
+- `net.minecraft.client.gui.render.GuiRenderer.Draw.textureSetup` Lnet/minecraft/client/gui/render/TextureSetup;: field declaration must be static
+- `net.minecraft.client.gui.render.GuiRenderer.Draw.scissorArea` Lnet/minecraft/client/gui/navigation/ScreenRectangle;: field declaration must be static
 - `net.minecraft.client.gui.screens.recipebook.GhostSlots.GhostSlot.isResultSlot` Z: field declaration must be static
-- `net.minecraft.client.model.geom.ModelPart.Polygon.vertices` [Lnet/minecraft/client/model/geom/ModelPart$Vertex;: field declaration must be static
 - `net.minecraft.client.renderer.SpriteCoordinateExpander.delegate` Lcom/mojang/blaze3d/vertex/VertexConsumer;: field declaration must be static
 - `net.minecraft.client.renderer.rendertype.RenderSetup.TextureBinding.location` Lnet/minecraft/resources/Identifier;: field declaration must be static
 - `net.minecraft.client.renderer.texture.Stitcher.Holder.width` I: field declaration must be static
@@ -6099,10 +5467,6 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.server.packs.resources.ProfiledReloadInstance.State.preparationNanos` Ljava/util/concurrent/atomic/AtomicLong;: field declaration must be static
 - `net.minecraft.server.packs.resources.ProfiledReloadInstance.State.reloadNanos` Ljava/util/concurrent/atomic/AtomicLong;: field declaration must be static
 - `net.minecraft.world.level.LevelSettings.levelName` Ljava/lang/String;: field declaration must be static
-- `net.minecraft.world.level.biome.Biome.ClimateSettings.hasPrecipitation` Z: field declaration must be static
-- `net.minecraft.world.level.biome.Biome.ClimateSettings.temperature` F: field declaration must be static
-- `net.minecraft.world.level.biome.Biome.ClimateSettings.temperatureModifier` Lnet/minecraft/world/level/biome/Biome$TemperatureModifier;: field declaration must be static
-- `net.minecraft.world.level.biome.Biome.ClimateSettings.downfall` F: field declaration must be static
 - `net.minecraft.world.level.biome.BiomeSpecialEffects.waterColor` I: field declaration must be static
 - `net.minecraft.world.level.biome.BiomeSpecialEffects.foliageColorOverride` Ljava/util/Optional;: field declaration must be static
 - `net.minecraft.world.level.biome.BiomeSpecialEffects.dryFoliageColorOverride` Ljava/util/Optional;: field declaration must be static
@@ -6122,240 +5486,164 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.world.level.levelgen.synth.BlendedNoise.xzFactor` D: field declaration must be static
 - `net.minecraft.world.level.levelgen.synth.BlendedNoise.yFactor` D: field declaration must be static
 - `net.minecraft.world.level.levelgen.synth.BlendedNoise.smearScaleMultiplier` D: field declaration must be static
-- `net.minecraft.world.level.storage.loot.LootPool.rolls` Lnet/minecraft/core/Holder;: variable rolls is already defined in class LootPool
-- `net.minecraft.client.Minecraft.sdlEventHandler` Lcom/mojang/blaze3d/platform/SDLEventHandler;: variable sdlEventHandler is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.levelExtractor` Lnet/minecraft/client/renderer/extract/LevelExtractor;: variable levelExtractor is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.levelRenderer` Lnet/minecraft/client/renderer/LevelRenderer;: variable levelRenderer is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.particleEngine` Lnet/minecraft/client/particle/ParticleEngine;: variable particleEngine is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.fontManager` Lnet/minecraft/client/gui/font/FontManager;: variable fontManager is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.createWorldOpenFlows` ()Lnet/minecraft/client/gui/screens/worldselection/WorldOpenFlows;: method createWorldOpenFlows() is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.getShaderManager` ()Lnet/minecraft/client/renderer/ShaderManager;: method getShaderManager() is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.getEntityRenderDispatcher` ()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;: method getEntityRenderDispatcher() is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.getBlockEntityRenderDispatcher` ()Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher;: method getBlockEntityRenderDispatcher() is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.getMapRenderer` ()Lnet/minecraft/client/renderer/MapRenderer;: method getMapRenderer() is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.getPlayerSocialManager` ()Lnet/minecraft/client/gui/screens/social/PlayerSocialManager;: method getPlayerSocialManager() is already defined in class Minecraft
+- `net.minecraft.world.level.storage.loot.LootTable.Builder.pools` Lcom/google/common/collect/ImmutableList$Builder;: variable pools is already defined in class Builder
+- `net.minecraft.world.level.storage.loot.LootPool.Builder.entries` Lcom/google/common/collect/ImmutableList$Builder;: variable entries is already defined in class Builder
+- `net.minecraft.world.level.StructureManager.level` Lnet/minecraft/world/level/LevelAccessor;: variable level is already defined in class StructureManager
 - `net.minecraft.client.Minecraft.windowSurface` ()Lcom/mojang/renderpearl/api/device/GpuSurface;: method windowSurface() is already defined in class Minecraft
-- `net.minecraft.client.Minecraft.getFramerateLimitTracker` ()Lcom/mojang/blaze3d/platform/FramerateLimitTracker;: method getFramerateLimitTracker() is already defined in class Minecraft
 - `com.mojang.blaze3d.platform.NativeImage.pixels` J: variable pixels is already defined in class NativeImage
 - `net.minecraft.client.renderer.texture.SpriteContents.animatedTexture` Lnet/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture;: variable animatedTexture is already defined in class SpriteContents
 - `net.minecraft.client.renderer.texture.SpriteContents.mipmapStrategy` Lnet/minecraft/client/renderer/texture/MipmapStrategy;: variable mipmapStrategy is already defined in class SpriteContents
-- `net.minecraft.network.Connection.channel` Lio/netty/channel/Channel;: variable channel is already defined in class Connection
+- `net.minecraft.client.gui.GuiGraphicsExtractor.createDefaultTextParameters` (F)Lnet/minecraft/client/gui/ActiveTextCollector$Parameters;: method createDefaultTextParameters(float) is already defined in class GuiGraphicsExtractor
+- `net.minecraft.client.renderer.texture.TextureAtlas.sprites` Ljava/util/List;: variable sprites is already defined in class TextureAtlas
 - `net.minecraft.client.sounds.SoundEngine.library` Lcom/mojang/blaze3d/audio/Library;: variable library is already defined in class SoundEngine
 - `net.minecraft.client.sounds.SoundEngine.listener` Lcom/mojang/blaze3d/audio/Listener;: variable listener is already defined in class SoundEngine
-- `net.minecraft.client.Camera.getCullFrustum` ()Lnet/minecraft/client/renderer/culling/Frustum;: method getCullFrustum() is already defined in class Camera
-- `net.minecraft.client.Camera.getCapturedFrustum` ()Lnet/minecraft/client/renderer/culling/Frustum;: method getCapturedFrustum() is already defined in class Camera
 - `net.minecraft.client.gui.screens.Screen.createTabEvent` (Z)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation;: method createTabEvent(boolean) is already defined in class Screen
 - `net.minecraft.client.gui.screens.Screen.createArrowEvent` (Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation;: method createArrowEvent(ScreenDirection) is already defined in class Screen
-- `net.minecraft.client.gui.GuiGraphicsExtractor.scissorStack` Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;: variable scissorStack is already defined in class GuiGraphicsExtractor
-- `net.minecraft.client.gui.GuiGraphicsExtractor.createDefaultTextParameters` (F)Lnet/minecraft/client/gui/ActiveTextCollector$Parameters;: method createDefaultTextParameters(float) is already defined in class GuiGraphicsExtractor
-- `net.minecraft.client.gui.components.AbstractWidget.tooltip` Lnet/minecraft/client/gui/components/WidgetTooltipHolder;: variable tooltip is already defined in class AbstractWidget
-- `net.minecraft.client.renderer.texture.TextureAtlas.sprites` Ljava/util/List;: variable sprites is already defined in class TextureAtlas
-- `net.minecraft.client.KeyMapping.defaultKey` Lcom/mojang/blaze3d/platform/InputConstants$Key;: variable defaultKey is already defined in class KeyMapping
-- `net.minecraft.client.OptionInstance.value` Ljava/lang/Object;: variable value is already defined in class OptionInstance
 - `net.minecraft.client.gui.components.AbstractButton.SPRITES` Lnet/minecraft/client/gui/components/WidgetSprites;: variable SPRITES is already defined in class AbstractButton
 - `net.minecraft.server.packs.resources.ReloadableResourceManager.resources` Lnet/minecraft/server/packs/resources/CloseableResourceManager;: variable resources is already defined in class ReloadableResourceManager
-- `net.minecraft.client.multiplayer.ClientLevel.endFlashState` ()Lnet/minecraft/client/renderer/EndFlashState;: method endFlashState() is already defined in class ClientLevel
-- `com.mojang.blaze3d.platform.Window.monitorManager` Lcom/mojang/blaze3d/platform/MonitorManager;: variable monitorManager is already defined in class Window
 - `net.minecraft.client.gui.Gui.overlay` Lnet/minecraft/client/gui/screens/Overlay;: variable overlay is already defined in class Gui
-- `net.minecraft.client.gui.Hud.tabList` Lnet/minecraft/client/gui/components/PlayerTabOverlay;: variable tabList is already defined in class Hud
-- `net.minecraft.client.gui.Font.provider` Lnet/minecraft/client/gui/Font$Provider;: variable provider is already defined in class Font
-- `net.minecraft.client.gui.Font.getGlyphSource` (Lnet/minecraft/network/chat/FontDescription;)Lnet/minecraft/client/gui/GlyphSource;: method getGlyphSource(FontDescription) is already defined in class Font
-- `net.minecraft.client.gui.Font.getGlyph` (ILnet/minecraft/network/chat/Style;)Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;: method getGlyph(int,Style) is already defined in class Font
-- `net.minecraft.server.MinecraftServer.wrapRunnable` (Ljava/lang/Runnable;)Lnet/minecraft/server/TickTask;: method wrapRunnable(Runnable) is already defined in class MinecraftServer
-- `net.minecraft.world.item.enchantment.ItemEnchantments.enchantments` Lit/unimi/dsi/fastutil/objects/Object2IntOpenHashMap;: variable enchantments is already defined in class ItemEnchantments
-- `net.minecraft.world.item.component.BundleContents.asMutable` ()Lnet/minecraft/world/item/component/BundleContents$Mutable;: method asMutable() is already defined in class BundleContents
-- `net.minecraft.client.gui.components.EditBox.SPRITES` Lnet/minecraft/client/gui/components/WidgetSprites;: variable SPRITES is already defined in class EditBox
+- `net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess.getLevelDirectory` ()Lnet/minecraft/world/level/storage/LevelStorageSource$LevelDirectory;: method getLevelDirectory() is already defined in class LevelStorageAccess
+- `net.minecraft.world.item.ItemStack.item` Lnet/minecraft/core/Holder;: variable item is already defined in class ItemStack
+- `net.minecraft.world.item.ItemStack.components` Lnet/minecraft/core/component/PatchedDataComponentMap;: variable components is already defined in class ItemStack
 - `net.minecraft.core.MappedRegistry.byId` Lit/unimi/dsi/fastutil/objects/ObjectList;: variable byId is already defined in class MappedRegistry
-- `net.minecraft.network.chat.CommonComponents.optionStatus` (Z)Lnet/minecraft/network/chat/Component;: method optionStatus(boolean) is already defined in class CommonComponents
-- `net.minecraft.world.item.Items.CHISELED_COPPER` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CHISELED_COPPER is already defined in class Items
-- `net.minecraft.world.item.Items.CUT_COPPER` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CUT_COPPER is already defined in class Items
-- `net.minecraft.world.item.Items.CUT_COPPER_STAIRS` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CUT_COPPER_STAIRS is already defined in class Items
-- `net.minecraft.world.item.Items.COPPER_DOOR` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_DOOR is already defined in class Items
-- `net.minecraft.world.item.Items.COPPER_TRAPDOOR` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_TRAPDOOR is already defined in class Items
-- `net.minecraft.world.item.Items.COPPER_GRATE` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_GRATE is already defined in class Items
-- `net.minecraft.world.item.Items.COPPER_BULB` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_BULB is already defined in class Items
-- `net.minecraft.world.level.block.Blocks.COPPER_BARS` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_BARS is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_CHAIN` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_CHAIN is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_LANTERN` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_LANTERN is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.CUT_COPPER` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CUT_COPPER is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.CHISELED_COPPER` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CHISELED_COPPER is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.CUT_COPPER_STAIRS` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CUT_COPPER_STAIRS is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.CUT_COPPER_SLAB` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable CUT_COPPER_SLAB is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_DOOR` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_DOOR is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_TRAPDOOR` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_TRAPDOOR is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_GRATE` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_GRATE is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_BULB` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_BULB is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_CHEST` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_CHEST is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.COPPER_GOLEM_STATUE` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable COPPER_GOLEM_STATUE is already defined in class Blocks
-- `net.minecraft.world.level.block.Blocks.LIGHTNING_ROD` Lnet/minecraft/world/level/block/WeatheringCopperCollection;: variable LIGHTNING_ROD is already defined in class Blocks
-- `net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.count` Lnet/minecraft/core/Holder;: variable count is already defined in class SetItemCountFunction
-- `net.minecraft.world.level.storage.loot.entries.LootItem.item` Lnet/minecraft/core/Holder;: variable item is already defined in class LootItem
+- `net.minecraft.world.item.component.BundleContents.asMutable` ()Lnet/minecraft/world/item/component/BundleContents$Mutable;: method asMutable() is already defined in class BundleContents
 - `net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.ghostSlots` Lnet/minecraft/client/gui/screens/recipebook/GhostSlots;: variable ghostSlots is already defined in class RecipeBookComponent
-- `net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedBlockModelSubmit` : cannot find symbol
-- `net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit` : cannot find symbol
-- `net.minecraft.core.registries.PatchedRegistry.LazyHolder` : cannot inherit from final Reference
-- `net.minecraft.network.CipherDecoder` : cannot access ChannelInboundHandlerAdapter
-- `net.minecraft.network.CipherEncoder` : cannot access ChannelOutboundHandlerAdapter
-- `net.minecraft.network.LocalFrameEncoder` : cannot find symbol
-- `net.minecraft.network.UnconfiguredPipelineHandler.Outbound` : cannot find symbol
-- `net.minecraft.network.UnconfiguredPipelineHandler.Inbound` : cannot find symbol
-- `net.minecraft.server.jsonrpc.security.AuthenticationHandler` : cannot find symbol
 - `net.minecraft.world.level.Level.getEntities` ()Lnet/minecraft/world/level/entity/LevelEntityGetter;: type argument Entity is not within bounds of type-variable T
-- `net.minecraft.server.level.ServerLevel.entityManager` Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;: type argument Entity is not within bounds of type-variable T
-- `net.minecraft.world.entity.LivingEntity.setLastHurtByPlayer` (Lnet/minecraft/world/entity/EntityReference;I)V: type argument Player is not within bounds of type-variable StoredEntityType
-- `net.minecraft.world.level.material.Fluid.getStateDefinition` ()Lnet/minecraft/world/level/block/state/StateDefinition;: type argument FluidState is not within bounds of type-variable S
-- `net.minecraft.core.component.predicates.PotionsPredicate.ofPotion` (Lnet/minecraft/core/Holder;)Lnet/minecraft/core/component/predicates/PotionsPredicate;: constructor PotionsPredicate in record PotionsPredicate cannot be applied to given types;
-- `net.minecraft.client.multiplayer.ClientLevel.entityStorage` Lnet/minecraft/world/level/entity/TransientEntitySectionManager;: type argument Entity is not within bounds of type-variable T
-- `net.minecraft.client.multiplayer.ClientLevel.getEntities` ()Lnet/minecraft/world/level/entity/LevelEntityGetter;: type argument Entity is not within bounds of type-variable T
-- `net.minecraft.client.renderer.feature.ModelFeatureRenderer` : type argument Object is not within bounds of type-variable Submit
-- `net.minecraft.client.renderer.entity.player.AvatarRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Z)V: incompatible types: EntityModel cannot be converted to PlayerModel
-- `net.minecraft.world.entity.TamableAnimal.getOwnerReference` ()Lnet/minecraft/world/entity/EntityReference;: type argument LivingEntity is not within bounds of type-variable StoredEntityType
-- `net.minecraft.world.entity.TamableAnimal.setOwnerReference` (Lnet/minecraft/world/entity/EntityReference;)V: type argument LivingEntity is not within bounds of type-variable StoredEntityType
-- `net.minecraft.world.entity.OwnableEntity.getOwnerReference` ()Lnet/minecraft/world/entity/EntityReference;: type argument LivingEntity is not within bounds of type-variable StoredEntityType
-- `net.minecraft.world.entity.EntityReference.get` (Lnet/minecraft/world/entity/EntityReference;Lnet/minecraft/world/level/Level;Ljava/lang/Class;)Lnet/minecraft/world/level/entity/UniquelyIdentifyable;: cannot select from a type variable
-- `net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase` : type argument Object is not within bounds of type-variable Submit
-- `net.minecraft.server.packs.FixedPathPackResources` : parents dropped: FixedPathPackResources is not abstract and does not override abstract method packId() in PackResources
-- `net.minecraft.util.InclusiveRange.<init>` (Ljava/lang/Comparable;)V: incompatible types: Comparable cannot be converted to T
-- `com.mojang.blaze3d.resource.CrossFrameResourcePool` : CrossFrameResourcePool is not abstract and does not override abstract method <T>release(ResourceDescriptor<T>,T) in GraphicsResourceAllocator
-- `net.minecraft.gametest.framework.TestData.<init>` (Ljava/lang/Object;Lnet/minecraft/resources/Identifier;IIZLnet/minecraft/world/level/block/Rotation;)V: incompatible types: Object cannot be converted to EnvironmentType
-- `net.minecraft.gametest.framework.TestData.<init>` (Ljava/lang/Object;Lnet/minecraft/resources/Identifier;IIZ)V: incompatible types: Object cannot be converted to EnvironmentType
-- `net.minecraft.world.level.chunk.Configuration.Simple` : Simple is not abstract and does not override abstract method <T>createPalette(Strategy<T>,List<T>) in Configuration
 - `net.minecraft.world.level.biome.Climate.RTree.SubTree.<init>` (Ljava/util/List;)V: incompatible types: List<CAP#1> cannot be converted to List<Parameter>
-- `net.minecraft.world.ticks.ScheduledTick.<init>` (Ljava/lang/Object;Lnet/minecraft/core/BlockPos;JJ)V: incompatible types: Object cannot be converted to T
+- `net.minecraft.client.multiplayer.ClientLevel.getEntities` ()Lnet/minecraft/world/level/entity/LevelEntityGetter;: type argument Entity is not within bounds of type-variable T
+- `net.minecraft.client.renderer.entity.player.AvatarRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Z)V: incompatible types: EntityModel cannot be converted to PlayerModel
+- `net.minecraft.world.entity.EntityReference.get` (Lnet/minecraft/world/entity/EntityReference;Lnet/minecraft/world/level/Level;Ljava/lang/Class;)Lnet/minecraft/world/level/entity/UniquelyIdentifyable;: cannot select from a type variable
+- `net.minecraft.world.timeline.AttributeTrackSampler` : parents dropped: AttributeTrackSampler is not abstract and does not override abstract method applyTimeBased(Value,int) in TimeBased
+- `net.minecraft.world.level.chunk.Configuration.Simple` : Simple is not abstract and does not override abstract method <T>createPalette(Strategy<T>,List<T>) in Configuration
 - `net.minecraft.world.ticks.ScheduledTick.toSavedTick` (J)Lnet/minecraft/world/ticks/SavedTick;: incompatible types: cannot infer type arguments for SavedTick<>
 - `net.minecraft.world.ticks.SavedTick.unpack` (JJ)Lnet/minecraft/world/ticks/ScheduledTick;: incompatible types: cannot infer type arguments for ScheduledTick<>
-- `net.minecraft.server.players.UserBanListEntry.<init>` (Lnet/minecraft/server/players/NameAndId;Ljava/util/Date;Ljava/lang/String;Ljava/util/Date;Ljava/lang/String;)V: incompatible types: Object cannot be converted to NameAndId
-- `net.minecraft.server.players.UserBanListEntry.<init>` (Lcom/google/gson/JsonObject;)V: incompatible types: Object cannot be converted to NameAndId
-- `net.minecraft.server.players.IpBanListEntry.<init>` (Ljava/lang/String;)V: incompatible types: Object cannot be converted to String
-- `net.minecraft.server.players.IpBanListEntry.<init>` (Ljava/lang/String;Ljava/util/Date;Ljava/lang/String;Ljava/util/Date;Ljava/lang/String;)V: incompatible types: Object cannot be converted to String
-- `net.minecraft.server.players.IpBanListEntry.<init>` (Lcom/google/gson/JsonObject;)V: incompatible types: Object cannot be converted to String
+- `net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil.extractAny` (Lnet/fabricmc/fabric/api/transfer/v1/storage/Storage;JLnet/fabricmc/fabric/api/transfer/v1/transaction/TransactionContext;)Lnet/fabricmc/fabric/api/transfer/v1/storage/base/ResourceAmount;: incompatible types: cannot infer type arguments for ResourceAmount<>
 - `net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil.findExtractableContent` (Lnet/fabricmc/fabric/api/transfer/v1/storage/Storage;Lnet/fabricmc/fabric/api/transfer/v1/transaction/TransactionContext;)Lnet/fabricmc/fabric/api/transfer/v1/storage/base/ResourceAmount;: incompatible types: cannot infer type arguments for ResourceAmount<>
-- `net.minecraft.world.entity.variant.ModelAndTexture.<init>` (Ljava/lang/Object;Lnet/minecraft/resources/Identifier;)V: no suitable constructor found for ModelAndTexture(Object,ResourceTexture)
-- `net.minecraft.advancements.predicates.StatePropertiesPredicate.RangedMatcher` : RangedMatcher is not abstract and does not override abstract method <T>match(StateHolder<?,?>,Property<T>) in ValueMatcher
-- `net.minecraft.advancements.predicates.StatePropertiesPredicate.ExactMatcher` : ExactMatcher is not abstract and does not override abstract method <T>match(StateHolder<?,?>,Property<T>) in ValueMatcher
-- `net.minecraft.world.level.block.ColorCollection.VALUES` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.ColorCollection.NAMES` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.ColorCollection.create` (Ljava/lang/Object;)Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.ColorCollection.prefixWithColor` (Lnet/minecraft/world/level/block/ColorCollection;)Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.ColorCollection.map` (Ljava/util/function/Function;)Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.ColorCollection.zipMap` (Lnet/minecraft/world/level/block/ColorCollection;Lnet/minecraft/world/level/block/ColorCollection;Ljava/util/function/BiFunction;)Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.material.FlowingFluid.createFluidStateDefinition` (Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V: type argument FluidState is not within bounds of type-variable S
-- `net.minecraft.world.level.block.Blocks.BED` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.WOOL` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.WOOL_STAIRS` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.WOOL_SLAB` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.STAINED_GLASS` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.DYED_TERRACOTTA` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.STAINED_GLASS_PANE` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.CARPET` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.BANNER` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.WALL_BANNER` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.DYED_SHULKER_BOX` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.GLAZED_TERRACOTTA` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.CONCRETE` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.CONCRETE_STAIRS` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.CONCRETE_SLAB` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.CONCRETE_POWDER` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.DYED_CANDLE` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.block.Blocks.DYED_CANDLE_CAKE` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
-- `net.minecraft.world.level.storage.loot.BuiltInLootTables.SHEAR_DYED_SHEEP` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
 - `net.minecraft.client.resources.model.ModelBakery.ModelBakerImpl` : ModelBakery.ModelBakerImpl is not abstract and does not override abstract method <T>compute(SharedOperationKey<T>) in ModelBaker
-- `net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedBlockModelSubmit.TYPE` Lnet/minecraft/client/renderer/feature/FeatureRendererType;: type argument ExtendedBlockModelSubmit is not within bounds of type-variable Submit
-- `net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit.TYPE` Lnet/minecraft/client/renderer/feature/FeatureRendererType;: type argument ExtendedItemSubmit is not within bounds of type-variable Submit
-- `net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder.create` (Lnet/minecraft/resources/ResourceKey;)Lnet/fabricmc/fabric/api/event/registry/FabricRegistryBuilder;: type argument MappedRegistry<T#1> is not within bounds of type-variable R
-- `net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder.createDefaulted` (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/Identifier;)Lnet/fabricmc/fabric/api/event/registry/FabricRegistryBuilder;: type argument DefaultedMappedRegistry<T#1> is not within bounds of type-variable R
-- `net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder.create` (Ljava/lang/Class;Lnet/minecraft/resources/Identifier;)Lnet/fabricmc/fabric/api/event/registry/FabricRegistryBuilder;: type argument MappedRegistry<T#1> is not within bounds of type-variable R
-- `net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder.createDefaulted` (Ljava/lang/Class;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;)Lnet/fabricmc/fabric/api/event/registry/FabricRegistryBuilder;: type argument DefaultedMappedRegistry<T#1> is not within bounds of type-variable R
+- `net.minecraft.world.level.block.FenceGateBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in FenceGateBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
 - `net.fabricmc.fabric.impl.networking.client.ClientConfigurationNetworkAddon.<init>` (Lnet/minecraft/client/multiplayer/ClientConfigurationPacketListenerImpl;Lnet/minecraft/client/Minecraft;)V: incompatible types: ClientCommonPacketListenerImpl cannot be converted to ClientConfigurationPacketListenerImpl
-- `net.fabricmc.fabric.impl.networking.client.ClientPlayNetworkAddon` : type argument ClientPacketListener is not within bounds of type-variable T
 - `net.fabricmc.fabric.impl.networking.client.ClientPlayNetworkAddon.<init>` (Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/minecraft/client/Minecraft;)V: incompatible types: ClientCommonPacketListenerImpl cannot be converted to ClientPacketListener
 - `net.fabricmc.loader.impl.util.DefaultLanguageAdapter` : DefaultLanguageAdapter is not abstract and does not override abstract method <T>create(ModContainer,String,Class<T>) in LanguageAdapter
-- `net.minecraft.advancements.triggers.AnyBlockInteractionTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.BeeNestDestroyedTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.BrewedPotionTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.ChanneledLightningTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.ConstructBeaconTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.KilledTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.EntityHurtPlayerTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.EnchantedItemTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.FilledBucketTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.UsedEnderEyeTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.SummonedEntityTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.CuredZombieVillagerTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.TradeTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.ItemDurabilityTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.LevitationTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.TameAnimalTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.UsedTotemTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.DistanceTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.FishingRodHookedTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.ShotCrossbowTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.SpearMobsTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.KilledByArrowTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.SlideDownBlockTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.TargetBlockTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.LootTableTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.PickedUpItemTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.PlayerInteractTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.StartRidingTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.LightningStrikeTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.UsingItemTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.RecipeCraftedTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.advancements.triggers.FallAfterExplosionTrigger` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.client.gui.components.MultiLineTextWidget` : MultiLineTextWidget is not abstract and does not override abstract method kiln$drawText(GuiGraphicsExtractor) in AbstractStringWidget
-- `net.minecraft.client.gui.screens.inventory.EnchantmentScreen.<init>` (Lnet/minecraft/world/inventory/EnchantmentMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to EnchantmentMenu
-- `net.minecraft.client.gui.screens.inventory.MerchantScreen.<init>` (Lnet/minecraft/world/inventory/MerchantMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to MerchantMenu
-- `net.minecraft.client.gui.screens.options.LanguageSelectScreen.LanguageSelectionList` : type argument Object is not within bounds of type-variable E
-- `net.minecraft.client.gui.screens.packs.TransferableSelectionList` : type argument Object is not within bounds of type-variable E
-- `net.minecraft.client.gui.screens.worldselection.WorldSelectionList` : type argument Object is not within bounds of type-variable E
-- `net.minecraft.client.model.monster.dragon.EnderDragonModel` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.client.particle.ItemPickupParticleGroup` : type argument Object is not within bounds of type-variable P
-- `net.minecraft.client.renderer.blockentity.ChestRenderer` : type argument Object is not within bounds of type-variable S
-- `net.minecraft.client.renderer.blockentity.DecoratedPotRenderer` : type argument Object is not within bounds of type-variable S
-- `net.minecraft.client.renderer.blockentity.SkullBlockRenderer` : type argument Object is not within bounds of type-variable S
+- `net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen.<init>` (Lnet/minecraft/world/inventory/AbstractMountInventoryMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;ILnet/minecraft/world/entity/LivingEntity;)V: incompatible types: AbstractContainerMenu cannot be converted to T
+- `net.minecraft.client.gui.screens.inventory.BeaconScreen.<init>` (Lnet/minecraft/world/inventory/BeaconMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to BeaconMenu
+- `net.minecraft.client.gui.screens.inventory.CartographyTableScreen.<init>` (Lnet/minecraft/world/inventory/CartographyTableMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to CartographyTableMenu
+- `net.minecraft.client.gui.screens.inventory.DispenserScreen.<init>` (Lnet/minecraft/world/inventory/DispenserMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to DispenserMenu
+- `net.minecraft.client.gui.screens.inventory.HopperScreen.<init>` (Lnet/minecraft/world/inventory/HopperMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to HopperMenu
+- `net.minecraft.client.gui.screens.inventory.HorseInventoryScreen.<init>` (Lnet/minecraft/world/inventory/HorseInventoryMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/animal/equine/AbstractHorse;I)V: incompatible types: AbstractMountInventoryMenu cannot be converted to HorseInventoryMenu
+- `net.minecraft.client.gui.screens.inventory.LoomScreen.<init>` (Lnet/minecraft/world/inventory/LoomMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to LoomMenu
+- `net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen.<init>` (Lnet/minecraft/world/inventory/ShulkerBoxMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to ShulkerBoxMenu
+- `net.minecraft.client.gui.screens.inventory.StonecutterScreen.<init>` (Lnet/minecraft/world/inventory/StonecutterMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V: incompatible types: AbstractContainerMenu cannot be converted to StonecutterMenu
+- `net.minecraft.client.gui.screens.reporting.ChatReportScreen.<init>` (Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/multiplayer/chat/report/ReportingContext;Ljava/util/UUID;)V: incompatible types: net.minecraft.client.multiplayer.chat.report.Report.Builder cannot be converted to net.minecraft.client.multiplayer.chat.report.ChatReport.Builder
+- `net.minecraft.client.gui.screens.reporting.ChatReportScreen.<init>` (Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/multiplayer/chat/report/ReportingContext;Lnet/minecraft/client/multiplayer/chat/report/ChatReport;)V: incompatible types: net.minecraft.client.multiplayer.chat.report.Report.Builder cannot be converted to net.minecraft.client.multiplayer.chat.report.ChatReport.Builder
+- `net.minecraft.client.multiplayer.chat.report.ChatReport.Builder.<init>` (Lnet/minecraft/client/multiplayer/chat/report/ChatReport;Lcom/mojang/authlib/minecraft/report/AbuseReportLimits;)V: incompatible types: Report cannot be converted to ChatReport
+- `net.minecraft.client.multiplayer.chat.report.ChatReport.Builder.<init>` (Ljava/util/UUID;Lcom/mojang/authlib/minecraft/report/AbuseReportLimits;)V: incompatible types: Report cannot be converted to ChatReport
+- `net.minecraft.client.renderer.Sheets.CHEST_REGULAR` Lnet/minecraft/client/renderer/MultiblockChestResources;: incompatible types: cannot infer type arguments for MultiblockChestResources<>
+- `net.minecraft.client.renderer.Sheets.CHEST_TRAPPED` Lnet/minecraft/client/renderer/MultiblockChestResources;: incompatible types: cannot infer type arguments for MultiblockChestResources<>
+- `net.minecraft.client.renderer.Sheets.CHEST_COPPER` Lnet/minecraft/world/level/block/WeatheringCopperCollection$ByState;: incompatible types: cannot infer type arguments for ByState<>
+- `net.minecraft.client.renderer.block.dispatch.multipart.CombinedCondition` : CombinedCondition is not abstract and does not override abstract method <O,S>instantiate(StateDefinition<O,S>) in Condition
+- `net.minecraft.client.renderer.block.dispatch.multipart.KeyValueCondition` : KeyValueCondition is not abstract and does not override abstract method <O,S>instantiate(StateDefinition<O,S>) in Condition
+- `net.minecraft.client.renderer.blockentity.HangingSignRenderer` : parents dropped: HangingSignRenderer is not abstract and does not override abstract method submit(HangingSignRenderState,PoseStack,SubmitNodeCollector,CameraRenderState) in BlockEntityRenderer
+- `net.minecraft.client.renderer.blockentity.StandingSignRenderer` : parents dropped: StandingSignRenderer is not abstract and does not override abstract method submit(StandingSignRenderState,PoseStack,SubmitNodeCollector,CameraRenderState) in BlockEntityRenderer
 - `net.minecraft.client.renderer.entity.MobRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;F)V: incompatible types: EntityModel cannot be converted to M
+- `net.minecraft.client.renderer.entity.AbstractCubeMobRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;)V: incompatible types: EntityModel cannot be converted to M
 - `net.minecraft.client.renderer.entity.AgeableMobRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;F)V: incompatible types: EntityModel cannot be converted to M
-- `net.minecraft.client.renderer.entity.EnderDragonRenderer` : type argument Object is not within bounds of type-variable S
-- `net.minecraft.client.renderer.entity.FishingHookRenderer` : type argument Object is not within bounds of type-variable S
-- `net.minecraft.client.renderer.entity.GuardianRenderer` : type argument Object is not within bounds of type-variable S
+- `net.minecraft.client.renderer.entity.AbstractHorseRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;Lnet/minecraft/client/model/EntityModel;)V: incompatible types: EntityModel cannot be converted to M
 - `net.minecraft.client.renderer.entity.HumanoidMobRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/HumanoidModel;F)V: incompatible types: EntityModel cannot be converted to M
 - `net.minecraft.client.renderer.entity.HumanoidMobRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/model/HumanoidModel;F)V: incompatible types: EntityModel cannot be converted to M
 - `net.minecraft.client.renderer.entity.HumanoidMobRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/model/HumanoidModel;FLnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;)V: incompatible types: EntityModel cannot be converted to M
-- `net.minecraft.client.renderer.entity.TntMinecartRenderer` : type argument Object is not within bounds of type-variable S
-- `net.minecraft.client.renderer.feature.QuadParticleFeatureRenderer` : type argument Object is not within bounds of type-variable Submit
-- `net.minecraft.client.searchtree.FullTextSearchTree.<init>` (Ljava/util/function/Function;Ljava/util/function/Function;Ljava/util/List;)V: incompatible types: Function<T,Stream<String>> cannot be converted to Function<T,Stream<Identifier>>
-- `net.minecraft.commands.synchronization.SingletonArgumentInfo` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.core.registries.PatchedRegistry.LazyHolder.<init>` (Lnet/minecraft/core/HolderOwner;Lnet/minecraft/resources/ResourceKey;)V: constructor Reference in class Reference<T#2> cannot be applied to given types;
+- `net.minecraft.client.renderer.entity.AbstractSkeletonRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/ArmorModelSet;)V: incompatible types: HumanoidModel cannot be converted to SkeletonModel<S>
+- `net.minecraft.client.renderer.entity.AbstractSkeletonRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/model/monster/skeleton/SkeletonModel;)V: incompatible types: HumanoidModel cannot be converted to SkeletonModel<S>
+- `net.minecraft.client.renderer.entity.AbstractZombieRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/ArmorModelSet;)V: incompatible types: HumanoidModel cannot be converted to M
+- `net.minecraft.client.renderer.entity.AllayRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to AllayModel
+- `net.minecraft.client.renderer.entity.ArmorStandRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to ArmorStandArmorModel
+- `net.minecraft.client.renderer.entity.BeeRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to BeeModel
+- `net.minecraft.client.renderer.entity.CatRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to AbstractFelineModel<CatRenderState>
+- `net.minecraft.client.renderer.entity.ChickenRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to ChickenModel
+- `net.minecraft.client.renderer.entity.CowRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to CowModel
+- `net.minecraft.client.renderer.entity.CreeperRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to CreeperModel
+- `net.minecraft.client.renderer.entity.DrownedRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: HumanoidModel cannot be converted to DrownedModel
+- `net.minecraft.client.renderer.entity.EndermanRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to EndermanModel<EndermanRenderState>
+- `net.minecraft.client.renderer.entity.EndermiteRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to EndermiteModel
+- `net.minecraft.client.renderer.entity.IllagerRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/monster/illager/IllagerModel;F)V: incompatible types: EntityModel cannot be converted to IllagerModel<S>
+- `net.minecraft.client.renderer.entity.FoxRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to FoxModel
+- `net.minecraft.client.renderer.entity.FrogRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to FrogModel
+- `net.minecraft.client.renderer.entity.GhastRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to GhastModel
+- `net.minecraft.client.renderer.entity.GuardianRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to GuardianModel
+- `net.minecraft.client.renderer.entity.GuardianRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;FLnet/minecraft/client/model/geom/ModelLayerLocation;)V: incompatible types: EntityModel cannot be converted to GuardianModel
+- `net.minecraft.client.renderer.entity.HorseRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to HorseModel
+- `net.minecraft.client.renderer.entity.IronGolemRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to IronGolemModel
+- `net.minecraft.client.renderer.entity.LlamaRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/model/geom/ModelLayerLocation;)V: incompatible types: EntityModel cannot be converted to LlamaModel
+- `net.minecraft.client.renderer.entity.MushroomCowRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to CowModel
+- `net.minecraft.client.renderer.entity.PandaRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to PandaModel
+- `net.minecraft.client.renderer.entity.ParrotRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to ParrotModel
+- `net.minecraft.client.renderer.entity.PigRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to PigModel
+- `net.minecraft.client.renderer.entity.PiglinRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/ArmorModelSet;)V: incompatible types: HumanoidModel cannot be converted to PiglinModel
+- `net.minecraft.client.renderer.entity.RabbitRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to RabbitModel
+- `net.minecraft.client.renderer.entity.SalmonRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to SalmonModel
+- `net.minecraft.client.renderer.entity.ShulkerRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to ShulkerModel
+- `net.minecraft.client.renderer.entity.SlimeRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to SlimeModel
+- `net.minecraft.client.renderer.entity.SpiderRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to SpiderModel
+- `net.minecraft.client.renderer.entity.SpiderRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/geom/ModelLayerLocation;)V: incompatible types: EntityModel cannot be converted to SpiderModel
+- `net.minecraft.client.renderer.entity.StriderRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to StriderModel
+- `net.minecraft.client.renderer.entity.ThrownItemRenderer.getBlockLightLevel` (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)I: getBlockLightLevel(T#1,BlockPos) in ThrownItemRenderer cannot override getBlockLightLevel(T#2,BlockPos) in EntityRenderer
+- `net.minecraft.client.renderer.entity.UndeadHorseRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/UndeadHorseRenderer$Type;Lnet/minecraft/client/renderer/entity/UndeadHorseRenderer$Type;)V: incompatible types: EntityModel cannot be converted to AbstractEquineModel<EquineRenderState>
+- `net.minecraft.client.renderer.entity.VexRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to VexModel
+- `net.minecraft.client.renderer.entity.VillagerRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to VillagerModel
+- `net.minecraft.client.renderer.entity.WanderingTraderRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to VillagerModel
+- `net.minecraft.client.renderer.entity.WitchRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to WitchModel
+- `net.minecraft.client.renderer.entity.WitherBossRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to WitherBossModel
+- `net.minecraft.client.renderer.entity.WolfRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: EntityModel cannot be converted to WolfModel
+- `net.minecraft.client.renderer.entity.ZombieRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: HumanoidModel cannot be converted to ZombieModel<ZombieRenderState>
+- `net.minecraft.client.renderer.entity.ZombieRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/ArmorModelSet;)V: incompatible types: HumanoidModel cannot be converted to ZombieModel<ZombieRenderState>
+- `net.minecraft.client.renderer.entity.ZombieVillagerRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: HumanoidModel cannot be converted to ZombieVillagerModel<ZombieVillagerRenderState>
+- `net.minecraft.client.renderer.entity.ZombifiedPiglinRenderer.<init>` (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/model/geom/ModelLayerLocation;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/ArmorModelSet;)V: incompatible types: HumanoidModel cannot be converted to ZombifiedPiglinModel
+- `net.minecraft.client.renderer.entity.layers.ArrowLayer.<init>` (Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: Object cannot be converted to ArrowRenderState
+- `net.minecraft.client.renderer.entity.layers.BeeStingerLayer.<init>` (Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V: incompatible types: Object cannot be converted to Unit
+- `net.minecraft.client.renderer.special.ChestSpecialRenderer.REGULAR` Lnet/minecraft/client/renderer/MultiblockChestResources;: incompatible types: cannot infer type arguments for MultiblockChestResources<>
+- `net.minecraft.client.renderer.special.ChestSpecialRenderer.TRAPPED` Lnet/minecraft/client/renderer/MultiblockChestResources;: incompatible types: cannot infer type arguments for MultiblockChestResources<>
+- `net.minecraft.client.renderer.special.ChestSpecialRenderer.CHRISTMAS` Lnet/minecraft/client/renderer/MultiblockChestResources;: incompatible types: cannot infer type arguments for MultiblockChestResources<>
+- `net.minecraft.core.registries.PatchedRegistry.LazyHolder.<init>` (Lnet/minecraft/core/HolderOwner;Lnet/minecraft/resources/ResourceKey;)V: incompatible types: Object cannot be converted to T
+- `net.minecraft.core.registries.PatchedRegistry.LazyHolder` : incompatible types: Object cannot be converted to T
 - `net.minecraft.core.registries.codec.HolderSetCodec` : HolderSetCodec is not abstract and does not override abstract method <T>encode(HolderSet<E>,DynamicOps<T>,T) in Encoder
 - `net.minecraft.core.registries.codec.RegistryFixedCodec` : RegistryFixedCodec is not abstract and does not override abstract method <T>encode(Holder<E>,DynamicOps<T>,T) in Encoder
 - `net.minecraft.references.BlockIds.DYED_CANDLE_CAKE` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
+- `net.minecraft.references.BlockItemIds.WOOL` Lnet/minecraft/world/level/block/ColorCollection;: incompatible types: cannot infer type arguments for ColorCollection<>
 - `net.minecraft.server.LoggedPrintStream.<init>` (Ljava/lang/String;Ljava/io/OutputStream;)V: no suitable constructor found for PrintStream(no arguments)
 - `net.minecraft.server.LoggedPrintStream` : no suitable constructor found for PrintStream(no arguments)
-- `net.minecraft.server.packs.OverlayedPackResources` : parents dropped: OverlayedPackResources is not abstract and does not override abstract method packId() in PackResources
-- `net.minecraft.util.PlaceholderLookupProvider` : PlaceholderLookupProvider is not abstract and does not override abstract method <T>lookup(ResourceKey<? extends Registry<? extends T>>) in Provider
+- `net.minecraft.util.datafix.fixes.AddNewChoices.<init>` (Lcom/mojang/datafixers/schemas/Schema;Ljava/lang/String;Lcom/mojang/datafixers/DSL$TypeReference;)V: constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.AddNewChoices` : constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.AdvancementsRenameFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;ZLjava/lang/String;Ljava/util/function/Function;)V: constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.AdvancementsRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.BlockEntityRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.CriteriaRenameFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;Ljava/lang/String;Ljava/lang/String;Ljava/util/function/UnaryOperator;)V: constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.CriteriaRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.EntityRenameFix.<init>` (Ljava/lang/String;Lcom/mojang/datafixers/schemas/Schema;Z)V: constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.EntityRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.ItemRenameFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;Ljava/lang/String;)V: constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.ItemRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.ItemStackComponentizationFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;)V: constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.ItemStackComponentizationFix` : constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.LegacyAbstractBlockPropertyFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;Ljava/lang/String;)V: constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.LegacyAbstractBlockPropertyFix` : constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.LegacyBlockRenameFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;Ljava/lang/String;)V: constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.fixes.LegacyBlockRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.NamespacedTypeRenameFix.<init>` (Lcom/mojang/datafixers/schemas/Schema;Ljava/lang/String;Lcom/mojang/datafixers/DSL$TypeReference;Ljava/util/function/UnaryOperator;)V: constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.NamespacedTypeRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.SimplestEntityRenameFix.<init>` (Ljava/lang/String;Lcom/mojang/datafixers/schemas/Schema;Z)V: constructor DataFix in class DataFix cannot be applied to given types;
+- `net.minecraft.util.datafix.fixes.SimplestEntityRenameFix` : constructor DataFix in class DataFix cannot be applied to given types;
 - `net.minecraft.util.datafix.schemas.NamespacedSchema.<init>` (ILcom/mojang/datafixers/schemas/Schema;)V: constructor Schema in class Schema cannot be applied to given types;
 - `net.minecraft.util.datafix.schemas.NamespacedSchema` : constructor Schema in class Schema cannot be applied to given types;
-- `net.minecraft.util.thread.PriorityConsecutiveExecutor` : type argument Object is not within bounds of type-variable T
-- `net.minecraft.world.entity.NeutralMob.getPersistentAngerTarget` ()Lnet/minecraft/world/entity/EntityReference;: type argument LivingEntity is not within bounds of type-variable StoredEntityType
-- `net.minecraft.world.entity.NeutralMob.setPersistentAngerTarget` (Lnet/minecraft/world/entity/EntityReference;)V: type argument LivingEntity is not within bounds of type-variable StoredEntityType
+- `net.minecraft.util.datafix.schemas.V99.<init>` (ILcom/mojang/datafixers/schemas/Schema;)V: constructor Schema in class Schema cannot be applied to given types;
+- `net.minecraft.util.datafix.schemas.V99` : constructor Schema in class Schema cannot be applied to given types;
 - `net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers.<init>` (FLjava/util/function/Predicate;Ljava/util/function/Predicate;IILjava/util/Map;Ljava/util/function/Consumer;Ljava/util/function/Predicate;)V: incompatible types: Map<ContainerInteractionState,OnTargetReachedInteraction> cannot be converted to Map<MemoryModuleType<?>,MemoryStatus>
-- `net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder.Instance` : type argument Object is not within bounds of type-variable Mu
-- `net.minecraft.world.level.block.CrossCollisionBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in CrossCollisionBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+- `net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder.Instance` : Instance is not abstract and does not override abstract method <A,R>lift1(App<Mu<E>,Function<A,R>>) in Applicative
 - `net.minecraft.world.level.block.DecoratedPotBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in DecoratedPotBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
 - `net.minecraft.world.level.block.DecoratedPotBlock.getCloneItemStack` (Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/item/ItemStack;: getCloneItemStack(LevelReader,BlockPos,BlockState,boolean) in DecoratedPotBlock cannot override getCloneItemStack(LevelReader,BlockPos,BlockState,boolean) in BlockBehaviour
-- `net.minecraft.world.level.block.FenceGateBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in FenceGateBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
 - `net.minecraft.world.level.block.SnowLayerBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in SnowLayerBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
-- `net.minecraft.world.level.block.StairBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in StairBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
-- `net.minecraft.world.level.block.WallBlock.getShape` (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in WallBlock cannot override getShape(BlockState,BlockGetter,BlockPos,CollisionContext) in BlockBehaviour
+- `net.minecraft.world.level.entity.LevelEntityGetterAdapter` : LevelEntityGetterAdapter is not abstract and does not override abstract method <U>get(EntityTypeTest<T#2,U>,AABB,AbortableIterationConsumer<U>) in LevelEntityGetter
 - `net.minecraft.world.level.levelgen.NoiseRouterData.OVERWORLD_FUNCTIONS` Lnet/minecraft/world/level/levelgen/OverworldFunctionSet;: incompatible types: cannot infer type arguments for OverworldFunctionSet<>
+- `net.minecraft.world.level.lighting.BlockLightEngine.<init>` (Lnet/minecraft/world/level/chunk/LightChunkGetter;)V: incompatible types: LayerLightSectionStorage cannot be converted to BlockLightSectionStorage
+- `net.minecraft.world.level.lighting.BlockLightEngine.<init>` (Lnet/minecraft/world/level/chunk/LightChunkGetter;Lnet/minecraft/world/level/lighting/BlockLightSectionStorage;)V: incompatible types: LayerLightSectionStorage cannot be converted to BlockLightSectionStorage
 - `net.minecraft.world.level.lighting.BlockLightSectionStorage.<init>` (Lnet/minecraft/world/level/chunk/LightChunkGetter;)V: incompatible types: DataLayerStorageMap cannot be converted to BlockDataLayerStorageMap
 - `net.minecraft.world.level.storage.loot.functions.ListOperation.ReplaceSection` : ReplaceSection is not abstract and does not override abstract method <T>apply(List<T>,List<T>,int) in ListOperation
 - `net.minecraft.world.level.storage.loot.functions.ListOperation.Insert` : Insert is not abstract and does not override abstract method <T>apply(List<T>,List<T>,int) in ListOperation
@@ -6364,7 +5652,6 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.world.level.storage.loot.providers.number.ints.Average` : type argument ContextIntProvider is not within bounds of type-variable Value
 - `net.minecraft.world.level.storage.loot.providers.number.ints.BinomialDistributionGenerator` : BinomialDistributionGenerator is not abstract and does not override abstract method kiln$max() in ContextIntProvider
 - `net.minecraft.world.level.storage.loot.providers.number.ints.ConditionalValue` : type argument ContextIntProvider is not within bounds of type-variable Value
-- `net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue` : ConstantValue is not abstract and does not override abstract method kiln$max() in ContextIntProvider
 - `net.minecraft.world.level.storage.loot.providers.number.ints.Difference` : type argument ContextIntProvider is not within bounds of type-variable Value
 - `net.minecraft.world.level.storage.loot.providers.number.ints.EnvironmentAttributeValue` : EnvironmentAttributeValue is not abstract and does not override abstract method kiln$max() in ContextIntProvider
 - `net.minecraft.world.level.storage.loot.providers.number.ints.FloorModulus` : type argument ContextIntProvider is not within bounds of type-variable Value
@@ -6381,75 +5668,39 @@ They name 1021 members of the game's classes: 605 generated (unless dropped belo
 - `net.minecraft.world.level.storage.loot.providers.number.ints.ScoreboardValue` : ScoreboardValue is not abstract and does not override abstract method kiln$max() in ContextIntProvider
 - `net.minecraft.world.level.storage.loot.providers.number.ints.StorageValue` : StorageValue is not abstract and does not override abstract method kiln$max() in ContextIntProvider
 - `net.minecraft.world.level.storage.loot.providers.number.ints.Sum` : type argument ContextIntProvider is not within bounds of type-variable Value
-- `net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator` : type argument ContextIntProvider is not within bounds of type-variable Value
 - `net.minecraft.world.level.storage.loot.providers.number.ints.WeightedListValue` : type argument ContextIntProvider is not within bounds of type-variable Value
-- `net.minecraft.network.CompressionDecoder` : cannot access ChannelInboundHandlerAdapter
-- `net.minecraft.network.CompressionEncoder` : cannot access ChannelOutboundHandlerAdapter
-- `net.minecraft.server.level.WorldGenRegion` : WorldGenRegion is not abstract and does not override abstract method kiln$scheduleTick(BlockPos,Block,int) in ScheduledTickAccess
+- `net.minecraft.server.notifications.NotificationManager` : NotificationManager is not abstract and does not override abstract method <T>onGameRuleChanged(GameRule<T>,T) in NotificationService
 - `net.minecraft.world.level.biome.Climate.RTree.SubTree.search` ([JLnet/minecraft/world/level/biome/Climate$RTree$Leaf;Lnet/minecraft/world/level/biome/Climate$DistanceMetric;)Lnet/minecraft/world/level/biome/Climate$RTree$Leaf;: search(long[],Leaf<T#1>,DistanceMetric<T#1>) in SubTree cannot override search(long[],Leaf<T#2>,DistanceMetric<T#2>) in Node
 - `net.minecraft.world.level.biome.Climate.RTree.Leaf.search` ([JLnet/minecraft/world/level/biome/Climate$RTree$Leaf;Lnet/minecraft/world/level/biome/Climate$DistanceMetric;)Lnet/minecraft/world/level/biome/Climate$RTree$Leaf;: search(long[],Leaf<T#1>,DistanceMetric<T#1>) in Leaf cannot override search(long[],Leaf<T#2>,DistanceMetric<T#2>) in Node
-- `net.minecraft.server.notifications.NotificationManager` : NotificationManager is not abstract and does not override abstract method <T>onGameRuleChanged(GameRule<T>,T) in NotificationService
+- `net.minecraft.client.renderer.feature.ModelFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.ModelFeatureRenderer.Submit<?>>) in ModelFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.fabricmc.fabric.impl.transfer.item.ContainerStorageImpl` : parents dropped: ContainerStorageImpl is not abstract and does not override abstract method extract(ItemVariant,long,TransactionContext) in Storage
+- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.LANHeader.matches` (Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry;)Z: matches(Entry) in LANHeader cannot override matches(Entry) in Entry
 - `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.NetworkServerEntry.matches` (Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry;)Z: matches(Entry) in NetworkServerEntry cannot override matches(Entry) in Entry
-- `net.minecraft.server.packs.FilePackResources` : FilePackResources is not abstract and does not override abstract method <T>getMetadataSection(MetadataSectionType<T>) in PackMetadataResources
-- `net.minecraft.server.packs.PathPackResources` : PathPackResources is not abstract and does not override abstract method <T>getMetadataSection(MetadataSectionType<T>) in PackMetadataResources
+- `net.minecraft.client.renderer.feature.BlockModelFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.BlockModelFeatureRenderer.Submit>) in BlockModelFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.CustomFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.CustomFeatureRenderer.Submit>) in CustomFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.FlameFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.FlameFeatureRenderer.Submit>) in FlameFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.ItemFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.ItemFeatureRenderer.Submit>) in ItemFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer.Submit>) in MovingBlockFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.ShadowFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.ShadowFeatureRenderer.Submit>) in ShadowFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.TextFeatureRenderer.buildGroup` (Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V: buildGroup(FeatureFrameContext,List<net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit>) in TextFeatureRenderer cannot override buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
 - `net.minecraft.world.level.storage.loot.providers.number.ints.NumberDispatcher` : made bare: type argument ContextIntProvider is not within bounds of type-variable Value
-- `net.minecraft.network.PacketDecoder` : cannot access ChannelInboundHandlerAdapter
 - `net.minecraft.world.level.biome.Climate.RTree.SubTree` : parents dropped: SubTree is not abstract and does not override abstract method search(long[],Leaf<T>,DistanceMetric<T>) in Node
 - `net.minecraft.world.level.biome.Climate.RTree.Leaf` : parents dropped: Leaf is not abstract and does not override abstract method search(long[],Leaf<T>,DistanceMetric<T>) in Node
+- `net.minecraft.client.renderer.feature.ModelFeatureRenderer` : parents dropped: ModelFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit<?>>) in RenderTypeFeatureRenderer
 - `net.fabricmc.fabric.impl.recipe.sync.SynchronizedRecipesImpl` : SynchronizedRecipesImpl is not abstract and does not override abstract method <I,T>getFirstMatch(RecipeType<T>,I,Level) in SynchronizedRecipes
+- `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.LANHeader` : parents dropped: LANHeader is not abstract and does not override abstract method matches(Entry) in Entry
 - `net.minecraft.client.gui.screens.multiplayer.ServerSelectionList.NetworkServerEntry` : parents dropped: NetworkServerEntry is not abstract and does not override abstract method matches(Entry) in Entry
-- `net.minecraft.network.PacketDecoder` : made bare: PacketDecoder is not abstract and does not override abstract method decode(ChannelHandlerContext,ByteBuf,List<Object>) in ByteToMessageDecoder
-- `net.minecraft.network.Varint21FrameDecoder` : made bare: Varint21FrameDecoder is not abstract and does not override abstract method decode(ChannelHandlerContext,ByteBuf,List<Object>) in ByteToMessageDecoder
-- `net.minecraft.world.level.chunk.ProtoChunk` : made bare: ProtoChunk is not abstract and does not override abstract method getMinSectionY() in ChunkAccess
+- `net.minecraft.client.renderer.feature.BlockModelFeatureRenderer` : parents dropped: BlockModelFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.CustomFeatureRenderer` : parents dropped: CustomFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.FlameFeatureRenderer` : parents dropped: FlameFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.ItemFeatureRenderer` : parents dropped: ItemFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer` : parents dropped: MovingBlockFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.ShadowFeatureRenderer` : parents dropped: ShadowFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.client.renderer.feature.TextFeatureRenderer` : parents dropped: TextFeatureRenderer is not abstract and does not override abstract method buildGroup(FeatureFrameContext,List<Submit>) in RenderTypeFeatureRenderer
+- `net.minecraft.util.thread.PriorityConsecutiveExecutor` : parents dropped: PriorityConsecutiveExecutor is not abstract and does not override abstract method schedule(RunnableWithPriority) in TaskScheduler
 - `com.mojang.renderpearl.frontend.FrontendRenderPass` : FrontendRenderPass is not abstract and does not override abstract method <T>drawMultipleIndexed(Collection<Draw<T>>,GpuBuffer,IndexType,Collection<String>,T) in RenderPass
-- `net.minecraft.server.dedicated.DedicatedServer` : parents dropped: DedicatedServer is not abstract and does not override abstract method getPlayerNames() in ServerInterface
-- `net.minecraft.world.level.levelgen.blockpredicates.MatchingBlockTagPredicate` : made bare: MatchingBlockTagPredicate is not abstract and does not override abstract method test(LevelAccessor,BlockPos) in BiPredicate
-- `net.minecraft.world.level.levelgen.blockpredicates.MatchingBlocksPredicate` : made bare: MatchingBlocksPredicate is not abstract and does not override abstract method test(LevelAccessor,BlockPos) in BiPredicate
-- `net.minecraft.core.component.predicates.AttributeModifiersPredicate` : made bare: AttributeModifiersPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.BundlePredicate` : made bare: BundlePredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.ContainerPredicate` : made bare: ContainerPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.EnchantmentsPredicate.Enchantments` : made bare: Enchantments is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.EnchantmentsPredicate.StoredEnchantments` : made bare: StoredEnchantments is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.FireworkExplosionPredicate` : made bare: FireworkExplosionPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.FireworksPredicate` : made bare: FireworksPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.JukeboxPlayablePredicate` : made bare: JukeboxPlayablePredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.TrimPredicate` : made bare: TrimPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.WritableBookPredicate` : made bare: WritableBookPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.WrittenBookPredicate` : made bare: WrittenBookPredicate is not abstract and does not override abstract method matches(DataComponentGetter) in DataComponentPredicate
-- `net.minecraft.core.component.predicates.DataComponentPredicates.ENCHANTMENTS` Lnet/minecraft/core/component/predicates/DataComponentPredicate$Type;: type argument Enchantments is not within bounds of type-variable T
+- `net.minecraft.client.renderer.SubmitNodeStorage` : SubmitNodeStorage is not abstract and does not override abstract method <S>submitCrumblingOverlay(Model<? super S>,S,PoseStack,RenderType,int,int,int,CrumblingOverlay) in OrderedSubmitNodeCollector
+- `com.mojang.renderpearl.backend.opengl.GlRenderPass` : parents dropped: GlRenderPass is not abstract and does not override abstract method multiDrawIndexed(Object,IntBuffer,IntBuffer,int) in RenderPassBackend
 - `net.minecraft.client.renderer.SubmitNodeCollection` : SubmitNodeCollection is not abstract and does not override abstract method <S>submitCrumblingOverlay(Model<? super S>,S,PoseStack,RenderType,int,int,int,CrumblingOverlay) in OrderedSubmitNodeCollector
-- `net.minecraft.client.renderer.SubmitNodeStorage.order` (I)Lnet/minecraft/client/renderer/SubmitNodeCollection;: order(int) in SubmitNodeStorage cannot implement order(int) in SubmitNodeCollector
-- `net.minecraft.world.level.block.entity.DispenserBlockEntity` : made bare: DispenserBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.ChestBlockEntity` : made bare: ChestBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.BarrelBlockEntity` : made bare: BarrelBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity` : made bare: BlastFurnaceBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.FurnaceBlockEntity` : made bare: FurnaceBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.BrewingStandBlockEntity` : made bare: BrewingStandBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.HopperBlockEntity` : made bare: HopperBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity` : made bare: ShulkerBoxBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.SmokerBlockEntity` : made bare: SmokerBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.level.block.entity.CrafterBlockEntity` : made bare: CrafterBlockEntity is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.client.renderer.SubmitNodeStorage` : made bare: SubmitNodeStorage is not abstract and does not override abstract method order(int) in SubmitNodeCollector
-- `net.minecraft.world.level.block.ChestBlock` : type argument ChestBlockEntity is not within bounds of type-variable E
-- `net.minecraft.world.level.block.ChestBlock.<init>` (Ljava/util/function/Supplier;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V: type argument ? extends ChestBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.FURNACE` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument FurnaceBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.CHEST` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument ChestBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.TRAPPED_CHEST` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument TrappedChestBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.DISPENSER` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument DispenserBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.DROPPER` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument DropperBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.BREWING_STAND` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument BrewingStandBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.HOPPER` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument HopperBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.SHULKER_BOX` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument ShulkerBoxBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.BARREL` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument BarrelBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.SMOKER` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument SmokerBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.BLAST_FURNACE` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument BlastFurnaceBlockEntity is not within bounds of type-variable T
-- `net.minecraft.world.level.block.entity.BlockEntityTypes.CRAFTER` Lnet/minecraft/world/level/block/entity/BlockEntityType;: type argument CrafterBlockEntity is not within bounds of type-variable T
-- `net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl` : made bare: ClientConfigurationPacketListenerImpl is not abstract and does not override abstract method handleCustomPayload(ClientboundCustomPayloadPacket) in ClientCommonPacketListener
 - `net.minecraft.util.HashOps` : HashOps is not abstract and does not override abstract method <U>convertTo(DynamicOps<U>,HashCode) in DynamicOps
 - `net.minecraft.util.NullOps` : NullOps is not abstract and does not override abstract method <U>convertTo(DynamicOps<U>,Unit) in DynamicOps
-- `net.minecraft.world.entity.vehicle.minecart.MinecartChest` : made bare: MinecartChest is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.minecraft.world.entity.vehicle.minecart.MinecartHopper` : made bare: MinecartHopper is not abstract and does not override abstract method createMenu(int,Inventory,Player) in MenuConstructor
-- `net.fabricmc.fabric.impl.networking.client.ClientConfigurationNetworkAddon` : type argument ClientConfigurationPacketListenerImpl is not within bounds of type-variable T
-- `net.minecraft.world.entity.EntityTypes.CHEST_MINECART` Lnet/minecraft/world/entity/EntityType;: type argument MinecartChest is not within bounds of type-variable T
-- `net.minecraft.world.entity.EntityTypes.HOPPER_MINECART` Lnet/minecraft/world/entity/EntityType;: type argument MinecartHopper is not within bounds of type-variable T
-- `net.minecraft.util.ArrayListDeque` : made bare: ArrayListDeque is not abstract and does not override abstract method remove() in Deque

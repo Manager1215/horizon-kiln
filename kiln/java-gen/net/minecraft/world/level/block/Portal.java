@@ -5,4 +5,7 @@ package net.minecraft.world.level.block;
 
 public interface Portal {
     net.minecraft.world.level.portal.TeleportTransition getPortalDestination(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.Entity p1, net.minecraft.core.BlockPos p2);
+    public static enum Transition {
+        CONFUSION, NONE;
+    }
 }

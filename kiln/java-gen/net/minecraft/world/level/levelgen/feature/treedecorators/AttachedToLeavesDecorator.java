@@ -4,6 +4,12 @@
 package net.minecraft.world.level.levelgen.feature.treedecorators;
 
 public class AttachedToLeavesDecorator extends net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator {
+    protected float probability;
+    protected int exclusionRadiusXZ;
+    protected int exclusionRadiusY;
+    protected net.minecraft.core.Holder<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider> blockProvider;
+    protected int requiredEmptyBlocks;
+    protected java.util.List<net.minecraft.core.Direction> directions;
     public AttachedToLeavesDecorator(float p0, int p1, int p2, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider> p3, int p4, java.util.List<net.minecraft.core.Direction> p5) { super(); }
     public void place(net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context p0) { kiln.Missing.called("net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLeavesDecorator.place"); }
     protected AttachedToLeavesDecorator() { super(); }

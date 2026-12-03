@@ -6,7 +6,9 @@ package com.mojang.renderpearl.api.commands;
 public interface CommandEncoder {
     void submit();
     com.mojang.renderpearl.api.buffers.TransientMemory transientMemory();
+    default com.mojang.renderpearl.api.commands.RenderPass createRenderPass(java.util.function.Supplier<java.lang.String> p0, com.mojang.renderpearl.api.textures.GpuTextureView p1, java.util.Optional<org.joml.Vector4fc> p2) { kiln.Missing.called("com.mojang.renderpearl.api.commands.CommandEncoder.createRenderPass"); return null; }
     default com.mojang.renderpearl.api.commands.RenderPass createRenderPass(java.util.function.Supplier<java.lang.String> p0, com.mojang.renderpearl.api.textures.GpuTextureView p1, java.util.Optional<org.joml.Vector4fc> p2, com.mojang.renderpearl.api.textures.GpuTextureView p3, java.util.OptionalDouble p4) { kiln.Missing.called("com.mojang.renderpearl.api.commands.CommandEncoder.createRenderPass"); return null; }
+    default com.mojang.renderpearl.api.commands.RenderPass createRenderPass(java.util.function.Supplier<java.lang.String> p0, com.mojang.renderpearl.api.textures.GpuTextureView p1, java.util.Optional<org.joml.Vector4fc> p2, com.mojang.renderpearl.api.textures.GpuTextureView p3, java.util.OptionalDouble p4, com.mojang.renderpearl.api.commands.RenderPass.RenderArea p5) { kiln.Missing.called("com.mojang.renderpearl.api.commands.CommandEncoder.createRenderPass"); return null; }
     com.mojang.renderpearl.api.commands.RenderPass createRenderPass(com.mojang.renderpearl.api.commands.RenderPassDescriptor p0);
     void clearColorTexture(com.mojang.renderpearl.api.textures.GpuTexture p0, org.joml.Vector4fc p1);
     void clearColorAndDepthTextures(com.mojang.renderpearl.api.textures.GpuTexture p0, org.joml.Vector4fc p1, com.mojang.renderpearl.api.textures.GpuTexture p2, double p3);

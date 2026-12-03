@@ -4,4 +4,8 @@
 package net.minecraft.client.renderer.block.dispatch;
 
 public interface ModelState {
+    public static final org.joml.Matrix4fc NO_TRANSFORM = null;
+    default com.mojang.math.Transformation transformation() { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.ModelState.transformation"); return null; }
+    default org.joml.Matrix4fc faceTransformation(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.ModelState.faceTransformation"); return null; }
+    default org.joml.Matrix4fc inverseFaceTransformation(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.client.renderer.block.dispatch.ModelState.inverseFaceTransformation"); return null; }
 }

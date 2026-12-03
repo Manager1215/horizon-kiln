@@ -5,6 +5,7 @@ package net.minecraft.util;
 
 public enum TriState implements net.minecraft.util.StringRepresentable {
     TRUE, FALSE, DEFAULT;
+    public static final com.mojang.serialization.Codec<net.minecraft.util.TriState> CODEC = kiln.Constants.codec("net.minecraft.util.TriState.CODEC");
     public boolean toBoolean(boolean p0) { kiln.Missing.called("net.minecraft.util.TriState.toBoolean"); return false; }
     public java.lang.String getSerializedName() { kiln.Missing.called("net.minecraft.util.TriState.getSerializedName"); return null; }
 }

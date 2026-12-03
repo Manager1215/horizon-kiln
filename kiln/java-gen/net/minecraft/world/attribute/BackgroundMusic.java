@@ -5,6 +5,7 @@ package net.minecraft.world.attribute;
 
 public record BackgroundMusic(java.util.Optional<net.minecraft.sounds.Music> defaultMusic, java.util.Optional<net.minecraft.sounds.Music> creativeMusic, java.util.Optional<net.minecraft.sounds.Music> underwaterMusic) {
     public static final net.minecraft.world.attribute.BackgroundMusic EMPTY = new net.minecraft.world.attribute.BackgroundMusic((java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null);
+    public static final com.mojang.serialization.Codec<net.minecraft.world.attribute.BackgroundMusic> CODEC = kiln.Constants.codec("net.minecraft.world.attribute.BackgroundMusic.CODEC");
     public BackgroundMusic(net.minecraft.sounds.Music p0) { this((java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null); }
     public BackgroundMusic(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> p0) { this((java.util.Optional) null, (java.util.Optional) null, (java.util.Optional) null); }
     public java.util.Optional<net.minecraft.sounds.Music> select(boolean p0, boolean p1) { kiln.Missing.called("net.minecraft.world.attribute.BackgroundMusic.select"); return java.util.Optional.empty(); }

@@ -9,4 +9,11 @@ public class Warden extends net.minecraft.world.entity.monster.Monster implement
     public net.minecraft.world.level.gameevent.vibrations.VibrationSystem.Data getVibrationData() { kiln.Missing.called("net.minecraft.world.entity.monster.warden.Warden.getVibrationData"); return null; }
     public net.minecraft.world.level.gameevent.vibrations.VibrationSystem.User getVibrationUser() { kiln.Missing.called("net.minecraft.world.entity.monster.warden.Warden.getVibrationUser"); return null; }
     protected Warden() { super(); }
+    public class VibrationUser implements net.minecraft.world.level.gameevent.vibrations.VibrationSystem.User {
+        public int getListenerRadius() { kiln.Missing.called("net.minecraft.world.entity.monster.warden.Warden.VibrationUser.getListenerRadius"); return 0; }
+        public net.minecraft.world.level.gameevent.PositionSource getPositionSource() { kiln.Missing.called("net.minecraft.world.entity.monster.warden.Warden.VibrationUser.getPositionSource"); return null; }
+        public boolean canReceiveVibration(net.minecraft.server.level.ServerLevel p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Holder<net.minecraft.world.level.gameevent.GameEvent> p2, net.minecraft.world.level.gameevent.GameEvent.Context p3) { kiln.Missing.called("net.minecraft.world.entity.monster.warden.Warden.VibrationUser.canReceiveVibration"); return false; }
+        public void onReceiveVibration(net.minecraft.server.level.ServerLevel p0, net.minecraft.core.BlockPos p1, net.minecraft.core.Holder<net.minecraft.world.level.gameevent.GameEvent> p2, net.minecraft.world.entity.Entity p3, net.minecraft.world.entity.Entity p4, float p5) { kiln.Missing.called("net.minecraft.world.entity.monster.warden.Warden.VibrationUser.onReceiveVibration"); }
+        protected VibrationUser() {  }
+    }
 }

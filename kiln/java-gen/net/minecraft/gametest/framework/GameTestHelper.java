@@ -5,5 +5,22 @@ package net.minecraft.gametest.framework;
 
 public class GameTestHelper {
     public GameTestHelper(net.minecraft.gametest.framework.GameTestInfo p0) {  }
+    public net.minecraft.gametest.framework.GameTestAssertException assertionException(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.assertionException"); return null; }
+    public net.minecraft.gametest.framework.GameTestAssertException assertionException(java.lang.String p0, java.lang.Object... p1) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.assertionException"); return null; }
+    public net.minecraft.server.level.ServerLevel getLevel() { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.getLevel"); return null; }
+    public net.minecraft.world.level.block.state.BlockState getBlockState(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.getBlockState"); return null; }
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> T getBlockEntity(net.minecraft.core.BlockPos p0, java.lang.Class<T> p1) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.getBlockEntity"); return null; }
+    public net.minecraft.server.level.ServerPlayer makeMockServerPlayerInLevel() { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.makeMockServerPlayerInLevel"); return null; }
+    public void assertBlockPresent(net.minecraft.world.level.block.Block p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.assertBlockPresent"); }
+    public void succeed() { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.succeed"); }
+    public void succeedWhen(java.lang.Runnable p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.succeedWhen"); }
+    public void runBeforeTestEnd(java.lang.Runnable p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.runBeforeTestEnd"); }
+    public void fail(java.lang.String p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.fail"); }
+    public net.minecraft.core.BlockPos absolutePos(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.absolutePos"); return null; }
+    public net.minecraft.core.BlockPos relativePos(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.relativePos"); return null; }
+    public net.minecraft.world.phys.Vec3 absoluteVec(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.absoluteVec"); return null; }
+    public net.minecraft.world.phys.Vec3 relativeVec(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.relativeVec"); return null; }
+    public void assertTrue(boolean p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.assertTrue"); }
+    public void assertFalse(boolean p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.gametest.framework.GameTestHelper.assertFalse"); }
     protected GameTestHelper() {  }
 }

@@ -3,7 +3,11 @@
 
 package net.minecraft.client.renderer.state;
 
-public class WindowRenderState {
+public class WindowRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public int width;
+    public int height;
+    public int guiScale;
     public float appropriateLineWidth;
+    public boolean isMinimized;
     public WindowRenderState() {  }
 }

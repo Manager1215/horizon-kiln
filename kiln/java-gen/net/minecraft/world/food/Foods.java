@@ -5,10 +5,16 @@ package net.minecraft.world.food;
 
 public class Foods {
     public static final net.minecraft.world.food.FoodProperties APPLE = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
+    public static final net.minecraft.world.food.FoodProperties BAKED_POTATO = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
+    public static final net.minecraft.world.food.FoodProperties COD = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
     public static final net.minecraft.world.food.FoodProperties COOKED_CHICKEN = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
     public static final net.minecraft.world.food.FoodProperties COOKED_SALMON = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
     public static final net.minecraft.world.food.FoodProperties MUSHROOM_STEW = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
+    public static final net.minecraft.world.food.FoodProperties POISONOUS_POTATO = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
+    public static final net.minecraft.world.food.FoodProperties PUFFERFISH = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
     public static final net.minecraft.world.food.FoodProperties PUMPKIN_PIE = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
+    public static final net.minecraft.world.food.FoodProperties RABBIT_STEW = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
+    public static final net.minecraft.world.food.FoodProperties ROTTEN_FLESH = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
     public static final net.minecraft.world.food.FoodProperties SALMON = new net.minecraft.world.food.FoodProperties((int) 0, (float) 0.0F, (boolean) false);
     public Foods() {  }
 }

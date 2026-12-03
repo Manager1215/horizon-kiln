@@ -4,7 +4,7 @@
 package net.minecraft.client.gui.components.debug;
 
 public class DebugEntryHeightmap implements net.minecraft.client.gui.components.debug.DebugScreenEntry {
-    public static final java.util.Map<net.minecraft.world.level.levelgen.Heightmap.Types, java.lang.String> HEIGHTMAP_NAMES = null;
+    public static final java.util.Map<net.minecraft.world.level.levelgen.Heightmap.Types, java.lang.String> HEIGHTMAP_NAMES = new java.util.HashMap<>();
     public DebugEntryHeightmap() {  }
     public void display(net.minecraft.client.gui.components.debug.DebugScreenDisplayer p0, net.minecraft.world.level.Level p1, net.minecraft.world.level.chunk.LevelChunk p2, net.minecraft.world.level.chunk.LevelChunk p3) { kiln.Missing.called("net.minecraft.client.gui.components.debug.DebugEntryHeightmap.display"); }
 }

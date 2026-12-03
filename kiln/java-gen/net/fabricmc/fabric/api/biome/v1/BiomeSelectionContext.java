@@ -8,6 +8,7 @@ public interface BiomeSelectionContext {
     net.minecraft.world.level.biome.Biome getBiome();
     net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiomeHolder();
     net.minecraft.core.RegistryAccess getRegistryAccess();
+    default boolean hasPlacedFeature(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> p0) { kiln.Missing.called("net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext.hasPlacedFeature"); return false; }
     java.util.Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature>> getFeatureKey(net.minecraft.world.level.levelgen.feature.Feature p0);
     java.util.Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature>> getPlacedFeatureKey(net.minecraft.world.level.levelgen.placement.PlacedFeature p0);
     boolean validForStructure(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> p0);

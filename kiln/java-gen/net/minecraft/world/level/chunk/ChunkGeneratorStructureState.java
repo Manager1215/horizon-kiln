@@ -5,8 +5,8 @@ package net.minecraft.world.level.chunk;
 
 public class ChunkGeneratorStructureState {
     public void ensureStructuresGenerated() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.ensureStructuresGenerated"); }
-    public java.util.List<net.minecraft.world.level.ChunkPos> getRingPositionsFor(net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.getRingPositionsFor"); return null; }
-    public java.util.List<net.minecraft.world.level.levelgen.structure.placement.StructurePlacement> getPlacementsForStructure(net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure> p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.getPlacementsForStructure"); return null; }
+    public java.util.List<net.minecraft.world.level.ChunkPos> getRingPositionsFor(net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.getRingPositionsFor"); return new java.util.ArrayList<>(); }
+    public java.util.List<net.minecraft.world.level.levelgen.structure.placement.StructurePlacement> getPlacementsForStructure(net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure> p0) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.getPlacementsForStructure"); return new java.util.ArrayList<>(); }
     public boolean hasStructureChunkInRange(net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.StructureSet> p0, int p1, int p2, int p3) { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.hasStructureChunkInRange"); return false; }
     public long getLevelSeed() { kiln.Missing.called("net.minecraft.world.level.chunk.ChunkGeneratorStructureState.getLevelSeed"); return 0L; }
     protected ChunkGeneratorStructureState() {  }

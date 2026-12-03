@@ -6,7 +6,7 @@ package net.minecraft.util;
 public class ClassInstanceMultiMap<T> extends java.util.AbstractCollection<T> {
     private java.util.List<T> allInstances;
     public ClassInstanceMultiMap(java.lang.Class<T> p0) {  }
-    public <S> java.util.Collection<S> find(java.lang.Class<S> p0) { kiln.Missing.called("net.minecraft.util.ClassInstanceMultiMap.find"); return null; }
+    public <S> java.util.Collection<S> find(java.lang.Class<S> p0) { kiln.Missing.called("net.minecraft.util.ClassInstanceMultiMap.find"); return new java.util.ArrayList<>(); }
     public java.util.Iterator<T> iterator() { kiln.Missing.called("net.minecraft.util.ClassInstanceMultiMap.iterator"); return null; }
     public int size() { kiln.Missing.called("net.minecraft.util.ClassInstanceMultiMap.size"); return 0; }
     protected ClassInstanceMultiMap() {  }

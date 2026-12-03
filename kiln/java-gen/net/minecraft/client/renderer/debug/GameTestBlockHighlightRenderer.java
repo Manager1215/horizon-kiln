@@ -5,6 +5,7 @@ package net.minecraft.client.renderer.debug;
 
 public class GameTestBlockHighlightRenderer {
     public GameTestBlockHighlightRenderer() {  }
+    public void clear() { kiln.Missing.called("net.minecraft.client.renderer.debug.GameTestBlockHighlightRenderer.clear"); }
     public static record Marker(int color, java.lang.String text, long removeAtTime) {
     }
 }

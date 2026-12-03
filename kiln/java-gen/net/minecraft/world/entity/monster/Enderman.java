@@ -5,11 +5,20 @@ package net.minecraft.world.entity.monster;
 
 public class Enderman extends net.minecraft.world.entity.monster.Monster implements net.minecraft.world.entity.NeutralMob {
     public Enderman(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Enderman> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.defineSynchedData"); }
     public void startPersistentAngerTimer() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.startPersistentAngerTimer"); }
     public void setPersistentAngerEndTime(long p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.setPersistentAngerEndTime"); }
     public long getPersistentAngerEndTime() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.getPersistentAngerEndTime"); return 0L; }
+    public void setPersistentAngerTarget(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.setPersistentAngerTarget"); }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getPersistentAngerTarget() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.getPersistentAngerTarget"); return null; }
+    public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.onSyncedDataUpdated"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.readAdditionalSaveData"); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.aiStep"); }
     public void setCarriedBlock(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.setCarriedBlock"); }
     public net.minecraft.world.level.block.state.BlockState getCarriedBlock() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.getCarriedBlock"); return null; }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.hurtServer"); return false; }
     public boolean isCreepy() { kiln.Missing.called("net.minecraft.world.entity.monster.Enderman.isCreepy"); return false; }
     protected Enderman() { super(); }
 }

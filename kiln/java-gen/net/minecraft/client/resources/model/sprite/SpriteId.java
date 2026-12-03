@@ -4,4 +4,5 @@
 package net.minecraft.client.resources.model.sprite;
 
 public record SpriteId(net.minecraft.resources.Identifier atlasLocation, net.minecraft.resources.Identifier texture) {
+    public net.minecraft.client.renderer.rendertype.RenderType renderType(java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> p0) { kiln.Missing.called("net.minecraft.client.resources.model.sprite.SpriteId.renderType"); return null; }
 }

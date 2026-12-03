@@ -4,5 +4,11 @@
 package net.fabricmc.fabric.api.transfer.v1.storage.base;
 
 public abstract class SingleVariantStorage<T extends net.fabricmc.fabric.api.transfer.v1.storage.TransferVariant<?>> extends net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant<net.fabricmc.fabric.api.transfer.v1.storage.base.ResourceAmount<T>> implements net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage<T> {
+    public T variant;
+    public long amount;
     public SingleVariantStorage() { super(); }
+    protected boolean canInsert(T p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage.canInsert"); return false; }
+    protected boolean canExtract(T p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage.canExtract"); return false; }
+    public boolean isResourceBlank() { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage.isResourceBlank"); return false; }
+    public long getCapacity() { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage.getCapacity"); return 0L; }
 }

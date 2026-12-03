@@ -5,5 +5,5 @@ package net.minecraft.world.entity.ai.sensing;
 
 public abstract class NearestVisibleLivingEntitySensor extends net.minecraft.world.entity.ai.sensing.Sensor<net.minecraft.world.entity.LivingEntity> {
     public NearestVisibleLivingEntitySensor() { super(); }
-    public java.util.Set<net.minecraft.world.entity.ai.memory.MemoryModuleType<?>> requires() { kiln.Missing.called("net.minecraft.world.entity.ai.sensing.NearestVisibleLivingEntitySensor.requires"); return null; }
+    public java.util.Set<net.minecraft.world.entity.ai.memory.MemoryModuleType<?>> requires() { kiln.Missing.called("net.minecraft.world.entity.ai.sensing.NearestVisibleLivingEntitySensor.requires"); return new java.util.HashSet<>(); }
 }

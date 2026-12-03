@@ -11,7 +11,7 @@ public class Heightmap {
     public boolean update(int p0, int p1, int p2, net.minecraft.world.level.block.state.BlockState p3) { kiln.Missing.called("net.minecraft.world.level.levelgen.Heightmap.update"); return false; }
     public int getFirstAvailable(int p0, int p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.Heightmap.getFirstAvailable"); return 0; }
     private void setHeight(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.Heightmap.setHeight"); }
-    public long[] getRawData() { kiln.Missing.called("net.minecraft.world.level.levelgen.Heightmap.getRawData"); return null; }
+    public long[] getRawData() { kiln.Missing.called("net.minecraft.world.level.levelgen.Heightmap.getRawData"); return new long[0]; }
     protected Heightmap() {  }
     public static enum Types implements net.minecraft.util.StringRepresentable {
         WORLD_SURFACE_WG, WORLD_SURFACE, OCEAN_FLOOR_WG, OCEAN_FLOOR, MOTION_BLOCKING, MOTION_BLOCKING_NO_LEAVES;

@@ -4,7 +4,7 @@
 package net.fabricmc.fabric.api.client.model.loading.v1;
 
 public class ModelModifier {
-    public static final net.minecraft.resources.Identifier WRAP_LAST_PHASE = null;
+    public static final net.minecraft.resources.Identifier WRAP_LAST_PHASE = net.minecraft.resources.Identifier.fromNamespaceAndPath("fabric", "wrap_last");
     protected ModelModifier() {  }
     public static interface AfterBakeItem {
         net.minecraft.client.renderer.item.ItemModel modifyModelAfterBake(net.minecraft.client.renderer.item.ItemModel p0, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier.AfterBakeItem.Context p1);

@@ -66,7 +66,7 @@ def read_manifest(jar_path):
     try:
         with zipfile.ZipFile(jar_path) as jar:
             with jar.open("fabric.mod.json") as f:
-                data = json.load(f)
+                data = json.load(f, strict=False)  # a line break typed into a string, as Fabric takes it (D-253)
         return data if isinstance(data, dict) else {}
     except (KeyError, ValueError, OSError, zipfile.BadZipFile):
         return {}
@@ -425,7 +425,7 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-PROVIDED = {"minecraft", "java", "fabricloader", "fabric-api", "fabric"}  # Kiln itself stands in for these
+PROVIDED = {"minecraft", "java", "fabricloader", "fabric-api", "fabric", "mixinextras"}  # Kiln stands in for these (MixinExtras: Kiln's runtime carries it with Mixin)
 
 
 def provided_by_kiln(mod_id):
@@ -528,7 +528,9 @@ def run_all(args):
     libs = library_jars(args.libs)
     by_mod_id = {}
     if args.with_deps:
-        by_mod_id = dependency_map(state, args.needs_cache or os.path.join(os.path.dirname(os.path.abspath(args.state)), "cache"))
+        # scan.py keeps the mod ids in its --cache folder: catalogue-dev.sh gives it catalogue/cache/needs.
+        near = os.path.join(os.path.dirname(os.path.abspath(args.state)), "cache")
+        by_mod_id = dependency_map(state, args.needs_cache or (os.path.join(near, "needs") if os.path.isdir(os.path.join(near, "needs")) else near))
         print("dependencies: %d mod ids known from the scan" % len(by_mod_id))
     started = time.monotonic()
     counts = {"ran": 0, "passed": 0, "failed": 0, "skipped": 0, "errors": 0}

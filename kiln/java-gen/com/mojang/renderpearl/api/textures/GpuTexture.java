@@ -12,4 +12,6 @@ public interface GpuTexture extends com.mojang.renderpearl.util.UncheckedAutoClo
     int usage();
     java.lang.String getLabel();
     boolean isClosed();
+    public static @interface Usage {
+    }
 }

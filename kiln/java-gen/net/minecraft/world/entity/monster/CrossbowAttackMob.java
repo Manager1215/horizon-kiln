@@ -7,4 +7,5 @@ public interface CrossbowAttackMob extends net.minecraft.world.entity.monster.Ra
     void setChargingCrossbow(boolean p0);
     net.minecraft.world.entity.LivingEntity getTarget();
     void onCrossbowAttackPerformed();
+    default void performCrossbowAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.monster.CrossbowAttackMob.performCrossbowAttack"); }
 }

@@ -15,6 +15,7 @@ public interface Merchant {
     boolean showProgressBar();
     net.minecraft.sounds.SoundEvent getNotifyTradeSound();
     default boolean canRestock() { kiln.Missing.called("net.minecraft.world.item.trading.Merchant.canRestock"); return false; }
+    default void openTradingScreen(net.minecraft.world.entity.player.Player p0, net.minecraft.network.chat.Component p1, int p2) { kiln.Missing.called("net.minecraft.world.item.trading.Merchant.openTradingScreen"); }
     boolean isClientSide();
     boolean stillValid(net.minecraft.world.entity.player.Player p0);
 }

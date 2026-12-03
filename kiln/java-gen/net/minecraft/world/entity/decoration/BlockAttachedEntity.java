@@ -4,9 +4,11 @@
 package net.minecraft.world.entity.decoration;
 
 public abstract class BlockAttachedEntity extends net.minecraft.world.entity.Entity {
+    protected net.minecraft.core.BlockPos pos;
     protected BlockAttachedEntity(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.BlockAttachedEntity> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected BlockAttachedEntity(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.decoration.BlockAttachedEntity> p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2) { super(p0, p1); }
     public void tick() { kiln.Missing.called("net.minecraft.world.entity.decoration.BlockAttachedEntity.tick"); }
+    public void kill(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.decoration.BlockAttachedEntity.kill"); }
     public void setPos(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.decoration.BlockAttachedEntity.setPos"); }
     public net.minecraft.core.BlockPos getPos() { kiln.Missing.called("net.minecraft.world.entity.decoration.BlockAttachedEntity.getPos"); return null; }
     protected BlockAttachedEntity() { super(); }

@@ -5,5 +5,6 @@ package net.minecraft.client.gui.font;
 
 public class CodepointMap<T> {
     public CodepointMap(java.util.function.IntFunction<T[]> p0, java.util.function.IntFunction<T[][]> p1) {  }
+    public void clear() { kiln.Missing.called("net.minecraft.client.gui.font.CodepointMap.clear"); }
     protected CodepointMap() {  }
 }

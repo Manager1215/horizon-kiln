@@ -4,6 +4,6 @@
 package net.minecraft.tags;
 
 public class PoiTypeTags {
-    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.ai.village.poi.PoiType> ACQUIRABLE_JOB_SITE = new net.minecraft.tags.TagKey<>((net.minecraft.resources.ResourceKey) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.ai.village.poi.PoiType> ACQUIRABLE_JOB_SITE = (net.minecraft.tags.TagKey<net.minecraft.world.entity.ai.village.poi.PoiType>) net.minecraft.tags.TagKey.create((net.minecraft.resources.ResourceKey) net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.parse("point_of_interest_type")), net.minecraft.resources.Identifier.parse("acquirable_job_site"));
     protected PoiTypeTags() {  }
 }

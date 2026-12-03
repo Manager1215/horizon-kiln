@@ -17,6 +17,10 @@ public interface DataComponentPredicate {
         public net.minecraft.core.component.DataComponentType<?> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.DataComponentPredicate.AnyValueType.componentType"); return null; }
         protected AnyValueType() { super(); }
     }
+    public static class ConcreteType<T extends net.minecraft.core.component.predicates.DataComponentPredicate> extends net.minecraft.core.component.predicates.DataComponentPredicate.TypeBase<T> {
+        public ConcreteType(com.mojang.serialization.Codec<T> p0) { super(p0); }
+        protected ConcreteType() { super(); }
+    }
     public static abstract class TypeBase<T extends net.minecraft.core.component.predicates.DataComponentPredicate> implements net.minecraft.core.component.predicates.DataComponentPredicate.Type<T> {
         public TypeBase(com.mojang.serialization.Codec<T> p0) {  }
         public com.mojang.serialization.Codec<T> codec() { kiln.Missing.called("net.minecraft.core.component.predicates.DataComponentPredicate.TypeBase.codec"); return kiln.Constants.codec("net.minecraft.core.component.predicates.DataComponentPredicate.TypeBase.codec"); }

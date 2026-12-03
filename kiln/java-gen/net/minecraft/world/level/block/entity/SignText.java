@@ -5,13 +5,15 @@ package net.minecraft.world.level.block.entity;
 
 public class SignText {
     public static final com.mojang.serialization.Codec<net.minecraft.world.level.block.entity.SignText> CODEC = kiln.Constants.codec("net.minecraft.world.level.block.entity.SignText.CODEC");
+    public static final net.minecraft.world.level.block.entity.SignText EMPTY = new net.minecraft.world.level.block.entity.SignText();
     private net.minecraft.util.FormattedCharSequence[] renderMessages;
     public SignText(java.util.List<net.minecraft.network.chat.Component> p0, java.util.List<net.minecraft.network.chat.Component> p1, net.minecraft.world.item.DyeColor p2, boolean p3) {  }
     public boolean hasGlowingText() { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.hasGlowingText"); return false; }
     public net.minecraft.world.item.DyeColor getColor() { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.getColor"); return null; }
+    public net.minecraft.world.level.block.entity.SignText withColor(net.minecraft.world.item.DyeColor p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.withColor"); return this; }
     public boolean hasMessage(boolean p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.hasMessage"); return false; }
-    public java.util.List<net.minecraft.network.chat.Component> getMessages(boolean p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.getMessages"); return null; }
-    public net.minecraft.util.FormattedCharSequence[] getRenderMessages(boolean p0, java.util.function.Function<net.minecraft.network.chat.Component, net.minecraft.util.FormattedCharSequence> p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.getRenderMessages"); return null; }
+    public java.util.List<net.minecraft.network.chat.Component> getMessages(boolean p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.getMessages"); return new java.util.ArrayList<>(); }
+    public net.minecraft.util.FormattedCharSequence[] getRenderMessages(boolean p0, java.util.function.Function<net.minecraft.network.chat.Component, net.minecraft.util.FormattedCharSequence> p1) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.getRenderMessages"); return new net.minecraft.util.FormattedCharSequence[0]; }
     public boolean hasAnyClickCommands(boolean p0) { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.hasAnyClickCommands"); return false; }
     public net.minecraft.world.level.block.entity.SignText.Mutable asMutable() { kiln.Missing.called("net.minecraft.world.level.block.entity.SignText.asMutable"); return null; }
     protected SignText() {  }

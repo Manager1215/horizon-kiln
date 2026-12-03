@@ -4,5 +4,11 @@
 package com.mojang.blaze3d.vertex;
 
 public interface VertexSorting {
+    public static final com.mojang.blaze3d.vertex.VertexSorting DISTANCE_TO_ORIGIN = null;
+    static com.mojang.blaze3d.vertex.VertexSorting byDistance(float p0, float p1, float p2) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexSorting.byDistance"); return kiln.Constants.nothing(com.mojang.blaze3d.vertex.VertexSorting.class); }
+    static com.mojang.blaze3d.vertex.VertexSorting byDistance(com.mojang.blaze3d.vertex.VertexSorting.DistanceFunction p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.VertexSorting.byDistance"); return kiln.Constants.nothing(com.mojang.blaze3d.vertex.VertexSorting.class); }
     int[] sort(com.mojang.blaze3d.vertex.CompactVectorArray p0);
+    public static interface DistanceFunction {
+        float apply(org.joml.Vector3f p0);
+    }
 }

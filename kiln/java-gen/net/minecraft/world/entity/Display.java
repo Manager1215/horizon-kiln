@@ -18,6 +18,8 @@ public abstract class Display extends net.minecraft.world.entity.Entity {
     public static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Float> DATA_WIDTH_ID = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
     public static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Float> DATA_HEIGHT_ID = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
     public static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Integer> DATA_GLOW_COLOR_OVERRIDE_ID = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
+    private long interpolationStartClientTick;
+    private int interpolationDuration;
     public Display(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public void setTransformation(com.mojang.math.Transformation p0) { kiln.Missing.called("net.minecraft.world.entity.Display.setTransformation"); }
     public boolean affectedByCulling() { kiln.Missing.called("net.minecraft.world.entity.Display.affectedByCulling"); return false; }
@@ -52,6 +54,8 @@ public abstract class Display extends net.minecraft.world.entity.Entity {
         public static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Byte> DATA_STYLE_FLAGS_ID = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
         private net.minecraft.world.entity.Display.TextDisplay.CachedInfo clientDisplayCache;
         public TextDisplay(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+        public net.minecraft.network.chat.Component getText() { kiln.Missing.called("net.minecraft.world.entity.Display.TextDisplay.getText"); return null; }
+        public void setText(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.world.entity.Display.TextDisplay.setText"); }
         public static net.minecraft.world.entity.Display.TextDisplay.Align getAlign(byte p0) { kiln.Missing.called("net.minecraft.world.entity.Display.TextDisplay.getAlign"); return null; }
         protected TextDisplay() { super(); }
         public static enum Align implements net.minecraft.util.StringRepresentable {
@@ -76,6 +80,7 @@ public abstract class Display extends net.minecraft.world.entity.Entity {
         public static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Byte> DATA_ITEM_DISPLAY_ID = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
         public ItemDisplay(net.minecraft.world.entity.EntityType<?> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
         public net.minecraft.world.item.ItemStack getItemStack() { kiln.Missing.called("net.minecraft.world.entity.Display.ItemDisplay.getItemStack"); return null; }
+        public net.minecraft.world.entity.SlotAccess getSlot(int p0) { kiln.Missing.called("net.minecraft.world.entity.Display.ItemDisplay.getSlot"); return null; }
         protected ItemDisplay() { super(); }
     }
 }

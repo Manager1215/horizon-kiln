@@ -5,6 +5,7 @@ package net.minecraft.client.renderer.block;
 
 public class ModelBlockRenderer {
     public ModelBlockRenderer(boolean p0, boolean p1, net.minecraft.client.color.block.BlockColors p2) {  }
+    public static boolean forceOpaque(boolean p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.client.renderer.block.ModelBlockRenderer.forceOpaque"); return false; }
     public void resetTintCache() { kiln.Missing.called("net.minecraft.client.renderer.block.ModelBlockRenderer.resetTintCache"); }
     public void tesselateAmbientOcclusion(net.minecraft.client.renderer.block.BlockQuadOutput p0, float p1, float p2, float p3, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p4, net.minecraft.client.renderer.block.BlockAndTintGetter p5, net.minecraft.world.level.block.state.BlockState p6, net.minecraft.core.BlockPos p7) { kiln.Missing.called("net.minecraft.client.renderer.block.ModelBlockRenderer.tesselateAmbientOcclusion"); }
     public void tesselateFlat(net.minecraft.client.renderer.block.BlockQuadOutput p0, float p1, float p2, float p3, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> p4, net.minecraft.client.renderer.block.BlockAndTintGetter p5, net.minecraft.world.level.block.state.BlockState p6, net.minecraft.core.BlockPos p7) { kiln.Missing.called("net.minecraft.client.renderer.block.ModelBlockRenderer.tesselateFlat"); }

@@ -4,7 +4,15 @@
 package net.minecraft.client.resources.model;
 
 public interface UnbakedModel {
+    default java.lang.Boolean ambientOcclusion() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.ambientOcclusion"); return null; }
+    default net.minecraft.client.resources.model.UnbakedModel.GuiLight guiLight() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.guiLight"); return null; }
+    default net.minecraft.client.resources.model.cuboid.ItemTransforms transforms() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.transforms"); return new net.minecraft.client.resources.model.cuboid.ItemTransforms((net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null, (net.minecraft.client.resources.model.cuboid.ItemTransform) null); }
+    default net.minecraft.client.resources.model.sprite.TextureSlots.Data textureSlots() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.textureSlots"); return new net.minecraft.client.resources.model.sprite.TextureSlots.Data((java.util.Map) null); }
+    default net.minecraft.client.resources.model.geometry.UnbakedGeometry geometry() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.geometry"); return null; }
+    default net.minecraft.resources.Identifier parent() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.parent"); return null; }
     public static enum GuiLight {
         FRONT, SIDE;
+        public static net.minecraft.client.resources.model.UnbakedModel.GuiLight getByName(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.GuiLight.getByName"); return null; }
+        public boolean lightLikeBlock() { kiln.Missing.called("net.minecraft.client.resources.model.UnbakedModel.GuiLight.lightLikeBlock"); return false; }
     }
 }

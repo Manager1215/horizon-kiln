@@ -10,6 +10,8 @@ public class BufferBuilder implements com.mojang.blaze3d.vertex.VertexConsumer {
     public com.mojang.renderpearl.api.pipeline.PrimitiveTopology primitiveTopology;
     public boolean building;
     public BufferBuilder(com.mojang.blaze3d.vertex.ByteBufferBuilder p0, com.mojang.renderpearl.api.pipeline.PrimitiveTopology p1, com.mojang.renderpearl.api.vertex.VertexFormat p2) {  }
+    public com.mojang.blaze3d.vertex.MeshData build() { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.build"); return new com.mojang.blaze3d.vertex.MeshData(); }
+    public com.mojang.blaze3d.vertex.MeshData buildOrThrow() { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.buildOrThrow"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer addVertex(float p0, float p1, float p2) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.addVertex"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer setColor(int p0, int p1, int p2, int p3) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.setColor"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer setColor(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.setColor"); return null; }
@@ -19,6 +21,5 @@ public class BufferBuilder implements com.mojang.blaze3d.vertex.VertexConsumer {
     public com.mojang.blaze3d.vertex.VertexConsumer setUv3(float p0, float p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.setUv3"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer setNormal(float p0, float p1, float p2) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.setNormal"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer setLineWidth(float p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.setLineWidth"); return null; }
-    public void addVertex(float p0, float p1, float p2, int p3, float p4, float p5, int p6, int p7, float p8, float p9, float p10) { kiln.Missing.called("com.mojang.blaze3d.vertex.BufferBuilder.addVertex"); }
     protected BufferBuilder() {  }
 }

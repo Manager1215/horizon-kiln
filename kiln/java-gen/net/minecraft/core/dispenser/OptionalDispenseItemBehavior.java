@@ -5,4 +5,7 @@ package net.minecraft.core.dispenser;
 
 public abstract class OptionalDispenseItemBehavior extends net.minecraft.core.dispenser.DefaultDispenseItemBehavior {
     public OptionalDispenseItemBehavior() { super(); }
+    public boolean isSuccess() { kiln.Missing.called("net.minecraft.core.dispenser.OptionalDispenseItemBehavior.isSuccess"); return false; }
+    public void setSuccess(boolean p0) { kiln.Missing.called("net.minecraft.core.dispenser.OptionalDispenseItemBehavior.setSuccess"); }
+    protected void playSound(net.minecraft.core.dispenser.BlockSource p0) { kiln.Missing.called("net.minecraft.core.dispenser.OptionalDispenseItemBehavior.playSound"); }
 }

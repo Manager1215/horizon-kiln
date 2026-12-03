@@ -5,6 +5,7 @@ package net.minecraft.advancements.predicates;
 
 public record DataComponentMatchers(net.minecraft.core.component.DataComponentExactPredicate exact, java.util.Map<net.minecraft.core.component.predicates.DataComponentPredicate.Type<?>, net.minecraft.core.component.predicates.DataComponentPredicate> partial) implements java.util.function.Predicate<net.minecraft.core.component.DataComponentGetter> {
     public static final net.minecraft.advancements.predicates.DataComponentMatchers ANY = new net.minecraft.advancements.predicates.DataComponentMatchers((net.minecraft.core.component.DataComponentExactPredicate) null, (java.util.Map) null);
+    public static final com.mojang.serialization.MapCodec<net.minecraft.advancements.predicates.DataComponentMatchers> CODEC = kiln.Constants.mapCodec("net.minecraft.advancements.predicates.DataComponentMatchers.CODEC");
     public boolean test(net.minecraft.core.component.DataComponentGetter p0) { kiln.Missing.called("net.minecraft.advancements.predicates.DataComponentMatchers.test"); return false; }
     public boolean isEmpty() { kiln.Missing.called("net.minecraft.advancements.predicates.DataComponentMatchers.isEmpty"); return false; }
     public static class Builder {

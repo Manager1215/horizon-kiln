@@ -20,13 +20,21 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use crate::game::kiln_jvm::{
-    HudOp, JavaHost, Play, Reply, Return, ServerLink, hex, java_program, unhex,
+    HudOp, JavaHost, Play, Reply, Return, ServerLink, hex, java_program, parse_op, unhex,
 };
 
 /// The mod's id (its settings folder and Options > Mods row), name and version.
 pub const ID: &str = "kiln";
 pub const NAME: &str = "Kiln";
-pub const VERSION: &str = "0.4.9";
+pub const VERSION: &str = "0.5.0";
+/// The Horizon commit Kiln is built and tested for (D-340): its hooks patch Horizon's own functions and fields, so on
+/// another commit a hook can do the wrong thing with nothing failing. `horizon-mixin.toml` and `compatibility.json`
+/// pin the same commit, and INSTALL.md names its Nightly (`kiln/tests/horizon_build.rs` checks all three).
+pub const TESTED_HORIZON: &str = "3fb4c3138e0c5d8fdd2fdb555cf31368e8897497";
+/// [`TESTED_HORIZON`]'s Nightly, as the launcher names it (`--version nightly-2026-11-04-3fb4c31`).
+pub const TESTED_NIGHTLY: &str = "2026-11-04";
+/// [`TESTED_HORIZON`]'s native hook points' version (`NATIVE_HOOKS_API`, `compatibility.json`'s `hooks`).
+pub const TESTED_HOOKS: u32 = 359;
 pub const DESCRIPTION: &str = "Runs Fabric mods (.jar) from <game folder>/kiln/mods/ in Horizon: client mods, structure mods, and the code of mods Horizon's mod browser imports only partly.";
 /// The same box as Horizon's own HUD mods: translucent black, white text with a shadow.
 pub const BACKGROUND: u32 = 0x7800_0000;
@@ -45,6 +53,12 @@ pub const TICK: Duration = Duration::from_millis(50);
 pub const AHEAD: u64 = 10;
 /// The most chat messages missed ticks carry to the tick Java takes next: the chat's own 100 lines.
 const CARRIED_MESSAGES: usize = 100;
+/// The most drip landings missed ticks carry (D-304): a sound a while late is no use, so the newest few.
+const CARRIED_DRIPS: usize = 32;
+/// The most pickups missed ticks carry (D-304): a notice a while late is still one, but not a flood of them.
+const CARRIED_PICKUPS: usize = 64;
+/// The most rain sounds missed ticks carry (D-304): the rain a while late is still the rain, a few of them.
+const CARRIED_RAIN_SOUNDS: usize = 4;
 /// How long Kiln's status shows after it starts, in ticks, when nothing is wrong.
 pub const STATUS_TICKS: i64 = 100;
 /// The GUI size until the HUD first draws.
@@ -73,8 +87,20 @@ pub struct JavaMod {
     pub nested: Vec<String>,
     /// Its Mod Menu entrypoints (`modmenu`): its settings page (D-094).
     pub modmenu: Vec<String>,
+    /// Whether one of them gives a config screen: its class names `getModConfigScreenFactory`, which the base
+    /// interface doesn't (a guess from the class file's strings, made before Java runs, for the button on the mod's
+    /// row in Options > Mods; Java's own answer comes later).
+    pub config_screen: bool,
+    /// Whether one of them gives other mods' config screens: its class names `getProvidedConfigScreenFactories`
+    /// (a config library's, JamLib's: the screens of the mods that use it), the same kind of guess.
+    pub provides_screens: bool,
+    /// The mods it depends on (`depends`' ids).
+    pub depends: Vec<String>,
     /// Whether it has mixin configs (`mixins`): Kiln's Java applies them even when it has no entrypoint (D-099).
     pub mixins: bool,
+    /// It is the Fabric API or one of its modules (`fabric-api`, or a `fabric-api:module-lifecycle` in its `custom`,
+    /// which every module of the Fabric API has): Kiln stands in for those, so a mod's copy inside it is left out.
+    pub fabric_api: bool,
 }
 
 /// The game's state as Java mods see it, once a tick.
@@ -90,6 +116,9 @@ pub struct Snapshot {
     pub dimension: String,
     /// Every advancement the player has made, when that may have changed since the last snapshot.
     pub advancements: Option<Vec<String>>,
+    /// Every advancement of the tree, with its display and the criteria granted, as `advt` rows (D-333:
+    /// `horizon.rs advancement_row`), when that may have changed since the last snapshot.
+    pub advancement_rows: Option<Vec<Vec<String>>>,
     /// The window's player, in a world: where they are, their health, game mode and hands.
     pub player: Option<PlayerSnapshot>,
     /// What the window's player wears and holds, with each item's damage: what HUD mods read.
@@ -113,6 +142,9 @@ pub struct WindowState {
     pub single_player: bool,
     /// That world's folder's name (`LevelStorageAccess.getLevelId`: a mod's files per world, D-167); empty otherwise.
     pub level: String,
+    /// That world's folder whole (the server's saved data before its first call, `MinecraftServer.getDataStorage`,
+    /// D-327); empty otherwise.
+    pub world: String,
     /// The server the window's game is on in multiplayer, as the player gave its address (`Minecraft.getCurrentServer`'s
     /// `ip`: a mod's files per server, JEI's bookmarks, D-178); empty in single player.
     pub server: String,
@@ -141,7 +173,7 @@ pub struct WindowState {
     /// The hotbar slot in hand, 0 to 8.
     pub selected: usize,
     /// The 36 main inventory slots that hold something: (slot, the item as `Worn`, its slot name unused), and the open
-    /// crafting grid's cells as the game numbers them (100 and up, D-166).
+    /// crafting grid's cells as the game numbers them (100 and up, D-166), and the stack on the cursor as 99 (D-306).
     pub inventory: Vec<(usize, Worn)>,
     /// The options mods read: field of view in degrees, render distance in chunks, GUI scale and language
     /// (`en_us`).
@@ -152,6 +184,8 @@ pub struct WindowState {
     pub gamma: f32,
     /// Whether the game shows subtitles (an option a mod may change, D-105).
     pub show_subtitles: bool,
+    /// Whether item tooltips are advanced (F3+H, `Options.advancedItemTooltips`): a tooltip mod's lines may show only then.
+    pub advanced_tooltips: bool,
     /// The player's abilities' flying speed (vanilla's 0.05).
     pub flying_speed: f32,
     /// The player ran into a wall this tick (`Entity.horizontalCollision`), and their main arm is the left one (the
@@ -173,7 +207,10 @@ pub struct WindowState {
     pub debug_on: Vec<String>,
     /// The window's player's fishing hook, when one is out: where it is, and how far it moved in the last tick.
     pub hook: Option<[f64; 6]>,
+    /// The language in the options (`Options.languageCode`, the player's own), and the one the game shows
+    /// (`LanguageManager.getSelected`: a mod may have selected another, D-251).
     pub language: String,
+    pub language_shown: String,
     /// The keys held down now, by name (`key.keyboard.space`).
     pub held: Vec<String>,
     /// The world's difficulty (`peaceful`, `easy`, `normal`, `hard`) and the biome where the player stands.
@@ -202,21 +239,45 @@ pub struct WindowState {
     /// its palette of block states joined by `|`, then `#` and each cell's entry (`y << 8 | z << 4 | x`) as hex; the
     /// sections joined by `;`. Empty for a chunk the game hasn't.
     pub chunk_blocks: Vec<(i32, i32, String)>,
+    /// Block columns horizon-gaps `tints` met without an answer of the mods' resolvers (D-304): the kind (0 grass, 1
+    /// foliage, 2 dry foliage, 3 water), chunk x and z, and Horizon's colour of each of the column's 256 blocks (`z *
+    /// 16 + x`) as hex, joined by `,`, `-` for a block the mesher didn't meet.
+    pub tint_columns: Vec<(u8, i32, i32, String)>,
+    /// Falling drips that landed since the last snapshot with no sound of Horizon's (horizon-gaps `drips`, D-304):
+    /// the fluid (0 none, 1 water, 2 lava) and where, for the Java mods' mixins into `FallAndLandParticle`.
+    pub drips: Vec<(u8, [f64; 3])>,
+    /// What was taken from the ground since the last snapshot (horizon-gaps `pickups`, D-304), for the Java mods'
+    /// mixins into `ClientPacketListener.handleTakeItemEntity`: the kind (0 an item, 1 an experience orb, 2 an arrow,
+    /// 3 a trident), Horizon's id of the taken entity, the taker (none the player, else a mob's id), what it was (an
+    /// item's or trident's stack as SNBT, an orb's value, nothing for an arrow) and where.
+    pub pickups: Vec<(u8, u32, Option<u32>, String, [f64; 3])>,
+    /// The rain's sounds Horizon left out since the last snapshot (horizon-gaps `rain-sounds`, D-304), for the Java
+    /// mods' mixins into `ClientLevel.tickWeatherEffects`: whether it is the one from above (`weather.rain.above`),
+    /// where, its volume and pitch.
+    pub rain_sounds: Vec<(bool, [f64; 3], f32, f32)>,
     /// The messages that came to the chat since the last snapshot, oldest first, as plain text: a player's (true)
     /// or the game's (false). Not the lines Kiln's mods wrote there themselves.
     pub messages: Vec<(bool, String)>,
     /// Each of `messages`' chat component as the game's JSON, by the same index (D-211): Java builds the mods'
     /// `Component` from it, translations kept (a death message is `death.attack.*`). Missing or empty: plain text.
     pub message_components: Vec<String>,
+    /// Each of `messages`' arrival number in the window's chat (`Chat::received` counted from 0), by the same index:
+    /// Java names a message by it when the mods' code changed its content (`chat_replace`, D-307). Missing: unknown.
+    pub message_arrivals: Vec<u64>,
     /// The mobs and animals the window's game has near the player (`ClientLevel.entitiesForRendering`, D-211): the
-    /// game's entity number, its type (`minecraft:cow`) and where it is. Within the render distance, the nearest
-    /// first, at most `MOBS_SENT`.
-    pub mobs: Vec<(u32, String, [f64; 3])>,
+    /// game's entity number, its type (`minecraft:cow`), where it is, and its health and maximum health (D-321: a
+    /// mod's HUD shows the mob looked at). Within the render distance, the nearest first, at most `MOBS_SENT`.
+    pub mobs: Vec<(u32, String, [f64; 3], [f32; 2])>,
     /// The window doesn't have the system's focus (`Minecraft.isWindowActive`'s false, D-232): the player is in
     /// another window. False, the default, is a focused window.
     pub unfocused: bool,
     /// The volume sliders, 0 to 1, by `SoundSource`'s order (Horizon's): the master volume first (D-232).
     pub volumes: [f32; 11],
+    /// The living mount the player rides (D-304): its maximum health, its health, whether it jumps with the jump key
+    /// (`Player.jumpableVehicle`) and how far that jump is charged, 0 to 1. None on foot.
+    pub mount: Option<(f32, f32, bool, f32)>,
+    /// Whether the player paddles a boat (`LocalPlayer.isHandsBusy`, D-304): the hands drop out of view.
+    pub rowing: bool,
 }
 
 /// The most mobs a tick carries to Java (`WindowState::mobs`): the nearest, as a client mod sees the world around.
@@ -304,6 +365,7 @@ impl WindowState {
             format!("gui_scale={}", self.gui_scale),
             format!("gamma={}", self.gamma),
             format!("subtitles={}", flag(self.show_subtitles)),
+            format!("advanced_tooltips={}", flag(self.advanced_tooltips)),
             format!("unfocused={}", flag(self.unfocused)),
             format!(
                 "volumes={}",
@@ -332,10 +394,18 @@ impl WindowState {
                 None => "hook=".to_owned(),
             },
             format!("language={}", self.language),
+            format!("language_shown={}", self.language_shown),
             format!("held={}", self.held.join(",")),
             format!("difficulty={}", self.difficulty),
             format!("biome={}", self.biome),
             format!("armor={}", self.armor),
+            match self.mount {
+                Some((max, health, jumps, scale)) => {
+                    format!("mount={max} {health} {} {scale}", flag(jumps))
+                }
+                None => "mount=".to_owned(),
+            },
+            format!("rowing={}", flag(self.rowing)),
             format!("blocks={}", self.blocks.join(",")),
             format!(
                 "players={}",
@@ -374,18 +444,21 @@ impl WindowState {
                     .join(",")
             ),
             format!("level={}", percent(&self.level)),
+            format!("world={}", percent(&self.world)),
             format!("server={}", percent(&self.server)),
             format!("screen={}", percent(&self.screen)),
             format!(
                 "mobs={}",
                 self.mobs
                     .iter()
-                    .map(|(id, kind, at)| format!(
-                        "{id} {} {} {} {}",
+                    .map(|(id, kind, at, health)| format!(
+                        "{id} {} {} {} {} {} {}",
                         percent(kind),
                         at[0],
                         at[1],
-                        at[2]
+                        at[2],
+                        health[0],
+                        health[1]
                     ))
                     .collect::<Vec<_>>()
                     .join(",")
@@ -424,8 +497,9 @@ pub struct Worn {
 /// A fabric.mod.json's id, name, version and main and client entrypoints (each a class name, or
 /// `{"value": ...}`).
 pub fn read_manifest(json: &str) -> Result<JavaMod, String> {
-    let v: serde_json::Value =
-        serde_json::from_str(json).map_err(|e| format!("fabric.mod.json: {e}"))?;
+    let v: serde_json::Value = serde_json::from_str(json)
+        .or_else(|e| serde_json::from_str(&escape_control_characters(json)).map_err(|_| e))
+        .map_err(|e| format!("fabric.mod.json: {e}"))?;
     let text = |key: &str| v.get(key).and_then(|x| x.as_str()).map(str::to_owned);
     let id = text("id").ok_or("fabric.mod.json has no id")?;
     let entrypoints = |kind: &str| -> Vec<String> {
@@ -447,6 +521,13 @@ pub fn read_manifest(json: &str) -> Result<JavaMod, String> {
         main: entrypoints("main"),
         client: entrypoints("client"),
         modmenu: entrypoints("modmenu"),
+        config_screen: false,
+        provides_screens: false,
+        depends: v
+            .get("depends")
+            .and_then(|d| d.as_object())
+            .map(|d| d.keys().cloned().collect())
+            .unwrap_or_default(),
         nested: v
             .get("jars")
             .and_then(|j| j.as_array())
@@ -460,9 +541,34 @@ pub fn read_manifest(json: &str) -> Result<JavaMod, String> {
             .get("mixins")
             .and_then(|m| m.as_array())
             .is_some_and(|m| !m.is_empty()),
+        fabric_api: id == "fabric-api"
+            || v.pointer("/custom/fabric-api:module-lifecycle").is_some(),
         id,
         java: 0,
     })
+}
+
+/// `json` with each control character (U+0000 to U+001F) inside a string written as its `\u` escape: Fabric Loader's
+/// reader takes a line break typed into a description, strict JSON (serde's) refuses it (Entity Texture Features,
+/// BetterEnd, D-253). Outside strings they are whitespace or an error either way, so they stay.
+fn escape_control_characters(json: &str) -> String {
+    let mut out = String::with_capacity(json.len() + 16);
+    let (mut in_string, mut escaped) = (false, false);
+    for c in json.chars() {
+        if in_string && !escaped && c < ' ' {
+            out.push_str(&format!("\\u{:04x}", c as u32));
+            continue;
+        }
+        out.push(c);
+        if escaped {
+            escaped = false;
+        } else if in_string && c == '\\' {
+            escaped = true;
+        } else if c == '"' {
+            in_string = !in_string;
+        }
+    }
+    out
 }
 
 impl JavaMod {
@@ -505,11 +611,24 @@ pub fn read_jar(file: &Path) -> Result<JavaMod, String> {
         }
         m.java = m.java.max(class_java(&head).unwrap_or(0));
     }
+    // A Mod Menu entrypoint that has a config screen of its own says so by naming the method it overrides.
+    for class in &m.modmenu {
+        let mut bytes = Vec::new();
+        if let Ok(mut entry) = jar.by_name(&format!("{}.class", class.replace('.', "/"))) {
+            let _ = entry.read_to_end(&mut bytes);
+        }
+        let names = |what: &[u8]| bytes.windows(what.len()).any(|w| w == what);
+        m.config_screen |= names(b"getModConfigScreenFactory");
+        m.provides_screens |= names(b"getProvidedConfigScreenFactories");
+    }
     Ok(m)
 }
 
 /// The jars `file` carries inside it (Fabric's jar-in-jar), and theirs, unpacked into `cache` (each written again
 /// only when its size changed): each before the jar that carries it, as a library comes before the mod that uses it.
+/// The Fabric API's own modules a mod carries (Sodium carries fabric-rendering-v1, Simple Voice Chat
+/// fabric-networking-api-v1) are left out, and what they carry: Kiln's Fabric API is the one the mods get, as Fabric
+/// Loader keeps one copy of a mod, and a real module's classes and mixins clash with Kiln's stand-ins (D-252).
 pub fn nested_jars(file: &Path, cache: &Path) -> Vec<PathBuf> {
     let Ok(m) = read_jar(file) else {
         return Vec::new();
@@ -543,10 +662,40 @@ pub fn nested_jars(file: &Path, cache: &Path) -> Vec<PathBuf> {
             }
         }
         drop(entry);
+        if read_jar(&out).is_ok_and(|m| m.fabric_api) {
+            continue;
+        }
         found.extend(nested_jars(&out, cache));
         found.push(out);
     }
     found
+}
+
+/// The mods in the order Fabric Loader starts them: each after the mods it depends on (D-324: Easy Anvils listens to
+/// events Puzzles Lib sets up when it starts, and its jar comes first by name), the rest in the order given.
+pub fn dependency_order(mods: &[JavaMod]) -> Vec<&JavaMod> {
+    fn visit<'a>(
+        m: &'a JavaMod,
+        mods: &'a [JavaMod],
+        seen: &mut std::collections::HashSet<&'a str>,
+        out: &mut Vec<&'a JavaMod>,
+    ) {
+        if !seen.insert(m.id.as_str()) {
+            return;
+        }
+        for dep in &m.depends {
+            if let Some(d) = mods.iter().find(|x| x.id == *dep) {
+                visit(d, mods, seen, out);
+            }
+        }
+        out.push(m);
+    }
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::with_capacity(mods.len());
+    for m in mods {
+        visit(m, mods, &mut seen, &mut out);
+    }
+    out
 }
 
 /// The `.jar` files in `dir`, by name.
@@ -557,6 +706,24 @@ pub fn jars(dir: &Path) -> Vec<PathBuf> {
         .collect();
     found.sort();
     found
+}
+
+/// The id of the content mod Horizon's import makes of a Java mod's data (D-248): Fabric allows `-` in a mod's id,
+/// Horizon's import takes only `[a-z0-9_]{1,64}`, so the jar it is given has every other character as `_`
+/// (`metal-pipes` -> `metal_pipes`, tools/check-mods.py's `horizon_id`). The content mod goes back to its jar by it.
+pub fn content_id(mod_id: &str) -> String {
+    mod_id
+        .chars()
+        .map(|c| c.to_ascii_lowercase())
+        .map(|c| {
+            if c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .take(64)
+        .collect()
 }
 
 /// A Java mod's row in Options > Mods, and its switch: `kiln_<its id>`, never a native or content mod's id (a
@@ -666,21 +833,52 @@ pub fn mod_jars(kiln_dir: &Path) -> Vec<PathBuf> {
 /// The mods' jars as Java's class path has them: each mod's jar-in-jar libraries (Tech Reborn carries RebornCore and
 /// Energy, SpongeSucc Thighfigured) before it, unpacked into `kiln_dir/cache/jars`, each jar once. Every Java Kiln
 /// starts takes them so: the game's and the one that runs the mods' loot changes before the world (D-101).
+/// One copy of each mod id, the newest, as Fabric Loader keeps: OneConfig carries adventure-api 4.25.0 and, inside its
+/// adventure-platform-fabric, 5.2.0, and with both on the class path the older one's classes won.
 pub fn with_nested(files: &[PathBuf], kiln_dir: &Path) -> Vec<PathBuf> {
     let cache = kiln_dir.join("cache").join("jars");
-    let mut ordered: Vec<PathBuf> = Vec::new();
+    // (mod id, version, jar), each at the place its mod id first came.
+    let mut ordered: Vec<(Option<String>, String, PathBuf)> = Vec::new();
     for file in files {
         for jar in nested_jars(file, &cache).into_iter().chain([file.clone()]) {
             let name = jar.file_name().map(|n| n.to_owned());
-            if !ordered
+            if ordered
                 .iter()
-                .any(|j| j.file_name().map(|n| n.to_owned()) == name)
+                .any(|(_, _, j)| j.file_name().map(|n| n.to_owned()) == name)
             {
-                ordered.push(jar);
+                continue;
             }
+            let (id, version) =
+                read_jar(&jar).map_or((None, String::new()), |m| (Some(m.id), m.version));
+            if let Some(kept) = id
+                .as_ref()
+                .and_then(|id| ordered.iter_mut().find(|(i, ..)| i.as_ref() == Some(id)))
+            {
+                if newer_version(&version, &kept.1) {
+                    kept.1 = version;
+                    kept.2 = jar;
+                }
+                continue;
+            }
+            ordered.push((id, version, jar));
         }
     }
-    ordered
+    ordered.into_iter().map(|(_, _, jar)| jar).collect()
+}
+
+/// Whether version `a` is newer than `b`, as Fabric Loader orders a mod's versions: the numbers first, then a release
+/// over its pre-releases (`-beta`); build metadata (`+26.3`) is left out.
+pub fn newer_version(a: &str, b: &str) -> bool {
+    fn key(v: &str) -> (Vec<u64>, bool, String) {
+        let v = v.split('+').next().unwrap_or("");
+        let (core, pre) = v.split_once('-').map_or((v, None), |(c, p)| (c, Some(p)));
+        let numbers = core
+            .split('.')
+            .map(|n| n.trim().parse().unwrap_or(0))
+            .collect();
+        (numbers, pre.is_none(), pre.unwrap_or("").to_owned())
+    }
+    key(a) > key(b)
 }
 
 /// Options > Mods' rows for the Java mods in `kiln_dir/mods`, after Kiln's own: (row id, title, description, keys),
@@ -689,8 +887,18 @@ pub fn with_nested(files: &[PathBuf], kiln_dir: &Path) -> Vec<PathBuf> {
 pub fn mod_rows(kiln_dir: &Path) -> Vec<(String, String, String, Vec<[String; 3]>)> {
     load_keys(kiln_dir);
     let mut rows: Vec<(String, String, String, Vec<[String; 3]>)> = Vec::new();
-    for jar in jars(&kiln_dir.join("mods")) {
-        let Ok(m) = read_jar(&jar) else { continue };
+    let mods: Vec<JavaMod> = jars(&kiln_dir.join("mods"))
+        .iter()
+        .filter_map(|jar| read_jar(jar).ok())
+        .collect();
+    // The config libraries that give the screens of the mods using them (JamLib): a mod that depends on one may have
+    // its screen from it.
+    let providers: BTreeSet<&str> = mods
+        .iter()
+        .filter(|m| m.provides_screens)
+        .map(|m| m.id.as_str())
+        .collect();
+    for m in &mods {
         if rows.iter().any(|(id, ..)| *id == row_id(&m.id)) {
             continue;
         }
@@ -714,10 +922,21 @@ pub fn mod_rows(kiln_dir: &Path) -> Vec<(String, String, String, Vec<[String; 3]
         };
         let id = row_id(&m.id);
         let keys = page_keys(&id);
+        if m.config_screen || m.depends.iter().any(|d| providers.contains(d.as_str())) {
+            PAGES_AT_START
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert(m.id.clone());
+        }
         rows.push((id, title, description, keys));
     }
     rows
 }
+
+/// The mods whose Mod Menu entrypoint seems to give a config screen ([`JavaMod::config_screen`]), as the rows were
+/// listed at the game's start: Horizon asks for a row's buttons then, before Java has run its entrypoints and told
+/// which mods have a settings page (`Reply::Settings`), so the button is there for the player to press (D-274).
+static PAGES_AT_START: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
 
 /// The Java mods' keys (`KeyMappingHelper.registerKeyMapping`), which the player can bind on each mod's page in
 /// Options > Mods as Horizon's own native mods' keys: the game keeps the choice in `horizon-mods.txt`
@@ -1450,8 +1669,101 @@ pub fn font_field(widths: &[u32]) -> String {
 static BABIES: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// Gives the `babies` line's field once (`field` runs the first time only).
+/// The Horizon commit in the name of the folder Horizon's launcher installs a native build in
+/// (`versions/native-<commit's first 7>-<12 hex of the build's inputs>/`, its `version_for`), from the game
+/// program's path (D-340); None for a game run from anywhere else (`native.py`'s build, a build of one's own).
+pub fn horizon_from_path(program: &Path) -> Option<String> {
+    let hex = |s: &str, n: usize| s.len() == n && s.bytes().all(|b| b.is_ascii_hexdigit());
+    program.ancestors().find_map(|dir| {
+        let name = dir.file_name()?.to_str()?;
+        let (commit, key) = name.strip_prefix("native-")?.split_once('-')?;
+        (hex(commit, 7) && hex(key, 12)).then(|| commit.to_ascii_lowercase())
+    })
+}
+
+/// The line for the player when the game isn't Horizon's [`TESTED_HORIZON`] (D-340), for the chat, Kiln's log and
+/// the overlay; None when it is, or when Kiln can't tell. `built` is the game's commit, as far as known (its first 7
+/// hex digits at least: [`horizon_from_path`]); `hooks` its native hook points' version (`NATIVE_HOOKS_API`), which
+/// only grows, so another one is another Horizon even where the commit isn't known. Never more than a line: nothing
+/// is blocked.
+pub fn horizon_warning(built: Option<&str>, hooks: u32) -> Option<String> {
+    let tested = &TESTED_HORIZON[..7];
+    let this = match built.map(str::trim) {
+        Some(commit)
+            if commit.len() >= 7 && TESTED_HORIZON.starts_with(&commit.to_ascii_lowercase()) =>
+        {
+            return None;
+        }
+        Some(commit) => format!(
+            "Horizon {}",
+            &commit[..commit.len().min(7)].to_ascii_lowercase()
+        ),
+        None if hooks == TESTED_HOOKS => return None,
+        None => format!("another Horizon (native hook points v{hooks}, Kiln's v{TESTED_HOOKS})"),
+    };
+    Some(format!(
+        "Kiln was tested on Horizon Nightly {TESTED_NIGHTLY} ({tested}); this is {this}: some mods or fixes may not work."
+    ))
+}
+
+thread_local! {
+    /// [`horizon_warning`] for this game, once the game said what it is ([`set_horizon_build`]); None until then (and
+    /// in Kiln's own tests, which build no game).
+    static HORIZON_LINE: RefCell<Option<Option<String>>> = const { RefCell::new(None) };
+    /// The worlds [`horizon_chat_line`] was said in, by [`world_key`].
+    static HORIZON_SAID: RefCell<BTreeSet<String>> = const { RefCell::new(BTreeSet::new()) };
+}
+
+/// What the game is (tick.rs, before each tick: `build` runs the first time only, giving the commit as far as known
+/// and the hook points' version). The first call logs whether it is the Horizon Kiln was tested on.
+pub fn set_horizon_build(build: impl FnOnce() -> (Option<String>, u32)) {
+    HORIZON_LINE.with(|l| {
+        let mut l = l.borrow_mut();
+        if l.is_some() {
+            return;
+        }
+        let (built, hooks) = build();
+        let line = horizon_warning(built.as_deref(), hooks);
+        let commit = built.as_deref().unwrap_or("not known");
+        match &line {
+            Some(line) => log::warn!("Kiln: {line} (commit {commit}, native hook points v{hooks})"),
+            None => log::info!(
+                "Kiln: on Horizon commit {commit}, native hook points v{hooks}: as tested"
+            ),
+        }
+        *l = Some(line);
+    });
+}
+
+/// [`horizon_warning`] for this game, once the game said what it is; the overlay shows it (`-Dkiln.horizon.line`).
+pub fn horizon_line() -> Option<String> {
+    HORIZON_LINE.with(|l| l.borrow().clone().flatten())
+}
+
+/// Which world the window's game is in, for what Kiln says once per world: the world's folder in single player, the
+/// server's address in multiplayer.
+pub fn world_key(state: &WindowState) -> String {
+    format!("{}\n{}", state.level, state.server)
+}
+
+/// [`horizon_line`] for the chat, the first time it is asked in world `world` ([`world_key`]); None after that, and
+/// on the commit Kiln was tested on.
+pub fn horizon_chat_line(world: &str) -> Option<String> {
+    let line = horizon_line()?;
+    HORIZON_SAID.with(|s| s.borrow_mut().insert(world.to_owned()).then_some(line))
+}
+
 pub fn set_babies(field: impl FnOnce() -> String) {
     BABIES.get_or_init(field);
+}
+
+/// Each of the game's effects' colour, for Java's `effect_colors` line: horizon.rs's `effect_colors_field`, given
+/// before Kiln starts (tick.rs); none in a test that gives none, where Java's `MobEffect.getColor` has none.
+static EFFECT_COLORS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
+/// Gives the `effect_colors` line's field once (`field` runs the first time only).
+pub fn set_effect_colors(field: impl FnOnce() -> String) {
+    EFFECT_COLORS.get_or_init(field);
 }
 
 /// Kiln in this thread's game (the window's): not started yet, running Java mods, or stopped (with why).
@@ -1487,6 +1799,8 @@ struct Running {
     chunks: BTreeSet<(i32, i32)>,
     chunk_dimension: String,
     draw: Vec<HudOp>,
+    /// What the Java mods draw over Horizon's own HUD layers, by layer (D-267).
+    draw_after: Vec<(String, Vec<HudOp>)>,
     /// The Java mods Java was last told are turned off now (`soft_off`, D-113): Options > Mods' switches, which
     /// stop a running mod at once and take it out from the next world. At first those off as Java started (their
     /// jars left out); None where Kiln's own tests script Java and the switches aren't theirs.
@@ -1510,7 +1824,26 @@ struct Pace {
     /// their components, by the same index) and the blocks of the chunks Java asked for. They go with the next tick.
     messages: Vec<(bool, String)>,
     components: Vec<String>,
+    arrivals: Vec<u64>,
     chunk_blocks: Vec<(i32, i32, String)>,
+    tint_columns: Vec<(u8, i32, i32, String)>,
+    drips: Vec<(u8, [f64; 3])>,
+    pickups: Vec<(u8, u32, Option<u32>, String, [f64; 3])>,
+    rain_sounds: Vec<(bool, [f64; 3], f32, f32)>,
+    /// The newest advancement rows (D-333) and made advancements a missed tick had: each list is whole, and the
+    /// snapshots have it once, when it may have changed.
+    advancement_rows: Option<Vec<Vec<String>>>,
+    advancements: Option<Vec<String>>,
+}
+
+/// An `advt` line's fields (D-333): each row's field count, then its fields.
+fn advancement_tree_fields(rows: Vec<Vec<String>>) -> Vec<String> {
+    let mut fields = Vec::with_capacity(rows.iter().map(|r| r.len() + 1).sum());
+    for row in rows {
+        fields.push(row.len().to_string());
+        fields.extend(row);
+    }
+    fields
 }
 
 impl Pace {
@@ -1524,12 +1857,27 @@ impl Pace {
         state
             .message_components
             .resize(state.messages.len(), String::new());
+        state
+            .message_arrivals
+            .resize(state.messages.len(), u64::MAX);
         self.messages.append(&mut state.messages);
         self.components.append(&mut state.message_components);
+        self.arrivals.append(&mut state.message_arrivals);
         self.chunk_blocks.append(&mut state.chunk_blocks);
+        self.tint_columns.append(&mut state.tint_columns);
+        self.drips.append(&mut state.drips);
+        let over_drips = self.drips.len().saturating_sub(CARRIED_DRIPS);
+        self.drips.drain(..over_drips);
+        self.pickups.append(&mut state.pickups);
+        let over_pickups = self.pickups.len().saturating_sub(CARRIED_PICKUPS);
+        self.pickups.drain(..over_pickups);
+        self.rain_sounds.append(&mut state.rain_sounds);
+        let over_rain = self.rain_sounds.len().saturating_sub(CARRIED_RAIN_SOUNDS);
+        self.rain_sounds.drain(..over_rain);
         let over = self.messages.len().saturating_sub(CARRIED_MESSAGES);
         self.messages.drain(..over);
         self.components.drain(..over);
+        self.arrivals.drain(..over);
     }
 
     /// The tick Java takes: what the ticks it missed carried comes first.
@@ -1538,14 +1886,35 @@ impl Pace {
             state
                 .message_components
                 .resize(state.messages.len(), String::new());
+            state
+                .message_arrivals
+                .resize(state.messages.len(), u64::MAX);
             self.messages.append(&mut state.messages);
             self.components.append(&mut state.message_components);
+            self.arrivals.append(&mut state.message_arrivals);
             state.messages = std::mem::take(&mut self.messages);
             state.message_components = std::mem::take(&mut self.components);
+            state.message_arrivals = std::mem::take(&mut self.arrivals);
         }
         if !self.chunk_blocks.is_empty() {
             self.chunk_blocks.append(&mut state.chunk_blocks);
             state.chunk_blocks = std::mem::take(&mut self.chunk_blocks);
+        }
+        if !self.tint_columns.is_empty() {
+            self.tint_columns.append(&mut state.tint_columns);
+            state.tint_columns = std::mem::take(&mut self.tint_columns);
+        }
+        if !self.drips.is_empty() {
+            self.drips.append(&mut state.drips);
+            state.drips = std::mem::take(&mut self.drips);
+        }
+        if !self.pickups.is_empty() {
+            self.pickups.append(&mut state.pickups);
+            state.pickups = std::mem::take(&mut self.pickups);
+        }
+        if !self.rain_sounds.is_empty() {
+            self.rain_sounds.append(&mut state.rain_sounds);
+            state.rain_sounds = std::mem::take(&mut self.rain_sounds);
         }
     }
 }
@@ -1569,6 +1938,13 @@ impl Running {
         }
         self.pace.missed += 1;
         self.pace.carry(&mut s.state);
+        // The advancements come whole each time they may have changed, and not again: the newest waits for Java.
+        if s.advancement_rows.is_some() {
+            self.pace.advancement_rows = s.advancement_rows.take();
+        }
+        if s.advancements.is_some() {
+            self.pace.advancements = s.advancements.take();
+        }
     }
 
     /// A client tick for Java: the keys and new advancements first, then the tick with the snapshot.
@@ -1605,7 +1981,18 @@ impl Running {
         for command in std::mem::take(&mut self.commands) {
             self.java.send("command", &[&command])?;
         }
-        for id in s.advancements.iter().flatten() {
+        // The tree, each advancement's display and the criteria granted (D-333), all again when they may have changed:
+        // one `advt` line, each row its field count and then its fields. One line, not one per advancement: a mod's
+        // tree has thousands (Tech Reborn's), more than the queue Java reads while it starts ([`jvm::QUEUE`]). The
+        // newest of a missed tick's lists comes when this tick has none.
+        let carried = self.pace.advancement_rows.take();
+        if let Some(rows) = s.advancement_rows.take().or(carried) {
+            let fields = advancement_tree_fields(rows);
+            let fields: Vec<&str> = fields.iter().map(String::as_str).collect();
+            self.java.send("advt", &fields)?;
+        }
+        let carried = self.pace.advancements.take();
+        for id in s.advancements.take().or(carried).iter().flatten() {
             if self.advancements.insert(id.clone()) {
                 self.java.send("adv", &[id])?;
             }
@@ -1629,11 +2016,44 @@ impl Running {
             self.java
                 .send("chunk_blocks", &[&x.to_string(), &z.to_string(), sections])?;
         }
+        for (kind, x, z, base) in &s.state.tint_columns {
+            self.java.send(
+                "tint_column",
+                &[&kind.to_string(), &x.to_string(), &z.to_string(), base],
+            )?;
+        }
+        for (fluid, at) in &s.state.drips {
+            let at = format!("{} {} {}", at[0], at[1], at[2]);
+            self.java.send("drip", &[&fluid.to_string(), &at])?;
+        }
+        for (kind, entity, collector, data, at) in &s.state.pickups {
+            let at = format!("{} {} {}", at[0], at[1], at[2]);
+            let collector = collector.map(|c| c.to_string()).unwrap_or_default();
+            self.java.send(
+                "take_item",
+                &[&kind.to_string(), &entity.to_string(), &collector, data, &at],
+            )?;
+        }
+        for (above, at, volume, pitch) in &s.state.rain_sounds {
+            let at = format!("{} {} {}", at[0], at[1], at[2]);
+            let above = if *above { "1" } else { "0" };
+            self.java.send("rain_sound", &[above, &at, &volume.to_string(), &pitch.to_string()])?;
+        }
         for (i, (chat, text)) in s.state.messages.iter().enumerate() {
             let kind = if *chat { "chat" } else { "game" };
-            match s.state.message_components.get(i).filter(|j| !j.is_empty()) {
-                Some(json) => self.java.send("message", &[kind, text, json])?,
-                None => self.java.send("message", &[kind, text])?,
+            let json = s.state.message_components.get(i).filter(|j| !j.is_empty());
+            // Its arrival number, when known (D-307): after the JSON, which is empty when there is none.
+            match (
+                json,
+                s.state.message_arrivals.get(i).filter(|a| **a != u64::MAX),
+            ) {
+                (json, Some(arrival)) => {
+                    let json = json.map_or("", String::as_str);
+                    self.java
+                        .send("message", &[kind, text, json, &arrival.to_string()])?
+                }
+                (Some(json), None) => self.java.send("message", &[kind, text, json])?,
+                (None, None) => self.java.send("message", &[kind, text])?,
             }
         }
         let fields = tick_fields(self.ticks, &s, gui, fps);
@@ -1670,6 +2090,7 @@ impl Running {
                 Reply::Loaded(class) => self.answered(&class, None, &mut chat),
                 Reply::Failed(class, why) => self.answered(&class, Some(why), &mut chat),
                 Reply::Draw(ops) => self.draw = ops,
+                Reply::LayerDraw(layers) => self.draw_after = layers,
                 Reply::Screen(open) => SCREEN.with(|m| m.borrow_mut().java_says(open.is_some())),
                 Reply::ScreenDraw(ops) => SCREEN.with(|m| m.borrow_mut().ops = ops),
                 Reply::OverDraw(ops, keys, claims) => {
@@ -1677,6 +2098,14 @@ impl Running {
                 }
                 Reply::Settings(ids) => {
                     SCREEN.with(|m| m.borrow_mut().settings = ids.into_iter().collect())
+                }
+                Reply::Widgets(widgets) => {
+                    SCREEN.with(|m| m.borrow_mut().gap.widgets.extend(widgets))
+                }
+                Reply::WordRule(on) => SCREEN.with(|m| m.borrow_mut().gap.word_rule = Some(on)),
+                Reply::Taken(names) => SCREEN.with(|m| m.borrow_mut().gap.taken = Some(names)),
+                Reply::Words(text, left, right) => {
+                    SCREEN.with(|m| m.borrow_mut().gap.words.push((text, left, right)))
                 }
                 Reply::Items(ids) => set_server_items(ids),
                 Reply::Listens(events) => set_server_events(events),
@@ -1734,6 +2163,7 @@ impl Running {
                 Reply::Sprite(name, width, height, rgba) => {
                     crate::game::kiln_sprites::add(&name, width, height, &rgba)
                 }
+                Reply::ParticleSet(name, frames) => crate::game::kiln_sprites::add_particle_set(name, frames),
                 Reply::Exited(why) => {
                     SCREEN.with(|m| m.borrow_mut().java_says(false));
                     log::warn!("Kiln: Java stopped: {why}");
@@ -1829,12 +2259,32 @@ thread_local! {
     /// the option's again.
     static VIEW_GAMMA: Cell<Option<f32>> = const { Cell::new(None) };
     static VIEW_GAMMA_ENDED: Cell<bool> = const { Cell::new(false) };
+    /// The frame rate the mods' mixins hold the window to in Java's last tick (`FramerateLimitTracker`, D-304).
+    static FRAME_LIMIT: Cell<Option<i32>> = const { Cell::new(None) };
+    /// The walk the player's input made in Java's last tick while a screen was open (InvMove), D-351.
+    static SCREEN_MOVE: Cell<Option<ScreenMove>> = const { Cell::new(None) };
+    /// The minimap a minimap mod shows by its own settings in Java's last tick (Xaero's Minimap, JourneyMap, D-338).
+    static MINIMAP: Cell<Option<Minimap>> = const { Cell::new(None) };
+    /// The hands the mods' mixins keep up while the player paddles a boat, in Java's last tick: main, off (D-304).
+    static HANDS_SHOWN: Cell<[bool; 2]> = const { Cell::new([false; 2]) };
     /// Vanilla's HUD layers Horizon hides (`native_gui_layer_pre`'s ids): those the mods' mixins or HUD elements kept
     /// from drawing in Java's last HUD (D-145).
     static HUD_HIDDEN: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    /// What the mods' mixins made of vanilla's HUD choices in Java's last HUD (D-304): `vehicle_food` (the mount's
+    /// hearts the bars make room for), `air_shift`, `mount_shift` (GUI pixels the air row and the mount's hearts
+    /// moved from vanilla's line) and `bar` (the bar above the hotbar: `experience`, `jumpable_vehicle`, `empty`).
+    static HUD_ANSWERS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
     /// The tooltips Java made (`ItemStack.getTooltipLines`, D-145), by the stack's SNBT: its name when the mods' code
     /// changed it, the lines past it (vanilla's JSON), and when the window last asked for it.
     static TOOLTIPS: RefCell<std::collections::HashMap<String, Tooltip>> =
+        RefCell::new(std::collections::HashMap::new());
+    /// The pictures under the tooltips Java made (`ItemStack.getTooltipImage`, D-304), by the stack's SNBT: their size
+    /// in GUI pixels and what they draw from (0, 0); None where the stack has none (or Horizon draws its own).
+    static TOOLTIP_IMAGES: RefCell<std::collections::HashMap<String, Option<TooltipImage>>> =
+        RefCell::new(std::collections::HashMap::new());
+    /// The tooltip boxes Java drew (`GuiGraphicsExtractor.tooltip` with the mods' mixins in it, D-304: Legendary
+    /// Tooltips' frames), by the stack's SNBT and the text area's width and height.
+    static TOOLTIP_FRAMES: RefCell<std::collections::HashMap<(String, i32, i32), TooltipFrame>> =
         RefCell::new(std::collections::HashMap::new());
     /// The mods' payloads for the server since the game last took them, each a message for `NET_CHANNEL`.
     static NET_OUT: RefCell<Vec<Vec<u8>>> = const { RefCell::new(Vec::new()) };
@@ -1844,21 +2294,23 @@ thread_local! {
     static FRAMES: std::cell::Cell<FrameRate> = std::cell::Cell::new(FrameRate::default());
 }
 
-/// The player's made advancements as the single-player server's own game last published them (its thread
-/// writes, the window's reads: horizon.rs says why), and how many publications there have been in all.
-static SERVER_ADVANCEMENTS: Mutex<(u64, Option<Vec<String>>)> = Mutex::new((0, None));
+/// The player's made advancements and advancement rows (D-333) as the single-player server's own game last
+/// published them (its thread writes, the window's reads: horizon.rs says why), and how many publications there have
+/// been in all.
+type Published = (Vec<String>, Vec<Vec<String>>);
+static SERVER_ADVANCEMENTS: Mutex<(u64, Option<Published>)> = Mutex::new((0, None));
 
-/// The server's thread: the player's made advancements changed; `made` is all of them.
-pub fn publish_server_advancements(made: Vec<String>) {
+/// The server's thread: the player's advancements changed; `made` is all of those made, `rows` every one's row.
+pub fn publish_server_advancements(made: Vec<String>, rows: Vec<Vec<String>>) {
     if let Ok(mut published) = SERVER_ADVANCEMENTS.lock() {
         published.0 += 1;
-        published.1 = Some(made);
+        published.1 = Some((made, rows));
     }
 }
 
-/// The window's thread: the server's list when it published one since publication `seen` (which moves on);
+/// The window's thread: the server's lists when it published them since publication `seen` (which moves on);
 /// `seen` stays 0 while the server has published nothing in this world.
-pub fn server_advancements(seen: &mut u64) -> Option<Vec<String>> {
+pub fn server_advancements(seen: &mut u64) -> Option<Published> {
     let published = SERVER_ADVANCEMENTS.lock().ok()?;
     let made = published.1.as_ref()?;
     if published.0 == *seen {
@@ -2044,6 +2496,15 @@ pub enum Effect {
         yaw: f32,
         pitch: f32,
     },
+    /// A mod's new entity added to the game (`ServerLevel.addFreshEntity`, D-247): one of `kind` at `pos` in
+    /// `dimension`, with the compound Kiln keeps of it (its rotation, a villager's data) as `/summon` takes one
+    /// (`summon <dimension> <x> <y> <z> <kind> <compound>`).
+    Summon {
+        dimension: String,
+        kind: String,
+        pos: [f64; 3],
+        nbt: String,
+    },
     /// The player's motion in blocks a tick (`motion x y z`): a mod sent the player its motion
     /// (`ClientboundSetEntityMotionPacket`, launch-command, #220, D-187).
     Motion([f64; 3]),
@@ -2070,6 +2531,12 @@ pub enum Effect {
     /// A text component (vanilla's JSON) over the player's hotbar, or in their chat.
     Overlay(serde_json::Value),
     Tell(serde_json::Value),
+    /// A text component in that player's chat, whoever the call's player is: what a command said from a mod's own
+    /// thread after its call (spark's answers), which Java keeps for the next call (D-281).
+    TellTo {
+        player: u128,
+        text: serde_json::Value,
+    },
     /// `Level.setBlock`: the block at `pos` is `state` now (`mymod:lamp[lit=true]`; properties left out keep theirs).
     Block {
         pos: [i32; 3],
@@ -2081,6 +2548,30 @@ pub enum Effect {
     Drop {
         pos: [i32; 3],
         stack: String,
+    },
+    /// `ExperienceOrb.award` (D-243): `value` points of experience as the game's orbs at `pos` (`orb <x> <y> <z>
+    /// <value>`).
+    Orb {
+        pos: [f64; 3],
+        value: i32,
+    },
+    /// What a mod's code left of the game's item on the ground `id` (`kiln.WorldItems`, D-243): its stack now (SNBT),
+    /// None when it took the item away (`item_entity <id> <SNBT or ->`).
+    ItemEntity {
+        id: u32,
+        stack: Option<String>,
+    },
+    /// What a mod's code changed of the game's entity `id` (`Entity.setCustomName` on a mob, D-359): SNBT merged into
+    /// its data as `/data merge entity` does, by Horizon's `native_entity_merge_nbt` (`entity_data <id> <SNBT>`).
+    EntityData {
+        id: u32,
+        nbt: String,
+    },
+    /// A mod's code had `player` touch the game's item on the ground `id` (`ItemEntity.playerTouch`, D-243): the
+    /// game's pickup (`pickup <id> <uuid>`).
+    Pickup {
+        id: u32,
+        player: u128,
     },
     /// `Level.destroyBlock`: the block at `pos` broken as the game breaks one, dropping what it drops when `drop`.
     Destroy {
@@ -2145,6 +2636,18 @@ pub enum Effect {
     },
     /// A line of a server command's answer (vanilla's JSON), in the player's chat after the command.
     Feedback(serde_json::Value),
+    /// A game command a mod ran (`Commands.performPrefixedCommand` with a line no Java mod's command owns, D-250): run
+    /// by the game as the call's player, in `dimension` at `pos` facing `yaw` and `pitch`, with operator level
+    /// `permission`, without its feedback when `quiet` (`command <dimension> <level> <quiet> <x> <y> <z> <yaw>
+    /// <pitch> <line>`).
+    Command {
+        dimension: String,
+        permission: u8,
+        quiet: bool,
+        pos: [f64; 3],
+        rot: [f32; 2],
+        line: String,
+    },
 }
 
 /// A mod's menu as its code lays it out (`Slot.x`, `Slot.y`): each slot of the block's container it shows
@@ -2638,6 +3141,32 @@ pub fn parse_effect(effect: &str) -> Option<Effect> {
             }
         });
     }
+    if kind == "command" {
+        // The command line may hold spaces: it is all the rest.
+        let mut parts = rest.splitn(9, ' ');
+        let dimension = parts.next()?;
+        let permission = parts.next()?.parse::<u8>().ok()?.min(4);
+        let quiet = match parts.next()? {
+            "1" => true,
+            "0" => false,
+            _ => return None,
+        };
+        let mut number = || parts.next()?.parse::<f64>().ok().filter(|n| n.is_finite());
+        let pos = [number()?, number()?, number()?];
+        let rot = [number()? as f32, number()? as f32];
+        let line = parts.next()?.trim();
+        if !dimension.contains(':') || line.is_empty() {
+            return None;
+        }
+        return Some(Effect::Command {
+            dimension: dimension.to_owned(),
+            permission,
+            quiet,
+            pos,
+            rot,
+            line: line.to_owned(),
+        });
+    }
     if kind == "slots" {
         // The slots' compound is SNBT whose strings may hold spaces: it is all the rest.
         return Some(Effect::PlayerSlots {
@@ -2686,6 +3215,13 @@ pub fn parse_effect(effect: &str) -> Option<Effect> {
             values: numbers[3..].to_vec(),
         });
     }
+    if kind == "tell_to" {
+        let (player, text) = rest.split_once(' ')?;
+        return Some(Effect::TellTo {
+            player: parse_uuid(player)?,
+            text: serde_json::from_str(text).ok()?,
+        });
+    }
     if kind == "net" {
         let [player, data] = rest.split(' ').collect::<Vec<_>>().try_into().ok()?;
         return Some(Effect::Net {
@@ -2711,6 +3247,39 @@ pub fn parse_effect(effect: &str) -> Option<Effect> {
             stack: stack.to_owned(),
         });
     }
+    if kind == "summon" {
+        // The compound's strings may hold spaces: it is all the rest.
+        let mut parts = rest.splitn(6, ' ');
+        let dimension = parts.next().filter(|d| d.contains(':'))?;
+        let mut number = || parts.next()?.parse::<f64>().ok().filter(|n| n.is_finite());
+        let pos = [number()?, number()?, number()?];
+        let entity = parts.next().filter(|k| k.contains(':'))?;
+        let nbt = parts.next().filter(|n| n.starts_with('{'))?;
+        return Some(Effect::Summon {
+            dimension: dimension.to_owned(),
+            kind: entity.to_owned(),
+            pos,
+            nbt: nbt.to_owned(),
+        });
+    }
+    if kind == "entity_data" {
+        // The compound's strings may hold spaces: it is all the rest.
+        let (id, nbt) = rest.split_once(' ')?;
+        return Some(Effect::EntityData {
+            id: id.parse().ok()?,
+            nbt: nbt.starts_with('{').then(|| nbt.to_owned())?,
+        });
+    }
+    if kind == "item_entity" {
+        // The stack's strings may hold spaces: it is all the rest.
+        let (id, stack) = rest.split_once(' ')?;
+        return Some(Effect::ItemEntity {
+            id: id.parse().ok()?,
+            stack: (stack != "-")
+                .then(|| stack.to_owned())
+                .filter(|s| !s.is_empty()),
+        });
+    }
     if kind == "held" {
         // The stack's strings may hold spaces: it is all the rest.
         let (hand, stack) = rest.split_once(' ')?;
@@ -2732,6 +3301,20 @@ pub fn parse_effect(effect: &str) -> Option<Effect> {
             base: number(1)?,
         },
         ("health", [_]) => Effect::Health(number(0)? as f32),
+        ("orb", [_, _, _, value]) => {
+            let pos = [number(0)?, number(1)?, number(2)?];
+            if !pos.iter().all(|n| n.is_finite()) {
+                return None;
+            }
+            Effect::Orb {
+                pos,
+                value: value.parse().ok()?,
+            }
+        }
+        ("pickup", [id, player]) => Effect::Pickup {
+            id: id.parse().ok()?,
+            player: parse_uuid(player)?,
+        },
         ("motion", [_, _, _]) => {
             let v = [number(0)?, number(1)?, number(2)?];
             if !v.iter().all(|n| n.is_finite()) {
@@ -3164,6 +3747,39 @@ pub fn use_item(
     )
 }
 
+/// The server's thread: a crafting grid (`size` by `size`, row by row, each stack as SNBT, empty for none) in
+/// `dimension` that Horizon's own recipes don't make, for the Java mods' crafting recipes of their own types (D-255):
+/// the id of the first that makes something and what it makes (SNBT). None when none does, or the call failed
+/// (logged).
+pub fn craft(
+    world: &Path,
+    game_time: u64,
+    dimension: &str,
+    size: usize,
+    stacks: &[String],
+    answer: &mut dyn FnMut(&[String]) -> String,
+) -> Option<(String, String)> {
+    let outcome = server_call(
+        "craft",
+        |_| true,
+        |call| {
+            let mut fields = call_fields(call, world, game_time);
+            fields.extend([dimension.to_owned(), size.to_string()]);
+            fields.extend(stacks.iter().cloned());
+            fields
+        },
+        answer,
+        "crafting",
+    )?;
+    let out = |name: &str| {
+        outcome.effects.iter().find_map(|e| match e {
+            Effect::Out { name: n, value } if n == name => Some(value.clone()),
+            _ => None,
+        })
+    };
+    Some((out("recipe")?, out("result")?))
+}
+
 /// The server's thread: `player` came into a level (joined the game, or changed dimension). None when no Java mod
 /// hears it, or the call failed (logged).
 pub fn player_joined(
@@ -3468,8 +4084,8 @@ fn block_id(state: &str) -> &str {
 }
 
 /// The server's thread: `player` right clicks the block `state` at `pos` (`face` the face, `up`) with `hand`. None
-/// when neither a Java mod's block has a use nor a mod hears every block's use (Fabric's `UseBlockCallback`), or the
-/// call failed (logged).
+/// when neither a Java mod's block has a use, nor a mod hears every block's use (Fabric's `UseBlockCallback`), nor
+/// the held item is a Java mod's with a use on blocks (`used_on`, `Item.useOn`, D-255), or the call failed (logged).
 #[allow(clippy::too_many_arguments)]
 pub fn block_used(
     world: &Path,
@@ -3478,6 +4094,7 @@ pub fn block_used(
     state: &str,
     face: &str,
     hand: Hand,
+    used_on: bool,
     player: &PlayerSnapshot,
     answer: &mut dyn FnMut(&[String]) -> String,
 ) -> Option<Outcome> {
@@ -3485,7 +4102,8 @@ pub fn block_used(
     server_call(
         "use_block",
         |side| {
-            side.blocks.get(id).is_some_and(|w| w.contains("use"))
+            used_on
+                || side.blocks.get(id).is_some_and(|w| w.contains("use"))
                 || side.events.contains("use_block")
         },
         |call| use_block_fields(call, world, game_time, pos, state, face, hand, player),
@@ -4070,6 +4688,16 @@ pub fn java_behind() -> u64 {
     })
 }
 
+/// The client ticks Java has done (none when Kiln doesn't run): fewer than the game's when it missed some (D-266).
+// Kiln's tests only: a test that changes what the game shows at a point of Java's own ticks.
+#[allow(dead_code)]
+pub fn java_done() -> u64 {
+    STATE.with(|s| match &*s.borrow() {
+        State::Running(r) => r.pace.done,
+        _ => 0,
+    })
+}
+
 /// Kiln's tests, which read what Java made of the ticks sent to it (its HUD, a mod's counts): Java's replies read,
 /// with no tick, until Java has done every tick sent to it ([`java_behind`] is 0) or `within` passed; the chat lines
 /// heard. A test reads Java's answers so whatever Java's pace, as a slow or busy computer has it.
@@ -4173,7 +4801,11 @@ pub fn tick(
     font: impl FnOnce() -> Vec<u32>,
     snapshot: Snapshot,
 ) -> Vec<String> {
-    STATE.with(|s| {
+    // Another Horizon than the one Kiln was tested on (D-340): said once per world, with or without Java mods.
+    let mut chat: Vec<String> = horizon_chat_line(&world_key(&snapshot.state))
+        .into_iter()
+        .collect();
+    chat.extend(STATE.with(|s| {
         let mut state = s.borrow_mut();
         if matches!(*state, State::Idle) {
             let (next, mut chat) = start(
@@ -4188,7 +4820,8 @@ pub fn tick(
             return chat;
         }
         tick_running(&mut state, snapshot)
-    })
+    }));
+    chat
 }
 
 /// A frame of the window's game: when no game tick came for a tick's length (paused, on the title screen),
@@ -4361,10 +4994,24 @@ fn back(values: Vec<(String, String)>) {
                 VIEW_GAMMA_ENDED.set(true);
             }
             VIEW_GAMMA.set(now);
+        } else if key == "hands_shown" {
+            HANDS_SHOWN.set(hands_shown(&value));
+        } else if key == "frame_limit" {
+            FRAME_LIMIT.set(value.parse::<i32>().ok().filter(|l| *l >= 1));
+        } else if key == "screen_move" {
+            SCREEN_MOVE.set(screen_move_of(&value));
+        } else if key == "minimap" {
+            MINIMAP.set(minimap(&value));
         } else if key == "hud_hidden" {
             HUD_HIDDEN.with(|h| *h.borrow_mut() = hud_layers(&value));
+        } else if key == "hud_answers" {
+            HUD_ANSWERS.with(|h| *h.borrow_mut() = hud_answers(&value));
         } else if key == "tooltip" {
             tooltip_answer(&value);
+        } else if key == "tooltip_image" {
+            tooltip_image_answer(&value);
+        } else if key == "tooltip_frame" {
+            tooltip_frame_answer(&value);
         } else {
             BACK.with(|b| b.borrow_mut().push((key, value)));
         }
@@ -4446,6 +5093,130 @@ pub fn tooltip(key: &str) -> (Option<Tooltip>, bool) {
     })
 }
 
+/// The picture under a tooltip Java made (D-304): ShulkerBoxTooltip's preview of a box's contents.
+#[derive(Clone, Debug, PartialEq)]
+pub struct TooltipImage {
+    /// Its width and height in GUI pixels.
+    pub size: [f32; 2],
+    /// What it draws, from its top left at (0, 0).
+    pub ops: Vec<HudOp>,
+}
+
+/// Java's `tooltip_image` answer: the stack's key, the picture's width and height (`0 0` for none), then its ops,
+/// separated by U+001F.
+fn tooltip_image_answer(value: &str) {
+    let mut parts = value.split('\u{1f}');
+    let Some(key) = parts.next() else {
+        return;
+    };
+    let mut number = || parts.next().and_then(|p| p.parse::<f32>().ok());
+    let (w, h) = (number().unwrap_or(0.0), number().unwrap_or(0.0));
+    let image = (w.is_finite() && h.is_finite() && w > 0.0 && h > 0.0).then(|| TooltipImage {
+        size: [w, h],
+        ops: parts.filter_map(parse_op).collect(),
+    });
+    TOOLTIP_IMAGES.with(|t| {
+        let mut t = t.borrow_mut();
+        if t.len() >= TOOLTIPS_MAX && !t.contains_key(key) {
+            t.clear();
+        }
+        t.insert(key.to_owned(), image);
+    });
+}
+
+/// The window's thread: the picture Java made for the tooltip of the stack `key` (its SNBT), as of its last answer.
+/// Asked for with the tooltip's lines (the `tooltip` hook runs both rows, `tooltip`).
+pub fn tooltip_image(key: &str) -> Option<TooltipImage> {
+    TOOLTIP_IMAGES.with(|t| t.borrow().get(key).cloned().flatten())
+}
+
+/// The box Java drew for a tooltip (D-304, horizon-gaps `tooltips`): what the mods' mixins in
+/// `GuiGraphicsExtractor.tooltip` and `TooltipRenderUtil.extractTooltipBackground` drew around its text area.
+#[derive(Clone, Debug, Default)]
+struct TooltipFrame {
+    /// What it draws, the text area's top left at (0, 0); none where the mods changed nothing of the box.
+    ops: Vec<HudOp>,
+    /// Whether Java answered.
+    answered: bool,
+    /// When the window last asked Java for it.
+    asked: Option<std::time::Instant>,
+}
+
+/// Java's `tooltip_frame` answer: the stack's key, the text area's width and height, then what Java drew around a text
+/// area at (0, 0), one op each, all separated by U+001F; no ops when the mods' code changed nothing of the box.
+fn tooltip_frame_answer(value: &str) {
+    let mut parts = value.split('\u{1f}');
+    let key = parts.next();
+    let w = parts.next().and_then(|p| p.parse::<i32>().ok());
+    let h = parts.next().and_then(|p| p.parse::<i32>().ok());
+    let (Some(key), Some(w), Some(h)) = (key, w, h) else {
+        return;
+    };
+    let ops = parts.filter_map(parse_op).collect();
+    TOOLTIP_FRAMES.with(|t| {
+        let mut t = t.borrow_mut();
+        let entry = t.entry((key.to_owned(), w, h)).or_default();
+        entry.ops = ops;
+        entry.answered = true;
+    });
+}
+
+/// The window's thread: the box Java drew for the tooltip of the stack `key` (its SNBT) around a text area `w` by `h`
+/// GUI pixels, as of its last answer (None before it, and where the mods' code changed nothing of the box); and whether
+/// to ask Java for it (again): the first time it shows, then every quarter of a second while it does.
+pub fn tooltip_frame(key: &str, w: i32, h: i32) -> (Option<Vec<HudOp>>, bool) {
+    TOOLTIP_FRAMES.with(|t| {
+        let mut t = t.borrow_mut();
+        let at = (key.to_owned(), w, h);
+        if t.len() >= TOOLTIPS_MAX && !t.contains_key(&at) {
+            t.clear();
+        }
+        let entry = t.entry(at).or_default();
+        let now = std::time::Instant::now();
+        let ask = entry
+            .asked
+            .is_none_or(|at| now.duration_since(at) >= TOOLTIP_AGAIN);
+        if ask {
+            entry.asked = Some(now);
+        }
+        let ops = (entry.answered && !entry.ops.is_empty()).then(|| entry.ops.clone());
+        (ops, ask)
+    })
+}
+
+/// `ops` moved by `origin` (GUI pixels): what Java drew from (0, 0), drawn where Horizon puts it (a tooltip's picture).
+pub fn shifted(ops: &[HudOp], origin: [f32; 2]) -> Vec<HudOp> {
+    let [dx, dy] = origin;
+    ops.iter()
+        .cloned()
+        .map(|mut op| {
+            match &mut op {
+                HudOp::Fill { x, y, .. }
+                | HudOp::Text { x, y, .. }
+                | HudOp::Item { x, y, .. }
+                | HudOp::Stack { x, y, .. }
+                | HudOp::Styled { x, y, .. } => {
+                    *x += dx;
+                    *y += dy;
+                }
+                HudOp::Clip(Some(rect)) => {
+                    *rect = [rect[0] + dx, rect[1] + dy, rect[2] + dx, rect[3] + dy];
+                }
+                HudOp::Clip(None) => {}
+                HudOp::Sprite { rect, .. } => {
+                    rect[0] += dx;
+                    rect[1] += dy;
+                }
+                HudOp::Entity { rect, mouse, .. } => {
+                    *rect = [rect[0] + dx, rect[1] + dy, rect[2] + dx, rect[3] + dy];
+                    *mouse = [mouse[0] + dx, mouse[1] + dy];
+                }
+            }
+            op
+        })
+        .collect()
+}
+
 /// The layers a `hud_hidden` value names: comma-separated, `-` for none.
 fn hud_layers(value: &str) -> Vec<String> {
     value
@@ -4454,6 +5225,125 @@ fn hud_layers(value: &str) -> Vec<String> {
         .filter(|l| !l.is_empty() && *l != "-")
         .map(str::to_owned)
         .collect()
+}
+
+/// The answers a `hud_answers` value names: `key=value` joined by `,`, `-` for none.
+fn hud_answers(value: &str) -> Vec<(String, String)> {
+    value
+        .split(',')
+        .filter_map(|pair| pair.split_once('='))
+        .map(|(k, v)| (k.trim().to_owned(), v.trim().to_owned()))
+        .collect()
+}
+
+/// The window's thread: what the mods' mixins in the HUD's methods made of vanilla's choice `key` in Java's last HUD
+/// (D-304), as a whole number (`vehicle_food`, `air_shift`, `mount_shift`); None when Java gave none.
+pub fn hud_number(key: &str) -> Option<i32> {
+    HUD_ANSWERS.with(|h| {
+        h.borrow()
+            .iter()
+            .find(|(k, _)| k == key)
+            .and_then(|(_, v)| v.parse().ok())
+    })
+}
+
+/// The window's thread: the same as text (`bar`).
+pub fn hud_text(key: &str) -> Option<String> {
+    HUD_ANSWERS.with(|h| {
+        h.borrow()
+            .iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.clone())
+    })
+}
+
+/// The hands a `hands_shown` value names (`main`, `off`, joined by `,`; `-` for none): main first.
+fn hands_shown(value: &str) -> [bool; 2] {
+    let names: Vec<&str> = value.split(',').map(str::trim).collect();
+    [names.contains(&"main"), names.contains(&"off")]
+}
+
+/// The window's thread: the hands (main, off) the mods' mixins keep up while the player paddles a boat, as Java's
+/// last tick said (Boat Item View, D-304).
+pub fn hands_shown_rowing() -> [bool; 2] {
+    HANDS_SHOWN.get()
+}
+
+/// The minimap a minimap mod's own settings ask for (D-338): its corner (0 top left, 1 top right, 2 bottom left, 3
+/// bottom right), its side in GUI pixels, blocks per map pixel, whether it turns with the player and whether it is
+/// round. Horizon draws it (`native_minimap`, its own map of the loaded chunks).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Minimap {
+    pub corner: u8,
+    pub size: f32,
+    pub blocks_per_pixel: f32,
+    pub rotate: bool,
+    pub round: bool,
+}
+
+/// Java's `minimap` value: `<corner> <size> <blocks per pixel> <rotate 0/1> <round 0/1>`, or "-" for none.
+fn minimap(value: &str) -> Option<Minimap> {
+    let parts: Vec<&str> = value.split(' ').collect();
+    let [corner, size, bpp, rotate, round] = parts.as_slice() else {
+        return None;
+    };
+    let corner = corner.parse::<u8>().ok().filter(|c| *c < 4)?;
+    let size = size
+        .parse::<f32>()
+        .ok()
+        .filter(|s| s.is_finite() && *s >= 16.0 && *s <= 512.0)?;
+    let blocks_per_pixel = bpp
+        .parse::<f32>()
+        .ok()
+        .filter(|b| b.is_finite() && *b > 0.0 && *b <= 64.0)?;
+    Some(Minimap {
+        corner,
+        size,
+        blocks_per_pixel,
+        rotate: *rotate == "1",
+        round: *round == "1",
+    })
+}
+
+/// The window's thread: the minimap a minimap mod's settings ask for, as Java's last tick said (D-338).
+pub fn minimap_asked() -> Option<Minimap> {
+    MINIMAP.get()
+}
+
+/// The walk a mod's input makes while a screen is open: forward and left impulses (-1 to 1), jump and sneak (D-351).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ScreenMove {
+    pub forward: f32,
+    pub strafe: f32,
+    pub jump: bool,
+    pub sneak: bool,
+}
+
+/// Java's `screen_move` (`<forward> <left> <jump> <sneak>`), None for `-` or a bad one.
+fn screen_move_of(value: &str) -> Option<ScreenMove> {
+    let f: Vec<&str> = value.split(' ').collect();
+    let [forward, strafe, jump, sneak] = f.as_slice() else {
+        return None;
+    };
+    let impulse = |v: &str| v.parse::<f32>().ok().filter(|v| v.is_finite()).map(|v| v.clamp(-1.0, 1.0));
+    Some(ScreenMove {
+        forward: impulse(forward)?,
+        strafe: impulse(strafe)?,
+        jump: *jump == "1",
+        sneak: *sneak == "1",
+    })
+}
+
+/// The window's thread: the walk the player's input made while a screen was open, as Java's last tick said; None
+/// when it made none or no screen is open in Java (D-351).
+pub fn screen_move() -> Option<ScreenMove> {
+    SCREEN_MOVE.get()
+}
+
+/// The window's thread: the frame rate the mods' mixins hold the window to (Dynamic FPS's while it is in the
+/// background), as Java's last tick said; None when they leave the game's own (D-304).
+pub fn frame_limit() -> Option<i32> {
+    FRAME_LIMIT.get()
 }
 
 /// The window's thread: whether Horizon hides vanilla's HUD layer `layer` (`minecraft:crosshair`), as the mods'
@@ -5310,7 +6200,13 @@ fn start(
     let mut awaiting = 0;
     let mut sent = java
         .send("font", &[&font_field(&font())])
-        .and_then(|()| java.send("babies", &[BABIES.get().map_or("", String::as_str)]));
+        .and_then(|()| java.send("babies", &[BABIES.get().map_or("", String::as_str)]))
+        .and_then(|()| {
+            java.send(
+                "effect_colors",
+                &[EFFECT_COLORS.get().map_or("", String::as_str)],
+            )
+        });
     // Started again after Java in the game's process (D-134): the overlay says that Java's memory stays taken.
     if restarted_from_process() {
         let (bytes, shown) = OLD_JAVA.get();
@@ -5322,9 +6218,12 @@ fn start(
             )
         });
     }
-    // As Fabric: every mod's main entrypoints, then every mod's client ones.
-    let main = mods.iter().flat_map(|m| m.main.iter().map(|c| (c, "main")));
-    let client = mods
+    // As Fabric: every mod's main entrypoints, then every mod's client ones, each mod after the mods it depends on.
+    let ordered = dependency_order(&mods);
+    let main = ordered
+        .iter()
+        .flat_map(|m| m.main.iter().map(|c| (c, "main")));
+    let client = ordered
         .iter()
         .flat_map(|m| m.client.iter().map(|c| (c, "client")));
     for (class, kind) in main.chain(client) {
@@ -5367,6 +6266,7 @@ fn start(
         chunks: BTreeSet::new(),
         chunk_dimension: String::new(),
         draw: Vec::new(),
+        draw_after: Vec::new(),
         soft_off: Some(OFF.lock().unwrap_or_else(|e| e.into_inner()).clone()),
         restart: None,
         pace: Pace::default(),
@@ -5389,6 +6289,17 @@ pub fn status_lines() -> Vec<(String, u32)> {
         }
         State::Running(_) => Vec::new(),
     })
+}
+
+/// What Java said for horizon-gaps' `screens` module (D-306), for the game to hand to it: the game's widgets the mods
+/// keep or took away, whether they change the text fields' word rule, and word tables.
+#[derive(Debug, Default, PartialEq)]
+pub struct GapScreens {
+    pub widgets: Vec<(String, bool)>,
+    pub word_rule: Option<bool>,
+    pub words: Vec<(String, Vec<usize>, Vec<usize>)>,
+    /// The game's screens the mods take (horizon-gaps `takeover`, D-335), when Java said so again.
+    pub taken: Option<Vec<String>>,
 }
 
 /// How the game shows a mod's own screen (D-094): not at all, as Horizon's screen of a mod's own over the world
@@ -5421,6 +6332,9 @@ pub struct ModScreen {
     /// (a text field of the mods' has the focus).
     claims: Vec<[f32; 4]>,
     keys: bool,
+    /// What Java's mirror of the game's screens said for horizon-gaps' `screens` module since the game last took it
+    /// (D-306).
+    gap: GapScreens,
     /// Whether the mouse button held went down in a claimed place: its drag and release are the mods' too.
     pressed_over: bool,
     /// A click in a claimed place Java hasn't answered yet (D-178): when it was, and whether it went to Java. A click
@@ -5596,6 +6510,24 @@ impl ModScreen {
         claimed
     }
 
+    /// What Java said for horizon-gaps' `screens` module since the last call (D-306).
+    pub fn take_gap(&mut self) -> GapScreens {
+        std::mem::take(&mut self.gap)
+    }
+
+    /// A text the game's text fields met, for Java to compute its word table with the mods' rule (`sin words <text>`,
+    /// D-306).
+    /// The game left its screen `name` closed for the mod that takes it (horizon-gaps `takeover`, D-335): Java opens
+    /// vanilla's screen through `Gui.setScreen`, where the mod's mixin swaps it for its own (`sin takeover <name>`).
+    pub fn takeover(&mut self, name: String) {
+        self.commands.push(("sin".into(), vec!["takeover".into(), name]));
+    }
+
+    pub fn words_wanted(&mut self, text: String) {
+        self.commands
+            .push(("sin".into(), vec!["words".into(), text]));
+    }
+
     /// Whether a paste key waits for Java among the input (`key key.keyboard.v` with Control, or on macOS Command,
     /// held, GLFW's bits 2 and 8): the game reads its clipboard for it then (D-174), not with every key.
     pub fn wants_clipboard(&self) -> bool {
@@ -5618,15 +6550,20 @@ impl ModScreen {
 
     /// Whether row `row` of Options > Mods (`kiln_<mod id>`) has a settings page.
     pub fn has_settings(&self, row: &str) -> bool {
-        row.strip_prefix("kiln_")
-            .is_some_and(|id| self.settings.contains(id))
+        row.strip_prefix("kiln_").is_some_and(|id| {
+            self.settings.contains(id)
+                || PAGES_AT_START
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .contains(id)
+        })
     }
 
     /// The player pressed the settings button on row `row`: Java opens its page with the next tick.
     pub fn open_settings(&mut self, row: &str) {
         if let Some(id) = row
             .strip_prefix("kiln_")
-            .filter(|id| self.settings.contains(*id))
+            .filter(|id| self.has_settings(row) && !id.is_empty())
         {
             self.commands.push(("settings".into(), vec![id.to_owned()]));
         }
@@ -5863,9 +6800,35 @@ pub fn hud_ops() -> Vec<HudOp> {
     })
 }
 
+/// What the Java mods draw over Horizon's HUD layer `layer` (`minecraft:player_health`), drawn after it: what their
+/// code drew inside the game's method for that layer (D-267), as of the last tick Java answered.
+pub fn hud_ops_after(layer: &str) -> Vec<HudOp> {
+    STATE.with(|s| match &*s.borrow() {
+        State::Running(r) => r
+            .draw_after
+            .iter()
+            .find(|(l, _)| l == layer)
+            .map(|(_, ops)| ops.clone())
+            .unwrap_or_default(),
+        _ => Vec::new(),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_content_mod_has_the_id_horizons_import_takes() {
+        assert_eq!(content_id("metal-pipes"), "metal_pipes");
+        assert_eq!(
+            content_id("update-advancement-quests"),
+            "update_advancement_quests"
+        );
+        assert_eq!(content_id("heartcrystals"), "heartcrystals");
+        assert_eq!(content_id("A.b-c"), "a_b_c");
+        assert_eq!(content_id(&"x".repeat(70)).len(), 64);
+    }
 
     #[test]
     fn java_hides_hud_layers_and_makes_tooltips() {
@@ -5874,6 +6837,99 @@ mod tests {
             hud_layers("minecraft:crosshair,minecraft:hotbar"),
             ["minecraft:crosshair", "minecraft:hotbar"]
         );
+        back(vec![(
+            "hud_answers".into(),
+            "air_shift=-10,bar=experience,mount_shift=-10,vehicle_food=0".into(),
+        )]);
+        assert_eq!(hud_number("vehicle_food"), Some(0));
+        assert_eq!(hud_number("mount_shift"), Some(-10));
+        assert_eq!(hud_text("bar").as_deref(), Some("experience"));
+        back(vec![("hud_answers".into(), "-".into())]);
+        assert_eq!(hud_number("vehicle_food"), None);
+        // A tooltip's picture (D-304): its size and ops, moved to where Horizon draws it; `0 0` for none.
+        back(vec![(
+            "tooltip_image".into(),
+            "{id:\"minecraft:shulker_box\"}\u{1f}162\u{1f}54\u{1f}f 1 2 3 4 4278190080\u{1f}c 0 0 10 10\u{1f}c".into(),
+        )]);
+        let image = tooltip_image("{id:\"minecraft:shulker_box\"}").expect("a picture");
+        assert_eq!(image.size, [162.0, 54.0]);
+        assert_eq!(image.ops.len(), 3);
+        assert_eq!(
+            shifted(&image.ops, [100.0, 50.0]),
+            [
+                HudOp::Fill {
+                    x: 101.0,
+                    y: 52.0,
+                    w: 3.0,
+                    h: 4.0,
+                    argb: 0xFF00_0000
+                },
+                HudOp::Clip(Some([100.0, 50.0, 110.0, 60.0])),
+                HudOp::Clip(None),
+            ]
+        );
+        back(vec![(
+            "tooltip_image".into(),
+            "{id:\"minecraft:shulker_box\"}\u{1f}0\u{1f}0".into(),
+        )]);
+        assert_eq!(tooltip_image("{id:\"minecraft:shulker_box\"}"), None);
+        // A tooltip's box (D-304, horizon-gaps `tooltips`): asked once, then a quarter of a second later; the ops
+        // around a text area at (0, 0), by the stack and the area's size; none for a box the mods left alone.
+        let star = "{id:\"minecraft:nether_star\"}";
+        assert_eq!(tooltip_frame(star, 40, 8), (None, true));
+        assert_eq!(tooltip_frame(star, 40, 8), (None, false));
+        back(vec![(
+            "tooltip_frame".into(),
+            format!("{star}\u{1f}40\u{1f}8\u{1f}f -4 -3 48 14 4027580432"),
+        )]);
+        assert_eq!(
+            tooltip_frame(star, 40, 8).0,
+            Some(vec![HudOp::Fill {
+                x: -4.0,
+                y: -3.0,
+                w: 48.0,
+                h: 14.0,
+                argb: 0xF010_0010
+            }])
+        );
+        assert_eq!(tooltip_frame(star, 41, 8).0, None);
+        back(vec![(
+            "tooltip_frame".into(),
+            format!("{star}\u{1f}40\u{1f}8"),
+        )]);
+        assert_eq!(tooltip_frame(star, 40, 8).0, None);
+        back(vec![("hands_shown".into(), "main,off".into())]);
+        assert_eq!(hands_shown_rowing(), [true, true]);
+        back(vec![("hands_shown".into(), "off".into())]);
+        assert_eq!(hands_shown_rowing(), [false, true]);
+        back(vec![("hands_shown".into(), "-".into())]);
+        assert_eq!(hands_shown_rowing(), [false, false]);
+        back(vec![("frame_limit".into(), "15".into())]);
+        assert_eq!(frame_limit(), Some(15));
+        back(vec![("frame_limit".into(), "-".into())]);
+        assert_eq!(frame_limit(), None);
+        back(vec![("screen_move".into(), "1.0 -0.0 1 0".into())]);
+        assert_eq!(
+            screen_move(),
+            Some(ScreenMove { forward: 1.0, strafe: 0.0, jump: true, sneak: false })
+        );
+        back(vec![("screen_move".into(), "-".into())]);
+        assert_eq!(screen_move(), None);
+        back(vec![("minimap".into(), "1 96 0.5 1 0".into())]);
+        assert_eq!(
+            minimap_asked(),
+            Some(Minimap {
+                corner: 1,
+                size: 96.0,
+                blocks_per_pixel: 0.5,
+                rotate: true,
+                round: false
+            })
+        );
+        back(vec![("minimap".into(), "4 96 1 0 0".into())]);
+        assert_eq!(minimap_asked(), None);
+        back(vec![("minimap".into(), "-".into())]);
+        assert_eq!(minimap_asked(), None);
         back(vec![("hud_hidden".into(), "minecraft:crosshair".into())]);
         assert!(hud_hidden("minecraft:crosshair") && !hud_hidden("minecraft:hotbar"));
         back(vec![("hud_hidden".into(), "-".into())]);
@@ -6215,6 +7271,7 @@ mod tests {
         // The window tells Java the options and the flying speed mods may change.
         let field = WindowState {
             show_subtitles: true,
+            advanced_tooltips: true,
             flying_speed: 0.05,
             gamma: 0.7,
             gui_scale: 3,
@@ -6222,7 +7279,9 @@ mod tests {
         }
         .field();
         assert!(
-            field.contains("subtitles=1") && field.contains("flying_speed=0.05"),
+            field.contains("subtitles=1")
+                && field.contains("advanced_tooltips=1")
+                && field.contains("flying_speed=0.05"),
             "{field}"
         );
         assert!(
@@ -6278,8 +7337,8 @@ mod tests {
     fn the_window_tells_java_the_mobs_near_the_player() {
         let field = WindowState {
             mobs: vec![
-                (7, "minecraft:cow".into(), [1.5, 64.0, -2.25]),
-                (9, "minecraft:zombie".into(), [0.0, 63.0, 4.0]),
+                (7, "minecraft:cow".into(), [1.5, 64.0, -2.25], [8.0, 10.0]),
+                (9, "minecraft:zombie".into(), [0.0, 63.0, 4.0], [20.0, 20.0]),
             ],
             ..WindowState::default()
         }
@@ -6287,7 +7346,7 @@ mod tests {
         assert!(
             field
                 .split(';')
-                .any(|p| p == "mobs=7 minecraft%3Acow 1.5 64 -2.25,9 minecraft%3Azombie 0 63 4"),
+                .any(|p| p == "mobs=7 minecraft%3Acow 1.5 64 -2.25 8 10,9 minecraft%3Azombie 0 63 4 20 20"),
             "{field}"
         );
         assert!(
@@ -6420,6 +7479,16 @@ mod tests {
                 data: b"\x0akiln:ping\x03".to_vec()
             })
         );
+        assert_eq!(
+            parse_effect(
+                r#"tell_to 01234567-89ab-cdef-0123-456789abcdef {"text":"TPS from last 5s"}"#
+            ),
+            Some(Effect::TellTo {
+                player: uuid,
+                text: serde_json::json!({"text": "TPS from last 5s"})
+            })
+        );
+        assert_eq!(parse_effect(r#"tell_to nobody {"text":"x"}"#), None);
         assert_eq!(
             parse_effect("net 01234567-89ab-cdef-0123-456789abcdef 0a6"),
             None,
@@ -6683,6 +7752,34 @@ mod tests {
             })
         );
         assert!(parse_effect("held both {}").is_none());
+        // A game command a mod ran (D-250): the line is all the rest, spaces and all.
+        assert_eq!(
+            parse_effect(
+                r#"command minecraft:overworld 4 1 0.5 64.0 -2.5 90.0 10.0 function standby:new {player:"Dev",alias:"a b"}"#
+            ),
+            Some(Effect::Command {
+                dimension: "minecraft:overworld".into(),
+                permission: 4,
+                quiet: true,
+                pos: [0.5, 64.0, -2.5],
+                rot: [90.0, 10.0],
+                line: r#"function standby:new {player:"Dev",alias:"a b"}"#.into()
+            })
+        );
+        assert_eq!(
+            parse_effect("command minecraft:overworld 4 1 0 0 0 0 0"),
+            None,
+            "no line"
+        );
+        assert_eq!(
+            parse_effect("command minecraft:overworld 4 2 0 0 0 0 0 say hi"),
+            None
+        );
+        assert_eq!(
+            parse_effect("command minecraft:overworld 4 0 0 NaN 0 0 0 say hi"),
+            None
+        );
+        assert_eq!(parse_effect("command overworld 4 0 0 0 0 0 0 say hi"), None);
         // The player moved (D-231): a level and five finite numbers.
         assert_eq!(
             parse_effect("teleport minecraft:the_nether 1.5 70.0 -3.25 90.0 -10.0"),
@@ -6699,6 +7796,26 @@ mod tests {
         );
         assert_eq!(parse_effect("teleport overworld 1 2 3 0 0"), None);
         assert_eq!(parse_effect("teleport minecraft:overworld 1 2 3"), None);
+        // A mod's new entity (D-247): a level, three finite numbers, a kind and a compound, spaces in it kept.
+        assert_eq!(
+            parse_effect(
+                "summon minecraft:overworld 2.5 200.0 -1.5 minecraft:villager {Rotation:[90.0f,0.0f],CustomName:\"a b\"}"
+            ),
+            Some(Effect::Summon {
+                dimension: "minecraft:overworld".into(),
+                kind: "minecraft:villager".into(),
+                pos: [2.5, 200.0, -1.5],
+                nbt: "{Rotation:[90.0f,0.0f],CustomName:\"a b\"}".into()
+            })
+        );
+        assert_eq!(
+            parse_effect("summon minecraft:overworld 1 NaN 3 minecraft:villager {}"),
+            None
+        );
+        assert_eq!(
+            parse_effect("summon minecraft:overworld 1 2 3 minecraft:villager"),
+            None
+        );
         // A motion sent to the player (#220): three finite numbers.
         assert_eq!(
             parse_effect("motion 0.0 1.5 -0.25"),
@@ -6991,6 +8108,133 @@ mod tests {
     }
 
     #[test]
+    fn a_library_two_mods_carry_comes_once_the_newest() {
+        use std::io::Write;
+        let dir = std::env::temp_dir().join(format!("kiln-nested-newest-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let jar = |entries: &[(&str, &[u8])]| -> Vec<u8> {
+            let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+            for (name, bytes) in entries {
+                zip.start_file(*name, zip::write::SimpleFileOptions::default())
+                    .unwrap();
+                zip.write_all(bytes).unwrap();
+            }
+            zip.finish().unwrap().into_inner()
+        };
+        // OneConfig's case: adventure-api 4.25.0 beside a platform jar that carries 5.2.0.
+        let old = jar(&[(
+            "fabric.mod.json",
+            br#"{"id": "adventure-api", "version": "4.25.0"}"#,
+        )]);
+        let new = jar(&[(
+            "fabric.mod.json",
+            br#"{"id": "adventure-api", "version": "5.2.0"}"#,
+        )]);
+        let platform = jar(&[
+            (
+                "fabric.mod.json",
+                br#"{"id": "platform", "version": "7.2.0", "jars": [{"file": "META-INF/jars/adventure-api-5.2.0.jar"}]}"#,
+            ),
+            ("META-INF/jars/adventure-api-5.2.0.jar", &new),
+        ]);
+        let config = jar(&[
+            (
+                "fabric.mod.json",
+                br#"{"id": "oneconfig", "jars": [{"file": "META-INF/jars/adventure-api-4.25.0.jar"}, {"file": "META-INF/jars/platform.jar"}]}"#,
+            ),
+            ("META-INF/jars/adventure-api-4.25.0.jar", &old),
+            ("META-INF/jars/platform.jar", &platform),
+        ]);
+        let kiln = dir.join("kiln");
+        std::fs::create_dir_all(&kiln).unwrap();
+        std::fs::write(kiln.join("oneconfig.jar"), config).unwrap();
+        let cache = kiln.join("cache").join("jars");
+        assert_eq!(
+            with_nested(&[kiln.join("oneconfig.jar")], &kiln),
+            [
+                cache.join("adventure-api-5.2.0.jar"),
+                cache.join("platform.jar"),
+                kiln.join("oneconfig.jar")
+            ]
+        );
+        assert!(newer_version("5.2.0", "4.25.0"));
+        assert!(newer_version("1.10", "1.9.3"));
+        assert!(newer_version("2.0.0", "2.0.0-beta.3"));
+        assert!(!newer_version("0.18.7+26.3", "0.18.7+26.2"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_fabric_api_modules_a_mod_carries_are_left_out() {
+        use std::io::Write;
+        let dir = std::env::temp_dir().join(format!("kiln-nested-api-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let jar = |entries: &[(&str, &[u8])]| -> Vec<u8> {
+            let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+            for (name, bytes) in entries {
+                zip.start_file(*name, zip::write::SimpleFileOptions::default())
+                    .unwrap();
+                zip.write_all(bytes).unwrap();
+            }
+            zip.finish().unwrap().into_inner()
+        };
+        let base = jar(&[(
+            "fabric.mod.json",
+            br#"{"id": "fabric-api-base", "custom": {"fabric-api:module-lifecycle": "stable"}}"#,
+        )]);
+        // A Fabric API module, and what it carries in turn: both left out.
+        let rendering = jar(&[
+            (
+                "fabric.mod.json",
+                br#"{"id": "fabric-rendering-v1", "jars": [{"file": "META-INF/jars/fabric-api-base.jar"}],
+                    "custom": {"fabric-api:module-lifecycle": "stable", "loom:injected_interfaces": {}}}"#,
+            ),
+            ("META-INF/jars/fabric-api-base.jar", &base),
+        ]);
+        // The whole Fabric API inside a mod (Distant Horizons): left out too.
+        let api = jar(&[
+            (
+                "fabric.mod.json",
+                br#"{"id": "fabric-api", "jars": [{"file": "META-INF/jars/fabric-api-base.jar"}]}"#,
+            ),
+            ("META-INF/jars/fabric-api-base.jar", &base),
+        ]);
+        // A library whose id starts the same way but isn't the Fabric API's (lucko's permissions API): kept.
+        let permissions = jar(&[("fabric.mod.json", br#"{"id": "fabric-permissions-api-v0"}"#)]);
+        let sodium = jar(&[
+            (
+                "fabric.mod.json",
+                br#"{"id": "sodium", "jars": [{"file": "META-INF/jars/fabric-rendering-v1.jar"},
+                    {"file": "META-INF/jars/fabric-api.jar"}, {"file": "META-INF/jars/fabric-permissions-api-v0.jar"}]}"#,
+            ),
+            ("META-INF/jars/fabric-rendering-v1.jar", &rendering),
+            ("META-INF/jars/fabric-api.jar", &api),
+            ("META-INF/jars/fabric-permissions-api-v0.jar", &permissions),
+        ]);
+        std::fs::write(dir.join("sodium.jar"), sodium).unwrap();
+        let cache = dir.join("cache");
+        assert_eq!(
+            nested_jars(&dir.join("sodium.jar"), &cache),
+            [cache.join("fabric-permissions-api-v0.jar")]
+        );
+        assert!(
+            read_jar(&cache.join("fabric-rendering-v1.jar"))
+                .unwrap()
+                .fabric_api
+        );
+        assert!(!read_jar(&dir.join("sodium.jar")).unwrap().fabric_api);
+        assert!(
+            !read_jar(&cache.join("fabric-permissions-api-v0.jar"))
+                .unwrap()
+                .fabric_api
+        );
+        assert!(!cache.join("fabric-api-base.jar").exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn without_java_no_item_has_a_use() {
         let _alone = SERVER_TEST.lock().unwrap_or_else(|e| e.into_inner());
         assert!(!has_use("heart_crystals:heart_crystal"));
@@ -7020,11 +8264,11 @@ mod tests {
 
     #[test]
     fn status_counts_java_mods() {
-        assert_eq!(status_line(None, None), "Kiln 0.4.9: no Java mods");
-        assert_eq!(status_line(Some(0), None), "Kiln 0.4.9: no Java mods");
-        assert_eq!(status_line(Some(1), None), "Kiln 0.4.9: 1 Java mod");
-        assert_eq!(status_line(Some(3), None), "Kiln 0.4.9: 3 Java mods");
-        assert_eq!(status_line(Some(3), Some("no Java")), "Kiln 0.4.9: no Java");
+        assert_eq!(status_line(None, None), "Kiln 0.5.0: no Java mods");
+        assert_eq!(status_line(Some(0), None), "Kiln 0.5.0: no Java mods");
+        assert_eq!(status_line(Some(1), None), "Kiln 0.5.0: 1 Java mod");
+        assert_eq!(status_line(Some(3), None), "Kiln 0.5.0: 3 Java mods");
+        assert_eq!(status_line(Some(3), Some("no Java")), "Kiln 0.5.0: no Java");
     }
 
     #[test]
@@ -7119,21 +8363,19 @@ mod tests {
         let mut seen = 0;
         forget_server_advancements();
         assert_eq!(server_advancements(&mut seen), None);
-        publish_server_advancements(vec!["minecraft:story/root".into()]);
-        assert_eq!(
-            server_advancements(&mut seen),
-            Some(vec!["minecraft:story/root".into()])
-        );
+        let root = || vec!["minecraft:story/root".to_owned()];
+        publish_server_advancements(root(), vec![root()]);
+        assert_eq!(server_advancements(&mut seen), Some((root(), vec![root()])));
         assert_eq!(server_advancements(&mut seen), None);
-        publish_server_advancements(vec!["a".into(), "b".into()]);
-        assert_eq!(server_advancements(&mut seen).map(|m| m.len()), Some(2));
+        publish_server_advancements(vec!["a".into(), "b".into()], Vec::new());
+        assert_eq!(server_advancements(&mut seen).map(|(m, _)| m.len()), Some(2));
         // A new world: the window starts over at 0 and takes the next list, whatever its number; the last world's
         // isn't one.
         forget_server_advancements();
         seen = 0;
         assert_eq!(server_advancements(&mut seen), None);
-        publish_server_advancements(Vec::new());
-        assert_eq!(server_advancements(&mut seen), Some(Vec::new()));
+        publish_server_advancements(Vec::new(), Vec::new());
+        assert_eq!(server_advancements(&mut seen), Some((Vec::new(), Vec::new())));
     }
 
     #[test]
@@ -7552,6 +8794,19 @@ mod tests {
     }
 
     #[test]
+    fn manifest_takes_a_line_break_typed_into_a_string() {
+        // As Entity Texture Features writes its description: a raw line break and tab, Fabric Loader takes them.
+        let m = read_manifest(
+            "{\"id\": \"etf\",\n \"name\": \"E\\\"T\\\\F\",\n \"description\": \"Adds features\nSupports:\t- this\"}",
+        )
+        .unwrap();
+        assert_eq!(m.id, "etf");
+        assert_eq!(m.name, "E\"T\\F");
+        assert_eq!(m.description, "Adds features\nSupports:\t- this");
+        assert!(read_manifest("{\"id\": \"x\",\n \"name\": \"no end}").is_err());
+    }
+
+    #[test]
     fn the_frame_rate_is_the_frames_of_the_last_second() {
         let start = Instant::now();
         let mut rate = FrameRate::default();
@@ -7938,6 +9193,38 @@ mod tests {
         assert_eq!(release_major("JAVA_VERSION=\"21\""), Some(21));
         assert_eq!(release_major("JAVA_VERSION=\"1.8.0_402\""), Some(8));
         assert_eq!(release_major("NOTHING=1"), None);
+    }
+
+    #[test]
+    fn mods_start_after_the_mods_they_depend_on() {
+        let mod_of = |id: &str, depends: &[&str]| JavaMod {
+            id: id.to_string(),
+            name: id.to_string(),
+            version: String::new(),
+            description: String::new(),
+            main: vec![format!("{id}.Main")],
+            client: Vec::new(),
+            java: 0,
+            nested: Vec::new(),
+            modmenu: Vec::new(),
+            config_screen: false,
+            provides_screens: false,
+            depends: depends.iter().map(|d| (*d).to_string()).collect(),
+            mixins: false,
+            fabric_api: false,
+        };
+        // By jar name: easyanvils, forgeconfigapiport, puzzleslib; puzzleslib needs the config port, and the anvils
+        // both; one that depends on a mod not there (fabricloader) or on itself in a ring is still started once.
+        let mods = [
+            mod_of("easyanvils", &["puzzleslib", "fabricloader"]),
+            mod_of("forgeconfigapiport", &[]),
+            mod_of("puzzleslib", &["forgeconfigapiport", "easyanvils"]),
+        ];
+        let ids: Vec<&str> = dependency_order(&mods).iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(ids, ["forgeconfigapiport", "puzzleslib", "easyanvils"]);
+        let plain = [mod_of("a", &[]), mod_of("b", &[]), mod_of("c", &["a"])];
+        let ids: Vec<&str> = dependency_order(&plain).iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(ids, ["a", "b", "c"]);
     }
 
     #[test]
@@ -8767,6 +10054,24 @@ mod tests {
         );
     }
 
+    /// Horizon asks for a row's buttons when the game starts, before Java tells of its settings pages: a mod whose Mod
+    /// Menu entrypoint names a config screen has its button from the manifest at once (D-274).
+    #[test]
+    fn a_config_screen_in_the_entrypoint_gives_the_button_before_java_runs() {
+        PAGES_AT_START
+            .lock()
+            .unwrap()
+            .insert("zz_config_mod".to_owned());
+        let mut s = ModScreen::default();
+        assert!(s.has_settings("kiln_zz_config_mod"));
+        assert!(!s.has_settings("zz_config_mod"), "rows are Kiln's");
+        s.open_settings("kiln_zz_config_mod");
+        assert_eq!(
+            s.commands,
+            vec![("settings".into(), vec!["zz_config_mod".into()])]
+        );
+    }
+
     #[test]
     fn a_manifest_names_its_settings_page() {
         let m =
@@ -8867,6 +10172,7 @@ mod tests {
             chunks: BTreeSet::new(),
             chunk_dimension: String::new(),
             draw: Vec::new(),
+            draw_after: Vec::new(),
             soft_off: None,
             restart: None,
             pace: Pace::default(),
@@ -8992,6 +10298,56 @@ mod tests {
         );
     }
 
+    /// The advancements' rows (D-333) go to Java whenever the snapshot has them, all in one `advt` line (each row's
+    /// field count, then its fields), before the made ones.
+    #[cfg(unix)]
+    #[test]
+    fn java_hears_the_advancement_rows_with_the_snapshot() {
+        let (java, dir) = scripted_java("advancement_rows", LISTENS);
+        let mut r = running(java, Vec::new());
+        let row = |id: &str, parent: &str| vec![id.into(), parent.into(), r#"[["x"]]"#.into(), "[]".into()];
+        let world = |rows: Option<Vec<Vec<String>>>| Snapshot {
+            connected: true,
+            in_world: true,
+            dimension: "minecraft:overworld".into(),
+            advancements: Some(vec!["a".into()]),
+            advancement_rows: rows,
+            ..Snapshot::default()
+        };
+        for s in [world(Some(vec![row("a", ""), row("b", "a")])), world(None)] {
+            r.tick(s, DEFAULT_GUI, 60).unwrap();
+        }
+        assert_eq!(
+            heard(&dir, 2),
+            [
+                vec!["advt\t4\ta\t\t[[\"x\"]]\t[]\t4\tb\ta\t[[\"x\"]]\t[]", "adv\ta"],
+                vec![]
+            ]
+        );
+    }
+
+    /// The advancements of the ticks Java missed (D-333) reach it with the next tick it takes, the newest lists only:
+    /// the snapshots have them once, when they may have changed.
+    #[cfg(unix)]
+    #[test]
+    fn a_missed_ticks_advancements_come_with_the_next_tick() {
+        let (java, dir) = scripted_java("advancements_missed", LISTENS);
+        let mut r = running(java, Vec::new());
+        let world = |rows: Option<Vec<Vec<String>>>, made: Option<Vec<String>>| Snapshot {
+            connected: true,
+            in_world: true,
+            dimension: "minecraft:overworld".into(),
+            advancements: made,
+            advancement_rows: rows,
+            ..Snapshot::default()
+        };
+        r.miss(world(Some(vec![vec!["old".into()]]), Some(vec!["old".into()])));
+        r.miss(world(Some(vec![vec!["a".into(), String::new()]]), Some(vec!["a".into()])));
+        r.miss(world(None, None));
+        r.tick(world(None, None), DEFAULT_GUI, 60).unwrap();
+        assert_eq!(heard(&dir, 1), [vec!["advt\t2\ta\t", "adv\ta"]]);
+    }
+
     /// Java hears the chunks that came and went, when some did: a level left takes its chunks along (Java forgets them
     /// with it, so only the new level's come), and out of the world the last ones go.
     #[cfg(unix)]
@@ -9064,6 +10420,8 @@ mod tests {
             let mut s = Snapshot::default();
             s.state.messages.push((false, text.to_owned()));
             s.state.chunk_blocks.push((1, 0, text.to_owned()));
+            s.state.drips.push((1, [0.5, f64::from(u32::try_from(text.len()).unwrap()), 2.0]));
+            s.state.pickups.push((1, u32::try_from(text.len()).unwrap(), None, "7".to_owned(), [0.5, 1.0, 2.0]));
             s
         };
         for i in 0..AHEAD + 3 {
@@ -9100,11 +10458,17 @@ mod tests {
         );
         let blocks = |i: &str| format!("chunk_blocks\t1\t0\t{i}");
         let message = |i: &str| format!("message\tgame\t{i}");
+        let drip = |i: &str| format!("drip\t1\t0.5 {} 2", i.len());
+        let pickup = |i: &str| format!("take_item\t1\t{}\t\t7\t0.5 1 2", i.len());
         assert_eq!(
             heard[AHEAD as usize],
             (AHEAD..AHEAD + 3)
                 .map(|i| blocks(&format!("missed {i}")))
                 .chain([blocks("taken")])
+                .chain((AHEAD..AHEAD + 3).map(|i| drip(&format!("missed {i}"))))
+                .chain([drip("taken")])
+                .chain((AHEAD..AHEAD + 3).map(|i| pickup(&format!("missed {i}"))))
+                .chain([pickup("taken")])
                 .chain((AHEAD..AHEAD + 3).map(|i| message(&format!("missed {i}"))))
                 .chain([message("taken")])
                 .collect::<Vec<_>>()
@@ -9356,5 +10720,52 @@ mod tests {
             None,
             "nobody hears it"
         );
+    }
+
+    /// The effects of the game's items on the ground and orbs a mod's code changes (D-243): read whole, the stack's
+    /// SNBT with its spaces, a `-` for an item taken away; nothing for what isn't one.
+    #[test]
+    fn world_item_effects() {
+        assert_eq!(
+            parse_effect("orb 0.5 200 2.2 10"),
+            Some(Effect::Orb {
+                pos: [0.5, 200.0, 2.2],
+                value: 10
+            })
+        );
+        assert!(parse_effect("orb 0.5 200 10").is_none());
+        assert!(parse_effect("orb NaN 200 2 10").is_none());
+        assert_eq!(
+            parse_effect("item_entity 42 {id:\"minecraft:white_wool\",count:2,components:{\"minecraft:custom_name\":\"a b\"}}"),
+            Some(Effect::ItemEntity {
+                id: 42,
+                stack: Some("{id:\"minecraft:white_wool\",count:2,components:{\"minecraft:custom_name\":\"a b\"}}".to_owned())
+            })
+        );
+        assert_eq!(
+            parse_effect("item_entity 42 -"),
+            Some(Effect::ItemEntity {
+                id: 42,
+                stack: None
+            })
+        );
+        assert!(parse_effect("item_entity x -").is_none());
+        assert_eq!(
+            parse_effect("entity_data 7 {CustomName:\"Ann Lee\"}"),
+            Some(Effect::EntityData {
+                id: 7,
+                nbt: "{CustomName:\"Ann Lee\"}".to_owned()
+            })
+        );
+        assert!(parse_effect("entity_data 7 Ann").is_none());
+        let uuid = "12345678-9abc-def0-1234-56789abcdef0";
+        assert_eq!(
+            parse_effect(&format!("pickup 7 {uuid}")),
+            Some(Effect::Pickup {
+                id: 7,
+                player: parse_uuid(uuid).unwrap()
+            })
+        );
+        assert!(parse_effect("pickup 7 nobody").is_none());
     }
 }

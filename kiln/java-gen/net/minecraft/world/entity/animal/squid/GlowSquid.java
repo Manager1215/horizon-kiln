@@ -6,5 +6,6 @@ package net.minecraft.world.entity.animal.squid;
 public class GlowSquid extends net.minecraft.world.entity.animal.squid.Squid {
     public GlowSquid(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.squid.GlowSquid> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public int getDarkTicksRemaining() { kiln.Missing.called("net.minecraft.world.entity.animal.squid.GlowSquid.getDarkTicksRemaining"); return 0; }
+    public static boolean checkGlowSquidSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LivingEntity> p0, net.minecraft.world.level.ServerLevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.squid.GlowSquid.checkGlowSquidSpawnRules"); return false; }
     protected GlowSquid() { super(); }
 }

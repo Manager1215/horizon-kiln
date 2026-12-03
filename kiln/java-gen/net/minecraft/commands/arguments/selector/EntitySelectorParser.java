@@ -3,8 +3,10 @@
 
 package net.minecraft.commands.arguments.selector;
 
-public class EntitySelectorParser {
+public class EntitySelectorParser implements net.fabricmc.fabric.api.command.v2.FabricEntitySelectorParser {
     public EntitySelectorParser(com.mojang.brigadier.StringReader p0, boolean p1) {  }
     public net.minecraft.commands.arguments.selector.EntitySelector parse() { kiln.Missing.called("net.minecraft.commands.arguments.selector.EntitySelectorParser.parse"); return null; }
+    public void setSuggestions(java.util.function.BiFunction<com.mojang.brigadier.suggestion.SuggestionsBuilder, java.util.function.Consumer<com.mojang.brigadier.suggestion.SuggestionsBuilder>, java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions>> p0) { kiln.Missing.called("net.minecraft.commands.arguments.selector.EntitySelectorParser.setSuggestions"); }
+    public java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> fillSuggestions(com.mojang.brigadier.suggestion.SuggestionsBuilder p0, java.util.function.Consumer<com.mojang.brigadier.suggestion.SuggestionsBuilder> p1) { kiln.Missing.called("net.minecraft.commands.arguments.selector.EntitySelectorParser.fillSuggestions"); return null; }
     protected EntitySelectorParser() {  }
 }

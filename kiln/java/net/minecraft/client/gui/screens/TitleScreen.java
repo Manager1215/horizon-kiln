@@ -12,6 +12,11 @@ public class TitleScreen extends Screen {
         super(Component.translatable("narrator.screen.title"));
     }
 
+    /** The game's: with the logo it draws (Force Close Loading Screen's bridge screen, D-315). */
+    public TitleScreen(boolean fading, net.minecraft.client.gui.components.LogoRenderer logo) {
+        this(fading);
+    }
+
     @Override
     public boolean isPauseScreen() {
         return false;

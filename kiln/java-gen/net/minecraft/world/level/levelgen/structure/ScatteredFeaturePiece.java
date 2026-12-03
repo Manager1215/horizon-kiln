@@ -6,5 +6,6 @@ package net.minecraft.world.level.levelgen.structure;
 public abstract class ScatteredFeaturePiece extends net.minecraft.world.level.levelgen.structure.StructurePiece {
     protected ScatteredFeaturePiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, int p1, int p2, int p3, int p4, int p5, int p6, net.minecraft.core.Direction p7) { super(p0, p1, (net.minecraft.world.level.levelgen.structure.BoundingBox) null); }
     protected ScatteredFeaturePiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, net.minecraft.nbt.CompoundTag p1) { super(p0, p1); }
+    public boolean updateAverageGroundHeight(net.minecraft.world.level.LevelAccessor p0, net.minecraft.world.level.levelgen.structure.BoundingBox p1, int p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.ScatteredFeaturePiece.updateAverageGroundHeight"); return false; }
     protected ScatteredFeaturePiece() { super(); }
 }

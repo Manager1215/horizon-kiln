@@ -4,6 +4,9 @@
 package net.minecraft.client.renderer.feature;
 
 public interface FeatureRenderer<Submit extends net.minecraft.client.renderer.feature.submit.SubmitNode> extends java.lang.AutoCloseable {
+    default void beginPrepare(net.minecraft.client.renderer.feature.FeatureFrameContext p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRenderer.beginPrepare"); }
     void prepareGroup(net.minecraft.client.renderer.feature.FeatureFrameContext p0, java.util.List<Submit> p1, boolean p2);
+    default void finishPrepare(net.minecraft.client.renderer.feature.FeatureFrameContext p0) { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRenderer.finishPrepare"); }
     void executeGroup(net.minecraft.client.renderer.feature.FeatureFrameContext p0, net.minecraft.client.renderer.oit.OitStage p1, com.mojang.renderpearl.api.commands.RenderPass p2, int p3, java.util.List<Submit> p4, boolean p5);
+    default void close() { kiln.Missing.called("net.minecraft.client.renderer.feature.FeatureRenderer.close"); }
 }

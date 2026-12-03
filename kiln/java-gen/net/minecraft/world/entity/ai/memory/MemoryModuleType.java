@@ -7,6 +7,8 @@ public class MemoryModuleType<U> {
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Void> DUMMY = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> HOME = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> JOB_SITE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> POTENTIAL_JOB_SITE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> MEETING_POINT = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.util.List<net.minecraft.core.GlobalPos>> SECONDARY_JOB_SITE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.util.List<net.minecraft.world.entity.LivingEntity>> NEAREST_LIVING_ENTITIES = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities> NEAREST_VISIBLE_LIVING_ENTITIES = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
@@ -21,13 +23,20 @@ public class MemoryModuleType<U> {
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.LivingEntity> INTERACTION_TARGET = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.AgeableMob> BREED_TARGET = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.level.pathfinder.Path> PATH = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.util.Set<net.minecraft.core.GlobalPos>> DOORS_TO_CLOSE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.BlockPos> NEAREST_BED = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.damagesource.DamageSource> HURT_BY = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.LivingEntity> HURT_BY_ENTITY = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.LivingEntity> AVOID_TARGET = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.LivingEntity> NEAREST_HOSTILE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.LivingEntity> NEAREST_ATTACKABLE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.core.GlobalPos> HIDING_PLACE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Long> HEARD_BELL_TIME = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Long> CANT_REACH_WALK_TARGET_SINCE = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Boolean> GOLEM_DETECTED_RECENTLY = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Long> LAST_SLEPT = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Long> LAST_WOKEN = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Long> LAST_WORKED_AT_POI = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.LivingEntity> NEAREST_VISIBLE_ADULT = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.item.ItemEntity> NEAREST_VISIBLE_WANTED_ITEM = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.world.entity.player.Player> TEMPTING_PLAYER = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
@@ -36,6 +45,7 @@ public class MemoryModuleType<U> {
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Boolean> IS_PANICKING = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.util.UUID> ANGRY_AT = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Boolean> ADMIRING_ITEM = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
+    public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.util.List<net.minecraft.world.entity.monster.piglin.AbstractPiglin>> NEARBY_ADULT_PIGLINS = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Boolean> ATE_RECENTLY = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<net.minecraft.util.Unit> SNIFF_COOLDOWN = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();
     public static final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Integer> ITEM_PICKUP_COOLDOWN_TICKS = new net.minecraft.world.entity.ai.memory.MemoryModuleType<>();

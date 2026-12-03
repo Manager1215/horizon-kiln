@@ -7,6 +7,7 @@ public interface EntityApiLookup<A, C> {
     static <A, C> net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup<A, C> get(net.minecraft.resources.Identifier p0, java.lang.Class<A> p1, java.lang.Class<C> p2) { kiln.Missing.called("net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup.get"); return kiln.Constants.nothing(net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup.class); }
     A find(net.minecraft.world.entity.Entity p0, C p1);
     void registerSelf(net.minecraft.world.entity.EntityType<?>... p0);
+    default <T extends net.minecraft.world.entity.Entity> void registerForType(java.util.function.BiFunction<T, C, A> p0, net.minecraft.world.entity.EntityType<T> p1) { kiln.Missing.called("net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup.registerForType"); }
     void registerForTypes(net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup.EntityApiProvider<A, C> p0, net.minecraft.world.entity.EntityType<?>... p1);
     void registerFallback(net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup.EntityApiProvider<A, C> p0);
     net.minecraft.resources.Identifier getId();

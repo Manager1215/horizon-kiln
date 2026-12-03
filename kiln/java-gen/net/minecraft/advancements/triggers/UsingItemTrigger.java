@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class UsingItemTrigger {
-    public UsingItemTrigger() {  }
+public class UsingItemTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.UsingItemTrigger.TriggerInstance> {
+    public UsingItemTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.UsingItemTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.UsingItemTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.UsingItemTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.ItemPredicate> item) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

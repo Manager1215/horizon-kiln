@@ -9,5 +9,18 @@ public abstract class LightEngine<M extends net.minecraft.world.level.lighting.D
     protected LightEngine(net.minecraft.world.level.chunk.LightChunkGetter p0, S p1) {  }
     public static boolean hasDifferentLightProperties(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.hasDifferentLightProperties"); return false; }
     public static int getLightDampeningInto(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.core.Direction p2, int p3) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.getLightDampeningInto"); return 0; }
+    protected static boolean isEmptyShape(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.isEmptyShape"); return false; }
+    public void checkBlock(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.checkBlock"); }
+    public void updateSectionStatus(net.minecraft.core.SectionPos p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.updateSectionStatus"); }
+    public void setLightEnabled(net.minecraft.world.level.ChunkPos p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.setLightEnabled"); }
+    public int runLightUpdates() { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.runLightUpdates"); return 0; }
+    protected void enqueueIncrease(long p0, long p1) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.enqueueIncrease"); }
+    public boolean hasLightWork() { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.hasLightWork"); return false; }
+    public net.minecraft.world.level.chunk.DataLayer getDataLayerData(net.minecraft.core.SectionPos p0) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.getDataLayerData"); return null; }
+    public int getLightValue(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.getLightValue"); return 0; }
     protected LightEngine() {  }
+    public static class QueueEntry {
+        public QueueEntry() {  }
+        public static long increaseLightFromEmission(int p0, boolean p1) { kiln.Missing.called("net.minecraft.world.level.lighting.LightEngine.QueueEntry.increaseLightFromEmission"); return 0L; }
+    }
 }

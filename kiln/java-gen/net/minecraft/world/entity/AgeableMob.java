@@ -4,12 +4,18 @@
 package net.minecraft.world.entity;
 
 public abstract class AgeableMob extends net.minecraft.world.entity.PathfinderMob {
+    protected int age;
     protected AgeableMob(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.AgeableMob> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.finalizeSpawn"); return null; }
+    protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player p0, net.minecraft.world.InteractionHand p1) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.mobInteract"); return null; }
     protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.defineSynchedData"); }
     public int getAge() { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.getAge"); return 0; }
+    public void ageUp(int p0, boolean p1) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.ageUp"); }
+    public void ageUp(int p0) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.ageUp"); }
     public void setAge(int p0) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.setAge"); }
+    protected void setAgeLocked(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.setAgeLocked"); }
     public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> p0) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.onSyncedDataUpdated"); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.aiStep"); }
     protected void ageBoundaryReached() { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.ageBoundaryReached"); }
     public boolean isBaby() { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.isBaby"); return false; }
     public static int getSpeedUpSecondsWhenFeeding(int p0) { kiln.Missing.called("net.minecraft.world.entity.AgeableMob.getSpeedUpSecondsWhenFeeding"); return 0; }

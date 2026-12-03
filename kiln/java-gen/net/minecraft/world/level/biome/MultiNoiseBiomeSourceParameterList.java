@@ -4,10 +4,14 @@
 package net.minecraft.world.level.biome;
 
 public class MultiNoiseBiomeSourceParameterList {
+    private net.minecraft.world.level.biome.Climate.ParameterList<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> parameters;
     public MultiNoiseBiomeSourceParameterList(net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset p0, net.minecraft.core.HolderGetter<net.minecraft.world.level.biome.Biome> p1) {  }
     public net.minecraft.world.level.biome.Climate.ParameterList<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> parameters() { kiln.Missing.called("net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.parameters"); return null; }
     protected MultiNoiseBiomeSourceParameterList() {  }
     public static record Preset(net.minecraft.resources.Identifier id, net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.SourceProvider provider) {
+        public static final net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset NETHER = new net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset((net.minecraft.resources.Identifier) null, (net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.SourceProvider) null);
+        public static final net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset OVERWORLD = new net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset((net.minecraft.resources.Identifier) null, (net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.SourceProvider) null);
+        public java.util.stream.Stream<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>> usedBiomes() { kiln.Missing.called("net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.Preset.usedBiomes"); return null; }
         static interface SourceProvider {
             <T> net.minecraft.world.level.biome.Climate.ParameterList<T> apply(java.util.function.Function<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>, T> p0);
         }

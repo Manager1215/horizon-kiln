@@ -6,7 +6,7 @@ package net.minecraft.server.players;
 public abstract class StoredUserList<K, V extends net.minecraft.server.players.StoredUserEntry<K>> {
     public StoredUserList(java.io.File p0, net.minecraft.server.notifications.NotificationService p1) {  }
     public V get(K p0) { kiln.Missing.called("net.minecraft.server.players.StoredUserList.get"); return null; }
-    public java.lang.String[] getUserList() { kiln.Missing.called("net.minecraft.server.players.StoredUserList.getUserList"); return null; }
+    public java.lang.String[] getUserList() { kiln.Missing.called("net.minecraft.server.players.StoredUserList.getUserList"); return new java.lang.String[0]; }
     public void load() { kiln.Missing.called("net.minecraft.server.players.StoredUserList.load"); }
     protected StoredUserList() {  }
 }

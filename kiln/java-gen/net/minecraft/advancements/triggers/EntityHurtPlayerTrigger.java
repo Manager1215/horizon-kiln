@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class EntityHurtPlayerTrigger {
-    public EntityHurtPlayerTrigger() {  }
+public class EntityHurtPlayerTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.EntityHurtPlayerTrigger.TriggerInstance> {
+    public EntityHurtPlayerTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.EntityHurtPlayerTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.EntityHurtPlayerTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.EntityHurtPlayerTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.DamagePredicate> damage) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

@@ -4,6 +4,7 @@
 package net.minecraft.world.level.block;
 
 public abstract class AbstractCandleBlock extends net.minecraft.world.level.block.Block {
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
     protected AbstractCandleBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     protected abstract java.lang.Iterable<net.minecraft.world.phys.Vec3> getParticleOffsets(net.minecraft.world.level.block.state.BlockState p0);
     protected AbstractCandleBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }

@@ -5,13 +5,23 @@ package net.minecraft.world.entity.monster.cubemob;
 
 public abstract class AbstractCubeMob extends net.minecraft.world.entity.AgeableMob {
     public float squish;
+    public float oSquish;
     protected AbstractCubeMob(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.cubemob.AbstractCubeMob> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
     protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.defineSynchedData"); }
     public int getSize() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.getSize"); return 0; }
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.addAdditionalSaveData"); }
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.readAdditionalSaveData"); }
     public boolean isTiny() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.isTiny"); return false; }
+    protected int getJumpDelay() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.getJumpDelay"); return 0; }
+    public void refreshDimensions() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.refreshDimensions"); }
+    public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.onSyncedDataUpdated"); }
     public net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.cubemob.AbstractCubeMob> getType() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.getType"); return null; }
+    public void remove(net.minecraft.world.entity.Entity.RemovalReason p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.remove"); }
     protected void setUpSplitCube(net.minecraft.world.entity.monster.cubemob.AbstractCubeMob p0, int p1, float p2, float p3) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.setUpSplitCube"); }
+    protected boolean canDealDamage() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.canDealDamage"); return false; }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    public void jumpFromGround() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.jumpFromGround"); }
+    protected float getSoundVolume() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.getSoundVolume"); return 0.0F; }
+    protected boolean doPlayJumpSound() { kiln.Missing.called("net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.doPlayJumpSound"); return false; }
     protected AbstractCubeMob() { super(); }
 }

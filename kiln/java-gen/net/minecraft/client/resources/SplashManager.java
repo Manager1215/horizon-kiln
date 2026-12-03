@@ -8,6 +8,7 @@ public class SplashManager extends net.minecraft.server.packs.resources.SimplePr
     public java.util.List<net.minecraft.network.chat.Component> splashes;
     private net.minecraft.client.User user;
     public SplashManager(net.minecraft.client.User p0) { super(); }
-    public java.lang.Object getSplash() { kiln.Missing.called("net.minecraft.client.resources.SplashManager.getSplash"); return null; }
+    public static net.minecraft.network.chat.Component literalSplash(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.resources.SplashManager.literalSplash"); return kiln.Constants.nothing(net.minecraft.network.chat.Component.class); }
+    public net.minecraft.client.gui.components.SplashRenderer getSplash() { kiln.Missing.called("net.minecraft.client.resources.SplashManager.getSplash"); return null; }
     protected SplashManager() { super(); }
 }

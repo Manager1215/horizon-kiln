@@ -6,4 +6,5 @@ package net.minecraft.world.level.block.entity.vault;
 public class VaultSharedData {
     public VaultSharedData(net.minecraft.world.item.ItemStack p0, java.util.Set<java.util.UUID> p1, double p2) {  }
     public VaultSharedData() {  }
+    public java.util.Set<java.util.UUID> getConnectedPlayers() { kiln.Missing.called("net.minecraft.world.level.block.entity.vault.VaultSharedData.getConnectedPlayers"); return new java.util.HashSet<>(); }
 }

@@ -7,5 +7,6 @@ public class BootstrapRegistry<T> implements net.minecraft.core.HolderLookup.Reg
     public BootstrapRegistry(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> p0, com.mojang.serialization.Lifecycle p1) {  }
     public net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>> key() { kiln.Missing.called("net.minecraft.core.registries.BootstrapRegistry.key"); return null; }
     public java.util.Optional<net.minecraft.core.Holder.Reference<T>> get(net.minecraft.resources.ResourceKey<T> p0) { kiln.Missing.called("net.minecraft.core.registries.BootstrapRegistry.get"); return java.util.Optional.empty(); }
+    public java.util.stream.Stream<net.minecraft.core.Holder.Reference<T>> listElements() { kiln.Missing.called("net.minecraft.core.registries.BootstrapRegistry.listElements"); return null; }
     protected BootstrapRegistry() {  }
 }

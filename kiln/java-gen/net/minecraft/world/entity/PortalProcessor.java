@@ -7,5 +7,6 @@ public class PortalProcessor {
     public PortalProcessor(net.minecraft.world.level.block.Portal p0, net.minecraft.core.BlockPos p1) {  }
     public int getPortalTime() { kiln.Missing.called("net.minecraft.world.entity.PortalProcessor.getPortalTime"); return 0; }
     public boolean isInsidePortalThisTick() { kiln.Missing.called("net.minecraft.world.entity.PortalProcessor.isInsidePortalThisTick"); return false; }
+    public void setAsInsidePortalThisTick(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.PortalProcessor.setAsInsidePortalThisTick"); }
     protected PortalProcessor() {  }
 }

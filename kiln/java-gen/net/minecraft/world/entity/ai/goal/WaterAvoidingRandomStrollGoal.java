@@ -4,6 +4,7 @@
 package net.minecraft.world.entity.ai.goal;
 
 public class WaterAvoidingRandomStrollGoal extends net.minecraft.world.entity.ai.goal.RandomStrollGoal {
+    protected float probability;
     public WaterAvoidingRandomStrollGoal(net.minecraft.world.entity.PathfinderMob p0, double p1) { super(p0, p1); }
     public WaterAvoidingRandomStrollGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, float p2) { super(p0, p1); }
     protected net.minecraft.world.phys.Vec3 getPosition() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal.getPosition"); return null; }

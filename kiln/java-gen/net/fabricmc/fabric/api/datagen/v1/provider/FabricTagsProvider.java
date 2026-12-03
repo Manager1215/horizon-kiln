@@ -5,18 +5,27 @@ package net.fabricmc.fabric.api.datagen.v1.provider;
 
 public abstract class FabricTagsProvider<T> extends net.minecraft.data.tags.TagsProvider<T> {
     public FabricTagsProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> p1, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p2) { super((net.minecraft.data.PackOutput) null, p1, p2, (java.util.concurrent.CompletableFuture) null); }
+    protected abstract void addTags(net.minecraft.core.HolderLookup.Provider p0);
+    protected net.minecraft.data.tags.TagAppender<T> builder(net.minecraft.tags.TagKey<T> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider.builder"); return null; }
     protected FabricTagsProvider() { super(); }
     public static abstract class EntityTypeTagsProvider extends net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider<net.minecraft.world.entity.EntityType<?>> {
         public EntityTypeTagsProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) { super(p0, (net.minecraft.resources.ResourceKey) null, p1); }
         protected EntityTypeTagsProvider() { super(); }
     }
+    public static abstract class FluidTagsProvider extends net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider<net.minecraft.world.level.material.Fluid> {
+        public FluidTagsProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) { super(p0, (net.minecraft.resources.ResourceKey) null, p1); }
+        protected FluidTagsProvider() { super(); }
+    }
     public static abstract class ItemTagsProvider extends net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider<net.minecraft.world.item.Item> {
         public ItemTagsProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1, net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider.BlockTagsProvider p2) { super(p0, (net.minecraft.resources.ResourceKey) null, p1); }
         public ItemTagsProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) { super(p0, (net.minecraft.resources.ResourceKey) null, p1); }
+        public void copy(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> p0, net.minecraft.tags.TagKey<net.minecraft.world.item.Item> p1) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider.ItemTagsProvider.copy"); }
+        protected net.minecraft.data.tags.BlockItemTagAppender<net.minecraft.world.item.Item> builder(net.minecraft.tags.TagKey<net.minecraft.world.item.Item> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider.ItemTagsProvider.builder"); return null; }
         protected ItemTagsProvider() { super(); }
     }
     public static abstract class BlockTagsProvider extends net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider<net.minecraft.world.level.block.Block> {
         public BlockTagsProvider(net.fabricmc.fabric.api.datagen.v1.FabricPackOutput p0, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> p1) { super(p0, (net.minecraft.resources.ResourceKey) null, p1); }
+        protected net.minecraft.data.tags.BlockItemTagAppender<net.minecraft.world.level.block.Block> builder(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> p0) { kiln.Missing.called("net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider.BlockTagsProvider.builder"); return null; }
         protected BlockTagsProvider() { super(); }
     }
 }

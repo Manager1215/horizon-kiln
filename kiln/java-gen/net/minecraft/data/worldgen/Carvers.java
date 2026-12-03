@@ -4,8 +4,8 @@
 package net.minecraft.data.worldgen;
 
 public interface Carvers {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> CAVE = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> CAVE_EXTRA_UNDERGROUND = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> CANYON = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> NETHER_CAVE = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> CAVE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/carver")), net.minecraft.resources.Identifier.withDefaultNamespace("cave"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> CAVE_EXTRA_UNDERGROUND = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/carver")), net.minecraft.resources.Identifier.withDefaultNamespace("cave_extra_underground"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> CANYON = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/carver")), net.minecraft.resources.Identifier.withDefaultNamespace("canyon"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.carver.WorldCarver> NETHER_CAVE = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/carver")), net.minecraft.resources.Identifier.withDefaultNamespace("nether_cave"));
 }

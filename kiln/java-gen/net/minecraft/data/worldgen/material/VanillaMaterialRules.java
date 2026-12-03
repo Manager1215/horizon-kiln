@@ -4,7 +4,7 @@
 package net.minecraft.data.worldgen.material;
 
 public class VanillaMaterialRules {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.material.rule.MaterialRule> BEDROCK_FLOOR = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.material.rule.MaterialRule> BEDROCK_ROOF = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.material.rule.MaterialRule> BEDROCK_FLOOR = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/material_rule")), net.minecraft.resources.Identifier.withDefaultNamespace("bedrock_floor"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.material.rule.MaterialRule> BEDROCK_ROOF = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/material_rule")), net.minecraft.resources.Identifier.withDefaultNamespace("bedrock_roof"));
     public VanillaMaterialRules() {  }
 }

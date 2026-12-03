@@ -5,7 +5,9 @@ package net.minecraft.world.level.block;
 
 public class SculkSensorBlock extends net.minecraft.world.level.block.BaseEntityBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
     public SculkSensorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    public static void updateNeighbours(net.minecraft.world.level.Level p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) { kiln.Missing.called("net.minecraft.world.level.block.SculkSensorBlock.updateNeighbours"); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.SculkSensorBlock.newBlockEntity"); return null; }
     public static net.minecraft.world.level.block.state.properties.SculkSensorPhase getPhase(net.minecraft.world.level.block.state.BlockState p0) { kiln.Missing.called("net.minecraft.world.level.block.SculkSensorBlock.getPhase"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.SCULK_SENSOR_PHASE, net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER, net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED); }
     protected SculkSensorBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

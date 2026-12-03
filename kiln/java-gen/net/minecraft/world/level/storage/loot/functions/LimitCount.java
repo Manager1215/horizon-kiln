@@ -5,5 +5,6 @@ package net.minecraft.world.level.storage.loot.functions;
 
 public class LimitCount extends net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction {
     public net.minecraft.world.level.storage.loot.IntLimit limit;
+    public static net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction.Builder<?> limitCount(net.minecraft.world.level.storage.loot.IntLimit p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.functions.LimitCount.limitCount"); return null; }
     protected LimitCount() { super(); }
 }

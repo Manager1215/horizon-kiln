@@ -6,5 +6,9 @@ package com.mojang.blaze3d.platform;
 public class VideoMode {
     public VideoMode(int p0, int p1, int p2, int p3, int p4, int p5) {  }
     public VideoMode(java.lang.Object p0) {  }
+    public int getWidth() { kiln.Missing.called("com.mojang.blaze3d.platform.VideoMode.getWidth"); return 0; }
+    public int getHeight() { kiln.Missing.called("com.mojang.blaze3d.platform.VideoMode.getHeight"); return 0; }
+    public float getRefreshRate() { kiln.Missing.called("com.mojang.blaze3d.platform.VideoMode.getRefreshRate"); return 0.0F; }
+    public java.lang.String toString() { kiln.Missing.called("com.mojang.blaze3d.platform.VideoMode.toString"); return kiln.Constants.stringOf(this); }
     protected VideoMode() {  }
 }

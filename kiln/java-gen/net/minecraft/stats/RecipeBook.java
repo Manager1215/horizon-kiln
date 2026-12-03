@@ -7,6 +7,7 @@ public class RecipeBook {
     public RecipeBook() {  }
     public boolean isOpen(net.minecraft.world.inventory.RecipeBookType p0) { kiln.Missing.called("net.minecraft.stats.RecipeBook.isOpen"); return false; }
     public void setOpen(net.minecraft.world.inventory.RecipeBookType p0, boolean p1) { kiln.Missing.called("net.minecraft.stats.RecipeBook.setOpen"); }
+    public boolean isFiltering(net.minecraft.world.inventory.RecipeBookType p0) { kiln.Missing.called("net.minecraft.stats.RecipeBook.isFiltering"); return false; }
     public void setFiltering(net.minecraft.world.inventory.RecipeBookType p0, boolean p1) { kiln.Missing.called("net.minecraft.stats.RecipeBook.setFiltering"); }
     public void setBookSettings(net.minecraft.stats.RecipeBookSettings p0) { kiln.Missing.called("net.minecraft.stats.RecipeBook.setBookSettings"); }
     public net.minecraft.stats.RecipeBookSettings getBookSettings() { kiln.Missing.called("net.minecraft.stats.RecipeBook.getBookSettings"); return null; }

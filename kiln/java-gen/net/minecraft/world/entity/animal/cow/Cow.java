@@ -5,6 +5,7 @@ package net.minecraft.world.entity.animal.cow;
 
 public class Cow extends net.minecraft.world.entity.animal.cow.AbstractCow {
     public Cow(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.cow.Cow> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.core.Holder<net.minecraft.world.entity.animal.cow.CowVariant> getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.cow.Cow.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.cow.Cow.get"); return null; }
     protected Cow() { super(); }
 }

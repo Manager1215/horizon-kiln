@@ -4,6 +4,8 @@
 package net.minecraft.commands.synchronization;
 
 public class ArgumentTypeInfos {
-    public static final java.util.Map<java.lang.Class<?>, net.minecraft.commands.synchronization.ArgumentTypeInfo<?, ?>> BY_CLASS = null;
+    public static final java.util.Map<java.lang.Class<?>, net.minecraft.commands.synchronization.ArgumentTypeInfo<?, ?>> BY_CLASS = new java.util.HashMap<>();
     public ArgumentTypeInfos() {  }
+    public static <A extends com.mojang.brigadier.arguments.ArgumentType<?>, T extends net.minecraft.commands.synchronization.ArgumentTypeInfo.Template<A>> net.minecraft.commands.synchronization.ArgumentTypeInfo<A, T> register(net.minecraft.core.Registry<net.minecraft.commands.synchronization.ArgumentTypeInfo<?, ?>> p0, java.lang.String p1, java.lang.Class<? extends A> p2, net.minecraft.commands.synchronization.ArgumentTypeInfo<A, T> p3) { kiln.Missing.called("net.minecraft.commands.synchronization.ArgumentTypeInfos.register"); return kiln.Constants.nothing(net.minecraft.commands.synchronization.ArgumentTypeInfo.class); }
+    public static <T extends com.mojang.brigadier.arguments.ArgumentType<?>> java.lang.Class<T> fixClassType(java.lang.Class<? super T> p0) { kiln.Missing.called("net.minecraft.commands.synchronization.ArgumentTypeInfos.fixClassType"); return null; }
 }

@@ -18,8 +18,15 @@ import org.joml.Vector2f;
 public class GuiGraphicsExtractor {
     private final int width;
     private final int height;
-    private final Matrix3x2fStack pose = new Matrix3x2fStack(16);
-    private final List<String> ops = new ArrayList<>();
+    private Matrix3x2fStack pose = new Matrix3x2fStack(16);
+    /** What is being drawn now goes here: {@link #base}, or a layer's list while {@link #kiln$layer} names one. */
+    private List<String> ops = new ArrayList<>();
+    private final List<String> base = ops;
+    /**
+     * Kiln's own: what was drawn inside vanilla's HUD layer methods that Horizon draws after the mods' HUD (the
+     * player's bars), by Horizon's layer (minecraft:player_health): drawn after that layer, over it (D-267).
+     */
+    private final java.util.Map<String, List<String>> layered = new java.util.LinkedHashMap<>();
     /** Kiln's own: the box each op drew ({@code x0 y0 x1 y1}), tooltips' left out (D-156). */
     private final List<float[]> boxes = new ArrayList<>();
     private boolean boxless;
@@ -32,12 +39,27 @@ public class GuiGraphicsExtractor {
     }
 
     /**
+     * The game's constructor with the pose a caller keeps (MaLiLib draws its config screens through a canvas of its
+     * own, Litematica its menus): what is drawn goes through {@code pose} as the caller moves it (D-327, D-325).
+     */
+    public GuiGraphicsExtractor(net.minecraft.client.Minecraft minecraft, Matrix3x2fStack pose,
+            net.minecraft.client.renderer.state.gui.GuiRenderState state, int mouseX, int mouseY) {
+        this(minecraft, state, mouseX, mouseY);
+        if (pose != null) {
+            this.pose = pose;
+        }
+    }
+
+    /**
      * A canvas drawing into a render state another one draws into (D-170: Mezz Config GUI's quick menu over the screen
      * it is opened on); the game's size.
      */
     public GuiGraphicsExtractor(net.minecraft.client.Minecraft minecraft,
             net.minecraft.client.renderer.state.gui.GuiRenderState state, int mouseX, int mouseY) {
         this(kiln$window(minecraft).getGuiScaledWidth(), kiln$window(minecraft).getGuiScaledHeight());
+        // The game's constructor makes its pose stack here: CreativeCore's mixin wraps this `new` (D-328), and only
+        // with it does the canvas become CreativeCore's CreativeGuiGraphics.
+        this.pose = new Matrix3x2fStack(16);
         if (minecraft != null) {
             this.minecraft = minecraft;
         }
@@ -62,6 +84,79 @@ public class GuiGraphicsExtractor {
     /** Each canvas's render state: what a second canvas made on it draws joins the first's ops (D-170). */
     {
         guiRenderState = new net.minecraft.client.renderer.state.gui.GuiRenderState();
+        this.guiRenderState.kiln$canvas = this;
+    }
+
+    /**
+     * Kiln's own: a text a mod added to the render state itself (D-321: TSLat's HUD), drawn as {@link #text} draws one
+     * with the state's pose, its background box first.
+     */
+    public void kiln$text(net.minecraft.client.renderer.state.gui.GuiTextRenderState state) {
+        if (state.text == null) {
+            return;
+        }
+        pose.pushMatrix();
+        try {
+            if (state.pose != null) {
+                pose.set(state.pose);
+            }
+            if (state.backgroundColor >>> 24 != 0 && state.font != null) {
+                fill(state.x - 1, state.y - 1, state.x + state.font.width(state.text) + 1, state.y + 9,
+                        state.backgroundColor);
+            }
+            text(state.font, state.text, state.x, state.y, state.color, state.dropShadow);
+        } finally {
+            pose.popMatrix();
+        }
+    }
+
+    /**
+     * Kiln's own: a blit a mod added to the render state itself (D-321: TSLat's HUD's frame and bars), with the state's
+     * pose: the sprite whose coordinates were just asked ({@code TextureAtlasSprite.kiln$lastAsked}), the part of it
+     * between the blit's texture coordinates (the sprite's own, 0 to 1) stretched over the blit's box. Without such a
+     * sprite nothing is drawn.
+     */
+    public void kiln$blit(net.minecraft.client.renderer.state.gui.BlitRenderState blit) {
+        net.minecraft.client.renderer.texture.TextureAtlasSprite sprite =
+                net.minecraft.client.renderer.texture.TextureAtlasSprite.kiln$lastAsked();
+        int width = blit.x1() - blit.x0();
+        int height = blit.y1() - blit.y0();
+        if (sprite == null || width <= 0 || height <= 0) {
+            return;
+        }
+        pose.pushMatrix();
+        try {
+            if (blit.pose() != null) {
+                pose.set(blit.pose());
+            }
+            float u0 = Math.max(0.0F, Math.min(blit.u0(), blit.u1()));
+            float u1 = Math.min(1.0F, Math.max(blit.u0(), blit.u1()));
+            float v0 = Math.max(0.0F, Math.min(blit.v0(), blit.v1()));
+            float v1 = Math.min(1.0F, Math.max(blit.v0(), blit.v1()));
+            if (u0 <= 0.0F && v0 <= 0.0F && u1 >= 1.0F && v1 >= 1.0F) {
+                atlasSprite(sprite, blit.x0(), blit.y0(), width, height, 0, SPRITE_FALLBACK, blit.color());
+                return;
+            }
+            int textureWidth = sprite.contents().width();
+            int textureHeight = sprite.contents().height();
+            int u = Math.round(u0 * textureWidth);
+            int v = Math.round(v0 * textureHeight);
+            int uWidth = Math.max(1, Math.round(u1 * textureWidth) - u);
+            int vHeight = Math.max(1, Math.round(v1 * textureHeight) - v);
+            net.minecraft.resources.Identifier name = sprite.contents().name();
+            String folder = sprite.atlasLocation().getPath().contains("gui") ? "textures/gui/sprites/" : "textures/";
+            String part = kiln.Sprites.lookup(net.minecraft.resources.Identifier.fromNamespaceAndPath(
+                    name.getNamespace(), folder + name.getPath() + ".png"), u, v, uWidth, vHeight, textureWidth,
+                    textureHeight);
+            if (part == null) {
+                missing(name + " (" + u + "," + v + " " + uWidth + "x" + vHeight + ")");
+                fill(blit.x0(), blit.y0(), blit.x1(), blit.y1(), SPRITE_FALLBACK);
+            } else {
+                spriteOp(part, blit.x0(), blit.y0(), width, height, 0, SPRITE_FALLBACK, blit.color());
+            }
+        } finally {
+            pose.popMatrix();
+        }
     }
 
     /** The canvases made on another's render state, by that state, until the other's ops are read. */
@@ -90,6 +185,35 @@ public class GuiGraphicsExtractor {
     /** An input method's composition drawn over the field: the game's window draws its own. */
     public void setPreeditOverlay(net.minecraft.client.gui.components.Renderable overlay) {}
 
+    /**
+     * Items and their decorations left undrawn while it is set: the HUD's hotbar slots, which Horizon draws itself, run
+     * the game's calls only for the mods' mixins in them ({@code Hud.extractSlot}).
+     */
+    public boolean kiln$quietItems;
+    /**
+     * Kiln's own: the slot of the game's container screen being drawn ({@code x, y} as its screen draws it), whose icon
+     * and count the game draws itself; null otherwise (D-360).
+     */
+    public int[] kiln$gameSlot;
+
+    /** Where the game's slot is on the screen, as {@link #kiln$gameSlot} put under the pose it was drawn with. */
+    private Vector2f kiln$gameSlotAt;
+
+    /** Kiln's own: the game draws slot {@code at}'s icon and count ({@code x, y} under the pose now), or none (null). */
+    public void kiln$gameSlot(int[] at) {
+        kiln$gameSlot = at;
+        kiln$gameSlotAt = at == null ? null : at(at[0], at[1]);
+    }
+
+    /** An icon or a count at (x, y) under the pose now: the game's own when it lands on the game's slot being drawn. */
+    private boolean kiln$gameDraws(int x, int y) {
+        if (kiln$gameSlotAt == null) {
+            return false;
+        }
+        Vector2f here = at(x, y);
+        return Math.abs(here.x - kiln$gameSlotAt.x) < 0.01F && Math.abs(here.y - kiln$gameSlotAt.y) < 0.01F;
+    }
+
     public int guiWidth() {
         return width;
     }
@@ -107,6 +231,10 @@ public class GuiGraphicsExtractor {
         if (argb >>> 24 == 0) {
             return;
         }
+        if (Math.abs(pose.m01) > 1.0E-4F || Math.abs(pose.m10) > 1.0E-4F) {
+            fillTurned(x1, y1, x2, y2, argb);
+            return;
+        }
         Vector2f a = at(x1, y1);
         Vector2f b = at(x2, y2);
         float x = Math.min(a.x, b.x);
@@ -114,6 +242,51 @@ public class GuiGraphicsExtractor {
         ops.add("f " + num(x) + " " + num(y) + " " + num(Math.abs(b.x - a.x)) + " " + num(Math.abs(b.y - a.y)) + " "
                 + Integer.toUnsignedString(argb));
         box(x, y, x + Math.abs(b.x - a.x), y + Math.abs(b.y - a.y));
+    }
+
+    /**
+     * A box under a pose that turns it (Ping Wheel's diamond, a square turned by 45 degrees): Horizon's boxes are
+     * upright, so the turned box is drawn as upright strips a quarter of a GUI pixel high, each as wide as the turned
+     * box is at its middle (at most 256 strips: a larger box gets taller ones).
+     */
+    private void fillTurned(int x1, int y1, int x2, int y2, int argb) {
+        Vector2f[] c = {at(x1, y1), at(x2, y1), at(x2, y2), at(x1, y2)};
+        float top = Float.MAX_VALUE;
+        float bottom = -Float.MAX_VALUE;
+        for (Vector2f p : c) {
+            top = Math.min(top, p.y);
+            bottom = Math.max(bottom, p.y);
+        }
+        if (!(bottom > top)) {
+            return;
+        }
+        float step = Math.max(0.25F, (bottom - top) / 256.0F);
+        float minX = Float.MAX_VALUE;
+        float maxX = -Float.MAX_VALUE;
+        for (float y = top; y < bottom; y += step) {
+            float h = Math.min(step, bottom - y);
+            float mid = y + h / 2.0F;
+            float left = Float.MAX_VALUE;
+            float right = -Float.MAX_VALUE;
+            for (int i = 0; i < 4; i++) {
+                Vector2f p = c[i];
+                Vector2f q = c[(i + 1) % 4];
+                if ((p.y <= mid && q.y > mid) || (q.y <= mid && p.y > mid)) {
+                    float x = p.x + (mid - p.y) / (q.y - p.y) * (q.x - p.x);
+                    left = Math.min(left, x);
+                    right = Math.max(right, x);
+                }
+            }
+            if (right > left) {
+                ops.add("f " + num(left) + " " + num(y) + " " + num(right - left) + " " + num(h) + " "
+                        + Integer.toUnsignedString(argb));
+                minX = Math.min(minX, left);
+                maxX = Math.max(maxX, right);
+            }
+        }
+        if (maxX > minX) {
+            box(minX, top, maxX, bottom);
+        }
     }
 
     /**
@@ -309,7 +482,25 @@ public class GuiGraphicsExtractor {
      * draws that stack: its glint, its potion's colour, its trim (D-164); a plain one by its item's id.
      */
     public void item(ItemStack stack, int x, int y) {
-        if (stack == null || stack.isEmpty()) {
+        item(stack, x, y, 0);
+    }
+
+    public void item(ItemStack stack, int x, int y, int seed) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        item(mc == null ? null : mc.player, mc == null ? null : mc.level, stack, x, y, seed);
+    }
+
+    public void item(net.minecraft.world.entity.LivingEntity entity, ItemStack stack, int x, int y, int seed) {
+        item(entity, entity == null ? null : entity.level(), stack, x, y, seed);
+    }
+
+    /**
+     * Where all of vanilla's item icons come (the mods hook it: Smooth Swapping draws a moved item on its way here). An
+     * icon the game draws itself, a slot's of the game's container screen at {@link #kiln$gameSlot}, is left to it.
+     */
+    public void item(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.level.Level level, ItemStack stack,
+            int x, int y, int seed) {
+        if (stack == null || stack.isEmpty() || kiln$quietItems || kiln$gameDraws(x, y)) {
             return;
         }
         Vector2f at = at(x, y);
@@ -319,9 +510,7 @@ public class GuiGraphicsExtractor {
         box(at.x, at.y, at.x + 16.0F * scale(), at.y + 16.0F * scale());
     }
 
-    public void item(ItemStack stack, int x, int y, int seed) {
-        item(stack, x, y);
-    }
+
 
     /** What vanilla draws over an item's icon: its count, unless one, and the durability bar of a worn item. */
     public void itemDecorations(Font font, ItemStack stack, int x, int y) {
@@ -329,7 +518,7 @@ public class GuiGraphicsExtractor {
     }
 
     public void itemDecorations(Font font, ItemStack stack, int x, int y, String text) {
-        if (stack == null || stack.isEmpty()) {
+        if (stack == null || stack.isEmpty() || kiln$quietItems || kiln$gameDraws(x, y)) {
             return;
         }
         if (stack.getCount() != 1 || text != null) {
@@ -391,6 +580,38 @@ public class GuiGraphicsExtractor {
         clip();
     }
 
+    /** The scissors, as 26.3 keeps them (a mod's mixin shadows this field): pushing one is {@link #enableScissor}. */
+    public final ScissorStack scissorStack = new ScissorStack();
+
+    /** {@code GuiGraphicsExtractor.ScissorStack}: a view on Kiln's scissors, the box in force as a rectangle. */
+    public class ScissorStack {
+        ScissorStack() {}
+
+        public void push(net.minecraft.client.gui.navigation.ScreenRectangle rectangle) {
+            enableScissor(rectangle.left(), rectangle.top(), rectangle.right(), rectangle.bottom());
+        }
+
+        public void pop() {
+            disableScissor();
+        }
+
+        /** The box in force, or null with none. */
+        public net.minecraft.client.gui.navigation.ScreenRectangle peek() {
+            float[] box = scissors.peekLast();
+            return box == null ? null : new net.minecraft.client.gui.navigation.ScreenRectangle((int) box[0],
+                    (int) box[1], (int) (box[2] - box[0]), (int) (box[3] - box[1]));
+        }
+
+        public boolean containsPoint(int x, int y) {
+            return containsPointInScissor(x, y);
+        }
+    }
+
+    /** The game's: the box the scissor in force cuts to, or null with none (Controlify reads it, D-324). */
+    public net.minecraft.client.gui.navigation.ScreenRectangle peekScissorStack() {
+        return scissorStack.peek();
+    }
+
     /** Whether (x, y) is inside the scissor in force (true with none). */
     public boolean containsPointInScissor(int x, int y) {
         float[] box = scissors.peekLast();
@@ -437,6 +658,15 @@ public class GuiGraphicsExtractor {
                 .toList(), x, y);
     }
 
+    /**
+     * An item's tooltip by the pointer at (x, y), as a screen asks for the stack its pointer is over (the game's: its
+     * lines as the client shows them, its picture, and its tooltip style).
+     */
+    public void setTooltipForNextFrame(Font font, ItemStack stack, int x, int y) {
+        setTooltipForNextFrame(font, net.minecraft.client.gui.screens.Screen.getTooltipFromItem(minecraft, stack),
+                stack.getTooltipImage(), x, y, stack.get(net.minecraft.core.component.DataComponents.TOOLTIP_STYLE));
+    }
+
     /** Lines of text, then {@code image} (a bundle's contents, a mod's picture) under them. */
     public void setTooltipForNextFrame(Font font, List<net.minecraft.network.chat.Component> lines,
             java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> image, int x, int y) {
@@ -463,8 +693,11 @@ public class GuiGraphicsExtractor {
         if (parts.isEmpty() || deferredTooltip != null && !focused) {
             return;
         }
+        // A tooltip's box alone (kiln$tooltipFrame): its text area where it was asked for.
+        ClientTooltipPositioner placed = kiln$frame == null ? positioner
+                : (screenWidth, screenHeight, mouseX, mouseY, w, h) -> new org.joml.Vector2i(mouseX, mouseY);
         List<ClientTooltipComponent> copy = List.copyOf(parts);
-        deferredTooltip = () -> tooltip(font, copy, x, y, positioner, background, focused);
+        deferredTooltip = () -> tooltip(font, copy, x, y, placed, background, focused);
     }
 
     /**
@@ -483,35 +716,102 @@ public class GuiGraphicsExtractor {
             w = Math.max(w, part.getWidth(font));
             h += part.getHeight(font);
         }
+        if (kiln$frame != null) {
+            // The box alone, around a text area of Horizon's size: the parts the mods' mixins at the head left stand
+            // for one of that size, for those at the tail (Iceberg measures them for Legendary Tooltips' frame).
+            w = kiln$frame[0];
+            h = kiln$frame[1];
+            int boxHeight = h + 2;
+            parts = new ArrayList<>(List.of(new ClientTooltipComponent() {
+                @Override
+                public int getHeight(Font f) {
+                    return boxHeight;
+                }
+
+                @Override
+                public int getWidth(Font f) {
+                    return kiln$frame[0];
+                }
+            }));
+        }
         org.joml.Vector2ic at = positioner.positionTooltip(guiWidth(), guiHeight(), x, y, w, h);
         int left = at.x();
         int top = at.y();
         boolean was = boxless;
         boxless = true;
         pose.pushMatrix();
-        fill(left - 3, top - 4, left + w + 3, top - 3, 0xF0100010);
-        fill(left - 3, top + h + 3, left + w + 3, top + h + 4, 0xF0100010);
-        fill(left - 3, top - 3, left + w + 3, top + h + 3, 0xF0100010);
-        fill(left - 4, top - 3, left - 3, top + h + 3, 0xF0100010);
-        fill(left + w + 3, top - 3, left + w + 4, top + h + 3, 0xF0100010);
-        fillGradient(left - 3, top - 2, left - 2, top + h + 2, 0x505000FF, 0x5028007F);
-        fillGradient(left + w + 2, top - 2, left + w + 3, top + h + 2, 0x505000FF, 0x5028007F);
-        fill(left - 3, top - 3, left + w + 3, top - 2, 0x505000FF);
-        fill(left - 3, top + h + 2, left + w + 3, top + h + 3, 0x5028007F);
-        int row = top;
-        for (int i = 0; i < parts.size(); i++) {
-            ClientTooltipComponent part = parts.get(i);
-            part.extractText(this, font, left, row);
-            row += part.getHeight(font) + (i == 0 ? 2 : 0);
-        }
-        row = top;
-        for (int i = 0; i < parts.size(); i++) {
-            ClientTooltipComponent part = parts.get(i);
-            part.extractImage(font, left, row, w, h, this);
-            row += part.getHeight(font) + (i == 0 ? 2 : 0);
+        net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.extractTooltipBackground(this, left, top,
+                w, h, background);
+        // The box alone draws no lines, but must still reach the method's one return after the head: a mod's
+        // mixin at TAIL goes before the last return only (Iceberg's POSTEXT, Legendary Tooltips' frame sprites).
+        if (kiln$frame == null) {
+            int row = top;
+            for (int i = 0; i < parts.size(); i++) {
+                ClientTooltipComponent part = parts.get(i);
+                part.extractText(this, font, left, row);
+                row += part.getHeight(font) + (i == 0 ? 2 : 0);
+            }
+            row = top;
+            for (int i = 0; i < parts.size(); i++) {
+                ClientTooltipComponent part = parts.get(i);
+                part.extractImage(font, left, row, w, h, this);
+                row += part.getHeight(font) + (i == 0 ? 2 : 0);
+            }
         }
         pose.popMatrix();
         boxless = was;
+    }
+
+    /** Kiln's own (D-304): the text area a tooltip's box alone is drawn around ({@link #kiln$tooltipFrame}). */
+    private int[] kiln$frame;
+    /** Kiln's own: how many ops Kiln's own tooltip box drew (TooltipRenderUtil's body), -1 for none. */
+    private int kiln$plainOps = -1;
+
+    /** Kiln's own: how many ops were drawn so far. */
+    public int kiln$opCount() {
+        return ops.size();
+    }
+
+    /** Kiln's own: op {@code i} of what is being drawn now. */
+    public String kiln$op(int i) {
+        return ops.get(i);
+    }
+
+    /** Kiln's own: how many boxes ({@link #kiln$boxes}) were drawn so far. */
+    public int kiln$boxCount() {
+        return boxes.size();
+    }
+
+    /**
+     * Kiln's own: the ops drawn since there were {@code opsFrom}, and the boxes since {@code boxesFrom}, taken back
+     * and given: what a vanilla layer's method drew as the game's own, which Horizon draws itself (the crosshair,
+     * D-358).
+     */
+    public List<String> kiln$takeBack(int opsFrom, int boxesFrom) {
+        List<String> taken = new ArrayList<>(ops.subList(Math.min(opsFrom, ops.size()), ops.size()));
+        ops.subList(Math.min(opsFrom, ops.size()), ops.size()).clear();
+        boxes.subList(Math.min(boxesFrom, boxes.size()), boxes.size()).clear();
+        return taken;
+    }
+
+    /** Kiln's own: TooltipRenderUtil's body drew {@code n} ops of Kiln's own box. */
+    public void kiln$plainBox(int n) {
+        kiln$plainOps = Math.max(kiln$plainOps, 0) + n;
+    }
+
+    /**
+     * Kiln's own (D-304, horizon-gaps {@code tooltips}): the box the game draws around the text area {@code width} by
+     * {@code height} at (0, 0) of the tooltip of {@code stack}, with the mods' mixins in {@code tooltip} and
+     * {@code TooltipRenderUtil} (Iceberg's colours and gradients, Legendary Tooltips' frame and shadow). The stack's
+     * tooltip is asked for as a screen asks for it, and drawn without its lines, which Horizon draws. Null when all of
+     * it is Kiln's own box: the mods changed nothing of it.
+     */
+    public static List<String> kiln$tooltipFrame(ItemStack stack, int width, int height) {
+        GuiGraphicsExtractor canvas = new GuiGraphicsExtractor(width + 64, height + 64);
+        canvas.kiln$frame = new int[] {width, height};
+        canvas.setTooltipForNextFrame(canvas.minecraft.font, stack, 0, 0);
+        List<String> ops = canvas.kiln$ops();
+        return ops.isEmpty() || ops.size() == canvas.kiln$plainOps ? null : ops;
     }
 
     /** Kiln's own: whether a tooltip waits to be drawn at the frame's end. */
@@ -647,7 +947,24 @@ public class GuiGraphicsExtractor {
     /** GUI sprite {@code sprite} stretched over the box {@code width} by {@code height} from (x, y). */
     public void blitSprite(com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline,
             net.minecraft.resources.Identifier sprite, int x, int y, int width, int height) {
+        kiln$traceCaller(sprite);
         guiSprite(sprite, x, y, width, height, 0, SPRITE_FALLBACK);
+    }
+
+    /** Set by the HUD's crosshair trace (KILN_HUD_TRACE=2): the next sprite's callers are logged once (D-358). */
+    public static volatile boolean kiln$traceNext;
+
+    private static void kiln$traceCaller(net.minecraft.resources.Identifier sprite) {
+        if (kiln$traceNext) {
+            kiln$traceNext = false;
+            StringBuilder frames = new StringBuilder();
+            StackTraceElement[] stack = new Throwable().getStackTrace();
+            for (int i = 2; i < Math.min(stack.length, 10); i++) {
+                frames.append(i == 2 ? "" : " < ").append(stack[i].getClassName()).append('.')
+                        .append(stack[i].getMethodName());
+            }
+            kiln.Native.log("the crosshair's sprite " + sprite + " came from " + frames);
+        }
     }
 
     public void blitSprite(com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline,
@@ -658,6 +975,7 @@ public class GuiGraphicsExtractor {
 
     public void blitSprite(com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline,
             net.minecraft.resources.Identifier sprite, int x, int y, int width, int height, int argb) {
+        kiln$traceCaller(sprite);
         guiSprite(sprite, x, y, width, height, 0, SPRITE_FALLBACK, argb);
     }
 
@@ -962,7 +1280,30 @@ public class GuiGraphicsExtractor {
             tooltip.run();
         }
         kiln$joinShared();
-        return ops;
+        return base;
+    }
+
+    /**
+     * Kiln's own: what follows is drawn after Horizon's HUD layer {@code layer} ({@code minecraft:player_health}),
+     * over what Horizon draws there; null for the mods' own place in the HUD again. The previous layer, to give back.
+     */
+    public String kiln$layer(String layer) {
+        String previous = null;
+        for (var e : layered.entrySet()) {
+            if (e.getValue() == ops) {
+                previous = e.getKey();
+            }
+        }
+        ops = layer == null ? base : layered.computeIfAbsent(layer, k -> new ArrayList<>());
+        if (!scissors.isEmpty()) {
+            clip();
+        }
+        return previous;
+    }
+
+    /** Kiln's own: what was drawn for each of Horizon's layers ({@link #kiln$layer}), by layer. */
+    public java.util.Map<String, List<String>> kiln$layered() {
+        return layered;
     }
 
     /** A point through the pose. */
@@ -1060,12 +1401,18 @@ public class GuiGraphicsExtractor {
             defaultScrollingHelper(text, centerX, left, right, top, bottom, font.width(text), 9, parameters);
         }
     }
+    /**
+     * A mob's model drawn in a box of the screen (a HUD's icon, an inventory's player): nothing is drawn, the model is
+     * Horizon's to draw (D-321); the rest of the screen is.
+     */
+    public void entity(net.minecraft.client.renderer.entity.state.EntityRenderState state, float scale,
+            org.joml.Vector3fc translation, org.joml.Quaternionfc rotation, org.joml.Quaternionfc cameraRotation, int x0,
+            int y0, int x1, int y1) {}
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public net.minecraft.client.renderer.state.gui.GuiRenderState guiRenderState;
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public net.minecraft.client.Minecraft minecraft;
-    public java.lang.Object scissorStack;
     public net.minecraft.client.resources.model.sprite.SpriteGetter sprites;
     public net.minecraft.client.renderer.texture.TextureAtlas guiSprites;
     public com.mojang.blaze3d.platform.cursor.CursorType pendingCursor;
@@ -1078,7 +1425,6 @@ public class GuiGraphicsExtractor {
     public void blitNineSliceInnerSegment(com.mojang.renderpearl.api.pipeline.RenderPipeline p0, net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.NineSlice p1, net.minecraft.client.renderer.texture.TextureAtlasSprite p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10, int p11, int p12, int p13) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.blitNineSliceInnerSegment"); }
     public void innerBlit(com.mojang.renderpearl.api.pipeline.RenderPipeline p0, com.mojang.renderpearl.api.textures.GpuTextureView p1, com.mojang.renderpearl.api.textures.GpuSampler p2, int p3, int p4, int p5, int p6, float p7, float p8, float p9, float p10, int p11) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.innerBlit"); }
     public void innerTiledBlit(com.mojang.renderpearl.api.pipeline.RenderPipeline p0, com.mojang.renderpearl.api.textures.GpuTextureView p1, com.mojang.renderpearl.api.textures.GpuSampler p2, int p3, int p4, int p5, int p6, int p7, int p8, float p9, float p10, float p11, float p12, int p13) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.innerTiledBlit"); }
-    public void item(net.minecraft.world.entity.LivingEntity p0, net.minecraft.world.level.Level p1, net.minecraft.world.item.ItemStack p2, int p3, int p4, int p5) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.item"); }
     public void itemBar(net.minecraft.world.item.ItemStack p0, int p1, int p2) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.itemBar"); }
     public void itemCount(net.minecraft.client.gui.Font p0, net.minecraft.world.item.ItemStack p1, int p2, int p3, java.lang.String p4) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.itemCount"); }
     public void itemCooldown(net.minecraft.world.item.ItemStack p0, int p1, int p2) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.itemCooldown"); }
@@ -1098,11 +1444,6 @@ public class GuiGraphicsExtractor {
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public void innerFill(com.mojang.renderpearl.api.pipeline.RenderPipeline p0, net.minecraft.client.gui.render.TextureSetup p1, int p2, int p3, int p4, int p5, int p6, java.lang.Integer p7) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.innerFill"); }
-    public static class ScissorStack {
-        public ScissorStack(net.minecraft.client.gui.navigation.ScreenRectangle p0) {  }
-        public net.minecraft.client.gui.navigation.ScreenRectangle peek() { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.ScissorStack.peek"); return new net.minecraft.client.gui.navigation.ScreenRectangle((net.minecraft.client.gui.navigation.ScreenPosition) null, (int) 0, (int) 0); }
-        protected ScissorStack() {  }
-    }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
@@ -1110,5 +1451,43 @@ public class GuiGraphicsExtractor {
     public static enum HoveredTextEffects {
         NONE, TOOLTIP_ONLY, TOOLTIP_AND_CURSOR;
     }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void map(net.minecraft.client.renderer.state.MapRenderState p0) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.map"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void blurBeforeThisStratum() { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.blurBeforeThisStratum"); }
+    public void fill(com.mojang.renderpearl.api.pipeline.RenderPipeline p0, int p1, int p2, int p3, int p4, int p5) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.fill"); }
+    public void textHighlight(int p0, int p1, int p2, int p3, boolean p4) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.textHighlight"); }
+    public void blit(net.minecraft.resources.Identifier p0, int p1, int p2, int p3, int p4, float p5, float p6, float p7, float p8) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.blit"); }
+    public void setTooltipForNextFrame(net.minecraft.client.gui.Font p0, net.minecraft.network.chat.Component p1, int p2, int p3, net.minecraft.resources.Identifier p4) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.setTooltipForNextFrame"); }
+    public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite(net.minecraft.client.resources.model.sprite.SpriteId p0) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.getSprite"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font p0, java.util.List<net.minecraft.network.chat.Component> p1, int p2, int p3, net.minecraft.resources.Identifier p4) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.setComponentTooltipForNextFrame"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void blit(com.mojang.renderpearl.api.textures.GpuTextureView p0, com.mojang.renderpearl.api.textures.GpuSampler p1, int p2, int p3, int p4, int p5, float p6, float p7, float p8, float p9) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.blit"); }
+    public void setTooltipForNextFrame(net.minecraft.client.gui.Font p0, java.util.List<net.minecraft.network.chat.Component> p1, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> p2, int p3, int p4, net.minecraft.resources.Identifier p5, boolean p6) { kiln.Missing.called("net.minecraft.client.gui.GuiGraphicsExtractor.setTooltipForNextFrame"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
 }

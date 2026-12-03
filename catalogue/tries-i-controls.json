@@ -1,0 +1,197 @@
+{
+ "mods": [
+  {
+   "id": "ctl_nat",
+   "name": "control noanimaltemptdelay",
+   "version": "26.3.0-1.3-fabric+forge+neo",
+   "feature": "A cow follows wheat again at once after the player hid it (no tempt cooldown).",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/zUxYvzMP/versions/bFbNivvO/WhatTheBucket-fabric-MC26.3-26.3.0.1.jar",
+    "sha256": "6f8a69d1f37b34da52c168795a6414390dbe00d983809f372ac5624dc8bd66ca"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "summon minecraft:cow 0.5 200 6.5"
+      ],
+      [
+       "command",
+       "give @s minecraft:wheat 4"
+      ],
+      [
+       "select",
+       1
+      ],
+      [
+       "look",
+       0,
+       10
+      ],
+      [
+       "wait",
+       7
+      ],
+      [
+       "command",
+       "execute if entity @e[type=minecraft:cow,distance=..3] run tellraw @s \"kiln-check: cow came\""
+      ],
+      [
+       "select",
+       2
+      ],
+      [
+       "wait",
+       1.5
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 -4.5 0 10"
+      ],
+      [
+       "select",
+       1
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "execute if entity @e[type=minecraft:cow,distance=..5] run tellraw @s \"kiln-check: cow followed again\""
+      ],
+      [
+       "wait",
+       1
+      ]
+     ],
+     "expect": [
+      {
+       "said": "^kiln-check: cow came"
+      },
+      {
+       "said": "^kiln-check: cow followed again"
+      }
+     ]
+    }
+   },
+   "kind": "control",
+   "content": false
+  },
+  {
+   "id": "ctl_smoke",
+   "name": "control smoke_suppression",
+   "version": "1.5.1+MC26.2-26.3.x",
+   "feature": "Campfire smoke is not drawn when a hopper or rail is below the campfire.",
+   "jar": {
+    "url": "https://cdn.modrinth.com/data/zUxYvzMP/versions/bFbNivvO/WhatTheBucket-fabric-MC26.3-26.3.0.1.jar",
+    "sha256": "6f8a69d1f37b34da52c168795a6414390dbe00d983809f372ac5624dc8bd66ca"
+   },
+   "checks": [],
+   "proof": {
+    "env": {},
+    "with_jar": true,
+    "try": {
+     "steps": [
+      [
+       "command",
+       "gamemode creative"
+      ],
+      [
+       "command",
+       "tp @s 0 200 0"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "command",
+       "fill -20 199 -20 20 199 20 minecraft:stone"
+      ],
+      [
+       "command",
+       "tp @s 0.5 200 0.5"
+      ],
+      [
+       "wait",
+       1
+      ],
+      [
+       "command",
+       "setblock 0 200 4 minecraft:hopper"
+      ],
+      [
+       "command",
+       "setblock 0 201 4 minecraft:campfire"
+      ],
+      [
+       "command",
+       "setblock 3 200 4 minecraft:stone"
+      ],
+      [
+       "command",
+       "setblock 3 201 4 minecraft:campfire"
+      ],
+      [
+       "look",
+       -10,
+       10
+      ],
+      [
+       "wait",
+       5
+      ],
+      [
+       "hud",
+       "a"
+      ],
+      [
+       "wait",
+       3
+      ],
+      [
+       "hud",
+       "b"
+      ]
+     ],
+     "expect": [
+      {
+       "logged": "Java mods running"
+      }
+     ]
+    }
+   },
+   "kind": "control",
+   "content": false
+  }
+ ]
+}

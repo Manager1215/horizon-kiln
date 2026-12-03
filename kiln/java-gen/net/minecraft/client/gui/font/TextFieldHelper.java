@@ -5,5 +5,12 @@ package net.minecraft.client.gui.font;
 
 public class TextFieldHelper {
     public TextFieldHelper(java.util.function.Supplier<java.lang.String> p0, java.util.function.Consumer<java.lang.String> p1, java.util.function.Supplier<java.lang.String> p2, java.util.function.Consumer<java.lang.String> p3, java.util.function.Predicate<java.lang.String> p4) {  }
+    public static java.lang.String getClipboardContents(net.minecraft.client.Minecraft p0) { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.getClipboardContents"); return null; }
+    public boolean charTyped(net.minecraft.client.input.CharacterEvent p0) { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.charTyped"); return false; }
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.keyPressed"); return false; }
+    public void insertText(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.insertText"); }
+    public void moveByChars(int p0) { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.moveByChars"); }
+    public void setCursorToEnd() { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.setCursorToEnd"); }
+    public int getCursorPos() { kiln.Missing.called("net.minecraft.client.gui.font.TextFieldHelper.getCursorPos"); return 0; }
     protected TextFieldHelper() {  }
 }

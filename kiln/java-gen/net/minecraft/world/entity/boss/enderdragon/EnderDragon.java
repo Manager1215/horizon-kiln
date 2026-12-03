@@ -6,6 +6,7 @@ package net.minecraft.world.entity.boss.enderdragon;
 public class EnderDragon extends net.minecraft.world.entity.Mob implements net.minecraft.world.entity.monster.Enemy {
     public net.minecraft.world.entity.boss.enderdragon.EnderDragonPart body;
     public EnderDragon(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.boss.enderdragon.EnderDragon> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
-    public net.minecraft.world.entity.boss.enderdragon.EnderDragonPart[] getSubEntities() { kiln.Missing.called("net.minecraft.world.entity.boss.enderdragon.EnderDragon.getSubEntities"); return null; }
+    public void kill(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.boss.enderdragon.EnderDragon.kill"); }
+    public net.minecraft.world.entity.boss.enderdragon.EnderDragonPart[] getSubEntities() { kiln.Missing.called("net.minecraft.world.entity.boss.enderdragon.EnderDragon.getSubEntities"); return new net.minecraft.world.entity.boss.enderdragon.EnderDragonPart[0]; }
     protected EnderDragon() { super(); }
 }

@@ -11,8 +11,16 @@ public class CommandSuggestions {
     private boolean allowSuggestions;
     private boolean keepSuggestions;
     public CommandSuggestions(net.minecraft.client.Minecraft p0, net.minecraft.client.gui.screens.Screen p1, net.minecraft.client.gui.components.EditBox p2, net.minecraft.client.gui.Font p3, boolean p4, boolean p5, int p6, int p7, boolean p8, int p9) {  }
-    private java.util.List<com.mojang.brigadier.suggestion.Suggestion> sortSuggestions(com.mojang.brigadier.suggestion.Suggestions p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.sortSuggestions"); return null; }
+    public void setAllowSuggestions(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.setAllowSuggestions"); }
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.keyPressed"); return false; }
+    public boolean mouseScrolled(double p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.mouseScrolled"); return false; }
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.mouseClicked"); return false; }
+    public void hide() { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.hide"); }
+    private java.util.List<com.mojang.brigadier.suggestion.Suggestion> sortSuggestions(com.mojang.brigadier.suggestion.Suggestions p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.sortSuggestions"); return new java.util.ArrayList<>(); }
+    public void updateCommandInfo() { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.updateCommandInfo"); }
     private void updateUsageInfo(com.mojang.brigadier.ParseResults<net.minecraft.client.multiplayer.ClientSuggestionProvider> p0, com.mojang.brigadier.suggestion.Suggestions p1) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.updateUsageInfo"); }
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor p0, int p1, int p2) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.extractRenderState"); }
+    public void extractUsage(net.minecraft.client.gui.GuiGraphicsExtractor p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.extractUsage"); }
     protected CommandSuggestions() {  }
     public class SuggestionsList {
         private net.minecraft.client.renderer.Rect2i rect;
@@ -20,6 +28,10 @@ public class CommandSuggestions {
         private int current;
         private net.minecraft.world.phys.Vec2 lastMouse;
         public SuggestionsList(int p0, int p1, int p2, java.util.List<com.mojang.brigadier.suggestion.Suggestion> p3, boolean p4) {  }
+        public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.SuggestionsList.keyPressed"); return false; }
+        public void cycle(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.SuggestionsList.cycle"); }
+        public void select(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.SuggestionsList.select"); }
+        public void useSuggestion() { kiln.Missing.called("net.minecraft.client.gui.components.CommandSuggestions.SuggestionsList.useSuggestion"); }
         protected SuggestionsList() {  }
     }
 }

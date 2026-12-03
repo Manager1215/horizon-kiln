@@ -1,0 +1,261 @@
+{
+  "about": "controls of lane 3: the same steps with a mod that does nothing",
+  "mods": [
+    {
+      "id": "ctl-instant-xp",
+      "name": "control for Instant Experience",
+      "version": "1.1.0",
+      "feature": "Experience orbs near the player are collected instantly.",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/zDakoBhI/versions/TkrvL2kG/onehpphantoms-fabric-26.3-1.0.0.jar",
+        "sha256": "743320eb5c809717ace6155c4576a4570905068541518830a7d45f3b51fcf935"
+      },
+      "checks": [
+        {
+          "test": "coverage",
+          "folder": "KILN_COVERAGE",
+          "expect": [
+            "check start: passed"
+          ]
+        }
+      ],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "summon minecraft:experience_orb 0.5 200.5 3.5 {Value:30s}"
+            ],
+            [
+              "wait",
+              0.4
+            ],
+            [
+              "command",
+              "execute if entity @s[level=1..] run tellraw @s \"kiln-check: xp at once\""
+            ],
+            [
+              "wait",
+              1
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: xp at once"
+            }
+          ]
+        }
+      },
+      "kind": "other",
+      "content": false
+    },
+    {
+      "id": "ctl-redstone-torch-random-tick",
+      "name": "control for Redstone Torch Random Tick",
+      "version": "1.1.0",
+      "feature": "A burnt-out redstone torch relights by itself by random ticks.",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/zDakoBhI/versions/TkrvL2kG/onehpphantoms-fabric-26.3-1.0.0.jar",
+        "sha256": "743320eb5c809717ace6155c4576a4570905068541518830a7d45f3b51fcf935"
+      },
+      "checks": [
+        {
+          "test": "coverage",
+          "folder": "KILN_COVERAGE",
+          "expect": [
+            "check start: passed"
+          ]
+        }
+      ],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamerule random_tick_speed 3000"
+            ],
+            [
+              "command",
+              "setblock 0 200 4 minecraft:redstone_torch[lit=false]"
+            ],
+            [
+              "wait",
+              12
+            ],
+            [
+              "command",
+              "execute if block 0 200 4 minecraft:redstone_torch[lit=true] run tellraw @s \"kiln-check: torch relit\""
+            ],
+            [
+              "wait",
+              1
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: torch relit"
+            }
+          ]
+        }
+      },
+      "kind": "other",
+      "content": false
+    },
+    {
+      "id": "ctl-infinitepotion",
+      "name": "control for Infinite Potion Drinking",
+      "version": "fabric-26.3-1.0",
+      "feature": "A potion is not used up when drunk.",
+      "jar": {
+        "url": "https://cdn.modrinth.com/data/zDakoBhI/versions/TkrvL2kG/onehpphantoms-fabric-26.3-1.0.0.jar",
+        "sha256": "743320eb5c809717ace6155c4576a4570905068541518830a7d45f3b51fcf935"
+      },
+      "checks": [
+        {
+          "test": "coverage",
+          "folder": "KILN_COVERAGE",
+          "expect": [
+            "check start: passed"
+          ]
+        }
+      ],
+      "proof": {
+        "env": {},
+        "with_jar": true,
+        "try": {
+          "steps": [
+            [
+              "command",
+              "gamemode creative"
+            ],
+            [
+              "command",
+              "tp @s 0 200 0"
+            ],
+            [
+              "wait",
+              3
+            ],
+            [
+              "command",
+              "fill -20 199 -20 20 199 20 minecraft:stone"
+            ],
+            [
+              "command",
+              "tp @s 0.5 200 0.5"
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "command",
+              "gamemode survival"
+            ],
+            [
+              "command",
+              "clear @s"
+            ],
+            [
+              "command",
+              "item replace entity @s hotbar.0 with minecraft:potion[potion_contents={potion:\"minecraft:swiftness\"}]"
+            ],
+            [
+              "select",
+              1
+            ],
+            [
+              "wait",
+              1
+            ],
+            [
+              "use"
+            ],
+            [
+              "wait",
+              4
+            ],
+            [
+              "command",
+              "execute if entity @s[nbt={active_effects:[{id:\"minecraft:speed\"}]}] run tellraw @s \"kiln-check: potion was drunk\""
+            ],
+            [
+              "command",
+              "execute if items entity @s hotbar.0 minecraft:potion run tellraw @s \"kiln-check: potion kept\""
+            ],
+            [
+              "wait",
+              1
+            ]
+          ],
+          "expect": [
+            {
+              "said": "^kiln-check: potion was drunk"
+            },
+            {
+              "said": "^kiln-check: potion kept"
+            }
+          ]
+        }
+      },
+      "kind": "other",
+      "content": false
+    }
+  ]
+}

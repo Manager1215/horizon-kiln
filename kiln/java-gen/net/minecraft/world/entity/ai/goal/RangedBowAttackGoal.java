@@ -5,5 +5,6 @@ package net.minecraft.world.entity.ai.goal;
 
 public class RangedBowAttackGoal<T extends net.minecraft.world.entity.monster.Monster & net.minecraft.world.entity.monster.RangedAttackMob> extends net.minecraft.world.entity.ai.goal.Goal {
     public RangedBowAttackGoal(T p0, double p1, int p2, float p3) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.RangedBowAttackGoal.canUse"); return false; }
     protected RangedBowAttackGoal() { super(); }
 }

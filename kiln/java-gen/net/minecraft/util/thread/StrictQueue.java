@@ -8,4 +8,7 @@ public interface StrictQueue<T extends java.lang.Runnable> {
     boolean push(T p0);
     boolean isEmpty();
     int size();
+    public static record RunnableWithPriority(int priority, java.lang.Runnable task) implements java.lang.Runnable {
+        public void run() { kiln.Missing.called("net.minecraft.util.thread.StrictQueue.RunnableWithPriority.run"); }
+    }
 }

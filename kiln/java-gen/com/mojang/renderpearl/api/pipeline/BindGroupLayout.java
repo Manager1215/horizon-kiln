@@ -4,6 +4,13 @@
 package com.mojang.renderpearl.api.pipeline;
 
 public record BindGroupLayout(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout.UniformDescription> uniforms) {
+    public static com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder builder() { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.BindGroupLayout.builder"); return new com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder(); }
+    public static class Builder {
+        public com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder withUniform(java.lang.String p0, com.mojang.renderpearl.api.pipeline.UniformType p1) { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder.withUniform"); return this; }
+        public com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder withUniform(java.lang.String p0, com.mojang.renderpearl.api.pipeline.UniformType p1, com.mojang.renderpearl.api.GpuFormat p2) { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder.withUniform"); return this; }
+        public com.mojang.renderpearl.api.pipeline.BindGroupLayout build() { kiln.Missing.called("com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder.build"); return new com.mojang.renderpearl.api.pipeline.BindGroupLayout((java.util.List) null); }
+        protected Builder() {  }
+    }
     public static record UniformDescription(java.lang.String name, com.mojang.renderpearl.api.pipeline.UniformType type, com.mojang.renderpearl.api.GpuFormat gpuFormat) {
         public UniformDescription(java.lang.String p0, com.mojang.renderpearl.api.pipeline.UniformType p1) { this(p0, p1, (com.mojang.renderpearl.api.GpuFormat) null); }
         public UniformDescription(java.lang.String p0, com.mojang.renderpearl.api.GpuFormat p1) { this(p0, (com.mojang.renderpearl.api.pipeline.UniformType) null, p1); }

@@ -4,7 +4,7 @@
 package net.minecraft.data.worldgen.placement;
 
 public class AquaticPlacements {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SEAGRASS_RIVER = null;
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SEAGRASS_SWAMP = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SEAGRASS_RIVER = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("seagrass_river"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> SEAGRASS_SWAMP = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/placed_feature")), net.minecraft.resources.Identifier.withDefaultNamespace("seagrass_swamp"));
     public AquaticPlacements() {  }
 }

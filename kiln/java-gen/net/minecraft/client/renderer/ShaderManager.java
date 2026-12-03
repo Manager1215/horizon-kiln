@@ -7,6 +7,7 @@ public class ShaderManager implements net.minecraft.server.packs.resources.Prepa
     public net.minecraft.client.renderer.ShaderManager.PostChainCache postChains;
     public ShaderManager(net.minecraft.client.renderer.texture.TextureManager p0, java.util.function.Consumer<java.lang.Exception> p1) {  }
     public java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.server.packs.resources.PreparableReloadListener.SharedState p0, java.util.concurrent.Executor p1, net.minecraft.server.packs.resources.PreparableReloadListener.PreparationBarrier p2, java.util.concurrent.Executor p3) { kiln.Missing.called("net.minecraft.client.renderer.ShaderManager.reload"); return null; }
+    public net.minecraft.client.renderer.PostChain getPostChain(net.minecraft.resources.Identifier p0, java.util.Set<net.minecraft.resources.Identifier> p1) { kiln.Missing.called("net.minecraft.client.renderer.ShaderManager.getPostChain"); return null; }
     public void close() { kiln.Missing.called("net.minecraft.client.renderer.ShaderManager.close"); }
     protected ShaderManager() {  }
     public class PostChainCache implements java.lang.AutoCloseable {

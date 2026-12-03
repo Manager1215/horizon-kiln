@@ -6,5 +6,6 @@ package net.minecraft.world.level.block;
 public class CrafterBlock extends net.minecraft.world.level.block.BaseEntityBlock {
     public CrafterBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.CrafterBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.ORIENTATION, net.minecraft.world.level.block.state.properties.BlockStateProperties.TRIGGERED, net.minecraft.world.level.block.state.properties.BlockStateProperties.CRAFTING); }
     protected CrafterBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

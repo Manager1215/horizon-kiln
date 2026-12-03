@@ -6,7 +6,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 
 /** Kiln's stand-in for {@code Entity}: an entity as the game said it was when it called the mod. */
-public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.AttachmentTarget {
+public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.AttachmentTarget,
+        net.minecraft.world.level.entity.UniquelyIdentifyable, net.fabricmc.fabric.api.permission.v1.PermissionContextOwner,
+        net.minecraft.core.TypedInstance<EntityType<?>> {
     protected UUID uuid = new UUID(0, 0);
     protected String name = "";
     protected Level level;
@@ -16,18 +18,73 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
 
     public Entity() {}
 
+    /** The type a mod's code made it with ({@code new Villager(EntityType.VILLAGER, level)}); none for the game's. */
+    private EntityType<?> kiln$type;
+
     /** The game's constructor, as the mods' entities call it: the entity is in the level; its type is the mod's. */
     public Entity(EntityType<?> type, Level level) {
         this.level = level;
+        this.kiln$type = type;
     }
+
+    /** Kiln's own: the type a mod's code made it with, null for an entity the game has (D-247). */
+    public EntityType<?> kiln$madeAs() {
+        return kiln$type;
+    }
+
+    /**
+     * Kiln's own: what a mod's new entity goes to the game with ({@code ServerLevel.addFreshEntity}, D-247), as the
+     * compound {@code /summon} takes, in SNBT: its rotation, and what its class adds ({@link #kiln$fresh}).
+     */
+    public final String kiln$freshNbt() {
+        java.util.StringJoiner tags = new java.util.StringJoiner(",", "{", "}");
+        tags.add("Rotation:[" + yRot + "f," + xRot + "f]");
+        kiln$fresh(tags);
+        return tags.toString();
+    }
+
+    /** Kiln's own: the tags a class of entity adds to {@link #kiln$freshNbt} (a villager its data). */
+    protected void kiln$fresh(java.util.StringJoiner tags) {}
 
     public Level level() {
         return level;
     }
 
-    /** The registries its level has: Kiln's (D-112), as every level's. */
+    /**
+     * The name a mod's code gave it ({@code setCustomName}), kept on Kiln's object so the mod's code reads back what it
+     * set (D-291). The game's entity isn't named by it: the game's own name isn't read, and isn't sent.
+     */
+    private net.minecraft.network.chat.Component kiln$customName;
+    private boolean kiln$customNameVisible;
+
+    public void setCustomName(net.minecraft.network.chat.Component name) {
+        kiln$customName = name;
+    }
+
+    public net.minecraft.network.chat.Component getCustomName() {
+        return kiln$customName;
+    }
+
+    public boolean hasCustomName() {
+        return kiln$customName != null;
+    }
+
+    public void setCustomNameVisible(boolean visible) {
+        kiln$customNameVisible = visible;
+    }
+
+    public boolean isCustomNameVisible() {
+        return kiln$customNameVisible;
+    }
+
+    /**
+     * The registries its level has: Kiln's (D-112), as every level's; Kiln's all the same while it has no level or the
+     * level none (ShulkerBoxTooltip's preview reads the tooltip owner's, D-319).
+     */
     public net.minecraft.core.RegistryAccess registryAccess() {
-        return level().registryAccess();
+        net.minecraft.world.level.Level level = level();
+        net.minecraft.core.RegistryAccess access = level == null ? null : level.registryAccess();
+        return access != null ? access : net.minecraft.core.RegistryAccess.KILN;
     }
 
     /**
@@ -71,6 +128,9 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
 
     /** Its kind: Kiln names the player's ({@link EntityType#PLAYER}); another's is said once in Kiln's log. */
     public EntityType<?> getType() {
+        if (kiln$type != null) {
+            return kiln$type;
+        }
         kiln.Missing.called("the kinds of entities other than the player");
         return null;
     }
@@ -91,13 +151,13 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
         return name;
     }
 
-    /** Its own random numbers (a sound's pitch, a particle's spread), as the game gives each entity. */
-    private net.minecraft.util.RandomSource random;
+    /**
+     * Its own random numbers (a sound's pitch, a particle's spread), as the game gives each entity: protected as the
+     * game's field, which the mods' mixins into subclasses read (Visuality's LivingEntityMixin, D-367).
+     */
+    protected final net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
 
     public net.minecraft.util.RandomSource getRandom() {
-        if (random == null) {
-            random = net.minecraft.util.RandomSource.create();
-        }
         return random;
     }
 
@@ -146,6 +206,25 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
 
     public int getId() {
         return id;
+    }
+
+    /** Whether {@code other} is this entity (the game's; Clumps asks it of two orbs, D-296). */
+    public boolean is(Entity other) {
+        return other == this;
+    }
+
+    /**
+     * Its type's holder (the game's {@code TypedInstance}, so {@code is(TagKey)} and {@code is(EntityType)} are there:
+     * Lootr and TSLat's Entity Status ask them, D-316). A tag of entity types reads false: Kiln knows block and item
+     * tags only ({@link kiln.Tags#in}).
+     */
+    @Override
+    public net.minecraft.core.Holder<EntityType<?>> typeHolder() {
+        EntityType<?> type = getType();
+        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .get(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type))
+                .<net.minecraft.core.Holder<EntityType<?>>>map(h -> h)
+                .orElseGet(() -> net.minecraft.core.Holder.direct(type));
     }
 
     /** A number of the mod's own (Just Enough Breeding gives its previews negative ones, D-173). */
@@ -320,6 +399,88 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
         return new net.minecraft.world.phys.Vec3(x, y + getEyeHeight(), z);
     }
 
+    /**
+     * Where its eyes are between the last tick and this one: Kiln keeps no position of the last tick, so where they are
+     * now (D-311).
+     */
+    public net.minecraft.world.phys.Vec3 getEyePosition(float partialTick) {
+        return getEyePosition();
+    }
+
+    public double getEyeY() {
+        return y + getEyeHeight();
+    }
+
+    public int getBlockX() {
+        return net.minecraft.util.Mth.floor(x);
+    }
+
+    public int getBlockY() {
+        return net.minecraft.util.Mth.floor(y);
+    }
+
+    public int getBlockZ() {
+        return net.minecraft.util.Mth.floor(z);
+    }
+
+    /** Where it was the last tick: Kiln keeps none, so where it is. */
+    public net.minecraft.world.phys.Vec3 oldPosition() {
+        return position();
+    }
+
+    /** Its pitch between the last tick and this one: Kiln keeps no rotation of the last tick, so its pitch now. */
+    public float getXRot(float partialTick) {
+        return getXRot();
+    }
+
+    public float getYRot(float partialTick) {
+        return getYRot();
+    }
+
+    public double distanceToSqr(double ox, double oy, double oz) {
+        double dx = x - ox;
+        double dy = y - oy;
+        double dz = z - oz;
+        return dx * dx + dy * dy + dz * dz;
+    }
+
+    public double distanceToSqr(net.minecraft.world.phys.Vec3 at) {
+        return distanceToSqr(at.x, at.y, at.z);
+    }
+
+    public double distanceToSqr(Entity other) {
+        return distanceToSqr(other.x, other.y, other.z);
+    }
+
+    public float distanceTo(Entity other) {
+        return (float) Math.sqrt(distanceToSqr(other));
+    }
+
+    /**
+     * What its look meets within {@code distance} (D-311): for the window's player, the block the crosshair is on as
+     * the game said, when it is that near; else, and for any other entity (Kiln casts no ray), nothing: a miss where the
+     * look ends.
+     */
+    public net.minecraft.world.phys.HitResult pick(double distance, float partialTick, boolean fluids) {
+        net.minecraft.world.phys.Vec3 eyes = getEyePosition(partialTick);
+        if (this instanceof net.minecraft.client.player.LocalPlayer
+                && net.minecraft.client.Minecraft.getInstance().hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
+                && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
+                && hit.getLocation().distanceToSqr(eyes) <= distance * distance) {
+            return hit;
+        }
+        net.minecraft.world.phys.Vec3 look = getViewVector(partialTick);
+        net.minecraft.world.phys.Vec3 end = eyes.add(look.scale(distance));
+        return net.minecraft.world.phys.BlockHitResult.miss(end, net.minecraft.core.Direction.getApproximateNearest(look),
+                BlockPos.containing(end.x, end.y, end.z));
+    }
+
+    /** Whether its eyes are in a fluid of {@code tag}: the fluid of the block its eyes are in. */
+    public boolean isEyeInFluid(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> tag) {
+        Level at = level();
+        return at != null && at.getFluidState(BlockPos.containing(getEyePosition())).is(tag);
+    }
+
     /** Kiln's own: something the mod's code changed, for the game to do (on the server; nothing on a client). */
     protected void kiln$effect(String effect) {}
     /** Holding Shift (sneaking), as the game said. */
@@ -337,19 +498,53 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public void setLevelCallback(net.minecraft.world.level.entity.EntityInLevelCallback callback) {
         levelCallback = callback;
     }
+    /**
+     * What it rides (D-321): nothing Kiln knows of; the game keeps who rides what, and the player's own vehicle is
+     * {@code LocalPlayer}'s.
+     */
+    public Entity getVehicle() {
+        return null;
+    }
+
+    /** The bottom of the stack it rides: itself, riding nothing. */
+    public Entity getRootVehicle() {
+        Entity root = this;
+        for (Entity below = getVehicle(); below != null && below != root; below = below.getVehicle()) {
+            root = below;
+        }
+        return root;
+    }
+
+    /** Itself and what rides it, as the game's (TSLat's Entity Status asks it of the entity looked at). */
+    public java.util.stream.Stream<Entity> getPassengersAndSelf() {
+        return java.util.stream.Stream.concat(java.util.stream.Stream.of(this),
+                getPassengers().stream().flatMap(Entity::getPassengersAndSelf));
+    }
+
+    /** Whether {@code player} can't see it: invisible, for any player Kiln knows (teams that see friends are the game's). */
+    public boolean isInvisibleTo(net.minecraft.world.entity.player.Player player) {
+        return isInvisible();
+    }
+
+    /** Whether a player's attack can hit it: yes, as the game's, unless a kind says no (Better Combat's targets, D-354). */
+    public boolean isAttackable() {
+        return true;
+    }
+
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     public void igniteForSeconds(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.igniteForSeconds"); }
     public void clearFire() { kiln.Missing.called("net.minecraft.world.entity.Entity.clearFire"); }
     public void setOnGround(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setOnGround"); }
     public boolean isUnderWater() { kiln.Missing.called("net.minecraft.world.entity.Entity.isUnderWater"); return false; }
     public void snapTo(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.snapTo"); }
-    public double distanceToSqr(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.distanceToSqr"); return 0.0; }
     public void push(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.push"); }
     public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.hurtServer"); return false; }
-    public net.minecraft.world.phys.HitResult pick(double p0, float p1, boolean p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.pick"); return null; }
     public net.minecraft.world.entity.item.ItemEntity spawnAtLocation(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.item.ItemStack p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.spawnAtLocation"); return null; }
     public boolean isOnFire() { kiln.Missing.called("net.minecraft.world.entity.Entity.isOnFire"); return false; }
-    public boolean isSteppingCarefully() { kiln.Missing.called("net.minecraft.world.entity.Entity.isSteppingCarefully"); return false; }
+    /** Stepping carefully (not set off by pressure plates, sculk): sneaking, as the game has it (D-267). */
+    public boolean isSteppingCarefully() {
+        return isShiftKeyDown();
+    }
     public boolean isInvisible() { kiln.Missing.called("net.minecraft.world.entity.Entity.isInvisible"); return false; }
     public void setInvisible(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setInvisible"); }
     public net.minecraft.world.entity.Entity teleport(net.minecraft.world.level.portal.TeleportTransition p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.teleport"); return this; }
@@ -390,14 +585,31 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public boolean isInPowderSnow;
     public boolean wasInPowderSnow;
     public boolean isColliding(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.isColliding"); return false; }
-    public int getTeamColor() { kiln.Missing.called("net.minecraft.world.entity.Entity.getTeamColor"); return 0; }
+    /** Its team's colour: white, the game's for one in no team (Kiln knows no teams; TSLat's name colour, D-321). */
+    public int getTeamColor() {
+        return 0xFFFFFF;
+    }
     public boolean isSpectator() { kiln.Missing.called("net.minecraft.world.entity.Entity.isSpectator"); return false; }
     public void syncPacketPositionCodec(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.syncPacketPositionCodec"); }
     public net.minecraft.network.protocol.game.VecDeltaCodec getPositionCodec() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPositionCodec"); return null; }
-    public net.minecraft.core.Holder<net.minecraft.world.entity.EntityType<?>> typeHolder() { kiln.Missing.called("net.minecraft.world.entity.Entity.typeHolder"); return null; }
-    public java.util.Set<java.lang.String> entityTags() { kiln.Missing.called("net.minecraft.world.entity.Entity.entityTags"); return null; }
-    public boolean addTag(java.lang.String p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.addTag"); return false; }
-    public boolean removeTag(java.lang.String p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.removeTag"); return false; }
+    /**
+     * The entity's tags (the game's {@code /tag}s) as this object knows them: those the mods' code added to it, from
+     * none, the game's own not read (D-267). Collective marks each entity it has seen so ("collective.checked").
+     */
+    private final java.util.Set<java.lang.String> kiln$tags = new java.util.HashSet<>();
+
+    public java.util.Set<java.lang.String> entityTags() {
+        return kiln$tags;
+    }
+
+    /** A tag added, as the game's: at most 1024 of them. */
+    public boolean addTag(java.lang.String tag) {
+        return kiln$tags.size() < 1024 && kiln$tags.add(tag);
+    }
+
+    public boolean removeTag(java.lang.String tag) {
+        return kiln$tags.remove(tag);
+    }
     public void kill(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.kill"); }
     public void discard() { kiln.Missing.called("net.minecraft.world.entity.Entity.discard"); }
     public net.minecraft.network.syncher.SynchedEntityData getEntityData() { kiln.Missing.called("net.minecraft.world.entity.Entity.getEntityData"); return null; }
@@ -407,8 +619,19 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public boolean hasPose(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.hasPose"); return false; }
     public boolean closerThan(net.minecraft.world.entity.Entity p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.closerThan"); return false; }
     public void setRot(float p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.setRot"); }
-    public void setPos(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setPos"); }
-    public void setPos(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.setPos"); }
+    /**
+     * Where it is, in Java (D-247): a new entity a mod's code makes (before {@code addFreshEntity}) stands there. An
+     * entity the game has keeps the game's place: the next call says it again; a mod moves it with {@code teleportTo}.
+     */
+    public void setPos(double x, double y, double z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
+    public void setPos(net.minecraft.world.phys.Vec3 pos) {
+        setPos(pos.x, pos.y, pos.z);
+    }
     protected net.minecraft.world.phys.AABB makeBoundingBox() { kiln.Missing.called("net.minecraft.world.entity.Entity.makeBoundingBox"); return null; }
     public void turn(double p0, double p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.turn"); }
     public void baseTick() { kiln.Missing.called("net.minecraft.world.entity.Entity.baseTick"); }
@@ -441,7 +664,6 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     protected void doWaterSplashEffect() { kiln.Missing.called("net.minecraft.world.entity.Entity.doWaterSplashEffect"); }
     public net.minecraft.world.level.block.state.BlockState getBlockStateOn() { kiln.Missing.called("net.minecraft.world.entity.Entity.getBlockStateOn"); return null; }
     public boolean canSpawnSprintParticle() { kiln.Missing.called("net.minecraft.world.entity.Entity.canSpawnSprintParticle"); return false; }
-    public boolean isEyeInFluid(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.isEyeInFluid"); return false; }
     public boolean isInLava() { kiln.Missing.called("net.minecraft.world.entity.Entity.isInLava"); return false; }
     public void moveRelative(float p0, net.minecraft.world.phys.Vec3 p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.moveRelative"); }
     public float getLightLevelDependentMagicValue() { kiln.Missing.called("net.minecraft.world.entity.Entity.getLightLevelDependentMagicValue"); return 0.0F; }
@@ -452,20 +674,20 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public void snapTo(net.minecraft.core.BlockPos p0, float p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.snapTo"); }
     public void snapTo(net.minecraft.world.phys.Vec3 p0, float p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.snapTo"); }
     public void snapTo(double p0, double p1, double p2, float p3, float p4) { kiln.Missing.called("net.minecraft.world.entity.Entity.snapTo"); }
-    public void setOldPosAndRot() { kiln.Missing.called("net.minecraft.world.entity.Entity.setOldPosAndRot"); }
+    /** Its position and rotation kept as the old ones, as the game's (the client's tick, D-321). */
+    public void setOldPosAndRot() {
+        xo = xOld = getX();
+        yo = yOld = getY();
+        zo = zOld = getZ();
+        yRotO = getYRot();
+        xRotO = getXRot();
+    }
     public void setOldRot() { kiln.Missing.called("net.minecraft.world.entity.Entity.setOldRot"); }
-    public net.minecraft.world.phys.Vec3 oldPosition() { kiln.Missing.called("net.minecraft.world.entity.Entity.oldPosition"); return null; }
-    public float distanceTo(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.distanceTo"); return 0.0F; }
-    public double distanceToSqr(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.distanceToSqr"); return 0.0; }
-    public double distanceToSqr(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.distanceToSqr"); return 0.0; }
     public void push(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.push"); }
     public void push(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.push"); }
     public void hurt(net.minecraft.world.damagesource.DamageSource p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.hurt"); }
     public boolean hurtOrSimulate(net.minecraft.world.damagesource.DamageSource p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.hurtOrSimulate"); return false; }
     public boolean hurtClient(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.hurtClient"); return false; }
-    public float getXRot(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getXRot"); return 0.0F; }
-    public float getYRot(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getYRot"); return 0.0F; }
-    public net.minecraft.world.phys.Vec3 getEyePosition(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getEyePosition"); return null; }
     public net.minecraft.world.phys.Vec3 getLightProbePosition(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getLightProbePosition"); return null; }
     public net.minecraft.world.phys.Vec3 getPosition(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getPosition"); return null; }
     public boolean isPickable() { kiln.Missing.called("net.minecraft.world.entity.Entity.isPickable"); return false; }
@@ -498,7 +720,10 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public boolean isInterpolating() { kiln.Missing.called("net.minecraft.world.entity.Entity.isInterpolating"); return false; }
     public void moveOrInterpolateTo(net.minecraft.world.phys.Vec3 p0, float p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.moveOrInterpolateTo"); }
     public net.minecraft.world.entity.InterpolationHandler getInterpolation() { kiln.Missing.called("net.minecraft.world.entity.Entity.getInterpolation"); return null; }
-    public float getPickRadius() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPickRadius"); return 0.0F; }
+    /** How much bigger than its box a pick of it is: none, as the game's for an entity. */
+    public float getPickRadius() {
+        return 0.0F;
+    }
     public org.joml.Quaternionf getLookQuaternion() { kiln.Missing.called("net.minecraft.world.entity.Entity.getLookQuaternion"); return null; }
     public net.minecraft.world.phys.Vec2 getRotationVector() { kiln.Missing.called("net.minecraft.world.entity.Entity.getRotationVector"); return null; }
     public net.minecraft.world.phys.Vec3 getForward() { kiln.Missing.called("net.minecraft.world.entity.Entity.getForward"); return null; }
@@ -508,20 +733,32 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public boolean isPassenger() { kiln.Missing.called("net.minecraft.world.entity.Entity.isPassenger"); return false; }
     public boolean isVehicle() { kiln.Missing.called("net.minecraft.world.entity.Entity.isVehicle"); return false; }
     public boolean isSuppressingBounce() { kiln.Missing.called("net.minecraft.world.entity.Entity.isSuppressingBounce"); return false; }
-    public boolean isDiscrete() { kiln.Missing.called("net.minecraft.world.entity.Entity.isDiscrete"); return false; }
+    /** Discreet: sneaking, as vanilla's (no name tag through walls, quieter steps for Presence Footsteps). */
+    public boolean isDiscrete() {
+        return isShiftKeyDown();
+    }
     public boolean isDescending() { kiln.Missing.called("net.minecraft.world.entity.Entity.isDescending"); return false; }
-    public boolean isCrouching() { kiln.Missing.called("net.minecraft.world.entity.Entity.isCrouching"); return false; }
+    /** Crouching: the game's crouching pose, which a player has while sneaking (D-267). */
+    public boolean isCrouching() {
+        return isShiftKeyDown();
+    }
     public boolean isSwimming() { kiln.Missing.called("net.minecraft.world.entity.Entity.isSwimming"); return false; }
     public boolean isVisuallyCrawling() { kiln.Missing.called("net.minecraft.world.entity.Entity.isVisuallyCrawling"); return false; }
     public boolean hasGlowingTag() { kiln.Missing.called("net.minecraft.world.entity.Entity.hasGlowingTag"); return false; }
     public void setGlowingTag(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setGlowingTag"); }
-    public boolean isInvisibleTo(net.minecraft.world.entity.player.Player p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.isInvisibleTo"); return false; }
     public net.minecraft.world.scores.PlayerTeam getTeam() { kiln.Missing.called("net.minecraft.world.entity.Entity.getTeam"); return null; }
     public boolean isAlliedTo(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.isAlliedTo"); return false; }
     public boolean considersEntityAsAlly(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.considersEntityAsAlly"); return false; }
     public void setSharedFlag(int p0, boolean p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.setSharedFlag"); }
-    public int getMaxAirSupply() { kiln.Missing.called("net.minecraft.world.entity.Entity.getMaxAirSupply"); return 0; }
-    public int getAirSupply() { kiln.Missing.called("net.minecraft.world.entity.Entity.getAirSupply"); return 0; }
+    /** The game's: 300 ticks of air. */
+    public int getMaxAirSupply() {
+        return 300;
+    }
+
+    /** The air left: Horizon keeps it and doesn't say, so a full supply (D-358). */
+    public int getAirSupply() {
+        return getMaxAirSupply();
+    }
     public void setAirSupply(int p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setAirSupply"); }
     public int getTicksFrozen() { kiln.Missing.called("net.minecraft.world.entity.Entity.getTicksFrozen"); return 0; }
     public void setTicksFrozen(int p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setTicksFrozen"); }
@@ -534,10 +771,9 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public void resetFallDistance() { kiln.Missing.called("net.minecraft.world.entity.Entity.resetFallDistance"); }
     public void makeStuckInBlock(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.phys.Vec3 p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.makeStuckInBlock"); }
     protected net.minecraft.network.chat.Component getTypeName() { kiln.Missing.called("net.minecraft.world.entity.Entity.getTypeName"); return null; }
-    public boolean is(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.is"); return false; }
-    public void setYHeadRot(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setYHeadRot"); }
+    /** The head's yaw: an entity that isn't living has no head of its own, as vanilla's. */
+    public void setYHeadRot(float yHeadRot) {}
     public void setYBodyRot(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setYBodyRot"); }
-    public boolean isAttackable() { kiln.Missing.called("net.minecraft.world.entity.Entity.isAttackable"); return false; }
     public boolean isInvulnerable() { kiln.Missing.called("net.minecraft.world.entity.Entity.isInvulnerable"); return false; }
     public boolean isPermanentlyInvulnerable() { kiln.Missing.called("net.minecraft.world.entity.Entity.isPermanentlyInvulnerable"); return false; }
     public boolean isTemporarilyInvulnerable() { kiln.Missing.called("net.minecraft.world.entity.Entity.isTemporarilyInvulnerable"); return false; }
@@ -554,11 +790,6 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public boolean displayFireAnimation() { kiln.Missing.called("net.minecraft.world.entity.Entity.displayFireAnimation"); return false; }
     public boolean isPushedByFluid() { kiln.Missing.called("net.minecraft.world.entity.Entity.isPushedByFluid"); return false; }
     public static void setViewScale(double p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setViewScale"); }
-    public void setCustomName(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setCustomName"); }
-    public net.minecraft.network.chat.Component getCustomName() { kiln.Missing.called("net.minecraft.world.entity.Entity.getCustomName"); return null; }
-    public boolean hasCustomName() { kiln.Missing.called("net.minecraft.world.entity.Entity.hasCustomName"); return false; }
-    public void setCustomNameVisible(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setCustomNameVisible"); }
-    public boolean isCustomNameVisible() { kiln.Missing.called("net.minecraft.world.entity.Entity.isCustomNameVisible"); return false; }
     public net.minecraft.network.chat.Component belowNameDisplay() { kiln.Missing.called("net.minecraft.world.entity.Entity.belowNameDisplay"); return null; }
     public boolean teleportTo(net.minecraft.server.level.ServerLevel p0, double p1, double p2, double p3, java.util.Set<net.minecraft.world.entity.Relative> p4, float p5, float p6, boolean p7) { kiln.Missing.called("net.minecraft.world.entity.Entity.teleportTo"); return false; }
     public void teleportTo(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.teleportTo"); }
@@ -570,23 +801,26 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public float rotate(net.minecraft.world.level.block.Rotation p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.rotate"); return 0.0F; }
     public float mirror(net.minecraft.world.level.block.Mirror p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.mirror"); return 0.0F; }
     public net.minecraft.world.entity.LivingEntity getControllingPassenger() { kiln.Missing.called("net.minecraft.world.entity.Entity.getControllingPassenger"); return null; }
-    public java.util.List<net.minecraft.world.entity.Entity> getPassengers() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPassengers"); return null; }
+    /** Its passengers: none (Kiln's entities ride nothing, D-321), an unchangeable list as the game's empty one. */
+    public java.util.List<net.minecraft.world.entity.Entity> getPassengers() {
+        return java.util.List.of();
+    }
     public net.minecraft.world.entity.Entity getFirstPassenger() { kiln.Missing.called("net.minecraft.world.entity.Entity.getFirstPassenger"); return this; }
     public boolean hasPassenger(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.hasPassenger"); return false; }
     public boolean hasPassenger(java.util.function.Predicate<net.minecraft.world.entity.Entity> p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.hasPassenger"); return false; }
     public java.util.stream.Stream<net.minecraft.world.entity.Entity> getSelfAndPassengers() { kiln.Missing.called("net.minecraft.world.entity.Entity.getSelfAndPassengers"); return null; }
-    public java.util.stream.Stream<net.minecraft.world.entity.Entity> getPassengersAndSelf() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPassengersAndSelf"); return null; }
-    public net.minecraft.world.entity.Entity getRootVehicle() { kiln.Missing.called("net.minecraft.world.entity.Entity.getRootVehicle"); return this; }
     public boolean hasIndirectPassenger(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.hasIndirectPassenger"); return false; }
     public boolean isLocalInstanceAuthoritative() { kiln.Missing.called("net.minecraft.world.entity.Entity.isLocalInstanceAuthoritative"); return false; }
     public boolean isClientAuthoritative() { kiln.Missing.called("net.minecraft.world.entity.Entity.isClientAuthoritative"); return false; }
     public boolean canSimulateMovement() { kiln.Missing.called("net.minecraft.world.entity.Entity.canSimulateMovement"); return false; }
     public boolean isEffectiveAi() { kiln.Missing.called("net.minecraft.world.entity.Entity.isEffectiveAi"); return false; }
     protected static net.minecraft.world.phys.Vec3 getCollisionHorizontalEscapeVector(double p0, double p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.getCollisionHorizontalEscapeVector"); return null; }
-    public net.minecraft.world.entity.Entity getVehicle() { kiln.Missing.called("net.minecraft.world.entity.Entity.getVehicle"); return this; }
     public net.minecraft.world.entity.Entity getControlledVehicle() { kiln.Missing.called("net.minecraft.world.entity.Entity.getControlledVehicle"); return this; }
     public net.minecraft.world.level.material.PushReaction getPistonPushReaction() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPistonPushReaction"); return null; }
-    public net.minecraft.sounds.SoundSource getSoundSource() { kiln.Missing.called("net.minecraft.world.entity.Entity.getSoundSource"); return null; }
+    /** The sound slider its sounds go under: vanilla's {@code NEUTRAL} (a player's is {@code PLAYERS}). */
+    public net.minecraft.sounds.SoundSource getSoundSource() {
+        return net.minecraft.sounds.SoundSource.NEUTRAL;
+    }
     public net.minecraft.commands.CommandSourceStack createCommandSourceStackForNameResolution(net.minecraft.server.level.ServerLevel p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.createCommandSourceStackForNameResolution"); return null; }
     public void lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor p0, net.minecraft.world.phys.Vec3 p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.lookAt"); }
     public float getPreciseBodyRotation(float p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getPreciseBodyRotation"); return 0.0F; }
@@ -598,14 +832,10 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     public net.minecraft.world.phys.Vec3 trackingPosition() { kiln.Missing.called("net.minecraft.world.entity.Entity.trackingPosition"); return null; }
     public net.minecraft.world.level.block.state.BlockState getInBlockState() { kiln.Missing.called("net.minecraft.world.entity.Entity.getInBlockState"); return null; }
     public net.minecraft.world.level.ChunkPos chunkPosition() { kiln.Missing.called("net.minecraft.world.entity.Entity.chunkPosition"); return new net.minecraft.world.level.ChunkPos((int) 0, (int) 0); }
-    public int getBlockX() { kiln.Missing.called("net.minecraft.world.entity.Entity.getBlockX"); return 0; }
     public double getX(double p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getX"); return 0.0; }
     public double getRandomX(double p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getRandomX"); return 0.0; }
-    public int getBlockY() { kiln.Missing.called("net.minecraft.world.entity.Entity.getBlockY"); return 0; }
     public double getY(double p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getY"); return 0.0; }
     public double getRandomY() { kiln.Missing.called("net.minecraft.world.entity.Entity.getRandomY"); return 0.0; }
-    public double getEyeY() { kiln.Missing.called("net.minecraft.world.entity.Entity.getEyeY"); return 0.0; }
-    public int getBlockZ() { kiln.Missing.called("net.minecraft.world.entity.Entity.getBlockZ"); return 0; }
     public double getZ(double p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getZ"); return 0.0; }
     public double getRandomZ(double p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getRandomZ"); return 0.0; }
     public void setPosRaw(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.setPosRaw"); }
@@ -647,6 +877,80 @@ public abstract class Entity implements net.fabricmc.fabric.api.attachment.v1.At
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public boolean verticalCollision;
+    protected net.minecraft.network.syncher.SynchedEntityData entityData;
+    protected static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Byte> DATA_SHARED_FLAGS_ID = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
+    public int getPortalCooldown() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPortalCooldown"); return 0; }
+    protected void applyEffectsFromBlocks() { kiln.Missing.called("net.minecraft.world.entity.Entity.applyEffectsFromBlocks"); }
+    protected float getBlockJumpFactor() { kiln.Missing.called("net.minecraft.world.entity.Entity.getBlockJumpFactor"); return 0.0F; }
+    protected boolean updateFluidInteraction() { kiln.Missing.called("net.minecraft.world.entity.Entity.updateFluidInteraction"); return false; }
+    protected net.minecraft.world.level.block.state.BlockState getBlockStateOnLegacy() { kiln.Missing.called("net.minecraft.world.entity.Entity.getBlockStateOnLegacy"); return null; }
+    protected void markHurt() { kiln.Missing.called("net.minecraft.world.entity.Entity.markHurt"); }
+    protected net.minecraft.world.phys.Vec3 getPassengerAttachmentPoint(net.minecraft.world.entity.Entity p0, net.minecraft.world.entity.EntityDimensions p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.getPassengerAttachmentPoint"); return null; }
+    public void setSwimming(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setSwimming"); }
+    protected boolean isInvulnerableToBase(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.isInvulnerableToBase"); return false; }
+    public java.lang.Iterable<net.minecraft.world.entity.Entity> getIndirectPassengers() { kiln.Missing.called("net.minecraft.world.entity.Entity.getIndirectPassengers"); return null; }
+    public void setRemoved(net.minecraft.world.entity.Entity.RemovalReason p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setRemoved"); }
+    protected void unsetRemoved() { kiln.Missing.called("net.minecraft.world.entity.Entity.unsetRemoved"); }
+    protected void setLevel(net.minecraft.world.level.Level p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setLevel"); }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public boolean doTeamsAllowDamage(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.doTeamsAllowDamage"); return false; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public static final net.minecraft.network.syncher.EntityDataAccessor<net.minecraft.world.entity.Pose> DATA_POSE = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
+    protected net.minecraft.world.phys.AABB makeBoundingBox(net.minecraft.world.phys.Vec3 p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.makeBoundingBox"); return null; }
+    public void setPortalCooldown() { kiln.Missing.called("net.minecraft.world.entity.Entity.setPortalCooldown"); }
+    protected boolean omnidirectionalAirMover() { kiln.Missing.called("net.minecraft.world.entity.Entity.omnidirectionalAirMover"); return false; }
+    public net.minecraft.core.BlockPos getOnPosLegacy() { kiln.Missing.called("net.minecraft.world.entity.Entity.getOnPosLegacy"); return null; }
+    public static net.minecraft.world.phys.Vec3 collideWithShapes(net.minecraft.world.phys.Vec3 p0, net.minecraft.world.phys.AABB p1, java.util.List<net.minecraft.world.phys.shapes.VoxelShape> p2) { kiln.Missing.called("net.minecraft.world.entity.Entity.collideWithShapes"); return null; }
+    protected float nextStep() { kiln.Missing.called("net.minecraft.world.entity.Entity.nextStep"); return 0.0F; }
+    protected net.minecraft.sounds.SoundEvent getSwimSound() { kiln.Missing.called("net.minecraft.world.entity.Entity.getSwimSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    public void walkingStepSound(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.walkingStepSound"); }
+    protected void applyGravity() { kiln.Missing.called("net.minecraft.world.entity.Entity.applyGravity"); }
+    protected void handlePortal() { kiln.Missing.called("net.minecraft.world.entity.Entity.handlePortal"); }
+    public void clearFreeze() { kiln.Missing.called("net.minecraft.world.entity.Entity.clearFreeze"); }
+    public float getPercentFrozen() { kiln.Missing.called("net.minecraft.world.entity.Entity.getPercentFrozen"); return 0.0F; }
+    public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.onSyncedDataUpdated"); }
+    public boolean ignoreExplosion(net.minecraft.world.level.Explosion p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.ignoreExplosion"); return false; }
+    public boolean hasControllingPassenger() { kiln.Missing.called("net.minecraft.world.entity.Entity.hasControllingPassenger"); return false; }
+    public boolean isPassengerOfSameVehicle(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.isPassengerOfSameVehicle"); return false; }
+    public net.minecraft.world.entity.Entity.RemovalReason getRemovalReason() { kiln.Missing.called("net.minecraft.world.entity.Entity.getRemovalReason"); return null; }
+    public boolean shouldBeSaved() { kiln.Missing.called("net.minecraft.world.entity.Entity.shouldBeSaved"); return false; }
+    public net.minecraft.world.phys.Vec3 getKnownSpeed() { kiln.Missing.called("net.minecraft.world.entity.Entity.getKnownSpeed"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    public void setSharedFlagOnFire(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.setSharedFlagOnFire"); }
+    public void lavaHurt() { kiln.Missing.called("net.minecraft.world.entity.Entity.lavaHurt"); }
+    public boolean skipAttackInteraction(net.minecraft.world.entity.Entity p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.skipAttackInteraction"); return false; }
+    public net.minecraft.world.item.ItemStack getWeaponItem() { kiln.Missing.called("net.minecraft.world.entity.Entity.getWeaponItem"); return null; }
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    // End of what tools/kiln-stubs.py generated.
+    // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
+    private boolean isInRain() { kiln.Missing.called("net.minecraft.world.entity.Entity.isInRain"); return false; }
+    public boolean isCurrentlyGlowing() { kiln.Missing.called("net.minecraft.world.entity.Entity.isCurrentlyGlowing"); return false; }
+    public net.minecraft.world.entity.SlotAccess getSlot(int p0) { kiln.Missing.called("net.minecraft.world.entity.Entity.getSlot"); return null; }
+    protected static <T> T castComponentValue(net.minecraft.core.component.DataComponentType<T> p0, java.lang.Object p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.castComponentValue"); return null; }
+    protected <T> boolean applyImplicitComponentIfPresent(net.minecraft.core.component.DataComponentGetter p0, net.minecraft.core.component.DataComponentType<T> p1) { kiln.Missing.called("net.minecraft.world.entity.Entity.applyImplicitComponentIfPresent"); return false; }
     // End of what tools/kiln-stubs.py generated.
     // Generated by tools/kiln-stubs.py: what the mods use that isn't written by hand yet; names and signatures only.
     // End of what tools/kiln-stubs.py generated.

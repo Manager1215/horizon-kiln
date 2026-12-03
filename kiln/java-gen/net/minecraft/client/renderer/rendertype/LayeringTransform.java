@@ -4,6 +4,9 @@
 package net.minecraft.client.renderer.rendertype;
 
 public class LayeringTransform {
+    public static final net.minecraft.client.renderer.rendertype.LayeringTransform NO_LAYERING = new net.minecraft.client.renderer.rendertype.LayeringTransform();
+    public static final net.minecraft.client.renderer.rendertype.LayeringTransform VIEW_OFFSET_Z_LAYERING = new net.minecraft.client.renderer.rendertype.LayeringTransform();
+    public static final net.minecraft.client.renderer.rendertype.LayeringTransform VIEW_OFFSET_Z_LAYERING_FORWARD = new net.minecraft.client.renderer.rendertype.LayeringTransform();
     public LayeringTransform(java.lang.String p0, java.util.function.Consumer<org.joml.Matrix4f> p1) {  }
     protected LayeringTransform() {  }
 }

@@ -4,10 +4,16 @@
 package net.minecraft.world.entity.ai.goal;
 
 public class PanicGoal extends net.minecraft.world.entity.ai.goal.Goal {
+    protected net.minecraft.world.entity.PathfinderMob mob;
+    protected double posX;
+    protected double posY;
+    protected double posZ;
     public PanicGoal(net.minecraft.world.entity.PathfinderMob p0, double p1) { super(); }
     public PanicGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> p2) { super(); }
     public PanicGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, java.util.function.Function<net.minecraft.world.entity.PathfinderMob, net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType>> p2) { super(); }
+    public boolean canUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.PanicGoal.canUse"); return false; }
     public void start() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.PanicGoal.start"); }
     public void stop() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.PanicGoal.stop"); }
+    public boolean canContinueToUse() { kiln.Missing.called("net.minecraft.world.entity.ai.goal.PanicGoal.canContinueToUse"); return false; }
     protected PanicGoal() { super(); }
 }

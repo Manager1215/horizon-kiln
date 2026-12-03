@@ -55,7 +55,7 @@ public final class Bridge {
     /** One row of the table. */
     record Row(String id, String by, String hook, Map<String, String> when, String side, String className,
             String method, String desc, String self, List<String> args, Map<String, String> out, String at,
-            String whilst, String undo, int each, String late, List<String> also) {}
+            String whilst, String undo, int each, String late, List<String> also, List<String> heard) {}
 
     private static final List<Row> ROWS = load();
     /** Each row's mixins, by row id, worked out once the mods' configs are in (an empty set: none). */
@@ -113,7 +113,8 @@ public final class Bridge {
             rows.add(new Row(text(r, "id"), text(r, "by"), text(r, "hook"), strings(r, "when"), text(r, "side"),
                     text(r, "class"), text(r, "method"), text(r, "desc"), text(r, "this"), List.copyOf(args),
                     strings(r, "out"), text(r, "at"), text(r, "while"), text(r, "undo"),
-                    r.has("each") ? r.get("each").getAsInt() : 0, text(r, "late"), list(r, "also")));
+                    r.has("each") ? r.get("each").getAsInt() : 0, text(r, "late"), list(r, "also"),
+                    list(r, "heard")));
         }
         return List.copyOf(rows);
     }
@@ -175,11 +176,36 @@ public final class Bridge {
     }
 
     /**
-     * Whether a row runs: a mod's mixin goes into its method, or it is a row with a late answer ({@code late}), whose
-     * method gives what the mods' own code adds too (a mod's item's tooltip lines, Fabric's callback in it).
+     * Whether a row runs: a mod's mixin goes into its method (or one it names in {@code also}), or it is a row with a
+     * late answer ({@code late}) and no {@code also}, whose method gives what the mods' own code adds too (a mod's
+     * item's tooltip lines, Fabric's callback in it), or a mod listens to a Fabric event its stand-in fires
+     * ({@code destroy_block}: the break events, D-291) or one named in {@code heard} (D-313). A late row with
+     * {@code also} runs only for those mixins (a tooltip's box, D-304).
      */
     static boolean runs(Row row) {
-        return row.late() != null || !mixed(row).isEmpty();
+        return row.late() != null && row.also().isEmpty() || !mixed(row).isEmpty() || BlockBreaks.fires(row.id())
+                || heard(row);
+    }
+
+    /**
+     * Whether a mod listens to one of the Fabric events the row's method fires as the game's does ({@code heard}: a
+     * class and its static {@code Event} field, {@code class.FIELD}): Fabric's PlayerBlockBreakEvents in
+     * ServerPlayerGameMode.destroyBlock (D-313). An event Kiln can't read is heard by no one.
+     */
+    static boolean heard(Row row) {
+        for (String event : row.heard()) {
+            int dot = event.lastIndexOf('.');
+            try {
+                Object e = Class.forName(event.substring(0, dot), true, Bridge.class.getClassLoader())
+                        .getField(event.substring(dot + 1)).get(null);
+                if (e instanceof net.fabricmc.fabric.api.event.Event<?> fabric && fabric.kiln$heard()) {
+                    return true;
+                }
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+                // Not an event Kiln has: no one hears it.
+            }
+        }
+        return false;
     }
 
     /** The hooks Kiln's Rust is to forward: those of rows a mod's mixin goes into, in the table's order. */
@@ -203,6 +229,12 @@ public final class Bridge {
         }
     }
 
+    /** Whether Horizon's {@code hook} is forwarded for the mods' mixins (D-358: a pickup waits for its touch). */
+    static boolean hooked(String hook) {
+        List<String> hooks = announced;
+        return hooks != null && hooks.contains(hook);
+    }
+
     /** After a mod loads: the hooks to forward, when they changed, and in Kiln's log the rows with their mixins. */
     static void announce() {
         List<String> hooks = hooks();
@@ -213,6 +245,10 @@ public final class Bridge {
         Host.send("bridge", hooks.toArray(String[]::new));
         for (Row row : ROWS) {
             Set<String> mixins = mixed(row);
+            if (mixins.isEmpty() && "hook".equals(row.by()) && heard(row) && SAID.add("row " + row.id())) {
+                Host.send("log", "Kiln's Mixin bridge runs " + simple(row.className()) + "." + row.method()
+                        + " at Horizon's " + row.hook() + " hook for the Fabric events the mods listen to");
+            }
             if (!mixins.isEmpty() && SAID.add("row " + row.id())) {
                 Host.send("log", "Kiln's Mixin bridge runs " + simple(row.className()) + "." + row.method() + " at "
                         + (row.by().equals("hook") ? "Horizon's " + row.hook() + " hook"
@@ -227,6 +263,16 @@ public final class Bridge {
     /** Kiln's camera: Horizon's is its own; mods' mixins in {@code Camera.calculateFov} run on this one. */
     private static final net.minecraft.client.Camera CAMERA = new net.minecraft.client.Camera();
 
+    /** Whether some mod's mixin goes into {@code Camera.tickFov}, asked once. */
+    private static Boolean cameraTicked;
+
+    private static boolean cameraTicked() {
+        if (cameraTicked == null) {
+            cameraTicked = !Mixins.mixinsInto("net.minecraft.client.Camera", "tickFov", "()V", false).isEmpty();
+        }
+        return cameraTicked;
+    }
+
     /**
      * After a client tick in a world: the {@code tick} rows a mod's mixin goes into, called, and their outs as the
      * values Horizon takes back (kiln.Back's keys).
@@ -234,6 +280,14 @@ public final class Bridge {
     static Map<String, String> ticked() {
         Map<String, String> back = new LinkedHashMap<>();
         net.minecraft.client.player.LocalPlayer player = Minecraft.getInstance().player;
+        // The camera's tick, as the game's (render-b): a zoom mod's state steps at the end of Camera.tickFov.
+        if (player != null && cameraTicked()) {
+            try {
+                CAMERA.tickFov();
+            } catch (RuntimeException | LinkageError e) {
+                kiln.Missing.called("net.minecraft.client.Camera.tickFov: " + e);
+            }
+        }
         for (Row row : ROWS) {
             if (!"tick".equals(row.by()) || mixed(row).isEmpty() || player == null) {
                 continue;
@@ -314,6 +368,11 @@ public final class Bridge {
             }
         }
         outs.forEach((name, value) -> Server.effect("out " + name + " " + value));
+        // A game's menu the mods' code opened in the call (handychest's ender chest from useItem) is the game's own,
+        // opened at the player's turn's end, as a command's (D-243).
+        if (player != null) {
+            CommandMenus.show(player, "Kiln's Mixin bridge (" + hook + ")");
+        }
         return "pass";
     }
 
@@ -344,6 +403,14 @@ public final class Bridge {
      * the list's past the name, which stand for Horizon's.
      */
     static void late(Row row, String[] fields, Object returned) {
+        if ("tooltip_image".equals(row.late()) && fields.length > 0) {
+            tooltipImage(row, fields[0], returned);
+            return;
+        }
+        if ("tooltip_frame".equals(row.late()) && fields.length > 2) {
+            tooltipFrame(fields, returned);
+            return;
+        }
         if (!"tooltip".equals(row.late()) || fields.length == 0) {
             return;
         }
@@ -378,6 +445,57 @@ public final class Bridge {
         Back.act("tooltip", answer.toString());
     }
 
+    /**
+     * The {@code tooltip_image} answer (D-304): the picture under the tooltip of the stack {@code key}, as
+     * {@code ItemStack.getTooltipImage} gave it ({@code returned}) and the part the game makes for it draws it
+     * ({@code ClientTooltipComponent.create}: a mod's own through the Fabric API's callback, ShulkerBoxTooltip's
+     * preview). The stack's key, its width and height in GUI pixels, then what it drew from (0, 0), one op each, all
+     * separated by U+001F; {@code 0 0} for none. A bundle's contents are left to Horizon, which draws its own.
+     */
+    static void tooltipImage(Row row, String key, Object returned) {
+        StringBuilder answer = new StringBuilder(key);
+        try {
+            if (returned instanceof java.util.Optional<?> image && image.orElse(null)
+                    instanceof net.minecraft.world.inventory.tooltip.TooltipComponent component) {
+                var part = net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(component);
+                net.minecraft.client.gui.Font font = net.minecraft.client.Minecraft.getInstance().font;
+                int w = part.getWidth(font);
+                int h = part.getHeight(font);
+                if (w > 0 && h > 0
+                        && !(part instanceof net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip)) {
+                    var canvas = new net.minecraft.client.gui.GuiGraphicsExtractor(w, h);
+                    part.extractImage(font, 0, 0, w, h, canvas);
+                    answer.append('\u001f').append(w).append('\u001f').append(h);
+                    for (String op : canvas.kiln$ops()) {
+                        answer.append('\u001f').append(op);
+                    }
+                    Back.act("tooltip_image", answer.toString());
+                    return;
+                }
+            }
+        } catch (RuntimeException | LinkageError e) {
+            sayOnce(row, "Kiln: a tooltip's picture failed: " + e);
+        }
+        Back.act("tooltip_image", answer.append("\u001f0\u001f0").toString());
+    }
+
+    /**
+     * The {@code tooltip_frame} answer (D-304, horizon-gaps {@code tooltips}): the box the game draws around a tooltip's
+     * text area with the mods' mixins in it, as {@code GuiGraphicsExtractor.kiln$tooltipFrame} gave it
+     * ({@code returned}). The stack's key, the area's width and height, then what it drew around the area at (0, 0),
+     * one op each, all separated by U+001F; no ops when the mods changed nothing of it (Horizon draws its own).
+     */
+    static void tooltipFrame(String[] fields, Object returned) {
+        StringBuilder answer = new StringBuilder(fields[0]).append('\u001f').append(fields[1]).append('\u001f')
+                .append(fields[2]);
+        if (returned instanceof List<?> ops) {
+            for (Object op : ops) {
+                answer.append('\u001f').append(op);
+            }
+        }
+        Back.act("tooltip_frame", answer.toString());
+    }
+
     /** Calls the row's method with what its {@code this} and {@code args} make of the fields; its outs. */
     static Map<String, String> run(Row row, String[] fields, ServerPlayer player, ServerLevel level) {
         Map<String, String> outs = new LinkedHashMap<>();
@@ -409,8 +527,17 @@ public final class Bridge {
         FRAMES.get().push(frame);
         Object returned;
         try {
-            returned = method.invoke(self, args);
+            if ("entity_tick".equals(row.id()) && self instanceof Entity entity && level != null) {
+                // The batch's ticks go through the game's guard, as ServerLevel.tick's do (D-296): a mod's mixin there
+                // (Neruina's) catches what a tick throws. What it lets through is said as any tick's.
+                returned = guardedTick(level, method, entity, args);
+            } else {
+                returned = method.invoke(self, args);
+            }
             RETURNED.set(returned);
+        } catch (GuardedTick e) {
+            Mixins.threw(e.getCause(), simple(row.className()) + "." + row.method() + " on Kiln's Mixin bridge");
+            return outs;
         } catch (InvocationTargetException e) {
             // A mod's handler that throws is guarded where it runs (MixinGuards); what's left is the method's own.
             Mixins.threw(e.getCause(), simple(row.className()) + "." + row.method() + " on Kiln's Mixin bridge");
@@ -446,6 +573,42 @@ public final class Bridge {
             }
         }
         return outs;
+    }
+
+    /** What an entity's tick threw through {@link Level#guardEntityTick}, which no mod's mixin caught (D-296). */
+    private static final class GuardedTick extends RuntimeException {
+        GuardedTick(Throwable cause) {
+            super(cause);
+        }
+    }
+
+    /**
+     * An entity's tick, {@code method} on {@code entity}, run by the level's {@code guardEntityTick} (D-296). What the
+     * tick throws is thrown as it is inside the guard, so a mod's mixin there sees the game's own exception; what comes
+     * out of the guard is a {@link GuardedTick}.
+     */
+    private static Object guardedTick(ServerLevel level, Method method, Entity entity, Object[] args) {
+        Object[] returned = new Object[1];
+        try {
+            level.guardEntityTick(e -> {
+                try {
+                    returned[0] = method.invoke(e, args);
+                } catch (InvocationTargetException x) {
+                    throw Bridge.<RuntimeException>sneaky(x.getCause());
+                } catch (IllegalAccessException x) {
+                    throw new IllegalStateException(x);
+                }
+            }, entity);
+        } catch (Throwable t) {
+            throw new GuardedTick(t);
+        }
+        return returned[0];
+    }
+
+    /** {@code t} thrown as it is, checked or not. */
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> T sneaky(Throwable t) throws T {
+        throw (T) t;
     }
 
     /** The method of {@code owner} (or a class it extends) with that name and descriptor. */
@@ -520,9 +683,24 @@ public final class Bridge {
             case "mouse" -> Minecraft.getInstance().mouseHandler;
             case "keyboard" -> Minecraft.getInstance().kiln$keyboard();
             case "player" -> player;
-            case "level" -> level;
+            // The call's level, or the level of the dimension a hook names (D-243: entity_join_level).
+            case "level" -> p.length > 1 && !p[1].isEmpty() && level != null
+                    && !p[1].equals(level.dimension().identifier().toString())
+                    ? ServerLevel.kiln$of(p[1], level.getGameTime(), level.getDataStorage()) : level;
             case "entity" -> entity(Integer.parseInt(p[1]), p[2], player, level);
             case "other" -> other(Integer.parseInt(p[1]), p[2], level);
+            // Another entity where the game has it: its id, kind and position (D-243: a mob's death, a spawn).
+            case "mob" -> {
+                LivingEntity mob = other(Integer.parseInt(p[1]), p[2], level);
+                if (p.length > 5 && !p[3].isEmpty()) {
+                    mob.kiln$at(Double.parseDouble(p[3]), Double.parseDouble(p[4]), Double.parseDouble(p[5]));
+                }
+                yield mob;
+            }
+            // A mob that just picked up an item, as horizon-gaps' mob-persistence names it (D-296: Let Me Despawn): its
+            // id, kind, position and whether it has a name; not persistent before its pickup.
+            case "picker" -> new Picker(Integer.parseInt(p[1]), p[2], level, Double.parseDouble(p[3]),
+                    Double.parseDouble(p[4]), Double.parseDouble(p[5]), p[6].equals("1"));
             case "damage" -> p.length == 5 ? damage(p[1] + ":" + p[2], p[3], p[4], player, level)
                     : damage(p[1], p[2], p[3], player, level);
             case "death" -> damage(deathType(p[1]), "0", "0", player, level);
@@ -533,12 +711,42 @@ public final class Bridge {
             case "orb" -> new net.minecraft.world.entity.ExperienceOrb(level, player == null ? 0 : player.getX(),
                     player == null ? 0 : player.getY(), player == null ? 0 : player.getZ(), Integer.parseInt(p[1]))
                     .kiln$orb(Integer.parseInt(p[1]), Integer.parseInt(p[2]));
-            case "item_entity" -> new net.minecraft.world.entity.item.ItemEntity(level, player == null ? 0 : player.getX(),
-                    player == null ? 0 : player.getY(), player == null ? 0 : player.getZ(),
-                    net.minecraft.world.item.ItemStack.kiln$fromSnbt("{id:\"" + p[1] + "\",count:" + p[2] + "}"));
+            // A block state by its text, as Horizon names it (D-296: block_changed's state before a use).
+            case "state" -> net.minecraft.world.level.block.state.BlockState.kiln$parse(p[1]);
+            // An experience orb of the hook's level, not at a player: its id, value, and Horizon's answer whether it
+            // merges (D-296: experience_orb_can_merge; the other orb's answer is unused, written 0).
+            case "xp_orb" -> new net.minecraft.world.entity.ExperienceOrb(level, 0, 0, 0, Integer.parseInt(p[2]))
+                    .kiln$orb(Integer.parseInt(p[2]), 1)
+                    .kiln$merging(Integer.parseInt(p[1]), p.length > 3 && p[3].equals("1"));
+            case "item_entity" -> {
+                net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level,
+                        player == null ? 0 : player.getX(), player == null ? 0 : player.getY(),
+                        player == null ? 0 : player.getZ(),
+                        net.minecraft.world.item.ItemStack.kiln$fromSnbt("{id:\"" + p[1] + "\",count:" + p[2] + "}"));
+                // Kept a moment in the client's level too: a mod's server code may name it to its client (D-304).
+                Pickups.touched(item);
+                yield item;
+            }
             // The anvil the call's player has open: its inputs, and the result and cost Horizon worked out (D-202).
             // The player's game mode, and a block position (D-204: destroy_block).
-            case "game_mode" -> new net.minecraft.server.level.ServerPlayerGameMode(player);
+            case "game_mode" -> player != null ? player.gameMode : new net.minecraft.server.level.ServerPlayerGameMode(null);
+            // The call's player as they were leaving the level of $1 through the portal block at $2 $3 $4 (none when
+            // Kiln doesn't know it), and where Horizon brought them: level $5 at $6 $7 $8 (D-308: Balm's dimension
+            // change rides ServerPlayer.teleport).
+            case "departed" -> player == null ? null : player.kiln$departed(
+                    ServerLevel.kiln$of(p[1], level.getGameTime(), level.getDataStorage()),
+                    p[2].isEmpty() ? null : new net.minecraft.core.BlockPos(Integer.parseInt(p[2]),
+                            Integer.parseInt(p[3]), Integer.parseInt(p[4])));
+            case "transition" -> new net.minecraft.world.level.portal.TeleportTransition(
+                    ServerLevel.kiln$of(p[1], level.getGameTime(), level.getDataStorage()),
+                    new net.minecraft.world.phys.Vec3(Double.parseDouble(p[2]), Double.parseDouble(p[3]),
+                            Double.parseDouble(p[4])),
+                    net.minecraft.world.phys.Vec3.ZERO, player == null ? 0 : player.getYRot(),
+                    player == null ? 0 : player.getXRot(), java.util.Set.of(), null);
+            // The Nether portal block Kiln calls getExitPortal on, and the level's border (D-308).
+            case "nether_portal" -> net.minecraft.world.level.block.NetherPortalBlock.kiln$one();
+            case "border" -> level == null ? net.minecraft.world.level.border.WorldBorder.KILN$OPEN
+                    : level.getWorldBorder();
             case "block_pos" -> new net.minecraft.core.BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]),
                     Integer.parseInt(p[3]));
             // The hand a use is made with ("main", "off"), the stack the call's player holds in it, and the block a
@@ -575,12 +783,15 @@ public final class Bridge {
         };
     }
 
-    /** The context a tooltip is made in, as the client's: Kiln has no registries' lookup or maps for it. */
+    /**
+     * The context a tooltip is made in, as the client's: Kiln's registries (every world's, {@code RegistryAccess.KILN}),
+     * which a mod reads to write the stack's components (Nbt Display, Visual Data Size); no maps.
+     */
     private static final net.minecraft.world.item.Item.TooltipContext TOOLTIP_CONTEXT =
             new net.minecraft.world.item.Item.TooltipContext() {
                 @Override
                 public net.minecraft.core.HolderLookup.Provider registries() {
-                    return null;
+                    return net.minecraft.core.RegistryAccess.KILN;
                 }
 
                 @Override
@@ -600,11 +811,21 @@ public final class Bridge {
                 }
             };
 
-    /** A tooltip's flag: not advanced (F3+H off), and whether the window's player is in creative. */
+    /** The context a tooltip is made in, as the client's ({@code Screen.getTooltipFromItem}). */
+    public static net.minecraft.world.item.Item.TooltipContext tooltipContext() {
+        return TOOLTIP_CONTEXT;
+    }
+
+    /** A tooltip's flag, as the client's ({@code Screen.getTooltipFromItem}). */
+    public static net.minecraft.world.item.TooltipFlag tooltipFlag() {
+        return TOOLTIP_FLAG;
+    }
+
+    /** A tooltip's flag: advanced as the game's option is (F3+H), and whether the window's player is in creative. */
     private static final net.minecraft.world.item.TooltipFlag TOOLTIP_FLAG = new net.minecraft.world.item.TooltipFlag() {
         @Override
         public boolean isAdvanced() {
-            return false;
+            return Minecraft.getInstance().options.advancedItemTooltips;
         }
 
         @Override
@@ -651,9 +872,7 @@ public final class Bridge {
         if (player != null && kind.equals("minecraft:player")) {
             return player;
         }
-        LivingEntity living = LIVING.computeIfAbsent(id, i -> new Living(i));
-        ((Living) living).kiln$place(kind, level);
-        return living;
+        return living(id, kind, level);
     }
 
     /**
@@ -684,6 +903,8 @@ public final class Bridge {
         return id == 0 ? null : other(id, level);
     }
 
+    private static final Map<Identifier, DamageType> DAMAGE_TYPES = new java.util.concurrent.ConcurrentHashMap<>();
+
     /** A damage source of type {@code type} ({@code minecraft:fall}), caused by {@code by}, dealt by {@code directly}. */
     static DamageSource damage(String type, Entity by, Entity directly, ServerLevel level) {
         Identifier id = Identifier.tryParse(type.isEmpty() ? "minecraft:generic" : type);
@@ -691,7 +912,25 @@ public final class Bridge {
             id = Identifier.withDefaultNamespace("generic");
         }
         ResourceKey<DamageType> key = ResourceKey.create(Registries.DAMAGE_TYPE, id);
-        Holder<DamageType> holder = Holder.Reference.kiln$of(key, new DamageType(id.getPath(), null, 0.1F, null, null));
+        // One damage type per id, in the level's registry too, so a mod's code finds its key as the game's does
+        // (Hardcore Revival reads it with Registry.getKey, D-359).
+        DamageType value = DAMAGE_TYPES.computeIfAbsent(id, i -> new DamageType(i.getPath(), null, 0.1F, null, null));
+        Holder<DamageType> holder = null;
+        try {
+            net.minecraft.core.Registry<DamageType> registry =
+                    level.registryAccess().<DamageType>lookupOrThrow(Registries.DAMAGE_TYPE);
+            if (registry instanceof net.minecraft.core.MappedRegistry<DamageType> mapped) {
+                if (!registry.containsKey(key)) {
+                    mapped.kiln$add(key, value);
+                }
+                holder = registry.get(id).orElse(null);
+            }
+        } catch (RuntimeException e) {
+            // The registry isn't Kiln's to fill: the holder below.
+        }
+        if (holder == null) {
+            holder = Holder.Reference.kiln$of(key, value);
+        }
         return new DamageSource(holder, directly == null ? by : directly, by);
     }
 
@@ -702,9 +941,7 @@ public final class Bridge {
 
     /** An entity other than the call's player, by Horizon's id and kind: Kiln's living entity of it. */
     static LivingEntity other(int id, String kind, ServerLevel level) {
-        LivingEntity living = LIVING.computeIfAbsent(id, i -> new Living(i));
-        ((Living) living).kiln$place(kind, level);
-        return living;
+        return living(id, kind, level);
     }
 
     private static void sayOnce(Row row, String line) {
@@ -715,6 +952,120 @@ public final class Bridge {
 
     private static String simple(String className) {
         return className.substring(className.lastIndexOf('.') + 1);
+    }
+
+    /**
+     * A mob of Horizon's that just picked up an item (horizon-gaps' {@code mob-persistence}, D-296): a {@link
+     * net.minecraft.world.entity.Mob} for the mods' mixins in Mob's methods, by Horizon's id and kind, where it stands,
+     * named or not, not persistent before the pickup.
+     */
+    static final class Picker extends net.minecraft.world.entity.Mob {
+        private final int horizonId;
+        private final String kind;
+        private final boolean named;
+
+        Picker(int horizonId, String kind, ServerLevel level, double x, double y, double z, boolean named) {
+            this.horizonId = horizonId;
+            this.kind = kind;
+            this.named = named;
+            this.level = level;
+            kiln$at(x, y, z);
+            kiln$persistent(false);
+        }
+
+        @Override
+        public int getId() {
+            return horizonId;
+        }
+
+        /** Its kind, as Horizon names it ({@code minecraft:zombie}). */
+        public String kiln$kind() {
+            return kind;
+        }
+
+        /** Whether it has a name (a name tag's): Horizon's {@code custom_name}. */
+        @Override
+        public boolean hasCustomName() {
+            return named;
+        }
+
+        @Override
+        public EntityType<?> getType() {
+            Identifier id = Identifier.tryParse(kind);
+            var types = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
+            return id != null && types.containsKey(id) ? types.getValue(id) : super.getType();
+        }
+    }
+
+    /**
+     * Kiln's living entity for Horizon's entity {@code id} of kind {@code kind}: a villager is a {@link
+     * net.minecraft.world.entity.npc.villager.Villager} (Villager Names' check is an {@code instanceof}, D-359), the
+     * rest {@link Living}.
+     */
+    static LivingEntity living(int id, String kind, ServerLevel level) {
+        boolean villager = kind.equals("minecraft:villager");
+        LivingEntity living = LIVING.get(id);
+        if (living == null || (!kind.isEmpty() && villager != (living instanceof Villagers))) {
+            living = villager ? new Villagers(id) : new Living(id);
+            LIVING.put(id, living);
+        }
+        if (living instanceof Villagers v) {
+            v.kiln$place(level);
+        } else {
+            ((Living) living).kiln$place(kind, level);
+        }
+        return living;
+    }
+
+    private static void nameEffect(int horizonId, net.minecraft.network.chat.Component name) {
+        if (name != null && horizonId != 0 && Server.inCall()) {
+            String text = name.getString().replace("\\", "\\\\").replace("\"", "\\\"");
+            Server.effect("entity_data " + horizonId + " {CustomName:\"" + text + "\"}");
+        }
+    }
+
+    private static void nameVisibleEffect(int horizonId, boolean visible) {
+        if (horizonId != 0 && Server.inCall()) {
+            Server.effect("entity_data " + horizonId + " {CustomNameVisible:" + (visible ? "1b" : "0b") + "}");
+        }
+    }
+
+    /** A villager of Horizon's, as {@link Living} is for the other kinds (D-359: a name a mod gives it joins the game's). */
+    static final class Villagers extends net.minecraft.world.entity.npc.villager.Villager {
+        private final int horizonId;
+
+        Villagers(int horizonId) {
+            super();
+            this.horizonId = horizonId;
+        }
+
+        void kiln$place(ServerLevel level) {
+            if (level != null) {
+                this.level = level;
+            }
+        }
+
+        @Override
+        public int getId() {
+            return horizonId;
+        }
+
+        @Override
+        public EntityType<?> getType() {
+            return EntityType.VILLAGER;
+        }
+
+        @Override
+        public void setCustomName(net.minecraft.network.chat.Component name) {
+            super.setCustomName(name);
+            nameEffect(horizonId, name);
+        }
+
+        @Override
+        public void setCustomNameVisible(boolean visible) {
+            super.setCustomNameVisible(visible);
+            nameVisibleEffect(horizonId, visible);
+        }
     }
 
     /** A living entity Horizon hit that isn't a player: Kiln's, of Horizon's id, its kind as Horizon names it. */
@@ -740,9 +1091,63 @@ public final class Bridge {
             return horizonId;
         }
 
+        /**
+         * A name a mod's code gave the game's mob (Villager Names, at its join, D-359): the game's too, merged into its
+         * data by its id, at the server's next tick.
+         */
+        @Override
+        public void setCustomName(net.minecraft.network.chat.Component name) {
+            super.setCustomName(name);
+            nameEffect(horizonId, name);
+        }
+
+        @Override
+        public void setCustomNameVisible(boolean visible) {
+            super.setCustomNameVisible(visible);
+            nameVisibleEffect(horizonId, visible);
+        }
+
         /** Its kind, as Horizon names it ({@code minecraft:zombie}). */
         public String kiln$kind() {
             return kind;
+        }
+
+        /**
+         * The experience it drops when a player kills it, as the game's mobs' {@code xpReward} (D-243): a monster's 5,
+         * an animal's 1 to 3, the bosses' and a few others' their own; none for the rest (villagers, golems, bats).
+         * Its equipment's bonus is left out (Kiln doesn't know what it wears).
+         */
+        @Override
+        protected int getBaseExperienceReward(ServerLevel level) {
+            String path = kind.startsWith("minecraft:") ? kind.substring("minecraft:".length()) : "";
+            switch (path) {
+                case "blaze", "guardian", "elder_guardian", "evoker", "breeze", "warden" -> {
+                    return path.equals("warden") ? 5 : 10;
+                }
+                case "ravager" -> {
+                    return 20;
+                }
+                case "wither" -> {
+                    return 50;
+                }
+                case "slime", "magma_cube" -> {
+                    return 1;
+                }
+                case "ender_dragon", "villager", "wandering_trader", "iron_golem", "snow_golem", "bat" -> {
+                    return 0;
+                }
+                default -> {}
+            }
+            net.minecraft.world.entity.MobCategory category = getType() == null ? null : getType().getCategory();
+            if (category == null) {
+                return 0;
+            }
+            return switch (category) {
+                case MONSTER -> 5;
+                case CREATURE, WATER_CREATURE, UNDERGROUND_WATER_CREATURE, WATER_AMBIENT, AXOLOTLS ->
+                    1 + level.getRandom().nextInt(3);
+                default -> 0;
+            };
         }
 
         @Override

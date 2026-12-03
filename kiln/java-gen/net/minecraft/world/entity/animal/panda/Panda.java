@@ -12,6 +12,7 @@ public class Panda extends net.minecraft.world.entity.animal.Animal {
     public void sneeze(boolean p0) { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.sneeze"); }
     public net.minecraft.world.entity.animal.panda.Panda.Gene getHiddenGene() { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.getHiddenGene"); return null; }
     public boolean isRolling() { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.isRolling"); return false; }
+    public net.minecraft.world.entity.animal.panda.Panda.Gene getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.getVariant"); return null; }
     public boolean isWeak() { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.isWeak"); return false; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.isFood"); return false; }
     public boolean canPerformAction() { kiln.Missing.called("net.minecraft.world.entity.animal.panda.Panda.canPerformAction"); return false; }

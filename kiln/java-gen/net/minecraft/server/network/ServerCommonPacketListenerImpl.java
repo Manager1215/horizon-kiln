@@ -3,10 +3,10 @@
 
 package net.minecraft.server.network;
 
-public abstract class ServerCommonPacketListenerImpl implements net.minecraft.network.protocol.common.ServerCommonPacketListener {
+public abstract class ServerCommonPacketListenerImpl implements net.minecraft.network.protocol.common.ServerCommonPacketListener, net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider {
     public net.minecraft.server.MinecraftServer server;
     public net.minecraft.network.Connection connection;
-    public ServerCommonPacketListenerImpl(net.minecraft.server.MinecraftServer p0, net.minecraft.network.Connection p1, net.minecraft.server.network.CommonListenerCookie p2) {  }
+    public ServerCommonPacketListenerImpl(net.minecraft.server.MinecraftServer p0, net.minecraft.network.Connection p1, net.minecraft.server.network.CommonListenerCookie p2) { this.server = p0; this.connection = p1; }
     public void onDisconnect(net.minecraft.network.DisconnectionDetails p0) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.onDisconnect"); }
     public void handleKeepAlive(net.minecraft.network.protocol.common.ServerboundKeepAlivePacket p0) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.handleKeepAlive"); }
     public void handlePong(net.minecraft.network.protocol.common.ServerboundPongPacket p0) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.handlePong"); }
@@ -19,7 +19,9 @@ public abstract class ServerCommonPacketListenerImpl implements net.minecraft.ne
     public void send(net.minecraft.network.protocol.Packet<?> p0) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.send"); }
     public void send(net.minecraft.network.protocol.Packet<?> p0, io.netty.channel.ChannelFutureListener p1) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.send"); }
     public void disconnect(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.disconnect"); }
-    public com.mojang.authlib.GameProfile getOwner() { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.getOwner"); return null; }
+    protected boolean isSingleplayerOwner() { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.isSingleplayerOwner"); return false; }
+    public com.mojang.authlib.GameProfile getOwner() { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.getOwner"); return new com.mojang.authlib.GameProfile((java.util.UUID) null, (java.lang.String) null, (com.mojang.authlib.properties.PropertyMap) null); }
     public int latency() { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.latency"); return 0; }
+    protected net.minecraft.server.network.CommonListenerCookie createCookie(net.minecraft.server.level.ClientInformation p0) { kiln.Missing.called("net.minecraft.server.network.ServerCommonPacketListenerImpl.createCookie"); return new net.minecraft.server.network.CommonListenerCookie((com.mojang.authlib.GameProfile) null, (int) 0, (net.minecraft.server.level.ClientInformation) null, (boolean) false); }
     protected ServerCommonPacketListenerImpl() {  }
 }

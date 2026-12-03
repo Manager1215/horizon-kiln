@@ -5,7 +5,11 @@ package net.minecraft.world.entity.variant;
 
 public interface PriorityProvider<Context, Condition extends net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition<Context>> {
     java.util.List<net.minecraft.world.entity.variant.PriorityProvider.Selector<Context, Condition>> selectors();
+    static <C, T> java.util.Optional<T> pick(java.util.stream.Stream<T> p0, java.util.function.Function<T, net.minecraft.world.entity.variant.PriorityProvider<C, ?>> p1, net.minecraft.util.RandomSource p2, C p3) { kiln.Missing.called("net.minecraft.world.entity.variant.PriorityProvider.pick"); return java.util.Optional.empty(); }
+    public static record UnpackedEntry<C, T>(T entry, int priority, net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition<C> condition) {
+    }
     public static interface SelectorCondition<C> extends java.util.function.Predicate<C> {
+        static <C> net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition<C> alwaysTrue() { kiln.Missing.called("net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition.alwaysTrue"); return kiln.Constants.nothing(net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition.class); }
     }
     public static record Selector<Context, Condition extends net.minecraft.world.entity.variant.PriorityProvider.SelectorCondition<Context>>(java.util.Optional<Condition> condition, int priority) {
         public Selector(Condition p0, int p1) { this((java.util.Optional) null, p1); }

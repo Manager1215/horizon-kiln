@@ -4,6 +4,6 @@
 package net.minecraft.world.level.block.entity;
 
 public class DropperBlockEntity extends net.minecraft.world.level.block.entity.DispenserBlockEntity {
-    public DropperBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super(); }
+    public DropperBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { super(p0, p1); }
     protected DropperBlockEntity() { super(); }
 }

@@ -5,6 +5,7 @@ package net.minecraft.world.level.levelgen.structure;
 
 public interface StructureType<S extends net.minecraft.world.level.levelgen.structure.Structure> {
     public static final net.minecraft.world.level.levelgen.structure.StructureType<net.minecraft.world.level.levelgen.structure.structures.DesertPyramidStructure> DESERT_PYRAMID = null;
+    public static final net.minecraft.world.level.levelgen.structure.StructureType<net.minecraft.world.level.levelgen.structure.structures.JigsawStructure> JIGSAW = null;
     com.mojang.serialization.MapCodec<S> codec();
     static <S extends net.minecraft.world.level.levelgen.structure.Structure> net.minecraft.world.level.levelgen.structure.StructureType<S> register(java.lang.String p0, com.mojang.serialization.MapCodec<S> p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.structure.StructureType.register"); return kiln.Constants.nothing(net.minecraft.world.level.levelgen.structure.StructureType.class); }
 }

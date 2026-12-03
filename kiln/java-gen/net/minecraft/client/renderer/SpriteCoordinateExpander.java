@@ -13,5 +13,4 @@ public record SpriteCoordinateExpander(com.mojang.blaze3d.vertex.VertexConsumer 
     public com.mojang.blaze3d.vertex.VertexConsumer setUv3(float p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.SpriteCoordinateExpander.setUv3"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer setNormal(float p0, float p1, float p2) { kiln.Missing.called("net.minecraft.client.renderer.SpriteCoordinateExpander.setNormal"); return null; }
     public com.mojang.blaze3d.vertex.VertexConsumer setLineWidth(float p0) { kiln.Missing.called("net.minecraft.client.renderer.SpriteCoordinateExpander.setLineWidth"); return null; }
-    public void addVertex(float p0, float p1, float p2, int p3, float p4, float p5, int p6, int p7, float p8, float p9, float p10) { kiln.Missing.called("net.minecraft.client.renderer.SpriteCoordinateExpander.addVertex"); }
 }

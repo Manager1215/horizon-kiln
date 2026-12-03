@@ -10,6 +10,8 @@ public enum Difficulty implements StringRepresentable {
     NORMAL(2, "normal"),
     HARD(3, "hard");
 
+    public static final StringRepresentable.EnumCodec<Difficulty> CODEC = StringRepresentable.fromEnum(Difficulty::values);
+
     private final int id;
     private final String key;
 

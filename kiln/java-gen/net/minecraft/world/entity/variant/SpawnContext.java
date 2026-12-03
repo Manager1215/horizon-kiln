@@ -4,4 +4,5 @@
 package net.minecraft.world.entity.variant;
 
 public record SpawnContext(net.minecraft.core.BlockPos pos, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.attribute.EnvironmentAttributeReader environmentAttributes, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
+    public static net.minecraft.world.entity.variant.SpawnContext create(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.core.BlockPos p1) { kiln.Missing.called("net.minecraft.world.entity.variant.SpawnContext.create"); return new net.minecraft.world.entity.variant.SpawnContext((net.minecraft.core.BlockPos) null, (net.minecraft.world.level.ServerLevelAccessor) null, (net.minecraft.world.attribute.EnvironmentAttributeReader) null, (net.minecraft.core.Holder) null); }
 }

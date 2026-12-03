@@ -8,5 +8,7 @@ public class PerlinNoise extends net.minecraft.world.level.levelgen.synth.Gradie
     public net.minecraft.util.Interval range() { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.PerlinNoise.range"); return null; }
     public float get(double p0, double p1) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.PerlinNoise.get"); return 0.0F; }
     public float get(double p0, double p1, double p2) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.PerlinNoise.get"); return 0.0F; }
+    protected float sampleAndLerp(int p0, int p1, int p2, float p3, float p4, float p5, float p6) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.PerlinNoise.sampleAndLerp"); return 0.0F; }
+    public void addToVolume(net.minecraft.world.level.levelgen.densityfunction.DensityBuffer p0, net.minecraft.world.level.levelgen.densityfunction.DensityVolume p1, double p2, double p3, float p4) { kiln.Missing.called("net.minecraft.world.level.levelgen.synth.PerlinNoise.addToVolume"); }
     protected PerlinNoise() { super(); }
 }

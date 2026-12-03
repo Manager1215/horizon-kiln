@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "kiln_test_player_state",
+  "version": "0.0.1",
+  "name": "Kiln Test Player State",
+  "description": "A mod for Kiln's tests of a player's state set by a server command: it sets the player's game mode as game-mode mods do, and gives and takes off an effect as warp mods do.",
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["kiln.test.playerstate.TestPlayerState"]
+  }
+}

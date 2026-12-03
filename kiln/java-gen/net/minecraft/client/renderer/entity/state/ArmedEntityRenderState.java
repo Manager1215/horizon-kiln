@@ -4,7 +4,13 @@
 package net.minecraft.client.renderer.entity.state;
 
 public class ArmedEntityRenderState extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState {
+    public net.minecraft.world.entity.HumanoidArm mainArm;
+    public net.minecraft.client.model.HumanoidModel.ArmPose rightArmPose;
     public net.minecraft.client.renderer.item.ItemStackRenderState rightHandItemState;
+    public net.minecraft.client.model.HumanoidModel.ArmPose leftArmPose;
     public net.minecraft.client.renderer.item.ItemStackRenderState leftHandItemState;
+    public net.minecraft.world.entity.LivingEntity.SwingDescription currentSwing;
+    public float swingAnimation;
     public ArmedEntityRenderState() { super(); }
+    public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.HumanoidArm p0) { kiln.Missing.called("net.minecraft.client.renderer.entity.state.ArmedEntityRenderState.getArmPose"); return null; }
 }

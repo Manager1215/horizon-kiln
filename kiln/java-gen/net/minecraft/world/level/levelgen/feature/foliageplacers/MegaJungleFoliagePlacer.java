@@ -4,6 +4,7 @@
 package net.minecraft.world.level.levelgen.feature.foliageplacers;
 
 public class MegaJungleFoliagePlacer extends net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer {
+    protected int height;
     public MegaJungleFoliagePlacer(net.minecraft.util.valueproviders.IntProvider p0, net.minecraft.util.valueproviders.IntProvider p1, int p2) { super(p0, p1); }
     protected MegaJungleFoliagePlacer() { super(); }
 }

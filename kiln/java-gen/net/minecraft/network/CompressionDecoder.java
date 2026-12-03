@@ -3,8 +3,8 @@
 
 package net.minecraft.network;
 
-public class CompressionDecoder {
+public class CompressionDecoder extends io.netty.handler.codec.ByteToMessageDecoder {
     public CompressionDecoder(int p0, boolean p1) {  }
-    protected void decode(java.lang.Object p0, io.netty.buffer.ByteBuf p1, java.util.List<java.lang.Object> p2) { kiln.Missing.called("net.minecraft.network.CompressionDecoder.decode"); }
+    protected void decode(io.netty.channel.ChannelHandlerContext p0, io.netty.buffer.ByteBuf p1, java.util.List<java.lang.Object> p2) { kiln.Missing.called("net.minecraft.network.CompressionDecoder.decode"); }
     protected CompressionDecoder() {  }
 }

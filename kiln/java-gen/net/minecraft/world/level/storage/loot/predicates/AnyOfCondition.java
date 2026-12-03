@@ -10,6 +10,7 @@ public class AnyOfCondition extends net.minecraft.world.level.storage.loot.predi
     public static class Builder extends net.minecraft.world.level.storage.loot.predicates.CompositeLootItemCondition.Builder {
         public Builder(net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder... p0) { super(p0); }
         public net.minecraft.world.level.storage.loot.predicates.AnyOfCondition.Builder or(net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.predicates.AnyOfCondition.Builder.or"); return this; }
+        public net.minecraft.world.level.storage.loot.predicates.AnyOfCondition.Builder or(net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition> p0) { kiln.Missing.called("net.minecraft.world.level.storage.loot.predicates.AnyOfCondition.Builder.or"); return this; }
         protected Builder() { super(); }
     }
 }

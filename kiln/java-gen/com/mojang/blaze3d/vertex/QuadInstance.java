@@ -5,4 +5,15 @@ package com.mojang.blaze3d.vertex;
 
 public class QuadInstance {
     public QuadInstance() {  }
+    public int getColor(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.getColor"); return 0; }
+    public int getLightCoords(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.getLightCoords"); return 0; }
+    public int getLightCoordsWithEmission(int p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.getLightCoordsWithEmission"); return 0; }
+    public int overlayCoords() { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.overlayCoords"); return 0; }
+    public void setColor(int p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.setColor"); }
+    public void setLightCoords(int p0, int p1) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.setLightCoords"); }
+    public void setColor(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.setColor"); }
+    public void setLightCoords(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.setLightCoords"); }
+    public void setOverlayCoords(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.setOverlayCoords"); }
+    public void multiplyColor(int p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.multiplyColor"); }
+    public void scaleColor(float p0) { kiln.Missing.called("com.mojang.blaze3d.vertex.QuadInstance.scaleColor"); }
 }

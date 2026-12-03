@@ -3,8 +3,9 @@
 
 package net.minecraft.core.component.predicates;
 
-public class WritableBookPredicate {
-    protected WritableBookPredicate() {}
+public record WritableBookPredicate(java.util.Optional<net.minecraft.advancements.predicates.CollectionPredicate<net.minecraft.server.network.Filterable<java.lang.String>, net.minecraft.core.component.predicates.WritableBookPredicate.PagePredicate>> pages) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.component.WritableBookContent> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.WritableBookContent> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.WritableBookPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.component.WritableBookContent p0) { kiln.Missing.called("net.minecraft.core.component.predicates.WritableBookPredicate.matches"); return false; }
     public static record PagePredicate(java.lang.String contents) implements java.util.function.Predicate<net.minecraft.server.network.Filterable<java.lang.String>> {
         public boolean test(net.minecraft.server.network.Filterable<java.lang.String> p0) { kiln.Missing.called("net.minecraft.core.component.predicates.WritableBookPredicate.PagePredicate.test"); return false; }
     }

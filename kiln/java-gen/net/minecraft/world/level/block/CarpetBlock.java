@@ -5,5 +5,6 @@ package net.minecraft.world.level.block;
 
 public class CarpetBlock extends net.minecraft.world.level.block.Block {
     public CarpetBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
+    protected boolean canSurvive(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.LevelReader p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.level.block.CarpetBlock.canSurvive"); return false; }
     protected CarpetBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

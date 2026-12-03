@@ -3,8 +3,9 @@
 
 package net.minecraft.core.component.predicates;
 
-public class AttributeModifiersPredicate {
-    protected AttributeModifiersPredicate() {}
+public record AttributeModifiersPredicate(java.util.Optional<net.minecraft.advancements.predicates.CollectionPredicate<net.minecraft.world.item.component.ItemAttributeModifiers.Entry, net.minecraft.core.component.predicates.AttributeModifiersPredicate.EntryPredicate>> modifiers) implements net.minecraft.advancements.predicates.SingleComponentItemPredicate<net.minecraft.world.item.component.ItemAttributeModifiers> {
+    public net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.ItemAttributeModifiers> componentType() { kiln.Missing.called("net.minecraft.core.component.predicates.AttributeModifiersPredicate.componentType"); return null; }
+    public boolean matches(net.minecraft.world.item.component.ItemAttributeModifiers p0) { kiln.Missing.called("net.minecraft.core.component.predicates.AttributeModifiersPredicate.matches"); return false; }
     public static record EntryPredicate(java.util.Optional<net.minecraft.core.HolderSet<net.minecraft.world.entity.ai.attributes.Attribute>> attribute, java.util.Optional<net.minecraft.resources.Identifier> id, net.minecraft.advancements.predicates.MinMaxBounds.Doubles amount, java.util.Optional<net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation> operation, java.util.Optional<net.minecraft.world.entity.EquipmentSlotGroup> slot) implements java.util.function.Predicate<net.minecraft.world.item.component.ItemAttributeModifiers.Entry> {
         public boolean test(net.minecraft.world.item.component.ItemAttributeModifiers.Entry p0) { kiln.Missing.called("net.minecraft.core.component.predicates.AttributeModifiersPredicate.EntryPredicate.test"); return false; }
     }

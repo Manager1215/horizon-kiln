@@ -5,11 +5,26 @@ package net.minecraft.world.entity.animal.wolf;
 
 public class Wolf extends net.minecraft.world.entity.TamableAnimal implements net.minecraft.world.entity.NeutralMob {
     public Wolf(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.wolf.Wolf> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.core.Holder<net.minecraft.world.entity.animal.wolf.WolfVariant> getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.get"); return null; }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.readAdditionalSaveData"); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.finalizeSpawn"); return null; }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.aiStep"); }
+    public void die(net.minecraft.world.damagesource.DamageSource p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.die"); }
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.damagesource.DamageSource p1, float p2) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.hurtServer"); return false; }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.handleEntityEvent"); }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.isFood"); return false; }
     public long getPersistentAngerEndTime() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.getPersistentAngerEndTime"); return 0L; }
     public void setPersistentAngerEndTime(long p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.setPersistentAngerEndTime"); }
     public void startPersistentAngerTimer() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.startPersistentAngerTimer"); }
+    public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getPersistentAngerTarget() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.getPersistentAngerTarget"); return null; }
+    public void setPersistentAngerTarget(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.setPersistentAngerTarget"); }
     public net.minecraft.world.item.DyeColor getCollarColor() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.getCollarColor"); return null; }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    public boolean canBeLeashed() { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.canBeLeashed"); return false; }
+    public static boolean checkWolfSpawnRules(net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.wolf.Wolf> p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.core.BlockPos p3, net.minecraft.util.RandomSource p4) { kiln.Missing.called("net.minecraft.world.entity.animal.wolf.Wolf.checkWolfSpawnRules"); return false; }
     protected Wolf() { super(); }
 }

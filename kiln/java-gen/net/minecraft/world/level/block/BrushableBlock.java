@@ -10,5 +10,6 @@ public class BrushableBlock extends net.minecraft.world.level.block.BaseEntityBl
     public net.minecraft.world.level.block.Block getTurnsInto() { kiln.Missing.called("net.minecraft.world.level.block.BrushableBlock.getTurnsInto"); return null; }
     public net.minecraft.sounds.SoundEvent getBrushSound() { kiln.Missing.called("net.minecraft.world.level.block.BrushableBlock.getBrushSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
     public net.minecraft.sounds.SoundEvent getBrushCompletedSound() { kiln.Missing.called("net.minecraft.world.level.block.BrushableBlock.getBrushCompletedSound"); return new net.minecraft.sounds.SoundEvent((net.minecraft.resources.Identifier) null, (java.util.Optional) null); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.DUSTED); }
     protected BrushableBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

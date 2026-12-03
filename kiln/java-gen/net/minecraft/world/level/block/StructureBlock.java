@@ -7,5 +7,6 @@ public class StructureBlock extends net.minecraft.world.level.block.BaseEntityBl
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.level.block.state.properties.StructureMode> MODE = net.minecraft.world.level.block.state.properties.BlockStateProperties.STRUCTUREBLOCK_MODE;
     public StructureBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.StructureBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.StructureBlock.MODE); }
     protected StructureBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }

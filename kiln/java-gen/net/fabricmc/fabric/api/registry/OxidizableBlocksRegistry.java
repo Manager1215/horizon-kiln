@@ -6,5 +6,6 @@ package net.fabricmc.fabric.api.registry;
 public class OxidizableBlocksRegistry {
     public static void registerNextStage(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage"); }
     public static void registerWaxable(net.minecraft.world.level.block.Block p0, net.minecraft.world.level.block.Block p1) { kiln.Missing.called("net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWaxable"); }
+    public static void registerWeatheringCopperBlocks(net.minecraft.world.level.block.WeatheringCopperCollection<net.minecraft.world.level.block.Block> p0) { kiln.Missing.called("net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWeatheringCopperBlocks"); }
     protected OxidizableBlocksRegistry() {  }
 }

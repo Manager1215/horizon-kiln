@@ -9,6 +9,7 @@ public class LayeredRegistryAccess<T> {
     public net.minecraft.core.RegistryAccess.Frozen composite;
     public LayeredRegistryAccess(java.util.List<T> p0) {  }
     public net.minecraft.core.RegistryAccess.Frozen getLayer(T p0) { kiln.Missing.called("net.minecraft.core.LayeredRegistryAccess.getLayer"); return null; }
+    public net.minecraft.core.RegistryAccess.Frozen getAccessForLoading(T p0) { kiln.Missing.called("net.minecraft.core.LayeredRegistryAccess.getAccessForLoading"); return null; }
     public net.minecraft.core.LayeredRegistryAccess<T> replaceFrom(T p0, net.minecraft.core.RegistryAccess.Frozen... p1) { kiln.Missing.called("net.minecraft.core.LayeredRegistryAccess.replaceFrom"); return this; }
     public net.minecraft.core.RegistryAccess.Frozen compositeAccess() { kiln.Missing.called("net.minecraft.core.LayeredRegistryAccess.compositeAccess"); return null; }
     protected LayeredRegistryAccess() {  }

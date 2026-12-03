@@ -10,6 +10,7 @@ public class Objective {
     public java.lang.String getName() { kiln.Missing.called("net.minecraft.world.scores.Objective.getName"); return null; }
     public net.minecraft.world.scores.criteria.ObjectiveCriteria getCriteria() { kiln.Missing.called("net.minecraft.world.scores.Objective.getCriteria"); return null; }
     public net.minecraft.network.chat.Component getDisplayName() { kiln.Missing.called("net.minecraft.world.scores.Objective.getDisplayName"); return null; }
+    public net.minecraft.network.chat.numbers.NumberFormat numberFormatOrDefault(net.minecraft.network.chat.numbers.NumberFormat p0) { kiln.Missing.called("net.minecraft.world.scores.Objective.numberFormatOrDefault"); return null; }
     public void setDisplayName(net.minecraft.network.chat.Component p0) { kiln.Missing.called("net.minecraft.world.scores.Objective.setDisplayName"); }
     public net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType getRenderType() { kiln.Missing.called("net.minecraft.world.scores.Objective.getRenderType"); return null; }
     public void setRenderType(net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType p0) { kiln.Missing.called("net.minecraft.world.scores.Objective.setRenderType"); }

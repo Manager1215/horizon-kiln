@@ -4,6 +4,16 @@
 package com.mojang.renderpearl.api.commands;
 
 public record RenderPassDescriptor(java.util.function.Supplier<java.lang.String> label, java.util.List<com.mojang.renderpearl.api.commands.RenderPassDescriptor.Attachment<java.util.Optional<org.joml.Vector4fc>>> colorAttachments, com.mojang.renderpearl.api.commands.RenderPassDescriptor.Attachment<java.util.OptionalDouble> depthAttachment, com.mojang.renderpearl.api.commands.RenderPass.RenderArea renderArea) {
+    public static com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder builder(java.util.function.Supplier<java.lang.String> p0) { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.builder"); return new com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder(); }
     public static record Attachment<T>(com.mojang.renderpearl.api.textures.GpuTextureView textureView, T clearValue) {
+    }
+    public static class Builder {
+        public com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder withColorAttachment(com.mojang.renderpearl.api.textures.GpuTextureView p0, java.util.Optional<org.joml.Vector4fc> p1) { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder.withColorAttachment"); return this; }
+        public com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder withUnusedColorAttachment() { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder.withUnusedColorAttachment"); return this; }
+        public com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder withDepthAttachment(com.mojang.renderpearl.api.textures.GpuTextureView p0) { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder.withDepthAttachment"); return this; }
+        public com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder withDepthAttachment(com.mojang.renderpearl.api.textures.GpuTextureView p0, java.util.OptionalDouble p1) { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder.withDepthAttachment"); return this; }
+        public com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder withRenderArea(com.mojang.renderpearl.api.commands.RenderPass.RenderArea p0) { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder.withRenderArea"); return this; }
+        public com.mojang.renderpearl.api.commands.RenderPassDescriptor build() { kiln.Missing.called("com.mojang.renderpearl.api.commands.RenderPassDescriptor.Builder.build"); return new com.mojang.renderpearl.api.commands.RenderPassDescriptor((java.util.function.Supplier) null, (java.util.List) null, (com.mojang.renderpearl.api.commands.RenderPassDescriptor.Attachment) null, (com.mojang.renderpearl.api.commands.RenderPass.RenderArea) null); }
+        protected Builder() {  }
     }
 }

@@ -4,6 +4,34 @@
 package net.minecraft.client.renderer;
 
 public class Sheets {
+    public static final net.minecraft.resources.Identifier SHULKER_SHEET = net.minecraft.resources.Identifier.withDefaultNamespace("textures/atlas/shulker_boxes.png");
+    public static final net.minecraft.resources.Identifier BANNER_SHEET = net.minecraft.resources.Identifier.withDefaultNamespace("textures/atlas/banner_patterns.png");
+    public static final net.minecraft.resources.Identifier CHEST_SHEET = net.minecraft.resources.Identifier.withDefaultNamespace("textures/atlas/chest.png");
+    public static final net.minecraft.resources.Identifier GUI_SHEET = net.minecraft.resources.Identifier.withDefaultNamespace("textures/atlas/gui.png");
+    public static final net.minecraft.client.renderer.SpriteMapper BLOCKS_MAPPER = new net.minecraft.client.renderer.SpriteMapper((net.minecraft.resources.Identifier) null, (java.lang.String) null);
+    public static final net.minecraft.client.renderer.SpriteMapper BLOCK_ENTITIES_MAPPER = new net.minecraft.client.renderer.SpriteMapper((net.minecraft.resources.Identifier) null, (java.lang.String) null);
+    public static final net.minecraft.client.renderer.SpriteMapper BANNER_MAPPER = new net.minecraft.client.renderer.SpriteMapper((net.minecraft.resources.Identifier) null, (java.lang.String) null);
+    public static final net.minecraft.client.renderer.SpriteMapper CHEST_MAPPER = new net.minecraft.client.renderer.SpriteMapper((net.minecraft.resources.Identifier) null, (java.lang.String) null);
+    public static final net.minecraft.client.renderer.SpriteMapper DECORATED_POT_MAPPER = new net.minecraft.client.renderer.SpriteMapper((net.minecraft.resources.Identifier) null, (java.lang.String) null);
+    public static final net.minecraft.client.resources.model.sprite.SpriteId DEFAULT_SHULKER_TEXTURE_LOCATION = new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.client.resources.model.sprite.SpriteId BANNER_BASE = new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.client.resources.model.sprite.SpriteId DECORATED_POT_BASE = new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.client.resources.model.sprite.SpriteId DECORATED_POT_SIDE = new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
+    public static final net.minecraft.client.resources.model.sprite.SpriteId ENDER_CHEST_LOCATION = new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null);
     public Sheets() {  }
     public static net.minecraft.client.renderer.rendertype.RenderType cutoutBlockItemSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.cutoutBlockItemSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType cutoutBlockItemGlintSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.cutoutBlockItemGlintSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType cutoutBlockItemGlintSpecialSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.cutoutBlockItemGlintSpecialSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType cutoutItemSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.cutoutItemSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType cutoutItemGlintSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.cutoutItemGlintSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType cutoutItemGlintSpecialSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.cutoutItemGlintSpecialSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType translucentItemSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.translucentItemSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType translucentItemGlintSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.translucentItemGlintSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType translucentItemGlintSpecialSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.translucentItemGlintSpecialSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType translucentBlockItemSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.translucentBlockItemSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType translucentBlockItemGlintSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.translucentBlockItemGlintSheet"); return null; }
+    public static net.minecraft.client.renderer.rendertype.RenderType translucentBlockItemGlintSpecialSheet() { kiln.Missing.called("net.minecraft.client.renderer.Sheets.translucentBlockItemGlintSpecialSheet"); return null; }
+    public static net.minecraft.client.resources.model.sprite.SpriteId getShulkerBoxSprite(net.minecraft.world.item.DyeColor p0) { kiln.Missing.called("net.minecraft.client.renderer.Sheets.getShulkerBoxSprite"); return new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null); }
+    public static net.minecraft.client.resources.model.sprite.SpriteId getBannerSprite(net.minecraft.core.Holder<net.minecraft.world.level.block.entity.BannerPattern> p0) { kiln.Missing.called("net.minecraft.client.renderer.Sheets.getBannerSprite"); return new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null); }
+    public static net.minecraft.client.resources.model.sprite.SpriteId chooseSprite(net.minecraft.client.renderer.blockentity.state.ChestRenderState.ChestMaterialType p0, net.minecraft.world.level.block.state.properties.ChestType p1) { kiln.Missing.called("net.minecraft.client.renderer.Sheets.chooseSprite"); return new net.minecraft.client.resources.model.sprite.SpriteId((net.minecraft.resources.Identifier) null, (net.minecraft.resources.Identifier) null); }
 }

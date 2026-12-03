@@ -4,7 +4,14 @@
 package net.minecraft.client.gui.screens;
 
 public class ConfirmScreen extends net.minecraft.client.gui.screens.Screen {
+    protected net.minecraft.client.gui.layouts.LinearLayout layout;
+    protected net.minecraft.client.gui.components.Button noButton;
     public ConfirmScreen(it.unimi.dsi.fastutil.booleans.BooleanConsumer p0, net.minecraft.network.chat.Component p1, net.minecraft.network.chat.Component p2) { super(p1); }
     public ConfirmScreen(it.unimi.dsi.fastutil.booleans.BooleanConsumer p0, net.minecraft.network.chat.Component p1, net.minecraft.network.chat.Component p2, net.minecraft.network.chat.Component p3, net.minecraft.network.chat.Component p4) { super(p1); }
+    protected void init() { kiln.Missing.called("net.minecraft.client.gui.screens.ConfirmScreen.init"); }
+    protected void addButtons(net.minecraft.client.gui.layouts.LinearLayout p0) { kiln.Missing.called("net.minecraft.client.gui.screens.ConfirmScreen.addButtons"); }
+    public void setDelay(int p0) { kiln.Missing.called("net.minecraft.client.gui.screens.ConfirmScreen.setDelay"); }
+    public void tick() { kiln.Missing.called("net.minecraft.client.gui.screens.ConfirmScreen.tick"); }
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.screens.ConfirmScreen.keyPressed"); return false; }
     protected ConfirmScreen() { super((net.minecraft.network.chat.Component) null); }
 }

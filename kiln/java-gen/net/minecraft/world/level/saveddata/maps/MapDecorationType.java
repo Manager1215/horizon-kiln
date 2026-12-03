@@ -4,4 +4,5 @@
 package net.minecraft.world.level.saveddata.maps;
 
 public record MapDecorationType(net.minecraft.resources.Identifier assetId, boolean showOnItemFrame, boolean trackCount) {
+    public static final com.mojang.serialization.Codec<net.minecraft.core.Holder<net.minecraft.world.level.saveddata.maps.MapDecorationType>> CODEC = kiln.Constants.codec("net.minecraft.world.level.saveddata.maps.MapDecorationType.CODEC");
 }

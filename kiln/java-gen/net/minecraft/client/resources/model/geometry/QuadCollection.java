@@ -4,6 +4,13 @@
 package net.minecraft.client.resources.model.geometry;
 
 public class QuadCollection {
-    public java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> getAll() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.QuadCollection.getAll"); return null; }
+    public java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> getQuads(net.minecraft.core.Direction p0) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.QuadCollection.getQuads"); return new java.util.ArrayList<>(); }
+    public java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> getAll() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.QuadCollection.getAll"); return new java.util.ArrayList<>(); }
     protected QuadCollection() {  }
+    public static class Builder {
+        public Builder() {  }
+        public net.minecraft.client.resources.model.geometry.QuadCollection.Builder addCulledFace(net.minecraft.core.Direction p0, net.minecraft.client.resources.model.geometry.BakedQuad p1) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.QuadCollection.Builder.addCulledFace"); return this; }
+        public net.minecraft.client.resources.model.geometry.QuadCollection.Builder addUnculledFace(net.minecraft.client.resources.model.geometry.BakedQuad p0) { kiln.Missing.called("net.minecraft.client.resources.model.geometry.QuadCollection.Builder.addUnculledFace"); return this; }
+        public net.minecraft.client.resources.model.geometry.QuadCollection build() { kiln.Missing.called("net.minecraft.client.resources.model.geometry.QuadCollection.Builder.build"); return new net.minecraft.client.resources.model.geometry.QuadCollection(); }
+    }
 }

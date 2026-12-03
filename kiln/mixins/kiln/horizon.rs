@@ -31,6 +31,19 @@ use horizon_world::registry::{BlockRegistry, BlockStateId};
 use horizon_world::snbt_text::to_snbt;
 
 use crate::game::kiln as m;
+
+/// What Kiln can tell of the Horizon this game is (D-340): the commit in the name of the folder Horizon's launcher
+/// installed this build in ([`m::horizon_from_path`]), and the native hook points' version Horizon declares (the
+/// line the launcher reads too, `game/native_hooks.rs`). A module can't read the source's `.horizon-revision` (an
+/// `include_str!` is refused: modules are self-contained), and no Nightly the launcher builds on a player's computer
+/// sets `HORIZON_NIGHTLY` or `HORIZON_COMMIT` (only Horizon's CI does).
+pub(super) fn horizon_build() -> (Option<String>, u32) {
+    let program = std::env::current_exe().ok();
+    (
+        program.as_deref().and_then(m::horizon_from_path),
+        super::native_hooks::NATIVE_HOOKS_API,
+    )
+}
 use crate::game::kiln_jvm::Play;
 
 /// The attributes a server call carries: the ones Kiln's Java mods read so far.
@@ -68,6 +81,8 @@ thread_local! {
     static CLICK_TAKEN: RefCell<HashMap<u128, u64>> = RefCell::new(HashMap::new());
     /// The window's thread: how many messages its chat had when Kiln last looked, or last wrote its own lines there.
     static CHAT_SEEN: Cell<Option<u64>> = const { Cell::new(None) };
+    /// Whether the chat was seen holding more than the game's 100 messages (D-307), logged once.
+    static CHAT_OVER_100: Cell<bool> = const { Cell::new(false) };
     /// The window's thread: the system toasts the Java mods showed, as Horizon's own toasts, each with its token.
     static TOASTS: RefCell<Vec<(String, horizon_client::toasts::SystemToast)>> = const { RefCell::new(Vec::new()) };
     /// The server's thread: each player as they were at their last tick, by their entity's id, with the game time
@@ -102,10 +117,26 @@ pub(super) fn snapshot(game: &mut crate::game::Game<'_>) -> m::Snapshot {
     let players = if game.native_player().is_some() { listed(game) } else { Vec::new() };
     let game = &*game;
     // Taken in a world or not: what came while Java had no world isn't news in the next one.
-    let (messages, message_components) = new_messages(game);
+    let (messages, message_components, message_arrivals) = new_messages(game);
     // On the title screen `title` is set; travelling between dimensions, Horizon has no player but no title.
     let connected = game.title.is_none();
     if !connected {
+        // Out of the world: the mods' tints answered for it (D-304) are another world's in the next.
+        if horizon_client::mesher::gap_tints::kinds() != 0 {
+            horizon_client::mesher::gap_tints::clear();
+        }
+        // Out of the world: drips that landed there are no one's to hear now (D-304).
+        if horizon_client::particles::gap_drips::is_on() {
+            horizon_client::particles::gap_drips::take_landed(horizon_client::particles::gap_drips::KEPT);
+        }
+        // Out of the world: what was taken there is no one's to hear of now (D-304).
+        if crate::game::gap_pickups::is_on() {
+            crate::game::gap_pickups::take(crate::game::gap_pickups::KEPT);
+        }
+        // Out of the world: no rain to play there (D-304).
+        if horizon_client::audio::gap_rain_sounds::is_on() {
+            horizon_client::audio::gap_rain_sounds::take(horizon_client::audio::gap_rain_sounds::KEPT);
+        }
         m::forget_server_advancements();
         SERVER_SEEN.set(0);
     }
@@ -134,13 +165,15 @@ pub(super) fn snapshot(game: &mut crate::game::Game<'_>) -> m::Snapshot {
         main_stack: stack_text(game.inventory.get(game.selected).unwrap_or(&None)),
         off_stack: stack_text(&game.offhand),
     });
+    let (advancements, advancement_rows) = window_advancements(game).unzip();
     m::Snapshot {
         connected,
         in_world: true,
         paused: game.pause,
         game_time: game.world.game_time.max(0) as u64,
         dimension: player.dimension.to_owned(),
-        advancements: window_advancements(game),
+        advancements,
+        advancement_rows,
         player: window_player,
         equipment: equipment(game),
         hud_hidden: game.ui.hide_gui,
@@ -149,6 +182,7 @@ pub(super) fn snapshot(game: &mut crate::game::Game<'_>) -> m::Snapshot {
             players,
             messages,
             message_components,
+            message_arrivals,
             ..window_state(game)
         },
         keys: mod_bindings(game),
@@ -285,11 +319,12 @@ fn keep_chosen_keys(game: &mut crate::game::Game<'_>) {
 
 /// The messages that came to the window's chat since the last call, oldest first, as plain text: a player's (the
 /// game makes theirs a `chat.type.*` translation) or the game's; and each one's component as JSON (D-211). None the
-/// first time: those were there before.
-fn new_messages(game: &crate::game::Game<'_>) -> (Vec<(bool, String)>, Vec<String>) {
+/// first time: those were there before. And each one's arrival number in the chat (D-307: `chat_replace` names a
+/// message by it).
+fn new_messages(game: &crate::game::Game<'_>) -> (Vec<(bool, String)>, Vec<String>, Vec<u64>) {
     let chat = &game.ui.chat;
     let Some(seen) = CHAT_SEEN.replace(Some(chat.received)) else {
-        return (Vec::new(), Vec::new());
+        return (Vec::new(), Vec::new(), Vec::new());
     };
     // The chat keeps the last hundred.
     let n = chat.received.saturating_sub(seen).min(100) as usize;
@@ -305,9 +340,19 @@ fn new_messages(game: &crate::game::Game<'_>) -> (Vec<(bool, String)>, Vec<Strin
         .map(|(c, text)| (player(c), text))
         .collect();
     let mut json: Vec<String> = components.iter().take(messages.len()).map(|c| c.to_string()).collect();
+    // D-307: once, when the chat holds more than the game's 100 messages (a mod raised the cap): the try's proof.
+    if chat.received > 100 && !CHAT_OVER_100.get() && chat.recent_lines(101).len() > 100 {
+        CHAT_OVER_100.set(true);
+        log::info!("Kiln: the chat holds more than 100 messages (horizon-gaps chat, D-307)");
+    }
+    // The newest is the chat's `received - 1`-th.
+    let mut arrivals: Vec<u64> = (0..messages.len() as u64)
+        .map(|k| chat.received.saturating_sub(1 + k))
+        .collect();
     messages.reverse();
     json.reverse();
-    (messages, json)
+    arrivals.reverse();
+    (messages, json, arrivals)
 }
 
 /// After Kiln wrote its own lines to the window's chat, which had `before` messages then: they aren't messages that
@@ -328,6 +373,7 @@ pub(super) fn chat_count(game: &crate::game::Game<'_>) -> u64 {
 /// changed or removed one of the game's (D-218). Java makes them a tick late: the first frames show Horizon's lines
 /// alone, and the window asks again while the tooltip shows.
 pub(super) fn tooltip(stack: &ItemStack, lines: &mut Vec<(Text, u32)>) {
+    listen_to_tooltip_boxes();
     let key = to_snbt(&item_to_nbt(stack));
     let (made, ask) = m::tooltip(&key);
     if ask {
@@ -346,6 +392,82 @@ pub(super) fn tooltip(stack: &ItemStack, lines: &mut Vec<(Text, u32)>) {
         lines.truncate(1);
     }
     lines.extend(made.lines.iter().map(|line| (text(line), u32::MAX)));
+}
+
+/// The window: the size of the picture under an item's tooltip (`native_tooltip_component`), as Java's mods drew it
+/// for the stack a tick late (ShulkerBoxTooltip's preview, D-304): asked for with its lines (`tooltip`), so the
+/// first frames show none.
+pub(super) fn tooltip_component(stack: &ItemStack, size: &mut Option<[f32; 2]>) {
+    if let Some(image) = m::tooltip_image(&to_snbt(&item_to_nbt(stack))) {
+        *size = Some(image.size);
+    }
+}
+
+/// The window: that picture drawn with its top left at `origin` (`native_tooltip_component_draw`), as it was
+/// measured.
+pub(super) fn tooltip_component_draw(
+    game: &crate::game::Game<'_>,
+    stack: &ItemStack,
+    batch: &mut horizon_client::hud::HudBatch,
+    origin: [f32; 2],
+) {
+    if let Some(image) = m::tooltip_image(&to_snbt(&item_to_nbt(stack))) {
+        draw_ops(game, batch, &m::shifted(&image.ops, origin));
+    }
+}
+
+thread_local! {
+    /// The window's thread: whether Kiln draws item tooltips' boxes through horizon-gaps' `tooltips` (D-304), once.
+    static TOOLTIP_BOXES_HEARD: Cell<bool> = const { Cell::new(false) };
+    /// The window's thread: whether Kiln said it drew a Java mod's tooltip box (once).
+    static TOOLTIP_BOX_SAID: Cell<bool> = const { Cell::new(false) };
+}
+
+/// The window, as an item's tooltip shows: Kiln draws the tooltips' boxes once a mod's mixin goes into the game's
+/// (`GuiGraphicsExtractor.tooltip`, `TooltipRenderUtil.extractTooltipBackground`: Legendary Tooltips through Iceberg,
+/// D-304). Until then the module asks no one.
+fn listen_to_tooltip_boxes() {
+    if !TOOLTIP_BOXES_HEARD.with(Cell::get) && m::bridged("gap_tooltip_frame") {
+        crate::game::gap_tooltips::listen(tooltip_box);
+        TOOLTIP_BOXES_HEARD.with(|h| h.set(true));
+    }
+}
+
+/// horizon-gaps' `tooltips`: the box of the tooltip of `stack` around its text area `rect` (`[x, y, w, h]`), as the
+/// game's `GuiGraphicsExtractor.tooltip` draws it in Java with the mods' mixins in it (kiln/TooltipFrame.java: Iceberg's
+/// colours and gradients, Legendary Tooltips' frame and shadow), for a text area of Horizon's size; Horizon's own box
+/// while Java hasn't answered (the first frames) and where the mods changed nothing of it. Horizon draws the lines over
+/// it after.
+fn tooltip_box(
+    game: &crate::game::Game<'_>,
+    stack: &ItemStack,
+    batch: &mut horizon_client::hud::HudBatch,
+    rect: [f32; 4],
+) -> bool {
+    if !(game.native_on(m::ID) && game.native_window() && m::bridged("gap_tooltip_frame")) {
+        return false;
+    }
+    let key = to_snbt(&item_to_nbt(stack));
+    let (w, h) = (rect[2].round() as i32, rect[3].round() as i32);
+    let (ops, ask) = m::tooltip_frame(&key, w, h);
+    if ask {
+        m::hook("gap_tooltip_frame", &[key.clone(), w.to_string(), h.to_string()]);
+    }
+    let Some(ops) = ops else {
+        return false;
+    };
+    if !TOOLTIP_BOX_SAID.with(|s| s.replace(true)) {
+        let sprites = ops
+            .iter()
+            .filter(|op| matches!(op, crate::game::kiln_jvm::HudOp::Sprite { .. }))
+            .count();
+        log::info!(
+            "Kiln: drew a Java mod's tooltip box ({} ops, {sprites} sprites) for {key} (D-304)",
+            ops.len()
+        );
+    }
+    draw_ops(game, batch, &m::shifted(&ops, [rect[0], rect[1]]));
+    true
 }
 
 /// A mod's line in the window's chat with its style, from vanilla's JSON (`m::take_chat_components`): as
@@ -367,10 +489,116 @@ pub(super) fn chat_component(game: &mut crate::game::Game<'_>, component: serde_
     );
 }
 
+/// D-307: what the Java mods' code changed of the chat (kiln/ChatLook.java), set in horizon-gaps `chat`
+/// (gap_chat.rs): `chat_history` "<messages> <lines>" and `chat_recent` "<sent>" (the caps More Chat History raises),
+/// `chat_indicator` 1, 0 or - (a mod's `GuiMessage.Line.tag` answering none: the bar hidden; - gives the setting
+/// back), `chat_intro` "<ms>:<dx>:<dy>:<opacity>,..." (Chat Animation's, empty for none), `chat_replace`
+/// "<arrival>\u{1f}<component JSON>" (a message's content as the mods' code made it as it joined the chat: Chat
+/// Heads' head before the sender).
+fn chat_look(game: &mut crate::game::Game<'_>, key: &str, value: &str) {
+    use horizon_client::chat::gap_chat;
+    let number = |s: &str| s.trim().parse::<usize>().ok().filter(|n| *n > 0);
+    match key {
+        "chat_history" => {
+            let mut caps = value.split(' ').map(number);
+            if let (Some(Some(messages)), Some(Some(lines))) = (caps.next(), caps.next()) {
+                gap_chat::set_history(messages, lines);
+                log::info!("Kiln: the chat keeps {messages} messages and {lines} lines (a mod's code, D-307)");
+            }
+        }
+        "chat_recent" => {
+            if let Some(recent) = number(value) {
+                gap_chat::set_recent_history(recent);
+                log::info!("Kiln: the chat keeps {recent} sent messages (a mod's code, D-307)");
+            }
+        }
+        "chat_indicator" => {
+            let hidden = match value {
+                "1" => Some(true),
+                "0" => Some(false),
+                _ => None,
+            };
+            gap_chat::set_indicator_hidden(hidden);
+            log::info!("Kiln: the chat's indicator bar {hidden:?} over the setting (a mod's code, D-307)");
+        }
+        "chat_intro" => {
+            let points = gap_chat::IntroPoint::parse_list(value);
+            let first = points.first().map(|p| (p.dx, p.dy, p.opacity));
+            // The last point that differs from the settled line: how long the intro takes.
+            let settled = points.last().map(|p| (p.dx, p.dy, p.opacity));
+            let length = points
+                .iter()
+                .rev()
+                .find(|p| Some((p.dx, p.dy, p.opacity)) != settled)
+                .map_or(0.0, |p| p.age_ms);
+            log::info!(
+                "Kiln: a new chat line comes in over {length} ms from {first:?} (a mod's code, D-307)"
+            );
+            gap_chat::set_intro(points);
+        }
+        "chat_replace" => {
+            let Some((arrival, json)) = value.split_once('\u{1f}') else {
+                return;
+            };
+            let (Ok(arrival), Ok(component)) =
+                (arrival.parse::<u64>(), serde_json::from_str::<serde_json::Value>(json))
+            else {
+                return;
+            };
+            let content = horizon_client::component::to_text(&component, &mut |s| Text::literal(s))
+                .with_component(component);
+            if gap_chat::replace(&mut game.ui.chat, &game.gui.atlas, arrival, content) {
+                log::info!("Kiln: chat message {arrival} changed by a mod's code (D-307): {json}");
+            } else {
+                log::info!("Kiln: a mod changed chat message {arrival}, which the chat no longer has");
+            }
+        }
+        _ => {}
+    }
+}
+
+/// A sound the Java mods played in the level, said once for each sound in Kiln's log (a try reads it: Drip Sounds'
+/// drips, D-304).
+fn played_once(id: &str) {
+    thread_local! {
+        static SAID: std::cell::RefCell<std::collections::HashSet<String>> =
+            std::cell::RefCell::new(std::collections::HashSet::new());
+    }
+    SAID.with(|said| {
+        if said.borrow_mut().insert(id.to_owned()) {
+            log::info!("Kiln: a Java mod played the sound {id} in the level (said once)");
+        }
+    });
+}
+
+/// D-367: the Java mods' own particle types' sprite sets (`particle_set`), given to Horizon's particle engine through
+/// horizon-gaps `particles` once each frame's picture is named in the GUI atlas (kiln_sprites' sheet); again after the
+/// atlas was built anew, whose engine forgot them.
+fn particle_sets(game: &mut crate::game::Game<'_>) {
+    use horizon_client::particles::gap_particles;
+    for (name, frames) in crate::game::kiln_sprites::particle_sets() {
+        if gap_particles::has_set(&game.particles, &name) {
+            continue;
+        }
+        let sprites: Option<Vec<_>> = frames
+            .iter()
+            .map(|(frame, translucent)| {
+                game.gui.atlas.sprites.get(frame).map(|rect| (frame.clone(), *rect, *translucent))
+            })
+            .collect();
+        if let Some(sprites) = sprites
+            && gap_particles::add_set(&mut game.particles, &name, &sprites)
+        {
+            log::info!("Kiln: Horizon draws the Java mod's particle {name} ({} frames)", sprites.len());
+        }
+    }
+}
+
 /// What the Java mods played for the window's player: a sound (in the level, or the player's own), a particle (one of
 /// the game's simple ones, near the player), a system toast (drawn by `draw_toasts`).
 pub(super) fn play(game: &mut crate::game::Game<'_>, played: Vec<Play>) {
-    use horizon_client::particles::{ParticleOptions, ParticleType};
+    use horizon_client::particles::{ParticleOptions, ParticleType, gap_particles};
+    particle_sets(game);
     for play in played {
         match play {
             Play::Sound {
@@ -381,6 +609,8 @@ pub(super) fn play(game: &mut crate::game::Game<'_>, played: Vec<Play>) {
             } => {
                 if !game.native_play_local_sound(&id, at, volume, pitch, 0) {
                     log::info!("Kiln: a Java mod's sound {id} isn't one the game plays");
+                } else {
+                    played_once(&id);
                 }
             }
             Play::Sound {
@@ -394,16 +624,21 @@ pub(super) fn play(game: &mut crate::game::Game<'_>, played: Vec<Play>) {
                 }
             }
             Play::Particle { id, at, velocity } => {
-                let Some(ty) = ParticleType::from_name(&id) else {
-                    log::info!("Kiln: a Java mod's particle {id} isn't one Horizon draws");
-                    continue;
+                // One of the game's types, or a mod's own whose sprite set Kiln gave the engine (D-367).
+                let options = match ParticleType::from_name(&id) {
+                    Some(ty) => ParticleOptions::simple(ty),
+                    None if gap_particles::has_set(&game.particles, &id) => ParticleOptions::named(id.clone()),
+                    None => {
+                        log::info!("Kiln: a Java mod's particle {id} isn't one Horizon draws");
+                        continue;
+                    }
                 };
                 // As vanilla's particle engine: none more than 32 blocks from the camera.
                 let near = game.native_player().is_some_and(|p| {
                     (at[0] - p.x).powi(2) + (at[1] - p.y).powi(2) + (at[2] - p.z).powi(2) <= 1024.0
                 });
                 if near && velocity.iter().all(|v| v.is_finite()) {
-                    game.particles.add(&ParticleOptions::simple(ty), at, velocity);
+                    game.particles.add(&options, at, velocity);
                 }
             }
             Play::Toast {
@@ -534,8 +769,10 @@ fn window_state(game: &crate::game::Game<'_>) -> m::WindowState {
         gui_scale: game.settings.gui_scale,
         gamma: game.settings.gamma,
         show_subtitles: game.settings.show_subtitles,
+        advanced_tooltips: game.settings.file.bool("advancedItemTooltips"),
         left_handed: game.settings.main_hand_left,
         language: game.settings.language.clone(),
+        language_shown: horizon_client::lang::code(),
         held: held_keys(game),
         difficulty: horizon_client::title::DIFFICULTIES[usize::from(game.ui.difficulty) & 3].to_owned(),
         cursor: game.native_cursor(),
@@ -545,6 +782,10 @@ fn window_state(game: &crate::game::Game<'_>) -> m::WindowState {
             .into_iter()
             .map(|(x, z)| (x, z, chunk_blocks(game, x, z)))
             .collect(),
+        tint_columns: tint_columns(game),
+        drips: drips(),
+        pickups: pickups(),
+        rain_sounds: rain_sounds(),
         effects: game
             .potions
             .effects
@@ -626,10 +867,27 @@ fn window_state(game: &crate::game::Game<'_>) -> m::WindowState {
     state.mobs = mobs
         .into_iter()
         .take(m::MOBS_SENT)
-        .map(|(_, m)| (m.id, m.kind.id.to_string(), [m.position.x, m.position.y, m.position.z]))
+        .map(|(_, m)| {
+            // The maximum is the attribute's value (its modifiers in), as the game's getMaxHealth; the health is never
+            // above it (a summoned mob's starts at the default 20 on Horizon's client, D-321).
+            let max = horizon_client::mobs::finalize::max_health(m);
+            (m.id, m.kind.id.to_string(), [m.position.x, m.position.y, m.position.z], [m.health.min(max), max])
+        })
         .collect();
     state.light = game.native_light(at);
     state.biome = game.biome_name_at(p.position).unwrap_or_default();
+    // The living mount ridden (D-304): the HUD's mods read its health and whether it jumps.
+    state.mount = game.mount_index().map(|i| {
+        let mob = &game.mobs[i];
+        (
+            mob.attrs.max_health,
+            mob.health,
+            game.jumpable_mount(),
+            game.mount.jump_scale,
+        )
+    });
+    // Paddling a boat (D-304): the hands are busy, and Boat Item View's mixin keeps them up.
+    state.rowing = game.hands_busy();
     // Vanilla's armour value: the `minecraft:armor` modifiers (added values) of the armour worn, in its slot.
     let slots = ["head", "chest", "legs", "feet"];
     state.armor = game
@@ -720,12 +978,28 @@ fn window_state(game: &crate::game::Game<'_>) -> m::WindowState {
             ))
         }));
     }
-    // Single player's world folder, by name, as the integrated server last said it (D-167).
+    // The stack on the cursor, as slot 99 (D-306): Java's mirror of the open menu holds it, as the game's client.
+    if let Some(stack) = &game.carried {
+        state.inventory.push((
+            99,
+            m::Worn {
+                slot: "inventory",
+                item: tick_item(stack),
+                count: stack.count,
+                damage: stack.damage,
+                max_damage: items.get(&stack.item).map_or(0, |i| i.max_damage),
+            },
+        ));
+    }
+    // Single player's world folder, as the integrated server last said it: its name (D-167) and its path (D-327).
     if state.single_player {
-        state.level = game
+        let dir = game
             .native_world_dir()
-            .and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
-            .unwrap_or_else(|| LEVEL_ID.lock().unwrap_or_else(|e| e.into_inner()).clone());
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or_else(|| LEVEL_DIR.lock().unwrap_or_else(|e| e.into_inner()).clone());
+        let path = std::path::Path::new(&dir);
+        state.level = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        state.world = dir;
     }
     state
 }
@@ -770,8 +1044,8 @@ fn open_station_cells(game: &crate::game::Game<'_>) -> Option<Vec<Option<ItemSta
     }
 }
 
-/// The integrated server's world folder's name, for the window's tick (`level`, D-167).
-static LEVEL_ID: Mutex<String> = Mutex::new(String::new());
+/// The integrated server's world folder, for the window's tick (`level`, its name, D-167; `world`, D-327).
+static LEVEL_DIR: Mutex<String> = Mutex::new(String::new());
 
 thread_local! {
     /// The menu each guest had open at the end of their last turn on the integrated server (D-166, D-167). A Java
@@ -1250,8 +1524,9 @@ fn own_uuid(game: &crate::game::Game<'_>) -> u128 {
     }
 }
 
-/// The window's list of made advancements, when it may have changed: the server's when it publishes one.
-fn window_advancements(game: &crate::game::Game<'_>) -> Option<Vec<String>> {
+/// The window's made advancements and advancement rows (D-333), when they may have changed: the server's when it
+/// publishes them.
+fn window_advancements(game: &crate::game::Game<'_>) -> Option<(Vec<String>, Vec<Vec<String>>)> {
     let mut seen = SERVER_SEEN.get();
     let from_server = m::server_advancements(&mut seen);
     SERVER_SEEN.set(seen);
@@ -1261,7 +1536,7 @@ fn window_advancements(game: &crate::game::Game<'_>) -> Option<Vec<String>> {
     made_advancements(&game.adv.tree, &game.adv.progress)
 }
 
-/// The single-player server's tick: it publishes the player's made advancements when they change. The server
+/// The single-player server's tick: it publishes the player's advancements when they change. The server
 /// keeps each connected player's progress with the player (`lan_actions.rs` swaps it into `adv` only while
 /// acting for them); single player has one. With several players, it publishes nothing.
 pub(super) fn publish_server_advancements(game: &crate::game::Game<'_>) {
@@ -1271,30 +1546,70 @@ pub(super) fn publish_server_advancements(game: &crate::game::Game<'_>) {
     let [player] = host.hub.guests.as_slice() else {
         return;
     };
-    if let Some(made) = made_advancements(&game.adv.tree, &player.advancements) {
-        m::publish_server_advancements(made);
+    if let Some((made, rows)) = made_advancements(&game.adv.tree, &player.advancements) {
+        m::publish_server_advancements(made, rows);
     }
 }
 
-/// Every advancement of `tree` made in `progress` (recipes left out), when that may have changed since this
-/// thread's last call.
+/// Every advancement of `tree` made in `progress` (recipes left out), and every one's row for Java's
+/// `ClientAdvancements` (D-333: `advancement_row`), when that may have changed since this thread's last call.
 fn made_advancements(
     tree: &horizon_client::advancements::Tree,
     progress: &horizon_client::advancements::Progress,
-) -> Option<Vec<String>> {
+) -> Option<(Vec<String>, Vec<Vec<String>>)> {
     let granted = progress.criteria.values().map(|c| c.len()).sum();
     let key = (tree.list.len(), granted);
     if ADVANCEMENTS.get() == Some(key) {
         return None;
     }
     ADVANCEMENTS.set(Some(key));
-    Some(
-        tree.list
-            .iter()
-            .filter(|a| !a.id.starts_with("minecraft:recipes/") && progress.done(a))
-            .map(|a| a.id.clone())
-            .collect(),
-    )
+    // Every namespace's recipe advancements left out (`techreborn:recipes/...`: Tech Reborn has 2,600).
+    let recipe = |id: &str| id.split_once(':').map_or(id, |(_, path)| path).starts_with("recipes/");
+    let kept = || tree.list.iter().filter(move |a| !recipe(&a.id));
+    Some((
+        kept().filter(|a| progress.done(a)).map(|a| a.id.clone()).collect(),
+        kept().map(|a| advancement_row(a, progress)).collect(),
+    ))
+}
+
+/// An advancement as Java's `ClientAdvancements` gets it (a row of `advt`, D-333): id, parent (empty for a root), the
+/// requirements and the criteria granted (JSON lists); with a display, then its icon's item, title and description
+/// (each as JSON and as the text it reads), frame (`task`, `goal`, `challenge`), background texture (empty for none)
+/// and three flags (`1`/`0`: show a toast, announce in chat, hidden).
+fn advancement_row(
+    a: &horizon_client::advancements::Advancement,
+    progress: &horizon_client::advancements::Progress,
+) -> Vec<String> {
+    use horizon_client::advancements::Frame;
+    let text = |v: &serde_json::Value| {
+        horizon_client::component::to_text(v, &mut |s| Text::literal(s)).plain()
+    };
+    let granted: Vec<&String> =
+        progress.criteria.get(&a.id).map(|m| m.keys().collect()).unwrap_or_default();
+    let mut row = vec![
+        a.id.clone(),
+        a.parent.clone().unwrap_or_default(),
+        serde_json::to_string(&a.requirements).unwrap_or_default(),
+        serde_json::to_string(&granted).unwrap_or_default(),
+    ];
+    if let Some(d) = &a.display {
+        let frame = match d.frame {
+            Frame::Task => "task",
+            Frame::Goal => "goal",
+            Frame::Challenge => "challenge",
+        };
+        row.extend([
+            d.icon.clone(),
+            d.title.to_string(),
+            text(&d.title),
+            d.description.to_string(),
+            text(&d.description),
+            frame.to_owned(),
+            d.background.clone().unwrap_or_default(),
+            [d.show_toast, d.announce, d.hidden].map(|f| if f { '1' } else { '0' }).iter().collect(),
+        ]);
+    }
+    row
 }
 
 /// The game font's width of each character up to U+04FF (Latin and Cyrillic), in GUI pixels; 0 for control
@@ -1357,6 +1672,16 @@ fn stack_text(stack: &Option<ItemStack>) -> String {
         .as_ref()
         .map(|s| to_snbt(&item_to_nbt(s)))
         .unwrap_or_default()
+}
+
+/// What a block drops, for `Block.getDrops` (D-291): each stack that is something as SNBT, U+001E between them.
+fn block_drops_text(drops: &[ItemStack]) -> String {
+    drops
+        .iter()
+        .filter(|s| &*s.item != "minecraft:air" && s.count > 0)
+        .map(|s| to_snbt(&item_to_nbt(s)))
+        .collect::<Vec<_>>()
+        .join("\u{1e}")
 }
 
 /// A stack a mod's code gave back (SNBT); None for nothing or for what isn't one, logged.
@@ -1695,6 +2020,9 @@ fn ask_game(game: &crate::game::Game<'_>, what: &[String]) -> String {
     if let Some(answer) = ask_world(game, what) {
         return answer;
     }
+    if let Some(answer) = ask_items(game, what) {
+        return answer;
+    }
     answer(
         game.pack.assets.registry,
         |[x, y, z]| game.world.block(x, y, z),
@@ -1903,6 +2231,20 @@ fn ask_tables(game: &crate::game::Game<'_>, what: &[String]) -> Option<String> {
             );
             Some((repaired.max(0.0) as i64).to_string())
         }
+        // `Block.getDrops`: what the block state drops by its loot table, mined with `held` (SNBT, `-` for nothing), as
+        // the game draws it (D-291): each stack's SNBT, U+001E between them; empty for nothing or a state Horizon
+        // doesn't have.
+        [kind, state, held] if kind == "block_drops" => {
+            let registry = game.pack.assets.registry;
+            let Some(id) = resolve_state(registry, BlockStateId(0), state) else {
+                return Some(String::new());
+            };
+            let held = if held == "-" { None } else { stack_from_text(held) };
+            let seed = (game.world.game_time as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ u64::from(id.0);
+            let mut random = horizon_core::random::LegacyRandom::new(seed as i64);
+            let drops = items.block_drops(registry, id, held.as_ref(), &mut random);
+            Some(block_drops_text(&drops))
+        }
         // A game item's own: its durability and how many stack (`max_damage max_stack_size`).
         [kind, item] if kind == "item" => items
             .get(item.as_str())
@@ -1987,6 +2329,12 @@ fn ask_sky(game: &crate::game::Game<'_>, what: &[String]) -> Option<String> {
 /// None for other questions.
 fn ask_world(game: &crate::game::Game<'_>, what: &[String]) -> Option<String> {
     match what {
+        // A game rule of the world (`GameRules.get`, D-359): `<as a boolean> <as an integer>`, empty for a name
+        // Horizon's rules don't have (a mod's own rule keeps its default).
+        [kind, id] if kind == "gamerule" => {
+            let rules = &game.ui.rules;
+            Some(rules.get(id).map_or_else(String::new, |_| format!("{} {}", rules.bool(id), rules.int(id))))
+        }
         [kind, clock] if kind == "clock" => Some(if clock == "minecraft:overworld" {
             let c = &game.ui.clock;
             format!("{} {} {}", game.world.day_time, c.rate, c.paused)
@@ -2097,6 +2445,10 @@ pub(super) fn right_click_block(
     face: [i32; 3],
     canceled: &mut bool,
 ) {
+    // The click, for the block's change it makes in this tick: BlockStateBase.useWithoutItem then (D-296).
+    if m::bridged("block_changed") && let Some(player) = acting_now(game) {
+        DOOR_CLICK.with(|c| c.set(Some((player.uuid, pos, face, game.world.game_time))));
+    }
     // ServerPlayerGameMode.useItemOn for the mods' mixins in it (D-229), before the block's use and the item's: one
     // that cancels it at its head takes the click. The acting player, as at their last tick.
     if !*canceled && m::bridged("right_click_block") && let Some(player) = acting_now(game) {
@@ -2125,8 +2477,16 @@ pub(super) fn right_click_block(
         *canceled = true;
         return;
     }
+    // A Java mod's item with a use on blocks (`Item.useOn`, D-255) in the clicking hand: Java is asked too.
+    let held = match game.hand {
+        Hand::Main => game.inventory.get(game.selected).and_then(Option::as_ref),
+        Hand::Off => game.offhand.as_ref(),
+    };
+    let used_on = held.is_some_and(|stack| m::hears(&format!("use_on:{}", stack.item)));
     if *canceled
-        || !(modded(registry, state).is_some_and(|id| m::block_does(id, "use")) || m::hears("use_block"))
+        || !(modded(registry, state).is_some_and(|id| m::block_does(id, "use"))
+            || m::hears("use_block")
+            || used_on)
     {
         return;
     }
@@ -2146,6 +2506,7 @@ pub(super) fn right_click_block(
         &text,
         face,
         hand,
+        used_on,
         &player,
         &mut |what| ask_game(game, what),
     ) else {
@@ -2414,7 +2775,9 @@ fn apply_in_level(level: &mut crate::game::GameLevel<'_>, ticks: &mut Ticks, out
             | m::Effect::Fluid { .. }
             | m::Effect::Data { .. }
             | m::Effect::Net { .. }
-            | m::Effect::Clock { .. }) => {
+            | m::Effect::TellTo { .. }
+            | m::Effect::Clock { .. }
+            | m::Effect::Summon { .. }) => {
                 pend(dimension_name(level.dimension), vec![effect])
             }
             other => log::info!("Kiln: {other:?} isn't done in a block's tick yet"),
@@ -2456,6 +2819,22 @@ pub(super) fn apply_back(game: &mut crate::game::Game<'_>) {
             "show_subtitles" => {
                 game.settings.show_subtitles = value == "1";
                 settings = true;
+            }
+            // D-251: a mod's LanguageManager.setSelected, as Horizon's language screen loads one (the text, the chat
+            // wrapped again); the options' language stays the player's, as vanilla's setSelected leaves it.
+            "language" => {
+                let known = !value.is_empty()
+                    && value.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+                    && game
+                        .options
+                        .resources
+                        .join(format!("assets/minecraft/lang/{value}.json"))
+                        .is_file();
+                if known {
+                    game.load_language(&value);
+                } else {
+                    log::info!("Kiln: a mod selected the language {value:?}, which the game hasn't");
+                }
             }
             // D-192: the brightness and the GUI scale, as Horizon's options screen sets them (`apply_settings`: the
             // renderer's lightmap and the HUD's scale). The brightness past the slider's 1 is a fullbright mod's, as
@@ -2599,6 +2978,27 @@ pub(super) fn apply_back(game: &mut crate::game::Game<'_>) {
                     log::warn!("Kiln: a mod's leaving the world failed: {e}");
                 }
             }
+            // D-251: a mod's click on the open menu (`MultiPlayerGameMode.handleContainerInput`, not a throw), as
+            // the player's own: predicted on this client's menu and sent to the server, in the mod's order.
+            "container_input" => container_input(game, &value),
+            // D-251: a mod's `handleCreativeModeItemAdd`: an inventory slot set in creative, as the creative screen
+            // sets one, sent to the server with the slots the screen changed.
+            "creative_slot" => creative_slot(game, &value),
+            // D-307: what the mods' code changed of the chat, through horizon-gaps `chat` (kiln/ChatLook.java).
+            "chat_history" | "chat_recent" | "chat_indicator" | "chat_intro" | "chat_replace" => {
+                chat_look(game, &key, &value)
+            }
+            // D-304: the tints the mods' resolvers give, through horizon-gaps `tints` (kiln/Tints.java).
+            "tints" => tints_on(game, &value),
+            "tint_column" => tint_column(game, &value),
+            // D-304: a mod's mixin is in FallAndLandParticle.postMoveUpdate (Drip Sounds): horizon-gaps `drips` on.
+            "drips" => drips_on(&value),
+            // D-304: a mod's mixin is in ClientPacketListener.handleTakeItemEntity (Pick Up Notifier): horizon-gaps
+            // `pickups` on.
+            "pickups" => pickups_on(&value),
+            // D-304: a mod's mixin is in ClientLevel.tickWeatherEffects' rain sound (CoolRain): horizon-gaps
+            // `rain-sounds` on, and Java plays the rain.
+            "rain_sounds" => rain_sounds_on(&value),
             other => log::warn!("Kiln: a mod changed {other}, which Kiln can't set in Horizon"),
         }
     }
@@ -2621,6 +3021,188 @@ pub(super) fn apply_back(game: &mut crate::game::Game<'_>) {
             }
         }
         Ok(None) => {}
+    }
+}
+
+/// D-304: the block columns horizon-gaps `tints` met without an answer of the mods' resolvers, for Java
+/// (kiln/Tints.java), as `WindowState::tint_columns` says; none while no mod changed a resolver. Another dimension
+/// forgets the answers of the last.
+fn tint_columns(game: &crate::game::Game<'_>) -> Vec<(u8, i32, i32, String)> {
+    use horizon_client::mesher::gap_tints;
+    thread_local! {
+        static DIMENSION: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
+    }
+    if gap_tints::kinds() == 0 {
+        return Vec::new();
+    }
+    let dimension = game.dim.id();
+    DIMENSION.with(|d| {
+        let mut d = d.borrow_mut();
+        if *d != dimension {
+            gap_tints::clear();
+            *d = dimension.to_owned();
+        }
+    });
+    gap_tints::take_wanted(16)
+        .into_iter()
+        .map(|w| {
+            let base = w
+                .base
+                .iter()
+                .map(|&c| if c == gap_tints::UNSET { "-".to_owned() } else { format!("{c:x}") })
+                .collect::<Vec<_>>()
+                .join(",");
+            (w.kind, w.chunk[0], w.chunk[1], base)
+        })
+        .collect()
+}
+
+/// D-304: `tints`, the kinds whose resolver a mod changed (bits: 1 grass, 2 foliage, 4 dry foliage, 8 water), on in
+/// horizon-gaps `tints`; every loaded section is built again for the mesher to ask, as a change of the biome blend.
+fn tints_on(game: &mut crate::game::Game<'_>, value: &str) {
+    use horizon_client::mesher::gap_tints;
+    let Ok(kinds) = value.trim().parse::<u8>() else {
+        return;
+    };
+    if kinds & 15 == gap_tints::kinds() {
+        return;
+    }
+    gap_tints::set_kinds(kinds);
+    log::info!("Kiln: the mods' resolvers tint blocks by position, kinds {kinds} (horizon-gaps tints, D-304)");
+    let context = game.worker_context();
+    game.clear_lod();
+    game.streaming.reload_resources(&mut game.world, context);
+}
+
+/// D-304: `tint_column`, "<kind> <chunk x> <chunk z> <Horizon's 256 colours> <the resolver's 256>" (hex, joined by
+/// `,`): the answer set in horizon-gaps `tints`, and the column's sections built again with it.
+fn tint_column(game: &mut crate::game::Game<'_>, value: &str) {
+    use horizon_client::mesher::gap_tints;
+    thread_local! {
+        static LOGGED: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    }
+    let mut parts = value.split(' ');
+    let (Some(kind), Some(x), Some(z), Some(base), Some(tint)) =
+        (parts.next(), parts.next(), parts.next(), parts.next(), parts.next())
+    else {
+        return;
+    };
+    let colours = |text: &str| -> Option<[u32; 256]> {
+        let list: Vec<u32> = text.split(',').map(|c| u32::from_str_radix(c, 16).ok()).collect::<Option<_>>()?;
+        list.try_into().ok()
+    };
+    let (Ok(kind), Ok(x), Ok(z), Some(base), Some(tint)) =
+        (kind.parse::<u8>(), x.parse::<i32>(), z.parse::<i32>(), colours(base), colours(tint))
+    else {
+        return;
+    };
+    if kind > gap_tints::WATER {
+        return;
+    }
+    gap_tints::set_column(kind, [x, z], &base, &tint);
+    // The first changed column of each kind: how many colours its blocks took, by position.
+    if LOGGED.get() & 1 << kind == 0 && base != tint {
+        LOGGED.set(LOGGED.get() | 1 << kind);
+        let mut colours = tint.to_vec();
+        colours.sort_unstable();
+        colours.dedup();
+        log::info!(
+            "Kiln: a mod's resolver tints column {x} {z} (kind {kind}): {:06x} becomes {:06x}, {} colours over its \
+             256 blocks (D-304)",
+            base[0],
+            tint[0],
+            colours.len()
+        );
+    }
+    for section in 0..game.world.layout().sections() {
+        game.world.dirty_sections.insert((x, section as i32, z));
+    }
+}
+
+/// D-304: the falling drips that landed since the last tick, from horizon-gaps `drips`, as `WindowState::drips`
+/// says: those Horizon played no sound for (the game's dripstone and honey drips have their own `postMoveUpdate`, so
+/// a mixin into `FallAndLandParticle`'s isn't run for them). None while no mod's mixin is there.
+fn drips() -> Vec<(u8, [f64; 3])> {
+    use horizon_client::particles::gap_drips;
+    if !gap_drips::is_on() {
+        return Vec::new();
+    }
+    gap_drips::take_landed(gap_drips::KEPT)
+        .into_iter()
+        .filter(|l| !l.sounded)
+        .map(|l| (l.fluid, l.at))
+        .collect()
+}
+
+/// D-304: `drips`, 1 when a mod's mixin is in `FallAndLandParticle.postMoveUpdate` (kiln/Drips.java), turns
+/// horizon-gaps `drips` on, 0 off.
+fn drips_on(value: &str) {
+    use horizon_client::particles::gap_drips;
+    let on = value.trim() == "1";
+    if on != gap_drips::is_on() {
+        gap_drips::set_on(on);
+        log::info!("Kiln: the mods hear where drips land: {on} (horizon-gaps drips, D-304)");
+    }
+}
+
+/// D-304: what was taken from the ground since the last tick, from horizon-gaps `pickups`, as `WindowState::pickups`
+/// says. None while no mod's mixin is in `ClientPacketListener.handleTakeItemEntity`.
+fn pickups() -> Vec<(u8, u32, Option<u32>, String, [f64; 3])> {
+    use crate::game::gap_pickups::{self, What};
+    if !gap_pickups::is_on() {
+        return Vec::new();
+    }
+    let taken = gap_pickups::take(gap_pickups::KEPT);
+    static SAID: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    if !taken.is_empty() && !SAID.swap(true, std::sync::atomic::Ordering::Relaxed) {
+        log::info!("Kiln: horizon-gaps pickups noted {} pickup(s) for the mods (D-304, said once)", taken.len());
+    }
+    taken
+        .into_iter()
+        .map(|t| {
+            let (kind, data) = match &t.what {
+                What::Item(stack) => (0, to_snbt(&item_to_nbt(stack))),
+                What::Orb(value) => (1, value.to_string()),
+                What::Arrow => (2, String::new()),
+                What::Trident(stack) => (3, to_snbt(&item_to_nbt(stack))),
+            };
+            (kind, t.entity, t.collector, data, t.at)
+        })
+        .collect()
+}
+
+/// D-304: `pickups`, 1 when a mod's mixin is in `ClientPacketListener.handleTakeItemEntity` (kiln/Pickups.java), turns
+/// horizon-gaps `pickups` on, 0 off.
+fn pickups_on(value: &str) {
+    use crate::game::gap_pickups;
+    let on = value.trim() == "1";
+    if on != gap_pickups::is_on() {
+        gap_pickups::set_on(on);
+        log::info!("Kiln: the mods hear what is taken from the ground: {on} (horizon-gaps pickups, D-304)");
+    }
+}
+
+/// D-304: the rain's sounds Horizon left out since the last tick, from horizon-gaps `rain-sounds`, as
+/// `WindowState::rain_sounds` says. None while no mod's mixin is in `ClientLevel.tickWeatherEffects`.
+fn rain_sounds() -> Vec<(bool, [f64; 3], f32, f32)> {
+    use horizon_client::audio::gap_rain_sounds;
+    if !gap_rain_sounds::is_on() {
+        return Vec::new();
+    }
+    gap_rain_sounds::take(gap_rain_sounds::KEPT)
+        .into_iter()
+        .map(|r| (r.event == gap_rain_sounds::RAIN_ABOVE, r.at, r.volume, r.pitch))
+        .collect()
+}
+
+/// D-304: `rain_sounds`, 1 when a mod's mixin is in `ClientLevel.tickWeatherEffects`' rain sound (kiln's
+/// ClientLevel), turns horizon-gaps `rain-sounds` on (Java plays the rain, through the mods' mixins), 0 off.
+fn rain_sounds_on(value: &str) {
+    use horizon_client::audio::gap_rain_sounds;
+    let on = value.trim() == "1";
+    if on != gap_rain_sounds::is_on() {
+        gap_rain_sounds::set_on(on);
+        log::info!("Kiln: the mods play the rain's sounds: {on} (horizon-gaps rain-sounds, D-304)");
     }
 }
 
@@ -2787,7 +3369,13 @@ pub(super) fn apply_pending(game: &mut crate::game::Game<'_>) {
             | m::Effect::Fluid { .. }
             | m::Effect::Data { .. }
             | m::Effect::Net { .. }
-            | m::Effect::Clock { .. } => apply(game, 0, &dimension, effect),
+            | m::Effect::TellTo { .. }
+            | m::Effect::Orb { .. }
+            | m::Effect::ItemEntity { .. }
+            | m::Effect::Pickup { .. }
+            | m::Effect::EntityData { .. }
+            | m::Effect::Clock { .. }
+            | m::Effect::Summon { .. } => apply(game, 0, &dimension, effect),
             other => log::info!("Kiln: {other:?} has no player to go to here"),
         }
     }
@@ -2912,7 +3500,7 @@ fn bridged_tick(game: &mut crate::game::Game<'_>) {
     let ticking = m::bridged("player_tick");
     // The hooks that name only a player's uuid or entity (a hit, a death, a pickup, an anvil) need the player as at
     // this tick.
-    let kept = ["living_incoming_damage", "player_died", "item_picked_up", "experience_orb_pickup", "prepare_anvil", "destroy_block", "use_item", "right_click_block"];
+    let kept = ["living_incoming_damage", "player_died", "item_picked_up", "experience_orb_pickup", "prepare_anvil", "destroy_block", "use_item", "right_click_block", "gap_portal_exit", "player_changed_dimension"];
     if mine.is_empty() && !ticking && !kept.iter().any(|hook| m::bridged(hook)) {
         return;
     }
@@ -2927,6 +3515,16 @@ fn bridged_tick(game: &mut crate::game::Game<'_>) {
         });
     }
     PLAYERS.with(|p| p.borrow_mut().insert(player.uuid, (player.clone(), game_time)));
+    // The window's own player: Horizon tells of a guest's move into another level only (native_player_changed_dimension,
+    // D-308), so their trip through a Nether portal ends at their first tick in the level entered.
+    let arrived = PORTAL_TRIPS.with(|t| {
+        let trips = t.borrow();
+        let trip = trips.get(&player.uuid).filter(|trip| trip.to == player.dimension)?;
+        Some((trip.from.clone(), trip.to.clone()))
+    });
+    if let Some((from, to)) = arrived {
+        changed_dimension(game, player.uuid, &from, &to);
+    }
     if !mine.is_empty() {
         apply_all(game, &player, m::Outcome { result: m::UseResult::Pass, effects: mine });
     }
@@ -2951,7 +3549,20 @@ pub(super) fn incoming_damage(
     amount: &mut f32,
     canceled: &mut bool,
 ) {
-    if *canceled || !m::bridged("living_incoming_damage") {
+    if *canceled {
+        return;
+    }
+    if m::bridged("living_death") {
+        // The hit's amount, for Fabric's ALLOW_DEATH if it leaves the entity dead (`living_death`).
+        LAST_HIT.with(|h| {
+            let mut h = h.borrow_mut();
+            if h.len() >= 1024 {
+                h.clear();
+            }
+            h.insert(entity, *amount);
+        });
+    }
+    if !m::bridged("living_incoming_damage") {
         return;
     }
     let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
@@ -3007,7 +3618,9 @@ pub(super) fn incoming_damage(
             | m::Effect::Container { .. }
             | m::Effect::Fluid { .. }
             | m::Effect::Data { .. }
-            | m::Effect::Net { .. }) => others.push(effect),
+            | m::Effect::Summon { .. }
+            | m::Effect::Net { .. }
+            | m::Effect::TellTo { .. }) => others.push(effect),
             effect => {
                 if let Some((p, _)) = &body
                     && let Ok(mut pending) = PLAYER_PENDING.lock()
@@ -3019,6 +3632,88 @@ pub(super) fn incoming_damage(
         }
     }
     let dimension = body.map_or_else(|| "minecraft:overworld".to_owned(), |(p, _)| p.dimension);
+    pend(&dimension, others);
+}
+
+thread_local! {
+    /// The server's thread: the last hit's amount each entity took (`living_incoming_damage`), before armour, as Fabric's
+    /// ALLOW_DEATH is given it; read once at the entity's death (`living_death`).
+    static LAST_HIT: RefCell<HashMap<i32, f32>> = RefCell::new(HashMap::new());
+}
+
+/// The integrated server: the health of entity `entity` of `kind` ran out (`native_living_death`, NeoForge's
+/// `LivingDeathEvent`: after armour and a totem, before Horizon kills it), of `damage_type` dealt by `attacker` (0 for
+/// none or a player): Fabric's `ServerLivingEntityEvents.ALLOW_DEATH` (`LivingEntity.kiln$keptAlive`, D-359), which the
+/// Fabric API asks in `hurtServer` once a hit leaves the entity dead. A listener that says no cancels the death:
+/// Horizon leaves the entity at 1 health. A player is as at their last tick; what the mods' code does to them is done at
+/// their next, and what it does to the world at the server's next tick.
+pub(super) fn living_death(
+    game: &mut crate::game::Game<'_>,
+    entity: u32,
+    kind: &str,
+    damage_type: &str,
+    attacker: u32,
+    cancel: &mut bool,
+) {
+    let amount = LAST_HIT.with(|h| h.borrow_mut().remove(&(entity as i32))).unwrap_or(0.0);
+    if *cancel || !m::bridged("living_death") {
+        return;
+    }
+    let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
+        return;
+    };
+    let body = if kind == "minecraft:player" {
+        // A player not ticked yet since the mods listened: Kiln has no player to hand them.
+        let Some(body) = BODIES.with(|b| b.borrow().get(&(entity as i32)).cloned()) else {
+            return;
+        };
+        Some(body)
+    } else {
+        None
+    };
+    let game_time = game.world.game_time.max(0) as u64;
+    let fields = [
+        entity.to_string(),
+        kind.to_owned(),
+        damage_type.to_owned(),
+        attacker.to_string(),
+        amount.to_string(),
+    ];
+    let player = body.as_ref().map(|(p, _)| p);
+    let Some(outcome) =
+        m::bridge(&world, game_time, "living_death", &fields, player, &mut |what| ask_game(game, what))
+    else {
+        return;
+    };
+    let mut others = Vec::new();
+    for effect in outcome.effects {
+        match effect {
+            m::Effect::Out { name, value } if name == "cancel" => *cancel |= value == "true",
+            m::Effect::Out { .. } => {}
+            effect @ (m::Effect::Block { .. }
+            | m::Effect::Drop { .. }
+            | m::Effect::Destroy { .. }
+            | m::Effect::Drops { .. }
+            | m::Effect::Schedule { .. }
+            | m::Effect::Sound { .. }
+            | m::Effect::BlockEntity { .. }
+            | m::Effect::Container { .. }
+            | m::Effect::Fluid { .. }
+            | m::Effect::Data { .. }
+            | m::Effect::Summon { .. }
+            | m::Effect::Net { .. }
+            | m::Effect::TellTo { .. }) => others.push(effect),
+            effect => {
+                if let Some((p, _)) = &body
+                    && let Ok(mut pending) = PLAYER_PENDING.lock()
+                    && pending.len() < 256
+                {
+                    pending.push((p.uuid, effect));
+                }
+            }
+        }
+    }
+    let dimension = body.map_or_else(|| game.dim.id().to_owned(), |(p, _)| p.dimension);
     pend(&dimension, others);
 }
 
@@ -3049,12 +3744,167 @@ pub(super) fn mob_killed(game: &mut crate::game::Game<'_>, entity: u32, kind: &s
     let Some((player, world, game_time)) = acting(game) else {
         return;
     };
-    let fields = [m::uuid_text(player.uuid), entity.to_string(), kind.to_owned()];
+    // Where the mob died, for the code that drops or spawns there (easeon-ss-xpbooster's orbs, D-243).
+    let pos = game
+        .native_entity(entity)
+        .and_then(|e| game.native_entity_position(e))
+        .unwrap_or(player.position);
+    let fields = [
+        m::uuid_text(player.uuid),
+        entity.to_string(),
+        kind.to_owned(),
+        pos[0].to_string(),
+        pos[1].to_string(),
+        pos[2].to_string(),
+    ];
     if let Some(outcome) =
         m::bridge(&world, game_time, "mob_killed", &fields, Some(&player), &mut |what| ask_game(game, what))
     {
         apply_all(game, &player, outcome);
     }
+}
+
+/// The integrated server: entity `entity` of `kind` joins the server level `dimension` at `pos`
+/// (`native_entity_join_level`): the game's `ServerLevel.addFreshEntity`, for the mods' mixins in it (D-243); one that
+/// cancels it at its head keeps the entity out (easeon-ss-batbegone's bats). Vanilla adds a player, and an entity
+/// loaded with its chunk, another way: they aren't handed on. What the mods' code does to the world is done at the
+/// server's next tick.
+pub(super) fn entity_join_level(
+    game: &mut crate::game::Game<'_>,
+    dimension: &str,
+    entity: u32,
+    kind: &str,
+    pos: [f64; 3],
+    loaded_from_disk: bool,
+    canceled: &mut bool,
+) {
+    if *canceled || loaded_from_disk || kind == "minecraft:player" || !m::bridged("entity_join_level") {
+        return;
+    }
+    let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
+        return;
+    };
+    let game_time = game.world.game_time.max(0) as u64;
+    let fields = [
+        dimension.to_owned(),
+        entity.to_string(),
+        kind.to_owned(),
+        pos[0].to_string(),
+        pos[1].to_string(),
+        pos[2].to_string(),
+    ];
+    let Some(outcome) =
+        m::bridge(&world, game_time, "entity_join_level", &fields, None, &mut |what| ask_game(game, what))
+    else {
+        return;
+    };
+    let mut others = Vec::new();
+    for effect in outcome.effects {
+        match effect {
+            m::Effect::Out { name, value } if name == "canceled" => *canceled |= value == "1",
+            m::Effect::Out { .. } => {}
+            effect => others.push(effect),
+        }
+    }
+    pend(dimension, others);
+}
+
+thread_local! {
+    /// The server's thread: the last player click on a block (`right_click_block`), the player's uuid, the block, the
+    /// face and the game time, for the change it makes in the same tick (`block_changed`, D-296).
+    static DOOR_CLICK: Cell<Option<(u128, [i32; 3], [i32; 3], i64)>> = const { Cell::new(None) };
+    /// The server's thread: a door's use waiting for its other half to change (D-296): the other half's block and the
+    /// game time, then the click's player, block and face and the clicked half's state before and after.
+    static DOOR_HALF: RefCell<Option<([i32; 3], i64, u128, [i32; 3], [i32; 3], String, String)>> =
+        const { RefCell::new(None) };
+}
+
+/// The integrated server: the block at `pos` changed from `old` to `new` (`native_block_changed`). When a player's
+/// click changed it in this tick, the game's `BlockStateBase.useWithoutItem` with the state before as `this`, for the
+/// mods' mixins at its return (D-296: Serilum's Double Doors opens the door's pair); what they do to the world is done
+/// at the server's next tick. Every other change costs one look at the click noted.
+pub(super) fn block_changed(
+    level: &crate::game::GameLevel<'_>,
+    dimension: LevelDimension,
+    pos: BlockPos,
+    old: BlockStateId,
+    new: BlockStateId,
+) {
+    let here = [pos.x, pos.y, pos.z];
+    // A door's other half: the use is the game's now, with both halves as it left them.
+    let half = DOOR_HALF.with(|d| d.borrow_mut().take_if(|w| w.0 == here && w.1 == level.game_time()));
+    if let Some((_, _, uuid, at, face, before, after)) = half {
+        use_without_item(level, dimension, uuid, at, face, before, after);
+        return;
+    }
+    let Some((uuid, at, face, time)) = DOOR_CLICK.with(Cell::get) else {
+        return;
+    };
+    if at != here || time != level.game_time() || !m::bridged("block_changed") {
+        return;
+    }
+    DOOR_CLICK.with(|c| c.set(None));
+    let (before, after) = (state_text(level.registry, old), state_text(level.registry, new));
+    // A door: Horizon changes the clicked half, then the other; the game's use returns with both changed, which is
+    // what the mods' mixins at its return read (Double Doors reads the lower half's `open`).
+    if before.contains("hinge=") {
+        let other = if before.contains("half=upper") {
+            pos.y - 1
+        } else if before.contains("half=lower") {
+            pos.y + 1
+        } else {
+            pos.y
+        };
+        if other != pos.y {
+            DOOR_HALF.with(|d| *d.borrow_mut() = Some(([pos.x, other, pos.z], time, uuid, at, face, before, after)));
+            return;
+        }
+    }
+    use_without_item(level, dimension, uuid, at, face, before, after);
+}
+
+/// `block_changed`'s call of the game's `BlockStateBase.useWithoutItem`: the click of player `uuid` on block `at`'s
+/// face `face` changed it from `before` to `after` (D-296).
+fn use_without_item(
+    level: &crate::game::GameLevel<'_>,
+    dimension: LevelDimension,
+    uuid: u128,
+    at: [i32; 3],
+    face: [i32; 3],
+    before: String,
+    after: String,
+) {
+    let Some((player, game_time)) = PLAYERS.with(|p| p.borrow().get(&uuid).cloned()) else {
+        return;
+    };
+    let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
+        return;
+    };
+    let dimension = dimension_name(dimension);
+    let fields = [at[0].to_string(), at[1].to_string(), at[2].to_string(), face_name(face).to_owned(), before, after];
+    let Some(outcome) =
+        m::bridge(&world, game_time, "block_changed", &fields, Some(&player), &mut |what| ask_level(level, what))
+    else {
+        return;
+    };
+    // The world's effects; what the mods' code does to the player (a swing) waits for no one.
+    let world_effects = outcome
+        .effects
+        .into_iter()
+        .filter(|effect| {
+            matches!(
+                effect,
+                m::Effect::Block { .. }
+                    | m::Effect::Drop { .. }
+                    | m::Effect::Destroy { .. }
+                    | m::Effect::Drops { .. }
+                    | m::Effect::Schedule { .. }
+                    | m::Effect::Sound { .. }
+                    | m::Effect::BlockEntity { .. }
+            )
+        })
+        .collect();
+    pend(dimension, world_effects);
 }
 
 /// The integrated server: a hook of Horizon's for player `uuid` with no acting player at hand (a pickup, in the level's
@@ -3088,7 +3938,8 @@ fn player_row(game: &mut crate::game::Game<'_>, hook: &str, uuid: u128, fields: 
             | m::Effect::BlockEntity { .. }
             | m::Effect::Container { .. }
             | m::Effect::Data { .. }
-            | m::Effect::Net { .. }) => others.push(effect),
+            | m::Effect::Net { .. }
+            | m::Effect::TellTo { .. }) => others.push(effect),
             effect => {
                 if let Ok(mut pending) = PLAYER_PENDING.lock()
                     && pending.len() < 256
@@ -3126,26 +3977,322 @@ pub(super) fn item_picked_up(
 /// The integrated server: player `uuid` touches experience orb `orb` in `dimension`, worth `value` (`count` merged
 /// into it; `native_experience_orb_pickup`): `ExperienceOrb.playerTouch`, for the mods' mixins in it (D-200); one that
 /// cancels it leaves the orb.
+///
+/// A mod's code that discarded the orb in it took it whole (Clumps, D-296): Horizon then gives all its points at once
+/// (a clump's, Kiln's count, when its orbs' values differ) and removes it, rather than one orb's at each touch.
 pub(super) fn experience_orb_pickup(
     game: &mut crate::game::Game<'_>,
     uuid: u128,
     dimension: &str,
     orb: u32,
-    value: u32,
-    count: u32,
+    value: &mut u32,
+    count: &mut u32,
     canceled: &mut bool,
 ) {
     if *canceled {
         return;
     }
-    let fields = [m::uuid_text(uuid), dimension.to_owned(), orb.to_string(), value.to_string(), count.to_string()];
-    *canceled |= skipped(&player_row(game, "experience_orb_pickup", uuid, &fields));
+    let key = (dimension.to_owned(), orb);
+    let clump = CLUMPS.with(|c| c.borrow().get(&key).copied());
+    let points = clump.unwrap_or(u64::from(*value) * u64::from(*count)).min(i32::MAX as u64) as u32;
+    // The orb as the mods' code sees it: a clump is one orb of all its points.
+    let (seen_value, seen_count) = if clump.is_some() { (points, 1) } else { (*value, *count) };
+    let fields =
+        [m::uuid_text(uuid), dimension.to_owned(), orb.to_string(), seen_value.to_string(), seen_count.to_string()];
+    let outs = player_row(game, "experience_orb_pickup", uuid, &fields);
+    let taken = outs.iter().any(|(name, v)| name == "taken" && v == "true");
+
+    if skipped(&outs) && taken {
+        // Horizon gives `value` once and takes one off the count: one orb of all the points goes at once. What the
+        // mod's code gave the player in Java is the same, set at their next tick.
+        *value = points.max(1);
+        *count = 1;
+        CLUMPS.with(|c| c.borrow_mut().remove(&key));
+        return;
+    }
+    *canceled |= skipped(&outs);
+}
+
+thread_local! {
+    /// The server's thread: the orbs the mods' mixins merged although their values differ (Clumps, D-296), by
+    /// dimension and id, with all their points. Horizon counts a merged orb as `count` orbs of its own value.
+    static CLUMPS: RefCell<HashMap<(String, u32), u64>> = RefCell::new(HashMap::new());
+}
+
+/// The integrated server: whether experience orb `into` (worth `into_value`) takes `from` in (worth `from_value`;
+/// 0 a spawning orb), Horizon's answer in `can_merge` (`native_experience_orb_can_merge`): the game's
+/// `ExperienceOrb.canMerge`, for the mods' mixins in it (D-296); what they answer is Horizon's.
+pub(super) fn experience_orb_can_merge(
+    game: &mut crate::game::Game<'_>,
+    dimension: &str,
+    into: u32,
+    from: u32,
+    into_value: u32,
+    from_value: u32,
+    can_merge: &mut bool,
+) {
+    if !m::bridged("experience_orb_can_merge") {
+        return;
+    }
+    let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
+        return;
+    };
+    let game_time = game.world.game_time.max(0) as u64;
+    let fields = [
+        dimension.to_owned(),
+        into.to_string(),
+        from.to_string(),
+        into_value.to_string(),
+        from_value.to_string(),
+        if *can_merge { "1" } else { "0" }.to_owned(),
+    ];
+    let Some(outcome) =
+        m::bridge(&world, game_time, "experience_orb_can_merge", &fields, None, &mut |what| ask_game(game, what))
+    else {
+        return;
+    };
+    let mut others = Vec::new();
+    for effect in outcome.effects {
+        match effect {
+            m::Effect::Out { name, value } if name == "can_merge" => *can_merge = value == "true",
+            m::Effect::Out { .. } => {}
+            effect => others.push(effect),
+        }
+    }
+    pend(dimension, others);
+}
+
+/// The integrated server: orb `into` takes `from` in (`native_experience_orb_merge`, after `can_merge` said yes).
+/// When the mods' mixins merged orbs of different values, Horizon would count the merged ones as orbs of `into`'s
+/// value: Kiln keeps the clump's points, which its pickup gives (D-296).
+pub(super) fn experience_orb_merge(
+    game: &mut crate::game::Game<'_>,
+    dimension: &str,
+    into: u32,
+    from: u32,
+    from_value: u32,
+    canceled: &mut bool,
+) {
+    if *canceled || !m::bridged("experience_orb_can_merge") || dimension != game.dim.id() {
+        return;
+    }
+    let orb = |id: u32| game.orbs.iter().find(|o| o.id == id).map(|o| (o.value, o.count));
+    let Some((into_value, into_count)) = orb(into) else {
+        return;
+    };
+    let (from_value, from_count) = if from == 0 { (from_value, 1) } else { orb(from).unwrap_or((from_value, 1)) };
+    CLUMPS.with(|c| {
+        let mut clumps = c.borrow_mut();
+        if clumps.len() > 4096 {
+            // Orbs that despawned or left with their chunk: the count starts over rather than grow.
+            clumps.clear();
+        }
+        let into_points = clumps
+            .remove(&(dimension.to_owned(), into))
+            .unwrap_or(u64::from(into_value) * u64::from(into_count));
+        let from_points = clumps
+            .remove(&(dimension.to_owned(), from))
+            .filter(|_| from != 0)
+            .unwrap_or(u64::from(from_value) * u64::from(from_count));
+        let points = into_points + from_points;
+
+        // Horizon adds `from`'s count to `into`'s, each worth `into`'s value.
+        if points != u64::from(into_value) * u64::from(into_count.saturating_add(from_count)) {
+            clumps.insert((dimension.to_owned(), into), points);
+        }
+    });
 }
 
 thread_local! {
     /// The player whose anvil result Horizon just worked out (`native_prepare_anvil`), for the station's next step on
     /// this thread, where its menu's inputs are at hand (`anvil-result`, D-202).
     static ANVIL_PREPARED: Cell<Option<u128>> = const { Cell::new(None) };
+}
+
+thread_local! {
+    /// The server's thread: whether Kiln listens to horizon-gaps' modules in its bundle (D-296), once.
+    static GAPS_HEARD: Cell<bool> = const { Cell::new(false) };
+}
+
+/// The integrated server, each player tick: Kiln listens to horizon-gaps' modules once a mod's mixin needs them
+/// (D-296). Until then the modules ask no one (one lock a tick).
+fn listen_to_gaps() {
+    if GAPS_HEARD.with(Cell::get) {
+        return;
+    }
+    let mut heard = false;
+    if m::bridged("gap_mob_pickup") {
+        crate::game::gap_mob_persistence::listen(mob_pickup);
+        heard = true;
+    }
+    // portal-exit (D-308): the portal a player goes in by, for ServerPlayer.teleport's call as the move ends, and the
+    // exit the mods' mixins in NetherPortalBlock.getExitPortal give.
+    let (arrival, exit) = (m::bridged("player_changed_dimension"), m::bridged("gap_portal_exit"));
+    if arrival || exit {
+        crate::game::gap_portal_exit::listen_departure(portal_departure);
+        heard = true;
+    }
+    if exit {
+        crate::game::gap_portal_exit::listen_exit(portal_exit);
+    }
+    if heard {
+        GAPS_HEARD.with(|h| h.set(true));
+    }
+}
+
+/// A player's trip through a Nether portal, as horizon-gaps' portal-exit told of it (D-308): the dimension left and the
+/// one entered, the portal block gone in by, and the player as at their last tick before it (in the level left).
+#[derive(Clone)]
+struct PortalTrip {
+    from: String,
+    to: String,
+    entry: [i32; 3],
+    left: Option<(m::PlayerSnapshot, u64)>,
+}
+
+thread_local! {
+    /// The server's thread: the trips through a Nether portal under way, by player, until their move ends.
+    static PORTAL_TRIPS: RefCell<HashMap<u128, PortalTrip>> = RefCell::new(HashMap::new());
+}
+
+/// horizon-gaps' `portal-exit`: `player` is about to go from `from` to `to` through the Nether portal block `entry`
+/// (D-308). Kept for the trip's exit and the end of the move.
+fn portal_departure(_game: &mut crate::game::Game<'_>, player: u128, from: &str, to: &str, entry: [i32; 3]) {
+    let left = PLAYERS.with(|p| p.borrow().get(&player).cloned());
+    PORTAL_TRIPS.with(|t| {
+        let mut trips = t.borrow_mut();
+        if trips.len() >= 64 {
+            trips.clear();
+        }
+        trips.insert(player, PortalTrip { from: from.to_owned(), to: to.to_owned(), entry, left });
+    });
+}
+
+/// horizon-gaps' `portal-exit`: where `traveller`'s trip into `entered` comes out (D-308). The game's
+/// `NetherPortalBlock.getExitPortal` for the mods' mixins in it, with the player as they left (their level, at the
+/// portal); its search finds nothing on the bridge, so a portal it gives after the mixins (NetherPortalFix's return
+/// portal) is the exit, else Horizon searches as before. The level in place is the one entered: the mods read its blocks.
+fn portal_exit(
+    game: &mut crate::game::Game<'_>,
+    traveller: u128,
+    entered: &str,
+    approximate: [i32; 3],
+    exit: &mut Option<[i32; 3]>,
+) {
+    if traveller == 0 || exit.is_some() || !m::bridged("gap_portal_exit") {
+        return;
+    }
+    let Some(trip) = PORTAL_TRIPS.with(|t| t.borrow().get(&traveller).cloned()) else {
+        return;
+    };
+    let Some((player, _)) = trip.left.clone().filter(|_| trip.to == entered) else {
+        return;
+    };
+    let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
+        return;
+    };
+    let ([ex, ey, ez], [ax, ay, az]) = (trip.entry, approximate);
+    let into_nether = if entered == "minecraft:the_nether" { "1" } else { "0" };
+    let fields = [entered.to_owned()]
+        .into_iter()
+        .chain([ex, ey, ez, ax, ay, az].map(|n| n.to_string()))
+        .chain([into_nether.to_owned()])
+        .collect::<Vec<_>>();
+    let game_time = game.world.game_time.max(0) as u64;
+    let Some(outcome) =
+        m::bridge(&world, game_time, "gap_portal_exit", &fields, Some(&player), &mut |what| ask_game(game, what))
+    else {
+        return;
+    };
+    let mut others = Vec::new();
+    for effect in outcome.effects {
+        match effect {
+            m::Effect::Out { name, value } if name == "exit" => {
+                let at: Vec<i32> = value.split(' ').filter_map(|n| n.parse().ok()).collect();
+                if let [x, y, z] = at[..] {
+                    log::info!("Kiln: a mod's mixin brings {} out of the portal at {x} {y} {z}", player.name);
+                    *exit = Some([x, y, z]);
+                }
+            }
+            m::Effect::Out { .. } => {}
+            effect => others.push(effect),
+        }
+    }
+    pend(entered, others);
+}
+
+/// The integrated server: `uuid`'s move from `from` into `to` ended (a guest's at `native_player_changed_dimension`,
+/// the window's own player's through a Nether portal at their first tick in `to`; their state swapped in; D-308). The
+/// game's `ServerPlayer.teleport` for the mods' mixins in it (Balm's dimension change, which NetherPortalFix hears): `this` the player back where they left (at the portal they went in by when horizon-gaps'
+/// portal-exit named one, their `lastPos`), the transition to where they stand now. Horizon has moved them.
+pub(super) fn changed_dimension(game: &mut crate::game::Game<'_>, uuid: u128, from: &str, to: &str) {
+    let trip = PORTAL_TRIPS.with(|t| t.borrow_mut().remove(&uuid));
+    if !m::bridged("player_changed_dimension") {
+        return;
+    }
+    let Some((player, world, game_time)) = acting(game) else {
+        return;
+    };
+    if player.uuid != uuid {
+        return;
+    }
+    let entry = trip.filter(|t| t.from == from && t.to == to).map(|t| t.entry);
+    let [x, y, z] = player.position;
+    let mut fields = vec![from.to_owned(), to.to_owned()];
+    match entry {
+        Some(e) => fields.extend(e.map(|n| n.to_string())),
+        None => fields.extend([String::new(), String::new(), String::new()]),
+    }
+    fields.extend([x, y, z].map(|n| n.to_string()));
+    log::info!("Kiln: ServerPlayer.teleport for {} from {from} into {to}, for the mods' mixins in it", player.name);
+    if let Some(outcome) =
+        m::bridge(&world, game_time, "player_changed_dimension", &fields, Some(&player), &mut |what| ask_game(game, what))
+    {
+        apply_all(game, &player, outcome);
+    }
+}
+
+/// horizon-gaps' `mob-persistence`: Horizon's looting loop made mob `id` of `kind` persistent, as it picked up an item
+/// (D-296). The game's `Mob.equipItemIfPossible`, for the mods' mixins in it (Let Me Despawn's, at its return, clears
+/// the flag again), with the mob not persistent before; what they leave is Horizon's. The loop doesn't say which item
+/// the mob took: the stack is a stick (Let Me Despawn asks only whether one was taken). What the mods' code does to the
+/// world is done at the server's next tick.
+fn mob_pickup(game: &mut crate::game::Game<'_>, dimension: &str, id: u32, kind: &str, persistent: &mut bool) {
+    if !*persistent || !m::bridged("gap_mob_pickup") {
+        return;
+    }
+    let Some(world) = WORLD.with(|w| w.borrow().clone()) else {
+        return;
+    };
+    let Some((at, named)) = game.mobs.iter().find(|mob| mob.id == id).map(|mob| (mob.position, mob.custom_name.is_some()))
+    else {
+        return;
+    };
+    let fields = [
+        dimension.to_owned(),
+        id.to_string(),
+        kind.to_owned(),
+        at.x.to_string(),
+        at.y.to_string(),
+        at.z.to_string(),
+        if named { "1" } else { "0" }.to_owned(),
+        r#"{id:"minecraft:stick",count:1}"#.to_owned(),
+    ];
+    let game_time = game.world.game_time.max(0) as u64;
+    let Some(outcome) =
+        m::bridge(&world, game_time, "gap_mob_pickup", &fields, None, &mut |what| ask_game(game, what))
+    else {
+        return;
+    };
+    let mut others = Vec::new();
+    for effect in outcome.effects {
+        match effect {
+            m::Effect::Out { name, value } if name == "persistent" => *persistent = value == "true",
+            m::Effect::Out { .. } => {}
+            effect => others.push(effect),
+        }
+    }
+    pend(dimension, others);
 }
 
 /// The integrated server: Horizon worked out the result of `player`'s anvil (`native_prepare_anvil`). The hook has
@@ -3322,7 +4469,8 @@ pub(super) fn player_died(game: &mut crate::game::Game<'_>, uuid: u128, cause: O
             | m::Effect::Container { .. }
             | m::Effect::Fluid { .. }
             | m::Effect::Data { .. }
-            | m::Effect::Net { .. }) => others.push(effect),
+            | m::Effect::Net { .. }
+            | m::Effect::TellTo { .. }) => others.push(effect),
             effect => {
                 if let Ok(mut pending) = PLAYER_PENDING.lock()
                     && pending.len() < 256
@@ -3430,17 +4578,17 @@ pub(super) fn player_tick(game: &mut crate::game::Game<'_>) {
     if let Some(world) = game.native_world_dir()
         && WORLD.with(|w| w.borrow().as_deref() != Some(world.as_path()))
     {
-        if let Some(name) = world.file_name() {
-            // For the window's tick too, whose game has no world folder of its own (D-167).
-            *LEVEL_ID.lock().unwrap_or_else(|e| e.into_inner()) = name.to_string_lossy().into_owned();
-        }
+        // For the window's tick too, whose game has no world folder of its own (D-167).
+        *LEVEL_DIR.lock().unwrap_or_else(|e| e.into_inner()) = world.to_string_lossy().into_owned();
         WORLD.with(|w| *w.borrow_mut() = Some(world));
     }
     keep_attributes(game);
+    listen_to_gaps();
     steps(game);
     connection(game);
     payloads(game);
     bridged_tick(game);
+    crafting_context(game);
     let (join, respawn) = (m::hears("join"), m::hears("respawn"));
     if !join && !respawn {
         return;
@@ -3461,6 +4609,89 @@ pub(super) fn player_tick(game: &mut crate::game::Game<'_>) {
     {
         apply_all(game, &player, outcome);
     }
+}
+
+/// What a crafting grid's call to Java needs (D-255) that `Recipes::find_with`, in a crate of its own, can't reach:
+/// the world, the game time and the acting player's dimension, as the integrated server's last player tick had them,
+/// and the world's item tags for Java's questions (copied again only when they change).
+struct Crafting {
+    world: PathBuf,
+    game_time: u64,
+    dimension: String,
+    tags_size: (usize, usize),
+    tags: HashMap<String, std::collections::HashSet<String>>,
+}
+
+thread_local! {
+    /// The integrated server's thread only: the window's game has no world folder, so its grids ask Java nothing.
+    static CRAFTING: RefCell<Option<Crafting>> = const { RefCell::new(None) };
+}
+
+/// The integrated server's player tick, while the world has recipes of a mod's own type: the crafting grids' call
+/// to Java is set (`kiln_custom_crafting::ASK`, once) and its context kept (D-255).
+fn crafting_context(game: &mut crate::game::Game<'_>) {
+    if game.recipes().custom.is_empty() {
+        return;
+    }
+    let Some((player, world, game_time)) = acting(game) else {
+        return;
+    };
+    let items = match &game.world_tables {
+        Some(t) => &t.items,
+        None => game.res.items(),
+    };
+    let size = (
+        items.item_tags.len(),
+        items.item_tags.values().map(|s| s.len()).sum(),
+    );
+    CRAFTING.with(|c| {
+        let mut c = c.borrow_mut();
+        let tags = match c.take() {
+            Some(old) if old.tags_size == size && old.world == world => old.tags,
+            _ => {
+                horizon_client::crafting::kiln_custom_crafting::forget();
+                items.item_tags.clone()
+            }
+        };
+        *c = Some(Crafting {
+            world,
+            game_time,
+            dimension: player.dimension,
+            tags_size: size,
+            tags,
+        });
+    });
+    let _ = horizon_client::crafting::kiln_custom_crafting::ASK.set(ask_crafting);
+}
+
+/// `kiln_custom_crafting::ASK`: Kiln's Java for a grid Horizon's recipes don't make (`craft`), its questions about
+/// item tags answered from the world's, as the last player tick copied them. None off the integrated server's thread.
+fn ask_crafting(
+    _kinds: &[&str],
+    grid: &[Option<ItemStack>],
+    size: usize,
+) -> Option<(String, ItemStack)> {
+    CRAFTING.with(|c| {
+        let c = c.borrow();
+        let c = c.as_ref()?;
+        let stacks: Vec<String> = grid.iter().map(stack_text).collect();
+        let (recipe, result) = m::craft(
+            &c.world,
+            c.game_time,
+            &c.dimension,
+            size,
+            &stacks,
+            &mut |what| match what {
+                [kind, tag, item] if kind == "tag" => c
+                    .tags
+                    .get(tag.trim_start_matches('#'))
+                    .is_some_and(|s| s.contains(item.as_str()))
+                    .to_string(),
+                _ => String::new(),
+            },
+        )?;
+        Some((recipe, stack_from_text(&result)?))
+    })
 }
 
 /// A player's attributes as Java mods last set them, on a new body. Vanilla keeps a player's attribute base values on
@@ -3580,7 +4811,9 @@ pub(super) fn player_logged_out(game: &mut crate::game::Game<'_>, uuid: u128) {
             let effects = outcome
                 .effects
                 .into_iter()
-                .filter(|e| !matches!(e, m::Effect::Net { player, .. } if *player == uuid))
+                .filter(|e| {
+                    !matches!(e, m::Effect::Net { player, .. } | m::Effect::TellTo { player, .. } if *player == uuid)
+                })
                 .collect();
             pend(&player.dimension, effects);
         }
@@ -3852,6 +5085,49 @@ fn apply(game: &mut crate::game::Game<'_>, uuid: u128, dimension: &str, effect: 
                 game.native_with_mod_block_entity(pos, |entity| entity.data = values);
             }
         }
+        // A mod's new entity (D-247): Horizon spawns it as `/summon <kind> <pos> <compound>` does, in the level it is
+        // in; the game's own data for the rest (its UUID, health, trades), as a summoned one gets.
+        m::Effect::Summon {
+            dimension: at,
+            kind,
+            pos,
+            nbt,
+        } => {
+            if at != game.dim.id() {
+                log::info!("Kiln: a mod added a {kind} to {at}, a level Horizon doesn't run here");
+            } else if !matches!(game.summon_with_nbt(&kind, pos, &nbt), Ok(Some(_))) {
+                log::warn!("Kiln: a mod's new {kind} at {pos:?} wasn't added to the game ({nbt})");
+            }
+        }
+        // A game command a mod ran (`Commands.performPrefixedCommand`, D-250): as an operator of the source's level
+        // types it, at the source's place (`execute in ... positioned ... rotated ...`), with the call's player
+        // swapped in, so `@s` is them; quietly when the source was silent (a data pack's function runs its own
+        // `tellraw`s either way).
+        m::Effect::Command {
+            dimension: at,
+            permission,
+            quiet,
+            pos: [x, y, z],
+            rot: [yaw, pitch],
+            line,
+        } => {
+            if uuid == 0 {
+                log::info!("Kiln: a mod ran /{line} outside a player's call; not run");
+                return;
+            }
+            let command = format!("execute in {at} positioned {x} {y} {z} rotated {yaw} {pitch} run {line}");
+            let level = std::mem::replace(&mut game.ui.registries.permission, permission);
+            let ran = if quiet {
+                game.run_command_quietly(&command)
+            } else {
+                game.run_command(&command);
+                true
+            };
+            if !ran {
+                log::warn!("Kiln: a mod's command /{line} was refused by the game");
+            }
+            game.ui.registries.permission = level;
+        }
         // A server command's answer: in the player's chat after the command, as its feedback is.
         m::Effect::Feedback(component) => {
             game.native_feedback(Text::literal("").with_component(component));
@@ -3860,12 +5136,101 @@ fn apply(game: &mut crate::game::Game<'_>, uuid: u128, dimension: &str, effect: 
         // commands' usages go to Horizon's tree (`register_commands`).
         m::Effect::Placement(_) | m::Effect::Menu(_) | m::Effect::Out { .. } | m::Effect::Usage { .. } => {}
         // To whichever player the mod named; it leaves at the end of the server's tick.
+        // A line for whichever player the mod's command answered, said after its call (D-281).
+        m::Effect::TellTo { player, text } => {
+            game.native_tell(player, Text::literal("").with_component(text));
+        }
         m::Effect::Net { player, data } => {
             if let Err(why) = game.native_net_send_to_player(player, m::NET_CHANNEL, &data) {
                 log::warn!("Kiln: a mod's payload for {} wasn't sent: {why}", m::uuid_text(player));
             }
         }
+        // `ExperienceOrb.award` (D-243): the points as one of the game's orbs where the mod's code said.
+        m::Effect::Orb { pos, value } => {
+            if value > 0
+                && let Some(nbt) = snbt_compound(&format!("{{Value:{}s}}", value.min(i32::from(i16::MAX))))
+                && game.native_summon(dimension, "minecraft:experience_orb", pos, nbt).is_none()
+            {
+                log::info!("Kiln: a mod's {value} experience at {pos:?} in {dimension} has no orb (no chunk there)");
+            }
+        }
+        // What a mod's code left of the game's item on the ground (`WorldItems`, D-243): its stack, or nothing.
+        m::Effect::ItemEntity { id, stack } => {
+            let Some(mut now) = game.dropped.iter().find(|d| d.id == id).map(|d| d.stack.clone()) else {
+                return;
+            };
+            match stack.as_deref().map(stack_from_text) {
+                Some(Some(changed)) => now = changed,
+                Some(None) => return,
+                None => now.count = 0,
+            }
+            game.native_set_item_entity(dimension, id, now);
+        }
+        // What a mod's code changed of one of the game's entities (a mob's name, D-359): merged into its data as
+        // `/data merge entity` does.
+        m::Effect::EntityData { id, nbt } => {
+            let merged = match (game.native_entity(id), parse_snbt(&nbt)) {
+                (Some(entity), Ok((Tag::Compound(c), _))) => game.native_entity_merge_nbt(entity, c),
+                _ => false,
+            };
+            if !merged {
+                log::info!("Kiln: entity {id} didn't take {nbt}");
+            }
+        }
+        // A mod's code had a player touch the game's item on the ground (`ItemEntity.playerTouch`, D-243): the game's
+        // pickup of what lies there now, into the inventory as `Inventory.add` places it, the rest left on the ground.
+        m::Effect::Pickup { id, player } => {
+            let Some(on_ground) = game.dropped.iter().find(|d| d.id == id).map(|d| d.stack.clone()) else {
+                return;
+            };
+            let count = on_ground.count;
+            let left = game.native_give_stack(player, on_ground.clone());
+            let rest = left.map_or(0, |l| l.count);
+            if rest != count {
+                let mut stays = on_ground;
+                stays.count = rest;
+                game.native_set_item_entity(dimension, id, stays);
+            }
+        }
     }
+}
+
+/// The game's items on the ground in a box (D-243, kiln/java/kiln/WorldItems.java): `item_entities <dimension> <x0>
+/// <y0> <z0> <x1> <y1> <z1>`, answered as `<id> <x> <y> <z> <pickup delay> <age> <stack's SNBT>` per item (256 at
+/// most), U+001E between them, as Horizon's `native_item_entities` finds them (vanilla's `getEntitiesOfClass`). None
+/// for other questions.
+fn ask_items(game: &crate::game::Game<'_>, what: &[String]) -> Option<String> {
+    let [kind, dimension, corners @ ..] = what else {
+        return None;
+    };
+    if kind != "item_entities" {
+        return None;
+    }
+    let n: Vec<f64> = corners.iter().filter_map(|v| v.parse().ok()).filter(|v: &f64| v.is_finite()).collect();
+    let [x0, y0, z0, x1, y1, z1] = n[..] else {
+        return Some(String::new());
+    };
+    let items = game.native_item_entities(dimension, [x0, y0, z0], [x1, y1, z1]);
+    Some(
+        items
+            .iter()
+            .take(256)
+            .map(|e| {
+                let age = game.dropped.iter().find(|d| d.id == e.id).map_or(0, |d| d.age);
+                format!(
+                    "{} {} {} {} {} {} {}",
+                    e.id,
+                    e.position[0],
+                    e.position[1],
+                    e.position[2],
+                    e.pickup_delay,
+                    age,
+                    stack_text(&Some(e.stack.clone()))
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("\u{1e}"),
+    )
 }
 
 /// The integrated server, any player's message on a channel for mods (`native_net_from_client`): one on Kiln's waits
@@ -4480,10 +5845,10 @@ pub(super) fn server_tick(game: &mut crate::game::Game<'_>, start: bool) {
         commands_again(game);
         // The world folder's name for the window's tick, from the server's first tick on (D-167): a mod's client code
         // names its files per world by it as the player joins, before the player's first tick here.
-        if let Some(name) = game.native_world_dir().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())) {
-            let mut level = LEVEL_ID.lock().unwrap_or_else(|e| e.into_inner());
-            if *level != name {
-                *level = name;
+        if let Some(dir) = game.native_world_dir().map(|p| p.to_string_lossy().into_owned()) {
+            let mut level = LEVEL_DIR.lock().unwrap_or_else(|e| e.into_inner());
+            if *level != dir {
+                *level = dir;
             }
         }
     }
@@ -4738,7 +6103,8 @@ pub(super) fn carry_blocks(enabled: &std::collections::BTreeSet<String>) {
     m::set_off(m::off_ids(m::disabled_in_list(&list)));
     let jars: HashMap<String, PathBuf> = m::mod_jars(&here.join("kiln"))
         .into_iter()
-        .filter_map(|jar| Some((m::read_jar(&jar).ok()?.id, jar)))
+        // By the id Horizon's import gave the mod's content mod (D-248: `metal-pipes`'s is `metal_pipes`).
+        .filter_map(|jar| Some((m::content_id(&m::read_jar(&jar).ok()?.id), jar)))
         .collect();
     if jars.is_empty() {
         return;
@@ -4990,6 +6356,43 @@ pub(super) fn crash_question_click(
     m::crash_click(&dialog, screen.mouse)
 }
 
+/// horizon-gaps' `screens` module (D-306), filled from Java's mirror of the game's screens: a game widget the mods took
+/// away (Not Enough Recipe Book's recipe book) leaves the game's screens, and the mods' word rule for text fields
+/// (Better Selection) answers the game's word moves once Java computed a text's table; the texts the game met go to
+/// Java for theirs. Each frame, on the window's thread.
+pub(super) fn screens_gap() {
+    use horizon_client::ui::gap_screens as gap;
+    let said = m::mod_screen(|s| s.take_gap());
+    for (name, shown) in said.widgets {
+        if gap::hidden(&name) == shown {
+            log::info!("Kiln: the game's {name} {} (a Java mod's change to vanilla's screen)", if shown { "is back" } else { "is taken away" });
+        }
+        gap::hide(&name, !shown);
+    }
+    if let Some(on) = said.word_rule {
+        gap::set_word_rule(on);
+    }
+    for (text, left, right) in said.words {
+        if !gap::set_words(&text, left, right) {
+            log::debug!("Kiln: a word table of another length than its text came back; the game's rule answers");
+        }
+    }
+    for text in gap::take_wanted() {
+        m::mod_screen(|s| s.words_wanted(text));
+    }
+    // horizon-gaps `takeover` (D-335): the game's screens the mods swap for their own, and those the game just left
+    // closed for them, which Java opens as vanilla's for the mods' mixins to swap.
+    use horizon_client::ui::gap_takeover as takeover;
+    if let Some(taken) = said.taken {
+        log::info!("Kiln: the game's screens a Java mod takes: {}", if taken.is_empty() { "none".to_owned() } else { taken.join(", ") });
+        takeover::set_taken(taken);
+    }
+    for name in takeover::take_asked() {
+        log::info!("Kiln: the game's {name} screen is a Java mod's: Java opens it");
+        m::mod_screen(|s| s.takeover(name));
+    }
+}
+
 /// Input over the screen the hooks fire for: Java's when it is the mod's own screen Kiln shows (then the game does
 /// nothing with it).
 pub(super) fn screen_input(
@@ -5013,6 +6416,61 @@ pub(super) fn at_pointer(kind: &str, screen: &horizon_client::mod_api::NativeScr
     let mut fields = vec![kind.to_owned(), m::num(screen.mouse[0]), m::num(screen.mouse[1])];
     fields.extend_from_slice(rest);
     fields
+}
+
+/// Whether Kiln draws Horizon's HUD layer `layer` again after it, hiding Horizon's own (D-304): the mount's hearts
+/// (`minecraft:vehicle_health`) when the mods' mixins moved their line (Better Mount HUD puts them over the food
+/// row), the bar above the hotbar (`minecraft:contextual_info_bar`) when they made it the experience bar while riding
+/// a mount that jumps (Better Mount HUD's, until the jump key is held). As Java's last HUD answered.
+pub(super) fn hud_redrawn(game: &crate::game::Game<'_>, layer: &str) -> bool {
+    match layer {
+        "minecraft:vehicle_health" => {
+            game.mount_index().is_some() && m::hud_number("mount_shift").is_some_and(|dy| dy != 0)
+        }
+        "minecraft:contextual_info_bar" => {
+            game.jumpable_mount()
+                && !game.creative
+                && game.mode != horizon_client::command::args::GameMode::Spectator
+                && m::hud_text("bar").as_deref() == Some("experience")
+        }
+        _ => false,
+    }
+}
+
+/// Horizon's layer `layer` drawn as the mods' mixins changed it (`hud_redrawn`), with Horizon's own layouts: the
+/// mount's hearts on their moved line, or the experience bar with the level in place of the jump bar.
+pub(super) fn hud_redraw(
+    game: &crate::game::Game<'_>,
+    layer: &str,
+    batch: &mut horizon_client::hud::HudBatch,
+) {
+    use horizon_client::hud_layout;
+    let (w, h) = (batch.width as i32, batch.height as i32);
+    let draws = match layer {
+        "minecraft:vehicle_health" => {
+            let Some(i) = game.mount_index() else {
+                return;
+            };
+            let mob = &game.mobs[i];
+            let hearts = hud_layout::vehicle_max_hearts(mob.attrs.max_health);
+            let dy = m::hud_number("mount_shift").unwrap_or(0);
+            hud_layout::vehicle_health(w, h + dy, hearts, mob.health)
+        }
+        "minecraft:contextual_info_bar" => {
+            let atlas = &game.gui.atlas;
+            let width = |s: &str| horizon_client::hud::HudBatch::text_width(atlas, s) as i32;
+            hud_layout::experience(
+                w,
+                h,
+                game.experience.progress,
+                game.experience.level,
+                true,
+                &width,
+            )
+        }
+        _ => return,
+    };
+    hud_layout::paint(batch, &game.gui.atlas, &draws);
 }
 
 /// What a Java mod drew (its HUD or its screen): Kiln's ops through Horizon's HUD, cut where it set a scissor.
@@ -5120,6 +6578,21 @@ pub(super) fn babies_field() -> String {
             Baby::Abs(w, h, e) => Some(format!("minecraft:{}=a,{w},{h},{e}", d.name)),
             Baby::Scale(s, None) => Some(format!("minecraft:{}=s,{s}", d.name)),
             Baby::Scale(s, Some(e)) => Some(format!("minecraft:{}=s,{s},{e}", d.name)),
+        })
+        .collect::<Vec<_>>()
+        .join(";")
+}
+
+/// Each of the game's effects' colour (RGB), vanilla's and the content mods', for Java's `effect_colors` line:
+/// `<id>=<rgb>`, `;` between them. Java's `MobEffect.getColor` answers from it for the game's effects (D-291).
+pub(super) fn effect_colors_field() -> String {
+    horizon_client::brewing::all_effects()
+        .map(|e| {
+            if e.id.contains(':') {
+                format!("{}={}", e.id, e.color)
+            } else {
+                format!("minecraft:{}={}", e.id, e.color)
+            }
         })
         .collect::<Vec<_>>()
         .join(";")
@@ -5304,7 +6777,89 @@ pub(super) fn throw_slot(game: &mut crate::game::Game<'_>, slot: usize, button: 
     if game.remote.is_none() {
         return;
     }
-    if !game.remote_menu_ops(&[(Some(slot), button, horizon_client::menu::Input::Throw)]) {
+    let (_, menu) = game.remote_menu();
+    let thrown = internal_slot(&menu, slot)
+        .is_some_and(|own| game.remote_menu_ops(&[(Some(own), button, horizon_client::menu::Input::Throw)]));
+    if !thrown {
         log::warn!("Kiln: a mod threw the stack of slot {slot}, which the open menu doesn't have");
     }
+}
+
+/// The game's own number for slot `network` of menu `menu` as the menu numbers it on the network (what a mod's click
+/// names): the inverse of `Game::menu_slot_index`, which is the game's; none for a slot the menu hasn't. The game's
+/// numbers are below 800 (a mount's slots start at 700).
+fn internal_slot(menu: &str, network: usize) -> Option<usize> {
+    (0..800).find(|&own| crate::game::Game::menu_slot_index(menu, own) == Some(network))
+}
+
+/// A mod's click on the open menu (`<menu id> <slot> <button> <input>`, the slot as the menu numbers it, -999 outside
+/// it), D-251: on the menu open now only (a click meant for one already closed does nothing), as the player's own.
+fn container_input(game: &mut crate::game::Game<'_>, value: &str) {
+    let fields: Vec<&str> = value.split(' ').collect();
+    let [id, slot, button, input] = fields[..] else {
+        return;
+    };
+    let (Ok(id), Ok(slot), Ok(button), Some(input)) = (
+        id.parse::<i32>(),
+        slot.parse::<i32>(),
+        button.parse::<i32>(),
+        horizon_client::menu::Input::parse(input),
+    ) else {
+        log::info!("Kiln: a mod's click {value:?} didn't read");
+        return;
+    };
+    if game.remote.is_none() {
+        return;
+    }
+    let (open, menu) = game.remote_menu();
+    // Java's mirror of a container's menu other than the inventory's has the id 1 (Kiln makes it, D-156): it stands
+    // for the one the game has open, whatever the server numbered it.
+    if id != open && (id == 0 || open == 0) {
+        log::info!("Kiln: a mod clicked menu {id}, which isn't the open one ({open})");
+        return;
+    }
+    let own = match slot {
+        -999 => None,
+        s => match usize::try_from(s).ok().and_then(|s| internal_slot(&menu, s)) {
+            Some(own) => Some(own),
+            None => {
+                log::info!("Kiln: a mod clicked slot {slot}, which the open menu ({menu}) doesn't have");
+                return;
+            }
+        },
+    };
+    if !game.remote_menu_ops(&[(own, button, input)]) {
+        log::info!("Kiln: a mod's click on slot {slot} of {menu} wasn't made");
+    }
+}
+
+/// A mod's creative slot (`<slot> <stack's SNBT>`, the slot as the inventory menu numbers it, an empty SNBT for none),
+/// D-251: set as the creative screen sets one (the armor's and off hand's equip effects too), and sent to the server.
+fn creative_slot(game: &mut crate::game::Game<'_>, value: &str) {
+    let (slot, snbt) = value.split_once(' ').unwrap_or((value, ""));
+    let Some(own) = slot.parse::<usize>().ok().and_then(|s| internal_slot("inventory", s)) else {
+        log::info!("Kiln: a mod set the creative slot {slot:?}, which the inventory hasn't");
+        return;
+    };
+    // The inventory's own slots and the worn ones; not the crafting grid's or its result.
+    if !(own < 36 || (500..=504).contains(&own)) || !game.creative || game.player.is_none() {
+        return;
+    }
+    let stack = if snbt.is_empty() {
+        None
+    } else {
+        match stack_from_text(snbt) {
+            Some(stack) if &*stack.item != "minecraft:air" && stack.count > 0 => Some(stack),
+            Some(_) => None,
+            None => {
+                log::info!("Kiln: a mod's creative stack didn't read: {snbt}");
+                return;
+            }
+        }
+    };
+    let before = game.player_equipment();
+    *game.slot_mut(own) = stack;
+    game.player_equipment_changed(&before);
+    game.apply_equipment();
+    game.send_creative_slots();
 }

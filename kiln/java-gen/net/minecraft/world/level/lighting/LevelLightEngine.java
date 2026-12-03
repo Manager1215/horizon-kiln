@@ -8,6 +8,7 @@ public class LevelLightEngine implements net.minecraft.world.level.lighting.Ligh
     public net.minecraft.world.level.lighting.LightEngine<?, ?> blockEngine;
     public net.minecraft.world.level.lighting.LightEngine<?, ?> skyEngine;
     public LevelLightEngine(net.minecraft.world.level.chunk.LightChunkGetter p0, boolean p1, boolean p2) {  }
+    public LevelLightEngine() {  }
     public void checkBlock(net.minecraft.core.BlockPos p0) { kiln.Missing.called("net.minecraft.world.level.lighting.LevelLightEngine.checkBlock"); }
     public boolean hasLightWork() { kiln.Missing.called("net.minecraft.world.level.lighting.LevelLightEngine.hasLightWork"); return false; }
     public int runLightUpdates() { kiln.Missing.called("net.minecraft.world.level.lighting.LevelLightEngine.runLightUpdates"); return 0; }
@@ -23,5 +24,4 @@ public class LevelLightEngine implements net.minecraft.world.level.lighting.Ligh
     public int getLightSectionCount() { kiln.Missing.called("net.minecraft.world.level.lighting.LevelLightEngine.getLightSectionCount"); return 0; }
     public int getMinLightSection() { kiln.Missing.called("net.minecraft.world.level.lighting.LevelLightEngine.getMinLightSection"); return 0; }
     public int getMaxLightSection() { kiln.Missing.called("net.minecraft.world.level.lighting.LevelLightEngine.getMaxLightSection"); return 0; }
-    protected LevelLightEngine() {  }
 }

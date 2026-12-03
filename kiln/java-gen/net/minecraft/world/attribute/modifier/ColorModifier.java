@@ -4,6 +4,7 @@
 package net.minecraft.world.attribute.modifier;
 
 public interface ColorModifier<Subject, Argument> extends net.minecraft.world.attribute.modifier.AttributeModifier<Subject, Argument> {
+    public static final net.minecraft.world.attribute.modifier.ColorModifier.RgbModifier<org.joml.Vector3fc> MULTIPLY_RGB = null;
     public static interface ArgbModifier<Subject> extends net.minecraft.world.attribute.modifier.ColorModifier<Subject, org.joml.Vector4fc> {
     }
     public static interface RgbModifier<Subject> extends net.minecraft.world.attribute.modifier.ColorModifier<Subject, org.joml.Vector3fc> {

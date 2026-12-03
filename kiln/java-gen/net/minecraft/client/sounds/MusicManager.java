@@ -4,12 +4,15 @@
 package net.minecraft.client.sounds;
 
 public class MusicManager {
+    public net.minecraft.util.RandomSource random;
     public net.minecraft.client.resources.sounds.SoundInstance currentMusic;
     public int nextSongDelay;
     public MusicManager(net.minecraft.client.Minecraft p0) {  }
     public void tick() { kiln.Missing.called("net.minecraft.client.sounds.MusicManager.tick"); }
+    public static boolean canReplace(net.minecraft.sounds.Music p0, net.minecraft.client.resources.sounds.SoundInstance p1) { kiln.Missing.called("net.minecraft.client.sounds.MusicManager.canReplace"); return false; }
     public void startPlaying(net.minecraft.sounds.Music p0) { kiln.Missing.called("net.minecraft.client.sounds.MusicManager.startPlaying"); }
     public void stopPlaying() { kiln.Missing.called("net.minecraft.client.sounds.MusicManager.stopPlaying"); }
+    public boolean isPlayingMusic(net.minecraft.sounds.Music p0) { kiln.Missing.called("net.minecraft.client.sounds.MusicManager.isPlayingMusic"); return false; }
     public java.lang.String getCurrentMusicTranslationKey() { kiln.Missing.called("net.minecraft.client.sounds.MusicManager.getCurrentMusicTranslationKey"); return null; }
     protected MusicManager() {  }
 }

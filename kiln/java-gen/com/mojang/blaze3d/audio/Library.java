@@ -7,4 +7,7 @@ public class Library {
     public long currentDevice;
     public long context;
     public Library() {  }
+    public static enum Pool {
+        STATIC, STREAMING;
+    }
 }

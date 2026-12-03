@@ -5,7 +5,12 @@ package net.minecraft.world.entity.monster;
 
 public class Witch extends net.minecraft.world.entity.raid.Raider implements net.minecraft.world.entity.monster.RangedAttackMob {
     public Witch(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Witch> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    protected void registerGoals() { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.registerGoals"); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.defineSynchedData"); }
     public boolean isDrinkingPotion() { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.isDrinkingPotion"); return false; }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public void aiStep() { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.aiStep"); }
+    public void handleEntityEvent(byte p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.handleEntityEvent"); }
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity p0, float p1) { kiln.Missing.called("net.minecraft.world.entity.monster.Witch.performRangedAttack"); }
     protected Witch() { super(); }
 }

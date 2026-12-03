@@ -5,9 +5,16 @@ package net.minecraft.world.entity.animal.feline;
 
 public class Cat extends net.minecraft.world.entity.TamableAnimal {
     public Cat(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.feline.Cat> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public net.minecraft.core.Holder<net.minecraft.world.entity.animal.feline.CatVariant> getVariant() { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.getVariant"); return null; }
     public <T> T get(net.minecraft.core.component.DataComponentType<? extends T> p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.get"); return null; }
     public boolean isLying() { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.isLying"); return false; }
     public net.minecraft.world.item.DyeColor getCollarColor() { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.getCollarColor"); return null; }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.readAdditionalSaveData"); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.getDefaultDimensions"); return new net.minecraft.world.entity.EntityDimensions((float) 0.0F, (float) 0.0F, (float) 0.0F, (net.minecraft.world.entity.EntityAttachments) null, (boolean) false); }
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.EntitySpawnReason p2, net.minecraft.world.entity.SpawnGroupData p3) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.finalizeSpawn"); return null; }
     public boolean isFood(net.minecraft.world.item.ItemStack p0) { kiln.Missing.called("net.minecraft.world.entity.animal.feline.Cat.isFood"); return false; }
     protected Cat() { super(); }
 }

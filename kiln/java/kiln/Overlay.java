@@ -263,7 +263,9 @@ public final class Overlay extends Screen {
             list.setScrollAmount(0);
         });
         // Over the bottom row: the version line, and the badge over it (two Javas, D-134).
-        list = addRenderableWidget(new ModList(minecraft, width, height - (restarted ? 84 : 72), 28, 34));
+        // and the line on another Horizon than the one Kiln was tested on (D-340) between them.
+        int over = (restarted ? 12 : 0) + (horizonLine().isEmpty() ? 0 : 12);
+        list = addRenderableWidget(new ModList(minecraft, width, height - 72 - over, 28, 34));
         // The bottom row: the mods' folder, Restart Java now (D-134), Done.
         // Each 130 wide where there is room, else what is left beside Done.
         int bottom = Math.min(130, (width - 16 - 60 - 8) / 2);
@@ -315,6 +317,14 @@ public final class Overlay extends Screen {
             case "in-development" -> Status.DEVELOPMENT;
             default -> Status.NOT_TRIED;
         };
+    }
+
+    /**
+     * Kiln's line when the game was built from another Horizon commit than the one Kiln was tested on (D-340): Kiln
+     * starts Java with it in {@code kiln.horizon.line}; "" on that commit.
+     */
+    static String horizonLine() {
+        return System.getProperty("kiln.horizon.line", "").strip();
     }
 
     /**
@@ -731,9 +741,19 @@ public final class Overlay extends Screen {
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         // The badge after Restart Java now moved Java out of the game's process: two Javas until the game restarts.
+        // Over the version line, on another Horizon than the one Kiln was tested on (D-340): which, and that it may
+        // matter. The badge goes over it.
+        String horizon = horizonLine();
+        if (!horizon.isEmpty()) {
+            // In a narrow GUI a shorter wording first, so the commits stay whole.
+            String shown = font.width(horizon) <= width - 16 ? horizon
+                    : horizon.replace("Kiln was tested on Horizon Nightly ", "Tested on ")
+                            .replace(": some mods or fixes may not work.", ": mods may not work");
+            graphics.text(font, fit(shown, width - 16), 8, height - 53, YELLOW);
+        }
         if (restarted) {
             String badge = "2 Javas: restart the game when it suits you";
-            graphics.text(font, fit(badge, width - 16), 8, height - 53, YELLOW);
+            graphics.text(font, fit(badge, width - 16), 8, height - (horizon.isEmpty() ? 53 : 65), YELLOW);
         }
         // The version line, over the bottom row: a newer release at its right; in a narrow GUI the release whole and
         // the rest cut to what is left.

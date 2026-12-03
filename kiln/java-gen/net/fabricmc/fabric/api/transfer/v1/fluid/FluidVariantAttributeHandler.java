@@ -4,4 +4,11 @@
 package net.fabricmc.fabric.api.transfer.v1.fluid;
 
 public interface FluidVariantAttributeHandler {
+    default net.minecraft.network.chat.Component getName(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.getName"); return null; }
+    default java.util.Optional<net.minecraft.sounds.SoundEvent> getFillSound(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.getFillSound"); return java.util.Optional.empty(); }
+    default java.util.Optional<net.minecraft.sounds.SoundEvent> getEmptySound(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.getEmptySound"); return java.util.Optional.empty(); }
+    default int getLightEmission(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.getLightEmission"); return 0; }
+    default int getTemperature(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.getTemperature"); return 0; }
+    default int getViscosity(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0, net.minecraft.world.level.Level p1) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.getViscosity"); return 0; }
+    default boolean isLighterThanAir(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant p0) { kiln.Missing.called("net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler.isLighterThanAir"); return false; }
 }

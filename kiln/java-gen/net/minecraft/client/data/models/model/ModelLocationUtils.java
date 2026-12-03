@@ -5,6 +5,7 @@ package net.minecraft.client.data.models.model;
 
 public class ModelLocationUtils {
     public ModelLocationUtils() {  }
+    public static net.minecraft.resources.Identifier decorateBlockModelLocation(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.data.models.model.ModelLocationUtils.decorateBlockModelLocation"); return null; }
     public static net.minecraft.resources.Identifier decorateItemModelLocation(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.data.models.model.ModelLocationUtils.decorateItemModelLocation"); return null; }
     public static net.minecraft.resources.Identifier getModelLocation(net.minecraft.world.level.block.Block p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.client.data.models.model.ModelLocationUtils.getModelLocation"); return null; }
     public static net.minecraft.resources.Identifier getModelLocation(net.minecraft.world.level.block.Block p0) { kiln.Missing.called("net.minecraft.client.data.models.model.ModelLocationUtils.getModelLocation"); return null; }

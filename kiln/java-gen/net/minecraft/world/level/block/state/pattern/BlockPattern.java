@@ -9,6 +9,9 @@ public class BlockPattern {
     protected BlockPattern() {  }
     public static class BlockPatternMatch {
         public BlockPatternMatch(net.minecraft.core.BlockPos p0, net.minecraft.core.Direction p1, net.minecraft.core.Direction p2, com.google.common.cache.LoadingCache<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.pattern.BlockInWorld> p3, int p4, int p5, int p6) {  }
+        public net.minecraft.core.Direction getForwards() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPattern.BlockPatternMatch.getForwards"); return null; }
+        public int getWidth() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPattern.BlockPatternMatch.getWidth"); return 0; }
+        public int getHeight() { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPattern.BlockPatternMatch.getHeight"); return 0; }
         public net.minecraft.world.level.block.state.pattern.BlockInWorld getBlock(int p0, int p1, int p2) { kiln.Missing.called("net.minecraft.world.level.block.state.pattern.BlockPattern.BlockPatternMatch.getBlock"); return null; }
         protected BlockPatternMatch() {  }
     }

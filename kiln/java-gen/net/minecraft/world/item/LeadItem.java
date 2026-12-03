@@ -6,5 +6,5 @@ package net.minecraft.world.item;
 public class LeadItem extends net.minecraft.world.item.Item {
     public LeadItem(net.minecraft.world.item.Item.Properties p0) { super(p0); }
     public static net.minecraft.world.InteractionResult bindPlayerMobs(net.minecraft.world.entity.player.Player p0, net.minecraft.world.level.Level p1, net.minecraft.core.BlockPos p2) { kiln.Missing.called("net.minecraft.world.item.LeadItem.bindPlayerMobs"); return kiln.Constants.nothing(net.minecraft.world.InteractionResult.class); }
-    protected LeadItem() { super((net.minecraft.world.item.Item.Properties) null); }
+    protected LeadItem() { super(kiln.Constants.itemProperties()); }
 }

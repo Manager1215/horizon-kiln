@@ -7,5 +7,6 @@ public class PistonBaseBlock extends net.minecraft.world.level.block.Directional
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty EXTENDED = net.minecraft.world.level.block.state.properties.BlockStateProperties.EXTENDED;
     private boolean isSticky;
     public PistonBaseBlock(boolean p0, net.minecraft.world.level.block.state.BlockBehaviour.Properties p1) { super(p1); }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.DirectionalBlock.FACING, net.minecraft.world.level.block.piston.PistonBaseBlock.EXTENDED); }
     protected PistonBaseBlock() { super(); }
 }

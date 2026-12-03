@@ -5,4 +5,14 @@ package com.mojang.blaze3d.buffers;
 
 public class Std140SizeCalculator {
     public Std140SizeCalculator() {  }
+    public int get() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.get"); return 0; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putFloat() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putFloat"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putInt() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putInt"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putVec2() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putVec2"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putIVec2() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putIVec2"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putVec3() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putVec3"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putIVec3() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putIVec3"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putVec4() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putVec4"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putIVec4() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putIVec4"); return this; }
+    public com.mojang.blaze3d.buffers.Std140SizeCalculator putMat4f() { kiln.Missing.called("com.mojang.blaze3d.buffers.Std140SizeCalculator.putMat4f"); return this; }
 }

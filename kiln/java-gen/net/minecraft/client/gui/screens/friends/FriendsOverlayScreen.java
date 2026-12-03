@@ -4,7 +4,7 @@
 package net.minecraft.client.gui.screens.friends;
 
 public class FriendsOverlayScreen extends net.minecraft.client.gui.screens.Screen {
-    public static final net.minecraft.resources.Identifier BACKGROUND_SPRITE = null;
+    public static final net.minecraft.resources.Identifier BACKGROUND_SPRITE = net.minecraft.resources.Identifier.withDefaultNamespace("friends/background");
     public FriendsOverlayScreen(net.minecraft.client.gui.screens.Screen p0) { super((net.minecraft.network.chat.Component) null); }
     protected FriendsOverlayScreen() { super((net.minecraft.network.chat.Component) null); }
 }

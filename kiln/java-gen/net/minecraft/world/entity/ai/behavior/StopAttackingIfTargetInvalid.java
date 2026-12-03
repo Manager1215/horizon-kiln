@@ -5,6 +5,7 @@ package net.minecraft.world.entity.ai.behavior;
 
 public class StopAttackingIfTargetInvalid {
     public StopAttackingIfTargetInvalid() {  }
+    public static <E extends net.minecraft.world.entity.Mob> net.minecraft.world.entity.ai.behavior.BehaviorControl<E> create() { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.StopAttackingIfTargetInvalid.create"); return kiln.Constants.nothing(net.minecraft.world.entity.ai.behavior.BehaviorControl.class); }
     public static <E extends net.minecraft.world.entity.Mob> net.minecraft.world.entity.ai.behavior.BehaviorControl<E> create(net.minecraft.world.entity.ai.behavior.StopAttackingIfTargetInvalid.StopAttackCondition p0, net.minecraft.world.entity.ai.behavior.StopAttackingIfTargetInvalid.TargetErasedCallback<E> p1, boolean p2) { kiln.Missing.called("net.minecraft.world.entity.ai.behavior.StopAttackingIfTargetInvalid.create"); return kiln.Constants.nothing(net.minecraft.world.entity.ai.behavior.BehaviorControl.class); }
     public static interface StopAttackCondition {
         boolean test(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.LivingEntity p1);

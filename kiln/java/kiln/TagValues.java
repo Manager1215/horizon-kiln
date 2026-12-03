@@ -186,6 +186,11 @@ public final class TagValues {
 
     private record Input(Map<String, Object> map) implements ValueInput {
         @Override
+        public boolean contains(String key) {
+            return map.containsKey(key);
+        }
+
+        @Override
         public <T> Optional<T> read(String key, Codec<T> codec) {
             Object tag = map.get(key);
             return tag == null ? Optional.empty() : codec.parse(JsonOps.INSTANCE, json(tag)).result();

@@ -20,7 +20,7 @@ public final class ClientTickEvents {
             try {
                 l.onStartTick(client);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("a START_CLIENT_TICK listener threw " + e);
+                Native.log("a START_CLIENT_TICK listener threw " + kiln.Loader.describe(e));
             } catch (OutOfMemoryError | StackOverflowError e) {
                 SoftSwitch.trip(l, e, "START_CLIENT_TICK");
             } finally {
@@ -35,7 +35,7 @@ public final class ClientTickEvents {
             try {
                 l.onEndTick(client);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("an END_CLIENT_TICK listener threw " + e);
+                Native.log("an END_CLIENT_TICK listener threw " + kiln.Loader.describe(e));
             } catch (OutOfMemoryError | StackOverflowError e) {
                 SoftSwitch.trip(l, e, "END_CLIENT_TICK");
             } finally {
@@ -50,7 +50,7 @@ public final class ClientTickEvents {
             try {
                 l.onStartTick(level);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("a START_LEVEL_TICK listener threw " + e);
+                Native.log("a START_LEVEL_TICK listener threw " + kiln.Loader.describe(e));
             } catch (OutOfMemoryError | StackOverflowError e) {
                 SoftSwitch.trip(l, e, "START_LEVEL_TICK");
             } finally {
@@ -65,7 +65,7 @@ public final class ClientTickEvents {
             try {
                 l.onEndTick(level);
             } catch (RuntimeException | LinkageError e) {
-                Native.log("an END_LEVEL_TICK listener threw " + e);
+                Native.log("an END_LEVEL_TICK listener threw " + kiln.Loader.describe(e));
             } catch (OutOfMemoryError | StackOverflowError e) {
                 SoftSwitch.trip(l, e, "END_LEVEL_TICK");
             } finally {

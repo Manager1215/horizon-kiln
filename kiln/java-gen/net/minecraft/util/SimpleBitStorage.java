@@ -11,7 +11,7 @@ public class SimpleBitStorage implements net.minecraft.util.BitStorage {
     public void set(int p0, int p1) { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.set"); }
     public void fill(int p0) { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.fill"); }
     public int get(int p0) { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.get"); return 0; }
-    public long[] getRaw() { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.getRaw"); return null; }
+    public long[] getRaw() { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.getRaw"); return new long[0]; }
     public int getSize() { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.getSize"); return 0; }
     public int getBits() { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.getBits"); return 0; }
     public void getAll(java.util.function.IntConsumer p0) { kiln.Missing.called("net.minecraft.util.SimpleBitStorage.getAll"); }

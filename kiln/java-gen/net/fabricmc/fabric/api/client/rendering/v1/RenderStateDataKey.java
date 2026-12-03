@@ -5,5 +5,6 @@ package net.fabricmc.fabric.api.client.rendering.v1;
 
 public class RenderStateDataKey<T> {
     public static <T> net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T> create(java.util.function.Supplier<java.lang.String> p0) { kiln.Missing.called("net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey.create"); return new net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<>(); }
+    public static <T> net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T> create() { kiln.Missing.called("net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey.create"); return new net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<>(); }
     protected RenderStateDataKey() {  }
 }

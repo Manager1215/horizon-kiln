@@ -5,6 +5,7 @@ package com.mojang.renderpearl.backend.opengl;
 
 public class FrameBufferCache {
     public FrameBufferCache() {  }
+    public int getFbo(com.mojang.renderpearl.backend.opengl.DirectStateAccess p0, java.util.List<com.mojang.renderpearl.backend.opengl.FrameBufferAttachment> p1, com.mojang.renderpearl.backend.opengl.FrameBufferAttachment p2) { kiln.Missing.called("com.mojang.renderpearl.backend.opengl.FrameBufferCache.getFbo"); return 0; }
     public static class CacheKey {
         public CacheKey(java.util.List<com.mojang.renderpearl.backend.opengl.FrameBufferAttachment> p0, com.mojang.renderpearl.backend.opengl.FrameBufferAttachment p1, int p2) {  }
         protected CacheKey() {  }

@@ -7,5 +7,5 @@ public class SuffixArray<T> {
     public SuffixArray() {  }
     public void add(T p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.client.searchtree.SuffixArray.add"); }
     public void generate() { kiln.Missing.called("net.minecraft.client.searchtree.SuffixArray.generate"); }
-    public java.util.List<T> search(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.searchtree.SuffixArray.search"); return null; }
+    public java.util.List<T> search(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.searchtree.SuffixArray.search"); return new java.util.ArrayList<>(); }
 }

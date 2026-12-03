@@ -15,10 +15,18 @@ public interface ClientTooltipComponent {
     }
 
     /**
-     * The part that draws {@code component}: itself when it draws itself (as the mods' own do), a bundle's contents
+     * The part that draws {@code component}: a mod's own for it (the Fabric API's callback), itself when it draws itself
+     * (as the mods' own do), a bundle's contents
      * as the game draws them (D-177); another of the game's kinds Kiln hasn't takes no room.
      */
     static ClientTooltipComponent create(TooltipComponent component) {
+        // A mod's own picture for it first (the Fabric API's callback: ShulkerBoxTooltip's preview, D-304).
+        ClientTooltipComponent own = component == null ? null
+                : net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.invoker()
+                        .getClientComponent(component);
+        if (own != null) {
+            return own;
+        }
         if (component instanceof ClientTooltipComponent self) {
             return self;
         }

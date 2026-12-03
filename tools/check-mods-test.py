@@ -3,6 +3,7 @@
     python3 -I tools/check-mods-test.py
 """
 import importlib.util
+import json
 import types
 import unittest
 from pathlib import Path
@@ -77,6 +78,43 @@ class Requires(unittest.TestCase):
                     self.assertIn(item, libraries, f"{e['id']} requires {item}")
                 else:
                     self.assertTrue(item.get("sha256"), f"{e['id']}: a required jar no SHA-256 pins")
+
+
+class ForImport(unittest.TestCase):
+    """The jar Horizon's import gets (D-248): its id rewritten to [a-z0-9_] when Fabric's `-` is in it."""
+
+    def make(self, folder, meta):
+        import zipfile
+        path = folder / "m.jar"
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("fabric.mod.json", json.dumps(meta))
+            z.writestr("data/metal-pipes/recipe/metal_pipe.json", '{"result": {"id": "metal-pipes:metal_pipe"}}')
+        return path
+
+    def test_the_id_alone_changes(self):
+        import tempfile, zipfile
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            meta = {"id": "metal-pipes", "name": "TurboTech's Metal Pipes", "depends": {"fabric-api": "*"}}
+            copy = check_mods.for_import(self.make(t, meta), t / "out")
+            self.assertEqual(copy, t / "out" / "m.jar")
+            with zipfile.ZipFile(copy) as z:
+                self.assertEqual(json.loads(z.read("fabric.mod.json")), dict(meta, id="metal_pipes"))
+                self.assertEqual(z.read("data/metal-pipes/recipe/metal_pipe.json"),
+                                 b'{"result": {"id": "metal-pipes:metal_pipe"}}')
+
+    def test_a_valid_id_keeps_its_jar(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            jar = self.make(Path(t), {"id": "heartcrystals", "name": "Heart Crystals"})
+            self.assertEqual(check_mods.for_import(jar, Path(t) / "out"), jar)
+            self.assertFalse((Path(t) / "out").exists())
+
+    def test_the_rule_is_kilns(self):
+        self.assertEqual(check_mods.horizon_id("update-advancement-quests"), "update_advancement_quests")
+        self.assertEqual(check_mods.horizon_id("all-the-items"), "all_the_items")
+        self.assertEqual(check_mods.horizon_id("a.b-C"), "a_b_c")
+        self.assertEqual(len(check_mods.horizon_id("x" * 70)), 64)
 
 
 if __name__ == "__main__":

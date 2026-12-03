@@ -4,6 +4,8 @@
 package net.minecraft.data.worldgen.features;
 
 public class MiscOverworldFeatures {
-    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> FOREST_ROCK = null;
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> FOREST_ROCK = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("forest_rock"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> DISK_GRAVEL = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("disk_gravel"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> DISK_SAND = net.minecraft.resources.ResourceKey.create(net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.Identifier.withDefaultNamespace("worldgen/feature")), net.minecraft.resources.Identifier.withDefaultNamespace("disk_sand"));
     public MiscOverworldFeatures() {  }
 }

@@ -4,6 +4,33 @@
 package net.minecraft.client.gui.components;
 
 public class MultilineTextField {
+    private java.lang.String value;
     public MultilineTextField(net.minecraft.client.gui.Font p0, int p1) {  }
+    public int characterLimit() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.characterLimit"); return 0; }
+    public void setCharacterLimit(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setCharacterLimit"); }
+    public void setLineLimit(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setLineLimit"); }
+    public boolean hasCharacterLimit() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.hasCharacterLimit"); return false; }
+    public void setValueListener(java.util.function.Consumer<java.lang.String> p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setValueListener"); }
+    public void setCursorListener(java.lang.Runnable p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setCursorListener"); }
+    public void setValue(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setValue"); }
+    public void setValue(java.lang.String p0, boolean p1) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setValue"); }
+    public java.lang.String value() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.value"); return null; }
+    public void insertText(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.insertText"); }
+    public int cursor() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.cursor"); return 0; }
+    public void setSelecting(boolean p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.setSelecting"); }
+    public net.minecraft.client.gui.components.MultilineTextField.StringView getSelected() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.getSelected"); return new net.minecraft.client.gui.components.MultilineTextField.StringView((int) 0, (int) 0); }
+    public int getLineCount() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.getLineCount"); return 0; }
+    public int getLineAtCursor() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.getLineAtCursor"); return 0; }
+    public net.minecraft.client.gui.components.MultilineTextField.StringView getLineView(int p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.getLineView"); return new net.minecraft.client.gui.components.MultilineTextField.StringView((int) 0, (int) 0); }
+    public void seekCursor(net.minecraft.client.gui.components.Whence p0, int p1) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.seekCursor"); }
+    public void seekCursorToPoint(double p0, double p1) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.seekCursorToPoint"); }
+    public void selectWordAtCursor() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.selectWordAtCursor"); }
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.keyPressed"); return false; }
+    public java.lang.Iterable<net.minecraft.client.gui.components.MultilineTextField.StringView> iterateLines() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.iterateLines"); return null; }
+    public boolean hasSelection() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.hasSelection"); return false; }
+    public java.lang.String getSelectedText() { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.getSelectedText"); return null; }
+    private boolean overflowsLineLimit(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.gui.components.MultilineTextField.overflowsLineLimit"); return false; }
     protected MultilineTextField() {  }
+    public static record StringView(int beginIndex, int endIndex) {
+    }
 }

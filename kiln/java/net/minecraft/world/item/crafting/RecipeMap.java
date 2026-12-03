@@ -30,6 +30,13 @@ public class RecipeMap {
         }
     }
 
+    /** The game's constructor from both indexes (Balm's invoker builds a map with it when recipes sync, D-282). */
+    private RecipeMap(com.google.common.collect.Multimap<RecipeType<?>, RecipeHolder<?>> byType,
+                      Map<ResourceKey<Recipe<?>>, RecipeHolder<?>> byKey) {
+        this.byKey.putAll(byKey);
+        byType.asMap().forEach((type, recipes) -> this.byType.put(type, new ArrayList<>(recipes)));
+    }
+
     public static RecipeMap create(Iterable<RecipeHolder<?>> recipes) {
         return new RecipeMap(recipes);
     }

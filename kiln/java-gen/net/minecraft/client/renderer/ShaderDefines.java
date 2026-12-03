@@ -4,4 +4,14 @@
 package net.minecraft.client.renderer;
 
 public record ShaderDefines(java.util.Map<java.lang.String, java.lang.String> values, java.util.Set<java.lang.String> flags) {
+    public static net.minecraft.client.renderer.ShaderDefines.Builder builder() { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.builder"); return new net.minecraft.client.renderer.ShaderDefines.Builder(); }
+    public java.lang.String asSourceDirectives() { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.asSourceDirectives"); return null; }
+    public static class Builder {
+        public net.minecraft.client.renderer.ShaderDefines.Builder define(java.lang.String p0, java.lang.String p1) { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.Builder.define"); return this; }
+        public net.minecraft.client.renderer.ShaderDefines.Builder define(java.lang.String p0, float p1) { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.Builder.define"); return this; }
+        public net.minecraft.client.renderer.ShaderDefines.Builder define(java.lang.String p0, int p1) { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.Builder.define"); return this; }
+        public net.minecraft.client.renderer.ShaderDefines.Builder define(java.lang.String p0) { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.Builder.define"); return this; }
+        public net.minecraft.client.renderer.ShaderDefines build() { kiln.Missing.called("net.minecraft.client.renderer.ShaderDefines.Builder.build"); return new net.minecraft.client.renderer.ShaderDefines((java.util.Map) null, (java.util.Set) null); }
+        protected Builder() {  }
+    }
 }

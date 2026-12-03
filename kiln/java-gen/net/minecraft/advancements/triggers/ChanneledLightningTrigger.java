@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class ChanneledLightningTrigger {
-    public ChanneledLightningTrigger() {  }
+public class ChanneledLightningTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.ChanneledLightningTrigger.TriggerInstance> {
+    public ChanneledLightningTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.ChanneledLightningTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.ChanneledLightningTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.ChanneledLightningTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> victims) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

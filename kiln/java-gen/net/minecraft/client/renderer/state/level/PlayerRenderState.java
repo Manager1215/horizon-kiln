@@ -3,6 +3,30 @@
 
 package net.minecraft.client.renderer.state.level;
 
-public class PlayerRenderState {
+public class PlayerRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+    public boolean hasPlayer;
+    public net.minecraft.client.renderer.entity.state.AvatarRenderState avatarRenderState;
+    public net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState firstPersonHandsAndItems;
+    public float portalEffectIntensity;
+    public float nauseaEffectIntensity;
+    public float spinningEffectAngle;
+    public boolean isEyeInWater;
+    public boolean isOnFire;
+    public boolean isUnderWater;
+    public double eyePositionY;
+    public net.minecraft.client.renderer.state.level.PlayerRenderState.BlockOverlay blockOverlay;
+    public net.minecraft.client.renderer.state.level.PlayerRenderState.WaterOverlay waterOverlay;
+    public net.minecraft.client.renderer.state.level.PlayerRenderState.ItemActivationRenderState itemActivation;
     public PlayerRenderState() {  }
+    public void reset() { kiln.Missing.called("net.minecraft.client.renderer.state.level.PlayerRenderState.reset"); }
+    public static record BlockOverlay(net.minecraft.resources.Identifier atlasLocation, float u0, float v0, float u1, float v1) {
+    }
+    public static record WaterOverlay(int color, float uOffset, float vOffset) {
+    }
+    public static class ItemActivationRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+        public net.minecraft.world.item.ItemStack item;
+        public int ticks;
+        public ItemActivationRenderState(net.minecraft.world.item.ItemStack p0, int p1, float p2, float p3) {  }
+        protected ItemActivationRenderState() {  }
+    }
 }

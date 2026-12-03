@@ -3,8 +3,8 @@
 
 package net.minecraft.advancements.triggers;
 
-public class FallAfterExplosionTrigger {
-    public FallAfterExplosionTrigger() {  }
+public class FallAfterExplosionTrigger extends net.minecraft.advancements.triggers.SimpleCriterionTrigger<net.minecraft.advancements.triggers.FallAfterExplosionTrigger.TriggerInstance> {
+    public FallAfterExplosionTrigger() { super(); }
     public com.mojang.serialization.Codec<net.minecraft.advancements.triggers.FallAfterExplosionTrigger.TriggerInstance> codec() { kiln.Missing.called("net.minecraft.advancements.triggers.FallAfterExplosionTrigger.codec"); return kiln.Constants.codec("net.minecraft.advancements.triggers.FallAfterExplosionTrigger.codec"); }
     public static record TriggerInstance(java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> player, java.util.Optional<net.minecraft.advancements.predicates.LocationPredicate> startPosition, java.util.Optional<net.minecraft.advancements.predicates.DistancePredicate> distance, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> cause) implements net.minecraft.advancements.triggers.SimpleCriterionTrigger.SimpleInstance {
     }

@@ -6,8 +6,15 @@ package net.minecraft.world.entity.monster;
 public class Creeper extends net.minecraft.world.entity.monster.Monster {
     public static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> DATA_IS_POWERED = new net.minecraft.network.syncher.EntityDataAccessor<>((int) 0, (net.minecraft.network.syncher.EntityDataSerializer) null);
     public Creeper(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Creeper> p0, net.minecraft.world.level.Level p1) { super(p0, p1); }
+    public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.createAttributes"); return new net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder(); }
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.defineSynchedData"); }
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.addAdditionalSaveData"); }
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.readAdditionalSaveData"); }
+    public void tick() { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.tick"); }
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel p0, net.minecraft.world.entity.Entity p1) { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.doHurtTarget"); return false; }
     public boolean isPowered() { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.isPowered"); return false; }
     public float getSwelling(float p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.getSwelling"); return 0.0F; }
+    public void setSwellDir(int p0) { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.setSwellDir"); }
     public boolean isIgnited() { kiln.Missing.called("net.minecraft.world.entity.monster.Creeper.isIgnited"); return false; }
     protected Creeper() { super(); }
 }

@@ -7,5 +7,6 @@ public class CreakingHeartBlock extends net.minecraft.world.level.block.BaseEnti
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.level.block.state.properties.CreakingHeartState> STATE = net.minecraft.world.level.block.state.properties.BlockStateProperties.CREAKING_HEART_STATE;
     public CreakingHeartBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties p0) { super(p0); }
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) { kiln.Missing.called("net.minecraft.world.level.block.CreakingHeartBlock.newBlockEntity"); return null; }
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState> p0) { p0.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, net.minecraft.world.level.block.CreakingHeartBlock.STATE, net.minecraft.world.level.block.state.properties.BlockStateProperties.NATURAL); }
     protected CreakingHeartBlock() { super((net.minecraft.world.level.block.state.BlockBehaviour.Properties) null); }
 }
