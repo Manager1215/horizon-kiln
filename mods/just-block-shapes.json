@@ -1,0 +1,56 @@
+{
+ "id": "just-block-shapes",
+ "name": "Just Block Shapes",
+ "version": "0.5.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/just-block-shapes",
+ "author": "ksoichiro",
+ "description": "Completes the vanilla building palette with 365+ missing block shape variants.",
+ "needs": [
+  "an access widener",
+  "PackMetadataSection.CLIENT_TYPE",
+  "InclusiveRange.<init>()"
+ ],
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "justblockshapes-0.5.0+26.3-fabric.jar",
+  "published": "2026-12-02"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1,
+  "fabric-gametest": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert)"
+ },
+ "lacks": 2
+}

@@ -1,13 +1,13 @@
 {
  "id": "flying-unicorns",
  "name": "flying unicorns",
- "version": "2.2",
+ "version": "2.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/flying-unicorns",
  "author": "in2bubble",
- "description": "Discover rare herds of winged unicorns, tame and ride them across land and sky, manage flight stamina, and summon your bonded mount with a unique horn in this balanced fantasy survival experience.",
+ "description": "Tame and ride winged unicorns across land and sky, call your bonded unicorn with a whistle, and discover the rare Noble Fire Unicorn with its blazing fire powers.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.world.entity.animal.equine.Horse.HorseGroupData",
@@ -17,8 +17,11 @@
   "AvatarRenderState.isUsingItem",
   "AvatarRenderState.mainArm",
   "AvatarRenderState.useItemHand",
+  "EntityRenderState.isInvisible",
   "LivingEntityRenderState.getGeckolibData()",
   "RenderTypes.entityTranslucent()",
+  "RenderTypes.entityTranslucentEmissive()",
+  "RenderTypes.eyes()",
   "FirstPersonHandsAndItemsRenderState.mainHandRenderState",
   "FirstPersonHandsAndItemsRenderState.mainHandUseDuration",
   "FirstPersonHandsAndItemsRenderState.offHandRenderState",
@@ -26,11 +29,12 @@
   "FirstPersonHandsAndItemsRenderState.useItemRemainingTicks",
   "PlayerRenderState.avatarRenderState",
   "SoundBufferLibrary.getStream()",
+  "EntityDataSerializers.BLOCK_POS",
   "ServerLevel.getEntityInAnyDimension()",
-  "BlockTags.ANIMALS_SPAWNABLE_ON",
+  "DamageTypes.MAGIC",
   "EntityReference.getEntity()",
-  "EntityType.by()",
   "LivingEntity.getTicksUsingItem()",
+  "Animal.checkAnimalSpawnRules()",
   "AbstractHorse.createBaseHorseAttributes()",
   "Horse.canUseSlot()",
   "Horse.fedFood()",
@@ -43,10 +47,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "flying-unicorns-2.2.jar",
-  "published": "2026-10-11"
+  "file": "flying-unicorns-2.3.jar",
+  "published": "2026-12-02"
  },
  "reports": {
   "works": 0,
@@ -56,8 +60,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -77,7 +81,7 @@
  ],
  "softOff": {
   "class": "restart",
-  "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
+  "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 28
+ "lacks": 32
 }

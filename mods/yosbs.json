@@ -1,0 +1,41 @@
+{
+ "id": "yosbs",
+ "name": "Your Options Shall Be Saved (YOSBS)",
+ "version": "1.0.0",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/yosbs",
+ "author": "Yomna",
+ "description": "Preserve player configs when updating modpacks by creating the default config on first launch only and never touching it again afterward",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.4.9 (4 classes, 8 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "yosbs-1.0.0.jar",
+  "published": "2025-07-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {
+  "preLaunch": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

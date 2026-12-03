@@ -1,0 +1,52 @@
+{
+ "id": "identityswap",
+ "name": "IdentitySwap",
+ "version": "1.0.2",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/identityswap",
+ "author": "Lz4Lz",
+ "description": "Client-side identity changer, letting you change your skin, cape and IGN to a chosen Minecraft account.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.4.9 (41 classes, 62 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "IdentitySwap-1.0.2+mc26.3.jar",
+  "published": "2026-12-02"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "fabric-datagen": 1,
+  "client": 1,
+  "main": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 0
+}

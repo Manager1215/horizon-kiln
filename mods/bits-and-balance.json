@@ -1,7 +1,7 @@
 {
  "id": "bits-and-balance",
  "name": "Bits and Balance",
- "version": "2.5.9",
+ "version": "2.5.11",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,7 +9,7 @@
  "author": "Pockett",
  "description": "Over 100 small mod ideas packed into one highly configurable mod. New features, balance changes, new gameplay mechanics, etc.",
  "needs": [
-  "Mixin: 50 points inside the game's methods",
+  "Mixin: 54 points inside the game's methods",
   "net.fabricmc.fabric.impl.client.indigo.renderer.aocalc.AoCalculator",
   "net.minecraft.client.gui.components.ChatComponent.DrawingBackgroundGraphicsAccess",
   "net.minecraft.client.gui.components.ChatComponent.DrawingFocusedGraphicsAccess",
@@ -50,16 +50,16 @@
   "net.minecraft.world.item.Instruments",
   "net.minecraft.world.item.ProjectileItem.DispenseConfig",
   "net.minecraft.world.item.ProjectileItem.DispenseConfig.Builder",
-  "and 71 more"
+  "and 72 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "bitsandbalance-fabric-26.3-2.5.9.jar",
-  "published": "2026-11-21"
+  "file": "bitsandbalance-fabric-26.3-2.5.11.jar",
+  "published": "2026-12-02"
  },
  "reports": {
   "works": 0,
@@ -69,8 +69,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-21",
-  "kiln": "0.4.8",
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -95,5 +95,5 @@
   "class": "restart",
   "why": "@modify-args and @redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 168
+ "lacks": 169
 }

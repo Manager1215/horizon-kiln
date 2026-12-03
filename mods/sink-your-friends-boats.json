@@ -6,14 +6,14 @@
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/sink-your-friends-boats",
- "author": "PlexiglasOG",
+ "author": "VadPlexDev",
  "description": "A simple server-side mod that allows you to troll your friends by making their boats sink in water. (Also works on single-player and LAN, but only requires the owner/host to have the mod installed)",
  "needs": [],
  "roadmap": "",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.4.9 (34 classes, 53 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
   "file": "SinkYourFriendsBoats-1.0.3+26.3-fabric.jar",
   "published": "2026-10-04"

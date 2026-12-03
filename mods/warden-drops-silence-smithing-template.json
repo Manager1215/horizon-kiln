@@ -1,0 +1,37 @@
+{
+ "id": "warden-drops-silence-smithing-template",
+ "name": "Warden Drops Silence Smithing Template",
+ "version": "Mod_1.0",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/warden-drops-silence-smithing-template",
+ "author": "Yomzeium",
+ "description": "This datapack makes wardens drop silence smithing templates along with sculk catalysts",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "warden-drops-silence-smithing-template-Data_1.0.jar",
+  "published": "2026-12-02"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "fabric-resource-loader-v0"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 0
+}

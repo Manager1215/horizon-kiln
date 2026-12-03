@@ -1,0 +1,57 @@
+{
+ "id": "voxy-hypixel-addon",
+ "name": "Voxy Hypixel Addon",
+ "version": "1.4.0+mc26.3-voxy20",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/voxy-hypixel-addon",
+ "author": "tblazewarriort",
+ "description": "Standalone Voxy addon to achieve per-island world isolation on Hypixel Skyblock.",
+ "needs": [
+  "Mixin: 2 points inside the game's methods",
+  "org.lwjgl.opengl.GL11",
+  "org.lwjgl.opengl.GL11C",
+  "org.lwjgl.opengl.GL30C",
+  "Minecraft.levelRenderer"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "voxy-hypixel-addon-1.4.0+mc26.3-voxy20.jar",
+  "published": "2026-12-02"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft",
+  "voxy"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@overwrite into the game's classes; runs threads of its own"
+ },
+ "lacks": 4
+}

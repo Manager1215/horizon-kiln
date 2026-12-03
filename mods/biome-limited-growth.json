@@ -1,0 +1,45 @@
+{
+ "id": "biome-limited-growth",
+ "name": "Biome Limited Growth",
+ "version": "1.1.0+26.1.2-fabric",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/biome-limited-growth",
+ "author": "Ordana",
+ "description": "Restrict the growth of crops, saplings or anything else by what biome it's currently in.",
+ "needs": [
+  "Mixin: 1 point inside the game's methods",
+  "Block.asphodel$identifier()"
+ ],
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "biome_crops-1.1.0+26.1.2-fabric.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {
+  "asphodel_client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "asphodel_api",
+  "fabric-api",
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "generates in the world"
+ },
+ "lacks": 1
+}

@@ -1,0 +1,61 @@
+{
+ "id": "htsbcommands",
+ "name": "HighTide's Hypixel SkyBlock Commands",
+ "version": "1.4.2+26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/htsbcommands",
+ "author": "TheHighTide",
+ "description": "A mod for Hypixel Skyblock that adds a bunch of useful clientside commands to the game.",
+ "needs": [
+  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
+  "net.minecraft.world.entity.animal.feline.CatSoundVariants",
+  "net.minecraft.world.entity.animal.feline.CatSoundVariants.SoundSet",
+  "MultiLineEditBox.builder()",
+  "MultiLineEditBox.getValue()",
+  "MultiLineEditBox.setValue()",
+  "ConfirmLinkScreen.confirmLink()",
+  "SoundEvents.CAT_SOUNDS",
+  "SoundEvents.NOTE_BLOCK_HARP"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "htsbcmd-1.4.2+26.3.jar",
+  "published": "2026-12-02"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 2
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 9
+}

@@ -1,7 +1,7 @@
 {
  "id": "chiikawa",
  "name": "Chiikawa",
- "version": "0.1.4-beta-fabric-26.3",
+ "version": "0.1.5-beta-fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,12 +10,10 @@
  "description": "The Chiikawa Mod brings the world of Chiikawa into Minecraft: the characters of Chiikawa come to live in your world, so you can experience the world of Chiikawa in Minecraft.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
   "com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator",
   "net.minecraft.client.renderer.special.SpecialModelRenderers",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.openal.AL10",
-  "RenderTarget.destroyBuffers()",
   "NativeImage.getPixelsABGR()",
   "PoseStack.last()",
   "PoseStack.Pose.rotate()",
@@ -50,16 +48,18 @@
   "PictureInPictureRenderState.getBounds()",
   "CameraRenderState.orientation",
   "LevelRenderState.gameTime",
-  "and 25 more"
+  "LevelRenderState.worldPartialTicks",
+  "ModelBakery.DESTROY_TYPES",
+  "and 24 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "chiikawa-fabric-26.3-0.1.4.jar",
-  "published": "2026-11-05"
+  "file": "chiikawa-fabric-26.3-0.1.5.jar",
+  "published": "2026-12-02"
  },
  "reports": {
   "works": 0,
@@ -69,8 +69,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-06",
-  "kiln": "0.3.0",
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -92,5 +92,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 79
+ "lacks": 78
 }

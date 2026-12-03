@@ -6,7 +6,7 @@
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/isometricism",
- "author": "zZeroQ",
+ "author": "gocompat",
  "description": "A mod which adds an isometric camera into Minecraft",
  "needs": [
   "Mixin: 5 points inside the game's methods",
@@ -36,7 +36,7 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
   "file": "isometricism-fabric-26.3-26.3.0.0.jar",
   "published": "2026-11-01"

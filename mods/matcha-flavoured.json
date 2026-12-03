@@ -13,10 +13,10 @@
  "evidence": "",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "matcha-flavoured-1.12.9.jar",
-  "published": "2026-10-31"
+  "file": "matcha-flavoured-1.12.10.jar",
+  "published": "2026-12-02"
  },
  "reports": {
   "works": 0,

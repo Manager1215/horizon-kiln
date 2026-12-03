@@ -1,0 +1,60 @@
+{
+ "id": "fancy-door-animations",
+ "name": "Fancy Door Animations - Hold My Doors",
+ "version": "1.4.2",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/fancy-door-animations",
+ "author": "Yomna",
+ "description": "Adds smooth, fresh door opening and closing animations in Minecraft for better movement, visual immersion, and vanilla-style enhancement",
+ "needs": [
+  "PoseStack.Pose.normal()",
+  "QuadInstance.setColor()",
+  "QuadInstance.setLightCoords()",
+  "VertexConsumer.putBakedQuad()",
+  "Minecraft.levelExtractor",
+  "GameRenderer.mainCamera()",
+  "LevelExtractor.setBlockDirty()",
+  "RenderTypes.cutoutMovingBlock()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "fancy-door-anim-1.4.2.jar",
+  "published": "2026-12-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 8
+}

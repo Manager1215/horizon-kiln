@@ -1,7 +1,7 @@
 {
  "id": "spogtiers",
  "name": "SpogTiers",
- "version": "0.3.6+26.3",
+ "version": "0.4.0+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -22,6 +22,9 @@
   "GuiGraphicsExtractor.skin()",
   "Model.root()",
   "ModelPart.getChild()",
+  "EntityRenderState.boundingBoxHeight",
+  "EntityRenderState.boundingBoxWidth",
+  "EntityRenderState.eyeHeight",
   "EntityRenderState.isDiscrete",
   "EntityRenderState.nameTag",
   "EntityRenderState.nameTagAttachment",
@@ -36,10 +39,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "spogtiers-0.3.6+26.3.jar",
-  "published": "2026-11-25"
+  "file": "spogtiers-0.4.0+26.3.jar",
+  "published": "2026-12-01"
  },
  "reports": {
   "works": 0,
@@ -49,7 +52,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-26",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -70,5 +73,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 21
+ "lacks": 24
 }

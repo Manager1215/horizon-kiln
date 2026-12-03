@@ -1,7 +1,7 @@
 {
  "id": "polydium",
  "name": "Polydium (VulkanMod+)",
- "version": "v1.4.27",
+ "version": "v1.4.30",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -16,6 +16,7 @@
   "net.minecraft.client.gui.screens.AlertScreen",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.system.MemoryStack",
+  "org.lwjgl.vulkan.EXTFullScreenExclusive",
   "org.lwjgl.vulkan.KHRSynchronization2",
   "org.lwjgl.vulkan.VK10",
   "org.lwjgl.vulkan.VK12",
@@ -45,20 +46,19 @@
   "org.lwjgl.vulkan.VkSubmitInfo.Buffer",
   "org.lwjgl.vulkan.VkSubmitInfo2",
   "org.lwjgl.vulkan.VkSubmitInfo2.Buffer",
+  "org.lwjgl.vulkan.VkSurfaceFullScreenExclusiveInfoEXT",
+  "org.lwjgl.vulkan.VkSwapchainCreateInfoKHR",
   "org.lwjgl.vulkan.VkTimelineSemaphoreSubmitInfo",
-  "GlRenderPipeline.vertexArray()",
-  "VulkanDevice.graphicsQueue()",
-  "VulkanDevice.vkDevice()",
-  "and 1 more"
+  "and 4 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "polydium-1.4.27+26.3.jar",
-  "published": "2026-12-01"
+  "file": "polydium-1.4.30+26.3.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,
@@ -68,7 +68,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
@@ -93,5 +93,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 41
+ "lacks": 44
 }

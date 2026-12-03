@@ -1,7 +1,7 @@
 {
  "id": "adaptive-sneak",
  "name": "Adaptive Sneak",
- "version": "1.6-mc26.3",
+ "version": "1.7-mc26.3",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Toggle sneak vs. Hold sneak. which is better depends on the situation. This mod takes care of figuring that out and switches it for you.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (31 classes, 48 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.4.9 (38 classes, 81 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "adaptive-sneak-1.6-mc26.3.jar",
-  "published": "2026-10-12"
+  "file": "adaptive-sneak-1.7-mc26.3.jar",
+  "published": "2026-12-02"
  },
  "reports": {
   "works": 0,
@@ -26,8 +26,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

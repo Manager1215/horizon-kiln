@@ -1,0 +1,72 @@
+{
+ "id": "f3-fix",
+ "name": "F3 Fix",
+ "version": "1.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/f3-fix",
+ "author": "Skaffy",
+ "description": "F3 toggles like hitboxes and chunk borders stay on after closing the debug screen, F3 lines keep a fixed layout you can edit with F3+F6, extra F3 shortcuts, and no telemetry.",
+ "needs": [
+  "Mixin: 2 points inside the game's methods",
+  "net.minecraft.client.gui.components.FocusableTextWidget.BackgroundFill",
+  "net.minecraft.client.gui.components.FocusableTextWidget.Builder",
+  "net.minecraft.client.gui.components.debug.DebugEntryCategory",
+  "net.minecraft.client.telemetry.ClientTelemetryManager",
+  "net.minecraft.world.timeline.Timelines",
+  "Minecraft.levelExtractor",
+  "Options.debugGuiScale()",
+  "EditBox.SEARCH_HINT_STYLE",
+  "FocusableTextWidget.builder()",
+  "FocusableTextWidget.extractRenderState()",
+  "FocusableTextWidget.getHeight()",
+  "FocusableTextWidget.getWidth()",
+  "FocusableTextWidget.setPosition()",
+  "MultiLineTextWidget.setCentered()",
+  "MultiLineTextWidget.setMaxWidth()",
+  "DebugScreenEntries.allEntries()",
+  "DebugScreenEntries.getEntry()",
+  "DebugScreenEntry.category()",
+  "DebugScreenEntry.isAllowed()",
+  "LevelExtractor.entityStatistics()",
+  "Timeline.getPeriodCount()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "file": "f3-fix-1.0.jar",
+  "published": "2026-09-29"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.4.9",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@redirect into the game's classes"
+ },
+ "lacks": 21
+}

@@ -1,15 +1,15 @@
 {
  "id": "the-rettington-companion",
  "name": "The Rettington Companion",
- "version": "2.6.0+26.3",
+ "version": "2.6.1+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/the-rettington-companion",
  "author": "rettichlp",
- "description": "Useful utilities to enhance your everyday survival experience.",
+ "description": "The Rettington Companion is a lightweight Fabric mod that provides useful utilities to enhance your everyday survival experience.",
  "needs": [
-  "Mixin: 20 points inside the game's methods",
+  "Mixin: 21 points inside the game's methods",
   "net.minecraft.client.gui.contextualbar.ContextualBar",
   "net.minecraft.client.resources.model.EquipmentClientInfo",
   "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
@@ -19,7 +19,7 @@
   "ChatComponent.getHeight()",
   "ChatComponent.getWidth()",
   "ChatComponent.isChatFocused()",
-  "ChatComponent.setVisibleMessageFilter()",
+  "ChatComponent.resetChatScroll()",
   "CycleButton.Builder.withTooltip()",
   "EditBox.<init>()",
   "ConfirmLinkScreen.confirmLink()",
@@ -31,10 +31,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
-  "file": "the-rettington-companion-2.6.0+26.3.jar",
-  "published": "2026-11-30"
+  "file": "the-rettington-companion-2.6.1+26.3.jar",
+  "published": "2026-12-02"
  },
  "reports": {
   "works": 0,
@@ -44,7 +44,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-30",
+  "date": "2026-12-03",
   "kiln": "0.4.9",
   "ticks": 0,
   "hud": false,
