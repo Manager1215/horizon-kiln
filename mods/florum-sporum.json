@@ -10,16 +10,10 @@
  "description": "Breathing new life into the spore blossom without undoing any of Mojang's work!",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.DoubleRuleBuilder",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
   "net.minecraft.client.particle.SuspendedParticle.SporeBlossomAirProvider",
-  "net.minecraft.world.level.block.SporeBlossomBlock",
   "OctahedralGroup.BLOCK_ROT_X_270",
-  "GameRuleBuilder.category()",
-  "GameRuleBuilder.forDouble()",
-  "GameRuleBuilder.forInteger()",
   "ClientLevel.collidesWithSuffocatingBlock()",
-  "GameRuleCategory.register()",
+  "BonemealableBlock.asBlock()",
   "AABB.contract()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -27,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "florum-sporum-4.0.1+26.3.jar",
   "published": "2026-10-06"
  },
@@ -60,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 11
+ "lacks": 5
 }

@@ -9,38 +9,24 @@
  "author": "grim3212",
  "description": "Adds spears you can throw in every material, with four enchantments of their own.",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer.Unbaked",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getExtentsForGui()",
-  "PartPose.ZERO",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "SubmitNodeCollector.submitModel()",
-  "EntityRendererProvider.Context.bakeLayer()",
   "RenderTypes.entitySolidGlint()",
-  "Entity.is()",
   "LightningBolt.setCause()",
   "Inventory.removeItem()",
-  "AbstractArrow.addAdditionalSaveData()",
-  "AbstractArrow.defineSynchedData()",
+  "AbstractArrow.doPostHurtEffects()",
   "AbstractArrow.findHitEntity()",
+  "AbstractArrow.inGroundTime",
+  "AbstractArrow.isNoPhysics()",
   "AbstractArrow.playerTouch()",
-  "AbstractArrow.tickDespawn()",
+  "AbstractArrow.setNoPhysics()",
   "TridentItem.createToolProperties()",
-  "EnchantmentHelper.doPostAttackEffectsWithItemSource()",
-  "EnchantmentHelper.getTridentReturnToOwnerAcceleration()",
-  "EnchantmentHelper.modifyDamage()"
+  "EnchantmentHelper.doPostAttackEffectsWithItemSource()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedthrowingspears-fabric-26.3-2.0.0.jar",
   "published": "2026-10-24"
  },
@@ -74,5 +60,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 25
+ "lacks": 11
 }

@@ -10,21 +10,15 @@
  "description": "Step up full blocks without reaching for the jump button. Now for multiple mod loaders!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen",
-  "net.minecraft.client.gui.screens.options.controls.ControlsScreen",
-  "OptionInstance.<init>()",
-  "OptionInstance.<init>()",
   "OptionInstance.UnitDouble.xmap()",
-  "Options.autoJump()",
-  "OptionsList.addSmall()",
-  "OptionsList.findOption()"
+  "Options.autoJump()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "accessible-step-fabric-26.3-2.4.1+26.3.jar",
   "published": "2026-09-26"
  },
@@ -55,5 +49,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 8
+ "lacks": 2
 }

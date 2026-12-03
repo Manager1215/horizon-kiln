@@ -11,30 +11,22 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.EnumRuleBuilder",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
-  "net.minecraft.world.item.MinecartItem",
-  "GameRuleBuilder.forEnum()",
-  "GameRuleBuilder.forInteger()",
-  "ServerChunkCache.addTicket()",
   "Ticket.<init>()",
   "Containers.dropContents()",
-  "Player.isWithinEntityInteractionRange()",
   "AbstractMinecart.exits()",
   "AbstractMinecart.getCurrentBlockPosOrRailBelow()",
   "AbstractMinecart.getMaxSpeed()",
+  "AbstractMinecart.getMaxStackSize()",
   "AbstractMinecart.isFurnace()",
   "AbstractMinecart.isOnRails()",
-  "FeatureFlags.MINECART_IMPROVEMENTS",
-  "BaseRailBlock.isRail()",
-  "Vec3.horizontal()"
+  "BaseRailBlock.isRail()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bearmetalcarts-1.2.0.jar",
   "published": "2026-09-19"
  },
@@ -68,5 +60,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 9
 }

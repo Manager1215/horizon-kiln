@@ -12,12 +12,7 @@
   "an access widener",
   "Mixin: 12 points inside the game's methods",
   "net.minecraft.client.gui.screens.worldselection.DataPackReloadCookie",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationContext",
   "net.minecraft.client.gui.screens.worldselection.WorldCreationContextMapper",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
-  "net.minecraft.client.renderer.entity.ArrowRenderer",
-  "net.minecraft.client.renderer.entity.ItemEntityRenderer",
-  "net.minecraft.client.renderer.entity.ThrownTridentRenderer",
   "org.apache.commons.codec.binary.Base64",
   "org.apache.commons.codec.binary.Base64.Builder",
   "org.apache.commons.compress.utils.Lists",
@@ -26,9 +21,7 @@
   "org.lwjgl.sdl.SDLSurface",
   "org.lwjgl.sdl.SDL_Surface",
   "org.lwjgl.stb.STBImage",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
-  "AbstractButton.handleCursor()",
   "ArmedEntityRenderState.leftHandItemStack",
   "ArmedEntityRenderState.rightHandItemStack",
   "WorldDataConfiguration.DEFAULT",
@@ -41,7 +34,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "itemblocker-1.6.4+26.3.jar",
   "published": "2026-12-02"
  },
@@ -75,5 +68,5 @@
   "class": "restart",
   "why": "@modify-args and @wrap-operation into the game's classes"
  },
- "lacks": 24
+ "lacks": 17
 }

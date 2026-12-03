@@ -9,31 +9,17 @@
  "author": "tanirbergenibrahim44",
  "description": "An advanced Minecraft maze generator with themes, life rooms, timed resets, exits control, and deep gameplay customization.",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.model.monster.zombie.ZombieModel",
-  "net.minecraft.client.renderer.entity.AbstractZombieRenderer",
-  "net.minecraft.client.renderer.entity.ZombieRenderer",
   "HumanoidModel.BABY_TRANSFORMER",
-  "HumanoidModel.createMesh()",
-  "ModelPart.getChild()",
-  "ModelPart.visible",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.apply()",
-  "LayerDefinition.bakeRoot()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "ChestBlockEntity.clearContent()",
-  "ChestBlockEntity.setItem()"
+  "AbstractZombieRenderer.<init>()",
+  "AbstractZombieRenderer.extractRenderState()",
+  "ZombieRenderer.extractRenderState()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "maze-fabric-26.3-1.4.0.jar",
   "published": "2026-10-04"
  },
@@ -66,5 +52,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 18
+ "lacks": 4
 }

@@ -10,18 +10,14 @@
  "description": "⚔️ Easy, spectacular and fun melee combat system from Minecraft Dungeons.",
  "needs": [
   "Mixin: 7 points inside the game's methods",
-  "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer",
-  "GameRenderer.mainCamera()",
-  "QuadParticleRenderState.add()",
-  "ServerConfigurationPacketListenerImpl.addTask()",
-  "ServerConfigurationPacketListenerImpl.completeTask()"
+  "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bettercombat-fabric-3.2.2+26.3.jar",
   "published": "2026-09-17"
  },
@@ -56,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 1
 }

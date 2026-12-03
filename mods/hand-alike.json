@@ -10,12 +10,7 @@
  "description": "Hand Alike is a client-side Fabric mod that makes dropped items look exactly like they do when held in your hand.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.entity.ItemEntityRenderer",
-  "net.minecraft.client.renderer.entity.state.ItemClusterRenderState",
-  "net.minecraft.client.renderer.entity.state.ItemEntityRenderState",
-  "ItemModelResolver.updateForNonLiving()",
-  "ItemStackRenderState.getModelBoundingBox()",
-  "ItemStackRenderState.isEmpty()",
+  "ItemEntityRenderer.submitMultipleFromCount()",
   "ItemEntity.getSpin()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -23,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hand-alike-1.0.0.jar",
   "published": "2026-10-21"
  },
@@ -56,5 +51,5 @@
   "class": "restart",
   "why": "@overwrite and @redirect into the game's classes"
  },
- "lacks": 7
+ "lacks": 2
 }

@@ -10,7 +10,6 @@
  "description": "RFTools Storage is a mod that adds a modular storage block and a powerful storage scanner that can interface with any nearby storage block (chest, crate, ...) and display it in a single interface. Also usable in the RFToolsBase tablet for long distance acc",
  "needs": [
   "an access widener",
-  "Identifier.resolveAgainst()",
   "ItemStack.listMatches()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rftoolsstorage-fabric-26.3-9.0.0-fabric.jar",
   "published": "2026-11-22"
  },
@@ -57,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 1
 }

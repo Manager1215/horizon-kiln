@@ -10,26 +10,7 @@
  "description": "An independent Fabric compatibility mod that adds legacy resource pack support, OptiFine CIT features, custom skies, armor texture fallbacks, and Variants-CIT support.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.resources.model.EquipmentClientInfo",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getSequentialBuffer()",
-  "BufferBuilder.buildOrThrow()",
-  "ByteBufferBuilder.exactlySized()",
-  "MeshData.vertexBuffer()",
-  "GpuBuffer.slice()",
-  "VertexFormat.getVertexSize()",
-  "RenderPipelines.END_SKY",
-  "LivingEntityRenderState.isInvisible",
   "ItemStackRenderState.setOversizedInGui()",
-  "RenderTypes.entityTranslucentEmissive()",
-  "AbstractTexture.getSampler()",
-  "AbstractTexture.getTextureView()",
-  "ModelManager.getItemModel()",
   "ModelManager.getItemProperties()",
   "ItemDisplayContext.leftHand()"
  ],
@@ -38,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "PackFixer-26.3.jar",
   "published": "2026-11-14"
  },
@@ -69,5 +50,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 22
+ "lacks": 3
 }

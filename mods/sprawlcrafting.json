@@ -13,14 +13,9 @@
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent",
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent.OverlayRecipeButton",
   "net.minecraft.client.gui.screens.recipebook.RecipeCollection.CraftableStatus",
-  "RecipeBookComponent.fillGhostRecipe()",
-  "RecipeBookPage.getLastClickedRecipe()",
-  "RecipeBookPage.getLastClickedRecipeCollection()",
-  "RecipeCollection.getRecipes()",
   "RecipeCollection.getSelectedRecipes()",
   "RecipeCollection.isCraftable()",
   "ServerRecipeBook.contains()",
-  "AbstractContainerMenu.broadcastFullState()",
   "AbstractCraftingMenu.getGridHeight()",
   "AbstractCraftingMenu.getGridWidth()",
   "AbstractCraftingMenu.handlePlacement()",
@@ -31,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sprawlcrafting-2.0.0+mc26.3-fabric.jar",
   "published": "2026-11-23"
  },
@@ -67,5 +62,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 15
+ "lacks": 10
 }

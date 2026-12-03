@@ -13,27 +13,26 @@
   "net.minecraft.client.gui.render.pip.GuiEntityRenderer",
   "net.minecraft.world.level.pathfinder.PathFinder",
   "ClientAvatarState.getInterpolatedCloakY()",
-  "Frustum.getNearPlaneBounds()",
-  "EntityRenderDispatcher.submit()",
   "AvatarRenderState.fallFlyingScale()",
-  "EntityRenderState.leashStates",
-  "EntityRenderState.LeashState.end",
   "EntityRenderState.LeashState.offset",
-  "EntityRenderState.LeashState.start",
   "Entity.setOnGroundWithMovement()",
-  "Entity.verticalCollision",
   "LivingEntity.isSupportedBy()",
-  "Mob.getJumpControl()",
   "Mob.getMaxFallDistance()",
   "Attributes.FRICTION_MODIFIER",
   "MoveControl.setWait()",
+  "GroundPathNavigation.createPath()",
+  "GroundPathNavigation.createPath()",
+  "GroundPathNavigation.hasDelayedRecomputation",
+  "GroundPathNavigation.nodeEvaluator",
   "GroundPathNavigation.setCanWalkOverFences()",
   "Level.findSupportingBlock()",
-  "BlockBehaviour.Properties.mapColor()",
   "NodeEvaluator.canFloat()",
   "NodeEvaluator.canOpenDoors()",
   "NodeEvaluator.canPassDoors()",
   "NodeEvaluator.canWalkOverFences()",
+  "NodeEvaluator.getNode()",
+  "NodeEvaluator.getTargetNodeAt()",
+  "NodeEvaluator.mob",
   "NodeEvaluator.prepare()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -41,7 +40,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "gravity_changer-1.5.3-beta.1-mc26.3.jar",
   "published": "2026-09-24"
  },
@@ -76,5 +75,5 @@
   "class": "restart",
   "why": "@overwrite and @redirect and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 25
+ "lacks": 24
 }

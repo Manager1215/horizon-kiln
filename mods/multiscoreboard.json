@@ -10,25 +10,24 @@
  "description": "Allows viewing multiple scoreboards and nbt data on the sidebar at the same time",
  "needs": [
   "Mixin: 14 points inside the game's methods",
-  "net.minecraft.network.chat.numbers.StyledFormat",
   "net.minecraft.server.commands.ScoreboardCommand",
   "net.minecraft.server.commands.data.BlockDataAccessor.1",
   "net.minecraft.server.commands.data.DataCommands",
   "net.minecraft.server.commands.data.EntityDataAccessor",
   "net.minecraft.server.commands.data.StorageDataAccessor",
-  "Options.getBackgroundOpacity()",
+  "StyledFormat.SIDEBAR_DEFAULT",
   "ServerScoreboard.getStartTrackingPackets()",
   "ExtraCodecs.catchDecoderException()",
   "ExtraCodecs.optionalEmptyMap()",
   "ScoreboardSaveData.TYPE",
   "TeamColor.displaySlot()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "multiscoreboard-1.7.0+26.3.jar",
   "published": "2026-11-19"
  },
@@ -62,5 +61,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; @inject Kiln doesn't guard; has network channels"
  },
- "lacks": 12
+ "lacks": 11
 }

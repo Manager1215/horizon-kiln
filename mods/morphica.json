@@ -11,39 +11,20 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer",
-  "Minecraft.getEntityRenderDispatcher()",
-  "PlayerInfo.<init>()",
-  "GameRenderer.mainCamera()",
-  "EntityRenderDispatcher.extractEntity()",
-  "EntityRenderDispatcher.getRenderer()",
-  "AvatarRenderState.isVisuallySwimming",
-  "AvatarRenderState.nameTag",
-  "AvatarRenderState.showExtraEars",
-  "AvatarRenderState.swimAmount",
-  "HumanoidRenderState.isFallFlying",
-  "HumanoidRenderState.isVisuallySwimming",
-  "HumanoidRenderState.swimAmount",
   "ServerLevel.getEntityInAnyDimension()",
-  "EntityTypes.BAT",
-  "EntityTypes.GLOW_SQUID",
   "LivingEntity.SwingState.animation",
-  "LivingEntity.SwingState.currentSwing",
   "LivingEntity.SwingState.oldAnimation",
-  "Creeper.setSwellDir()",
-  "AbstractCubeMob.oSquish",
   "AbstractCubeMob.setSize()",
   "AbstractCubeMob.targetSquish",
   "Piglin.setDancing()",
-  "PlayerSkin.with()",
   "Raider.setCelebrating()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "morphica-26.3.jar",
   "published": "2026-10-23"
  },
@@ -76,5 +57,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; has network channels"
  },
- "lacks": 26
+ "lacks": 7
 }

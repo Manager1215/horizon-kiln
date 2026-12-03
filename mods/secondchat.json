@@ -11,14 +11,7 @@
  "needs": [
   "an access widener",
   "Mixin: 5 points inside the game's methods",
-  "ChatComponent.clearMessages()",
-  "ChatComponent.deleteMessage()",
-  "ChatComponent.extractRenderState()",
-  "ChatComponent.getHeight()",
-  "ChatComponent.rescaleChat()",
-  "ChatComponent.resetChatScroll()",
   "ChatComponent.restoreState()",
-  "ChatComponent.scrollChat()",
   "ChatComponent.storeState()",
   "ChatComponent.tick()"
  ],
@@ -27,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SecondChat-2.1.0.jar",
   "published": "2026-10-17"
  },
@@ -58,5 +51,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 10
+ "lacks": 3
 }

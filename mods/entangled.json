@@ -10,26 +10,7 @@
  "description": "Entangled allows you to 'entangle' two blocks together!",
  "needs": [
   "an access widener",
-  "PoseStack.rotate()",
-  "Minecraft.getBlockEntityRenderDispatcher()",
-  "BlockAndTintGetter.EMPTY",
-  "BlockModelRenderState.clear()",
-  "BlockModelRenderState.setupMesh()",
-  "BlockModelRenderState.tintLayers()",
-  "BlockStateModel.emitQuads()",
-  "BlockEntityRenderDispatcher.getRenderer()",
-  "BlockEntityRenderer.extractRenderState()",
-  "BlockEntityRenderState.breakProgress",
-  "BlockEntityRenderState.lightCoords",
-  "CuboidItemModelWrapper.computeExtents()",
   "CuboidItemModelWrapper.validateAtlasUsage()",
-  "ItemStackRenderState.setAnimated()",
-  "ItemStackRenderState.LayerRenderState.setItemTransform()",
-  "ItemStackRenderState.LayerRenderState.setLocalTransform()",
-  "ItemStackRenderState.LayerRenderState.setupSpecialModel()",
-  "LevelRenderState.getData()",
-  "LevelRenderState.setData()",
-  "ItemTransforms.getTransform()",
   "ServerChunkCache.mainThread",
   "BlockState.getAnalogOutputSignal()"
  ],
@@ -38,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "entangled-1.3.21-fabric-mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -74,5 +55,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 22
+ "lacks": 3
 }

@@ -11,6 +11,8 @@
  "needs": [
   "FriendlyByteBuf.readFixedSizeLongArray()",
   "FriendlyByteBuf.writeFixedSizeLongArray()",
+  "PalettedContainer.acquire()",
+  "PalettedContainer.release()",
   "Strategy.globalMap()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -18,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "notenoughpalette-0.3.0.jar",
   "published": "2026-10-05"
  },
@@ -39,5 +41,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 5
 }

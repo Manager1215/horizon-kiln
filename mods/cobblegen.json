@@ -16,21 +16,15 @@
   "net.minecraft.world.level.levelgen.structure.templatesystem.loader.TemplateSource",
   "Registries.TEST_ENVIRONMENT",
   "Registries.TEST_INSTANCE",
-  "GameTestHelper.assertBlockPresent()",
   "GameTestHelper.setBlock()",
-  "GameTestHelper.succeedWhen()",
-  "TestData.<init>()",
-  "NbtUtils.snbtToStructure()",
-  "FriendlyByteBuf.readOptional()",
-  "FriendlyByteBuf.writeOptional()",
-  "RegistryLoadTask.registry"
+  "NbtUtils.snbtToStructure()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cobblegen-5.4.12+26.3b5D9XBL.jar",
   "published": "2026-11-26"
  },
@@ -64,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 14
+ "lacks": 8
 }

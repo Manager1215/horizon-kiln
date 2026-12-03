@@ -10,7 +10,6 @@
  "description": "Adds posibility to use both of your hands to mine.\n\nFuture plans, make both hands fully functionable",
  "needs": [
   "ClientLevel.addBreakingBlockEffects()",
-  "ServerPlayer.gameMode",
   "EnchantmentHelper.onHitBlock()",
   "Block.isEnabled()"
  ],
@@ -19,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dual-mine-vr-0.1.0-alpha.1.jar",
   "published": "2026-11-11"
  },
@@ -53,5 +52,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 4
+ "lacks": 3
 }

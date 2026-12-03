@@ -10,15 +10,16 @@
  "description": "Customize the totem of undying pop animation — offset, scale, opacity, duration, flip, and more.",
  "needs": [
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.renderer.state.level.PlayerRenderState.ItemActivationRenderState",
-  "PlayerRenderState.itemActivation"
+  "PlayerRenderState.ItemActivationRenderState.itemState",
+  "PlayerRenderState.ItemActivationRenderState.offX",
+  "PlayerRenderState.ItemActivationRenderState.offY"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "customizable-totem-pop-1.1+26.3.jar",
   "published": "2026-11-24"
  },
@@ -53,5 +54,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 4
 }

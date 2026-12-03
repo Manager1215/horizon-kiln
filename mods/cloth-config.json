@@ -9,14 +9,15 @@
  "author": "shedaniel",
  "description": "Configuration Library for Minecraft Mods",
  "needs": [
-  "an access widener"
+  "an access widener",
+  "Screen.matchesSearch()"
  ],
- "roadmap": "Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cloth-config-fabric-26.3.161.jar",
   "published": "2026-11-25"
  },
@@ -47,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 0
+ "lacks": 1
 }

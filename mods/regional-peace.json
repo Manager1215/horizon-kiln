@@ -9,16 +9,14 @@
  "author": "silvicky",
  "description": "Stop mob from spawning in a specific region.",
  "needs": [
-  "an access widener",
-  "Identifier.resolveAgainst()",
-  "MobCategory.CODEC"
+  "an access widener"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "regionalpeace-0.57.jar",
   "published": "2026-09-22"
  },
@@ -50,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 0
 }

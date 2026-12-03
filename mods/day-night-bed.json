@@ -11,22 +11,17 @@
  "needs": [
   "Mixin: 4 points inside the game's methods",
   "net.minecraft.world.clock.ClockTimeMarkers",
-  "net.minecraft.world.clock.ServerClockManager.MoveResult",
   "LocalPlayer.getSleepTimer()",
   "ServerLevel.resetWeatherCycle()",
   "ServerPlayer.getSleepTimer()",
-  "ServerPlayer.isSleepingLongEnough()",
-  "ServerPlayer.resetStat()",
-  "BedRule.canSleep()",
-  "ServerClockManager.moveToTimeMarker()",
-  "AbstractBedBlock.getBedRule()"
+  "ServerClockManager.moveToTimeMarker()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "day_night_bed-2.0.0.jar",
   "published": "2026-10-29"
  },
@@ -59,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 10
+ "lacks": 5
 }

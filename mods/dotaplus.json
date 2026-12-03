@@ -11,10 +11,6 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "TickTask.getTick()",
-  "DamageTypes.MAGIC",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.shouldDropExperience()",
   "LivingEntity.wasExperienceConsumed()",
   "Item.hurtEnemy()"
@@ -24,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dota-1.9.2-fabric-26.3.jar",
   "published": "2026-12-01"
  },
@@ -57,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 7
+ "lacks": 3
 }

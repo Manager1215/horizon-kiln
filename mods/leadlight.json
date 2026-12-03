@@ -9,28 +9,16 @@
  "author": "secret_online",
  "description": "Create ornate and decorative stained-glass windows.",
  "needs": [
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
   "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.translucentMovingBlock()",
-  "TextureAtlasSprite.wrap()",
   "Direction.getYRot()",
-  "Util.toMap()",
-  "Block.popResourceFromFace()",
-  "ColorCollection.VALUES",
-  "ColorCollection.create()",
-  "ColorCollection.map()",
-  "ColorCollection.prefixWithColor()",
-  "ColorCollection.zipMap()"
+  "Block.popResourceFromFace()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "leadlight-fabric-26.3-1.0.0+26.3.jar",
   "published": "2026-10-18"
  },
@@ -62,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 15
+ "lacks": 3
 }

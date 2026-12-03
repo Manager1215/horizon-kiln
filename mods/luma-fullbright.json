@@ -11,14 +11,20 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "net.minecraft.client.renderer.state.LightmapRenderState"
+  "LightmapRenderState.blockFactor",
+  "LightmapRenderState.blockLightTint",
+  "LightmapRenderState.bossOverlayWorldDarkening",
+  "LightmapRenderState.brightness",
+  "LightmapRenderState.nightVisionColor",
+  "LightmapRenderState.skyFactor",
+  "LightmapRenderState.skyLightColor"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "luma-26.3-26.4-snapshots-1-4-1.1.0-obfuscated.jar",
   "published": "2026-10-16"
  },
@@ -49,5 +55,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 8
 }

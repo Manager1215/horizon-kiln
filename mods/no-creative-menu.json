@@ -9,15 +9,14 @@
  "author": "Joii-exe",
  "description": "A lightweight client-side mod that optimizes performance by allowing you to hide the vanilla creative inventory.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "CreativeModeInventoryScreen.<init>()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Machines (0.4), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "nocreativemenu-1.2.0-universal.jar",
   "published": "2026-11-02"
  },
@@ -48,5 +47,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 1
+ "lacks": 0
 }

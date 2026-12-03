@@ -10,17 +10,14 @@
  "description": "Removes the saturation limit respective to hunger level, allowing players to accumulate saturation past the traditional maximum of 20.",
  "needs": [
   "an access widener",
-  "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
-  "GameRuleBuilder.forInteger()",
-  "GameRuleCategory.PLAYER"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "saturation_plus-1.4.0-26.1.jar",
   "published": "2026-11-24"
  },
@@ -53,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 0
 }

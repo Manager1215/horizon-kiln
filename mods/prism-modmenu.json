@@ -10,11 +10,11 @@
  "description": "✦ Prism Mod Menu  Super Cool Animations ⚡",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (55 classes, 124 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (55 classes, 127 members). Not run yet.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "prism-modmenu-4.0.0.jar",
   "published": "2026-11-09"
  },

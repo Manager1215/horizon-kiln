@@ -9,7 +9,6 @@
  "author": "grim3212",
  "description": "Adds flip flop torches and glowstone torches.",
  "needs": [
-  "Level.hasSignal()",
   "WallTorchBlock.canSurvive()",
   "WallTorchBlock.getShape()"
  ],
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedredstone-fabric-26.3-2.0.0.jar",
   "published": "2026-10-24"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 3
+ "lacks": 2
 }

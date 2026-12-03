@@ -2,34 +2,19 @@
  "id": "ender-eyes",
  "name": "Ender Eyes",
  "version": "14.0.0+26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/ender-eyes",
  "author": "shadowhunter22",
  "description": "Add the Ender Eyes enchantment to your helmet and look at Enderman without fear of angering them!",
- "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getChild()",
-  "PartPose.ZERO",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "LocalPlayer.getSkin()",
-  "OrderedSubmitNodeCollector.submitModelPart()",
-  "EntityRendererProvider.Context.getModelSet()",
-  "RenderTypes.eyes()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (108 classes, 114 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ender-eyes-14.0.0+26.3.jar",
   "published": "2026-09-15"
  },
@@ -64,5 +49,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 0
 }

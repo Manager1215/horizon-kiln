@@ -10,8 +10,6 @@
  "description": "An upgraded take on the original Combat Hitboxes with new PvP features.",
  "needs": [
   "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer",
-  "net.minecraft.client.renderer.entity.layers.ArrowLayer",
-  "net.minecraft.client.renderer.entity.layers.BeeStingerLayer",
   "LocalPlayer.isWithinEntityInteractionRange()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -19,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "combat-hitbox+-1.2.1+26.3.jar",
   "published": "2026-10-11"
  },
@@ -53,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 2
 }

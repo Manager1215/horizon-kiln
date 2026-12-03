@@ -13,6 +13,7 @@
   "Mixin: 3 points inside the game's methods",
   "net.fabricmc.fabric.impl.resource.FabricResourceReloader",
   "net.minecraft.server.commands.PlaceCommand",
+  "ModInitializer.initialize()",
   "CommandSourceStack.sendChatMessage()",
   "ChatType.MSG_COMMAND_INCOMING",
   "ChatType.bind()",
@@ -21,7 +22,9 @@
   "StructureStart.loadStaticStart()",
   "StructurePieceSerializationContext.fromLevel()",
   "JigsawPlacement.getRandomNamedJigsaw()",
+  "JigsawStructure.dimensionPadding",
   "JigsawStructure.findGenerationPoint()",
+  "JigsawStructure.liquidSettings",
   "JigsawStructure.maxDepth",
   "JigsawStructure.maxDistanceFromCenter",
   "JigsawStructure.projectStartToHeightmap",
@@ -29,12 +32,12 @@
   "JigsawStructure.startPool",
   "JigsawStructure.useExpansionHack"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "filloaxlib-0.42.4-26.3-fabric.jar",
   "published": "2026-11-13"
  },
@@ -67,5 +70,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 20
 }

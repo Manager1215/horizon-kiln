@@ -2,21 +2,19 @@
  "id": "jeremyseqs-damage-indicator",
  "name": "JeremySeq's Damage Indicator",
  "version": "2.3.1-26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/jeremyseqs-damage-indicator",
  "author": "JeremySeq",
  "description": "Adds a directional damage indicator.",
- "needs": [
-  "GameRenderer.mainCamera()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (55 classes, 130 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jdamageindicators-fabric-26.3-2.3.1.jar",
   "published": "2026-11-22"
  },
@@ -49,5 +47,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 1
+ "lacks": 0
 }

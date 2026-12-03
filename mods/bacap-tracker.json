@@ -10,7 +10,6 @@
  "description": "This is advancement tracker that uses a fancy google spreadsheet.",
  "needs": [
   "net.minecraft.world.scores.Scoreboard.1",
-  "CriterionProgress.getObtained()",
   "Stat.getName()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bac-tracker-mod-2.2.3.jar",
   "published": "2026-10-07"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 2
 }

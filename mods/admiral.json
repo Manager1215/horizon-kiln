@@ -10,8 +10,6 @@
  "description": "An annotation based command handling library for Brigadier.",
  "needs": [
   "net.minecraft.commands.arguments.HeightmapTypeArgument",
-  "net.minecraft.commands.arguments.OperationArgument",
-  "net.minecraft.commands.arguments.OperationArgument.Operation",
   "net.minecraft.commands.arguments.ResourceOrIdArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument.DialogArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument.FeatureArgument",
@@ -20,13 +18,11 @@
   "net.minecraft.commands.arguments.ResourceOrIdArgument.LootTableArgument",
   "net.minecraft.commands.arguments.ResourceSelectorArgument",
   "net.minecraft.commands.arguments.SlotsArgument",
-  "net.minecraft.commands.arguments.StyleArgument",
   "net.minecraft.commands.arguments.TemplateMirrorArgument",
   "net.minecraft.commands.arguments.TemplateRotationArgument",
   "net.minecraft.commands.arguments.WaypointArgument",
   "net.minecraft.commands.arguments.item.FunctionArgument",
   "net.minecraft.commands.arguments.item.FunctionArgument.Result",
-  "net.minecraft.commands.arguments.item.ItemPredicateArgument.Result",
   "net.minecraft.server.commands.FunctionCommand",
   "RangeArgument.Floats.getRange()",
   "ResourceArgument.getAttribute()",
@@ -43,7 +39,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "admiral-fabric-0.4.10+26.3.jar",
   "published": "2026-10-21"
  },
@@ -60,5 +56,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 28
+ "lacks": 24
 }

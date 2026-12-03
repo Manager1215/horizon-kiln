@@ -10,34 +10,16 @@
  "description": "A small set of useful utilities",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "net.minecraft.client.renderer.rendertype.PreparedRenderType",
   "net.minecraft.world.entity.player.Abilities.Packed",
-  "ProjectionType.vertexSorting()",
-  "RenderSystem.getProjectionType()",
-  "PoseStack.last()",
-  "VertexConsumer.addVertex()",
-  "Minecraft.levelExtractor",
-  "GameRenderer.mainCamera()",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endDraw()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()",
-  "LevelExtractor.allChanged()",
-  "RenderType.format()",
-  "RenderType.prepare()",
-  "RenderType.primitiveTopology()",
-  "RenderType.sortOnUpload()",
   "Abilities.apply()",
   "Abilities.pack()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pochatok-3.0.1-26.3-fabric.jar",
   "published": "2026-10-26"
  },
@@ -71,5 +53,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes"
  },
- "lacks": 21
+ "lacks": 3
 }

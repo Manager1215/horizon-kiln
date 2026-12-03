@@ -9,37 +9,14 @@
  "author": "Glam_Ardor",
  "description": "Turns the game into a film: letterbox, colour grading, depth of field, and a director that shoots your roleplay scenes — including whoever is talking on Simple Voice Chat.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "org.lwjgl.system.MemoryStack",
-  "Std140Builder.get()",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.onStack()",
-  "Std140Builder.putVec2()",
-  "Std140Builder.putVec4()",
-  "RenderTarget.hasDepth()",
-  "RenderTarget.width",
-  "RenderSystem.getCompiledPipeline()",
-  "SamplerCache.getClampToEdge()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "BindGroupLayout.builder()",
-  "ColorTargetState.DEFAULT",
-  "FabricRenderState.getDataOrDefault()",
-  "GameRenderer.mainCamera()",
-  "MappableRingBuffer.currentBuffer()",
-  "MappableRingBuffer.rotate()",
-  "RenderPipelines.POST_PROCESSING_SNIPPET",
-  "GameRenderState.levelRenderState",
-  "CameraRenderState.depthFar"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "absolute-cinema-camera-1.3.1+26.jar",
   "published": "2026-11-24"
  },
@@ -73,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 23
+ "lacks": 0
 }

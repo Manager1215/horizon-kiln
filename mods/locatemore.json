@@ -12,7 +12,6 @@
   "net.minecraft.world.level.levelgen.densityfunction.generator.SimpleDensityFunction",
   "net.minecraft.world.level.levelgen.structure.structures.OceanMonumentStructure",
   "CompoundTag.forEach()",
-  "NbtUtils.getDataVersion()",
   "BiomeTags.REQUIRED_OCEAN_MONUMENT_SURROUNDING",
   "PoiSection.pack()",
   "PoiSection.Packed.CODEC",
@@ -32,7 +31,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "locatemore-1.21.0+26.3.jar",
   "published": "2026-10-19"
  },
@@ -64,5 +63,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 17
+ "lacks": 16
 }

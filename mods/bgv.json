@@ -9,23 +9,16 @@
  "author": "kokiriglade",
  "description": "A mod that lets you see the actual biome grid",
  "needs": [
-  "net.minecraft.client.gui.components.debug.DebugEntryNoop",
-  "net.minecraft.client.renderer.feature.CustomFeatureRenderer",
-  "net.minecraft.client.renderer.feature.CustomFeatureRenderer.Submit",
-  "PoseStack.last()",
-  "PoseStack.Pose.copy()",
-  "SubmitNodeCollection.afterTerrain",
   "Frustum.getCamX()",
   "Frustum.getCamY()",
-  "Frustum.getCamZ()",
-  "Frustum.isVisible()"
+  "Frustum.getCamZ()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "biome-grid-viewer-1.0.1.jar",
   "published": "2026-09-18"
  },
@@ -58,5 +51,5 @@
   "class": "partial",
   "why": "has network channels; generates in the world"
  },
- "lacks": 10
+ "lacks": 3
 }

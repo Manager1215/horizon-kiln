@@ -13,16 +13,17 @@
   "Mixin: 1 point inside the game's methods",
   "BlockTransformer.DropStrategy.CODEC",
   "BlockTransformer.DropStrategy.pop()",
-  "Registries.BLOCK_STATE_PROVIDER_TYPE",
   "Registries.INT_PROVIDER_TYPE",
-  "Block.dropFromBlockInteractLootTable()"
+  "Block.dropFromBlockInteractLootTable()",
+  "StateTestingPredicate.findProperty()",
+  "StateTestingPredicate.getMaxValue()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "universalbonemeal-v26.3.1-mc26.3.x+fabric.jar",
   "published": "2026-09-25"
  },
@@ -57,5 +58,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 5
+ "lacks": 6
 }

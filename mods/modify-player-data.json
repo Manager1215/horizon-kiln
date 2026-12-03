@@ -20,11 +20,11 @@
   "ServerPlayer.setMainArm()",
   "ServerPlayer.setRaidOmenPosition()",
   "ServerPlayer.setSpawnExtraParticlesOnFall()",
-  "ServerPlayer.waypointIcon()",
   "ServerPlayer.RespawnConfig.CODEC",
   "ServerRecipeBook.removeRecipes()",
   "EntityEquipment.setAll()",
   "Abilities.apply()",
+  "Player.setComponent()",
   "Waypoint.Icon.CODEC",
   "Waypoint.Icon.copyFrom()"
  ],
@@ -33,7 +33,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "modifyplayerdata-fabric-0.4.3-26.3.jar",
   "published": "2026-09-16"
  },

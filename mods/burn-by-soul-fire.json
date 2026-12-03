@@ -10,20 +10,7 @@
  "description": "If an entity touches a soul fire block then its burning visual will be the soul fire instead of the regular fire.",
  "needs": [
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.renderer.feature.FlameFeatureRenderer",
-  "net.minecraft.client.renderer.feature.FlameFeatureRenderer.Submit",
-  "PoseStack.Pose.pose()",
-  "PoseStack.Pose.rotate()",
-  "PoseStack.Pose.scale()",
-  "PoseStack.Pose.translate()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "Sheets.BLOCKS_MAPPER",
-  "SpriteMapper.apply()",
   "SpriteMapper.defaultNamespaceApply()",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.boundingBoxWidth",
   "RenderTypes.fireScreenEffect()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -31,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "burnbysoulfire-1.2.1-fabric-26.2-0.152.2.jar",
   "published": "2026-06-18"
  },
@@ -61,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 16
+ "lacks": 3
 }

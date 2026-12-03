@@ -11,12 +11,11 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
   "net.minecraft.world.level.levelgen.feature.MonsterRoomFeature",
-  "GameRuleBuilder.forInteger()",
   "ChiseledBookShelfBlock.FACING",
   "ChiseledBookShelfBlockEntity.acceptsItemType()",
-  "GameRuleCategory.register()",
+  "StructurePiece.getMirror()",
+  "StructurePiece.getRotation()",
   "LootTable.getAvailableSlots()",
   "LootTable.getRandomItems()",
   "LootTable.shuffleAndSplitItems()"
@@ -26,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "deepslate-dungeons-2.1.0+26.3.jar",
   "published": "2026-10-30"
  },
@@ -59,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 8
 }

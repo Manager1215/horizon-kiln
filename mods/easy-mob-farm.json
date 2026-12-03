@@ -9,36 +9,19 @@
  "author": "Kaworru",
  "description": "The easy mob farm is a server friendly way to capture different kind of animals and mobs to gather their loot. This mod provides several catching items and mob farms to make it more entertaining.",
  "needs": [
-  "net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.config.Configuration",
-  "org.apache.logging.log4j.core.config.LoggerConfig",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderDispatcher.submit()",
-  "ByteBufCodecs.map()",
   "GsonHelper.getAsFloat()",
   "LivingEntity.shouldDropExperience()",
-  "ChickenVariants.TEMPERATE",
-  "Cat.getVariant()",
-  "AbstractFish.setSwimming()",
-  "Frog.getVariant()",
   "Pillager.isPatrolLeader()",
-  "Pillager.setPatrolLeader()",
   "Item.onDestroyed()",
-  "ItemUtils.startUsingInstantly()",
-  "Rarity.STREAM_CODEC",
   "RecipeManager.getSynchronizedItemProperties()",
   "RecipeManager.getSynchronizedStonecutterRecipes()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "easy_mob_farm-fabric-26.3-11.1.0.jar",
   "published": "2026-10-31"
  },
@@ -55,5 +38,5 @@
   "class": "restart",
   "why": "@modify-arg Kiln doesn't guard; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 23
+ "lacks": 6
 }

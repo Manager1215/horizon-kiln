@@ -11,32 +11,16 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "com.mojang.authlib.exceptions.InvalidCredentialsException",
-  "NativeImage.copyRect()",
   "Minecraft.allowsMultiplayer()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiGraphicsExtractor.entity()",
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setComponentClickHandler()",
-  "MultiLineTextWidget.setMaxWidth()",
-  "MultiLineTextWidget.setMessage()",
-  "ConfirmLinkScreen.confirmLinkNow()",
-  "PlayerSkinRenderCache.createLookup()",
-  "PlayerSkinRenderCache.RenderInfo.playerSkin()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.shadowPieces",
-  "LivingEntityRenderState.boundingBoxHeight",
-  "LivingEntityRenderState.boundingBoxWidth",
-  "ItemModelResolver.appendItemLayers()",
-  "ModelManager.getItemModel()"
+  "ClientMannequin.setComponent()",
+  "ItemModelResolver.appendItemLayers()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterPV-1.2.1+26.3.jar",
   "published": "2026-11-03"
  },
@@ -69,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 20
+ "lacks": 4
 }

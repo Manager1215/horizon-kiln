@@ -10,11 +10,11 @@
  "description": "This mod adds a day counter with customizable location, size and color to the screen.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (24 classes, 32 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (24 classes, 32 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "DayCount-1.6.1-Fabric-mc26.3.jar",
   "published": "2026-11-10"
  },

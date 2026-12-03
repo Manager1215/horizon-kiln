@@ -10,9 +10,6 @@
  "description": "This mod adds the ability to chain tools to break blocks and chain farming while holding down the chain button. If you break a block, the adjacent blocks will be destroyed together, or if you hold a seed, the adjacent farmland will also be planted.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.level.block.NetherSproutsBlock",
-  "ServerPlayer.gameMode",
-  "Entity.getRemovalReason()",
   "FoodData.addAdditionalSaveData()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -20,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "onekeyminer-fabric-1.6.9-26.3.jar",
   "published": "2026-09-19"
  },
@@ -53,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 4
+ "lacks": 1
 }

@@ -13,10 +13,8 @@
   "FishingHook.<init>()",
   "FishingHook.retrieve()",
   "Projectile.spawnProjectile()",
-  "ItemStack.causeUseVibration()",
   "EnchantmentHelper.getFishingLuckBonus()",
   "EnchantmentHelper.getFishingTimeReduction()",
-  "GameEvent.ITEM_INTERACT_FINISH",
   "GameEvent.ITEM_INTERACT_START"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -24,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fishingrods-1.0.0+26.3.jar",
   "published": "2026-12-01"
  },
@@ -56,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 7
 }

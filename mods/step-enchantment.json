@@ -10,11 +10,11 @@
  "description": "Adds the Step enchantment for boots, allowing you to walk up 1, 2, or 3 blocks smoothly without jumping!",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (7 classes, 5 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (7 classes, 5 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "step-enchantment-1.0.3+mc26.X.jar",
   "published": "2026-09-27"
  },

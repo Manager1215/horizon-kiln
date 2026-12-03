@@ -9,14 +9,14 @@
  "author": "Mime4X",
  "description": "Very simple mod to maximize the game when in the title screen.",
  "needs": [
-  "org.lwjgl.sdl.SDLVideo"
+  "SDLVideo.SDL_MaximizeWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "automaximize-fabric-1.2.0+26.3.jar",
   "published": "2026-09-20"
  },

@@ -10,11 +10,11 @@
  "description": "A Clientside Inventory Utilities Mod",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (37 classes, 46 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (37 classes, 46 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "p1x3lc0w.invutil-1.5.4+mc26.3.jar",
   "published": "2026-09-18"
  },

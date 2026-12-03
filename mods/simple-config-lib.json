@@ -9,17 +9,14 @@
  "author": "BizCub",
  "description": "Effortless mod settings with auto-generated config screens",
  "needs": [
-  "an access widener",
-  "SamplerCache.getClampToEdge()",
-  "KeyMapping.Category.SORT_ORDER",
-  "PictureInPictureRenderState.getBounds()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simple-config-lib-2.1-fabric+26.3.jar",
   "published": "2026-09-24"
  },
@@ -47,5 +44,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 0
 }

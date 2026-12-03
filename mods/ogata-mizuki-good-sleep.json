@@ -10,18 +10,14 @@
  "description": "日本語の説明があります。Sleep during the day, heal in bed, and skip night with one player. Each feature toggles in mod config. NeoForge 26.x.",
  "needs": [
   "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.StartSleeping",
-  "EntitySleepEvents.START_SLEEPING",
-  "ServerPlayer.isSleepingLongEnough()",
-  "ServerPlayer.stopSleeping()",
-  "BedRule.canSleep()",
-  "GameRules.PLAYERS_SLEEPING_PERCENTAGE"
+  "EntitySleepEvents.START_SLEEPING"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "good_sleep-fabric-26.3-1.0.1.jar",
   "published": "2026-10-17"
  },
@@ -38,5 +34,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; has network channels"
  },
- "lacks": 6
+ "lacks": 2
 }

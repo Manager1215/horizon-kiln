@@ -9,16 +9,14 @@
  "author": "armaninyow",
  "description": "This mod displays your inventory directly on the HUD without needing to open it.",
  "needs": [
-  "GuiGraphicsExtractor.fill()",
-  "RenderPipelines.GUI",
   "VanillaPackResources.asResourceManager()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "inventoryoverlay-26.3-4.2.0.jar",
   "published": "2026-11-11"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

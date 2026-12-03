@@ -12,41 +12,22 @@
   "an access widener",
   "Mixin: 25 points inside the game's methods",
   "net.fabricmc.fabric.impl.resource.ResourceLoaderImpl",
-  "net.minecraft.client.gui.components.FocusableTextWidget.BackgroundFill",
-  "net.minecraft.client.gui.components.FocusableTextWidget.Builder",
-  "net.minecraft.client.model.Model.Simple",
   "net.minecraft.client.renderer.CubeMap",
-  "net.minecraft.client.renderer.block.BlockModelSet",
-  "net.minecraft.client.renderer.item.EmptyModel",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
   "Gui.overlay",
-  "Gui.setOverlay()",
-  "FocusableTextWidget.builder()",
-  "FocusableTextWidget.extractRenderState()",
-  "FocusableTextWidget.getMessage()",
-  "FocusableTextWidget.getWidth()",
-  "FocusableTextWidget.setAlpha()",
-  "FocusableTextWidget.setMaxWidth()",
-  "FocusableTextWidget.setX()",
-  "FocusableTextWidget.setY()",
   "LoadingOverlay.rrls$resetProgress()",
-  "Overlay.isPausing()",
   "Overlay.rrls$getState()",
   "Overlay.rrls$miniRender()",
+  "Overlay.rrls$setState()",
   "GameRenderer.registerPanoramaTextures()",
   "ShaderManager.Configs.EMPTY",
-  "AbstractTexture.getTexture()",
-  "AbstractTexture.getTextureView()",
-  "ReloadableTexture.apply()",
-  "ReloadableTexture.resourceId()",
-  "TextureAtlas.upload()"
+  "EmptyModel.INSTANCE"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rrls-5.3.0+mc.26.3.jar",
   "published": "2026-11-22"
  },
@@ -76,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 29
+ "lacks": 10
 }

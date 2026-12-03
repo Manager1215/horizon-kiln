@@ -10,17 +10,17 @@
  "description": "Adds drop shadows to items in GUIs.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.render.GuiItemAtlas.SlotView",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "GuiItemAtlas.getOrUpdate()",
-  "GuiRenderState.forEachItem()"
+  "GuiItemRenderState.pose()",
+  "GuiItemRenderState.scissorArea()",
+  "GuiItemRenderState.x()",
+  "GuiItemRenderState.y()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shadowdrop-3.0.4+26.3-fabric.jar",
   "published": "2026-10-17"
  },

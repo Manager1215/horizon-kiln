@@ -11,10 +11,9 @@
  "needs": [
   "an access widener",
   "Mixin: 11 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.ItemFrameRenderer",
   "net.minecraft.client.renderer.entity.PaintingRenderer",
-  "net.minecraft.tags.PaintingVariantTags",
-  "net.minecraft.world.item.HangingEntityItem",
+  "BlockAttachedEntity.reapplyPosition()",
+  "HangingEntity.calculateSupportBox()",
   "HangingEntity.survives()",
   "Painting.survives()",
   "PaintingVariant.area()"
@@ -24,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ItemFrameAnywhere-fabric-1.1.1.jar",
   "published": "2026-10-01"
  },
@@ -57,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; has network channels"
  },
- "lacks": 7
+ "lacks": 6
 }

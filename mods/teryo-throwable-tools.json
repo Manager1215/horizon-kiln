@@ -10,33 +10,16 @@
  "description": "This ALLOWS you to YEET! tools press R to throw tools each having their own intreaction AND U can also catch TOOLS",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "HumanoidModel.body",
-  "HumanoidModel.head",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.rightArm",
-  "RenderPipelines.CROSSHAIR",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ItemInHandLayer.getParentModel()",
-  "AvatarRenderState.ageInTicks",
-  "AvatarRenderState.mainArm",
-  "ItemModelResolver.updateForNonLiving()",
-  "ItemStackRenderState.isEmpty()",
-  "EntityDataSerializers.BLOCK_POS",
-  "EntityDataSerializers.FLOAT",
-  "DamageSources.source()",
-  "ItemEntity.setUnlimitedLifetime()",
-  "Projectile.addAdditionalSaveData()",
-  "Projectile.onSyncedDataUpdated()",
+  "Projectile.ownedBy()",
   "EnchantmentHelper.doPostAttackEffectsWithItemSource()",
-  "EnchantmentHelper.modifyDamage()",
   "BlockState.onProjectileHit()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Teryo-Throwable-Tools-1.1.0-fabric-26.3.jar",
   "published": "2026-11-25"
  },
@@ -69,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 20
+ "lacks": 3
 }

@@ -10,11 +10,11 @@
  "description": "Ping pong System with new baby chickens, include custom knockback power w rabbit foot and freeze system w feather for 26.1",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (25 classes, 41 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (25 classes, 41 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bc3_fix (59).jar",
   "published": "2026-04-07"
  },

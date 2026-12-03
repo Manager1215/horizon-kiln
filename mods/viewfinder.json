@@ -16,11 +16,7 @@
   "org.lwjgl.opengl.GL33C",
   "org.lwjgl.opengl.GL41C",
   "org.lwjgl.opengl.GL43C",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
-  "RenderTarget.width",
-  "Window.isFocused()",
-  "GlStateManager.glLinkProgram()",
   "ServerTickRateManager.stepGameIfPaused()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -28,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "viewfinder-26.3-2.1.4+26.3.jar",
   "published": "2026-10-03"
  },
@@ -62,5 +58,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 12
+ "lacks": 8
 }

@@ -13,10 +13,7 @@
   "ClientboundClearDialogPacket.INSTANCE",
   "ServerboundClientCommandPacket.getAction()",
   "ServerPlayer.createCommonSpawnInfo()",
-  "ServerPlayer.gameMode",
-  "ServerPlayer.openDialog()",
   "ServerPlayer.setArrowCount()",
-  "ServerPlayer.setSharedFlagOnFire()",
   "ServerGamePacketListenerImpl.markClientUnloadedAfterDeath()",
   "PlayerList.sendActivePlayerEffects()",
   "CombatTracker.recheckStatus()",
@@ -27,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "random-troll-commands-26.3.jar",
   "published": "2026-10-23"
  },
@@ -60,5 +57,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 8
 }

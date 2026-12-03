@@ -10,7 +10,6 @@
  "description": "A Minecraft mod that effectively randomizes mobs by remapping mob spawns.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "EntityTypes.GIANT",
   "FeatureFlags.isExperimental()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "omakasemobu-26.3-1.2.1.jar",
   "published": "2026-09-16"
  },
@@ -50,5 +49,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 2
+ "lacks": 1
 }

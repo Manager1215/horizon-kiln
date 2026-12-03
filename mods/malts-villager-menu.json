@@ -13,15 +13,14 @@
   "net.minecraft.world.entity.ai.gossip.GossipContainer",
   "net.minecraft.world.entity.ai.gossip.GossipType",
   "Villager.getGossips()",
-  "Villager.getPlayerReputation()",
-  "Villager.isTrading()"
+  "Villager.getPlayerReputation()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "villagermenu-fabric-1.0.1+26.3.jar",
   "published": "2026-09-27"
  },
@@ -54,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 5
+ "lacks": 4
 }

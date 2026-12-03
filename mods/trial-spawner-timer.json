@@ -13,11 +13,8 @@
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.renderer.blockentity.TrialSpawnerRenderer",
   "net.minecraft.client.renderer.blockentity.state.SpawnerRenderState",
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "OptionsList.addSmall()",
-  "EntityRenderDispatcher.camera",
+  "DisplayRenderer.transformXRot()",
+  "DisplayRenderer.transformYRot()",
   "TrialSpawner.FullConfig.DEFAULT"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
@@ -25,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "trial-spawner-timer-fabric-1.1.2+mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -57,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 8
+ "lacks": 5
 }

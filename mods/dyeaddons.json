@@ -11,29 +11,16 @@
  "needs": [
   "Mixin: 3 points inside the game's methods",
   "com.mojang.blaze3d.platform.ClipboardManager",
-  "PoseStack.mulPose()",
   "RenderPipeline.Builder.withUsePipelineDrawModeForGui()",
-  "GuiGraphicsExtractor.scissorStack",
-  "ChatComponent.getWidth()",
-  "DebugScreenOverlay.getPingLogger()",
-  "TextureSetup.noTexture()",
-  "EntityRenderState.distanceToCameraSq",
-  "EntityRenderState.entityType",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "GuiRenderState.addGuiElement()",
-  "PictureInPictureRenderState.getBounds()",
   "Component.contains()",
-  "Frog.jumpAnimationState",
-  "PlayerScoreEntry.isHidden()"
+  "Frog.jumpAnimationState"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dyeaddons-0.5.2+26.3.jar",
   "published": "2026-11-29"
  },
@@ -67,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 17
+ "lacks": 4
 }

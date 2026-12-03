@@ -9,15 +9,15 @@
  "author": "Carbon4",
  "description": "Adds special commands to make your multiplayer experience better",
  "needs": [
-  "AnvilMenu.<init>()",
-  "GrindstoneMenu.<init>()"
+  "GrindstoneMenu.<init>()",
+  "StonecutterMenu.container"
  ],
  "roadmap": "Machines (0.4)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "opium-essentials-mc26.3+maj03+1.0-Release.jar",
   "published": "2026-09-22"
  },

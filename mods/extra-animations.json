@@ -9,7 +9,6 @@
  "author": "BizCub",
  "description": "Adds some missing animations to the game",
  "needs": [
-  "BlockItemTags.LANTERNS",
   "Inventory.contains()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "extra-animations-1.0.1-fabric+26.2.jar",
   "published": "2026-08-24"
  },
@@ -45,5 +44,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

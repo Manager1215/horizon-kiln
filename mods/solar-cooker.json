@@ -10,34 +10,17 @@
  "description": "Solar Cooker / Furnace - Cooking without fuel",
  "needs": [
   "an access widener",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "PoseStack.mulPose()",
-  "Model.setupAnim()",
-  "ModelPart.getChild()",
-  "ModelPart.visible",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "Sheets.CHEST_MAPPER",
-  "SpriteMapper.apply()",
-  "SubmitNodeCollector.submitModel()",
-  "BlockEntityRenderer.extractRenderState()",
-  "BlockEntityRendererProvider.Context.bakeLayer()",
-  "ItemStackRenderState.isEmpty()",
   "CompoundContainer.contains()",
-  "AbstractContainerMenu.checkContainerSize()",
   "FurnaceResultSlot.checkTakeAchievements()",
-  "RecipeBookCategories.FURNACE_MISC"
+  "AbstractCookingRecipe.cookingMapCodec()",
+  "AbstractCookingRecipe.cookingStreamCodec()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "solarcooker-fabric-26.3-5.3.1.0.jar",
   "published": "2026-10-22"
  },
@@ -75,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 21
+ "lacks": 4
 }

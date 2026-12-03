@@ -2,21 +2,19 @@
  "id": "immortality-mod",
  "name": "Immortality Mod",
  "version": "1.2",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/immortality-mod",
  "author": "bo_bo",
  "description": "A Minecraft mod that makes you immortal",
- "needs": [
-  "GameRuleCategory.PLAYER"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (30 classes, 43 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "immortality-mod-FABRIC-1.2.jar",
   "published": "2026-10-04"
  },
@@ -49,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 0
 }

@@ -2,19 +2,19 @@
  "id": "hitboxtoggle",
  "name": "Hitbox Toggle",
  "version": "1.0.0",
- "status": "works",
- "statusLabel": "Works",
- "statusMeaning": "Tried in the game with Kiln.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/hitboxtoggle",
  "author": "flytomaru",
  "description": "A lightweight client-side Fabric mod that lets you toggle entity hitboxes with a configurable key.",
  "needs": [],
  "roadmap": "",
- "evidence": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (17 classes, 20 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Hitbox-Toggle-26.3.jar",
   "published": "2026-10-24"
  },
@@ -46,14 +46,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 0,
- "works": "Key R toggles the entity hitbox debug view (as F3+B) and says 'Hitbox:ON' or 'Hitbox:OFF' in the action bar.",
- "note": "Not yet: The message checks Kiln's debug-entry state; the outline itself shows only if Horizon draws hitboxes from that state.",
- "checked": {
-  "kiln": "0.4.6",
-  "commit": "f0aef231b0dbb0ca77ccf2470ac6875586f83377",
-  "date": "2026-11-16",
-  "horizon": "Nightly 2026-11-04 · 3fb4c31",
-  "by": "kiln/proof.py on the Linux PC"
- }
+ "lacks": 0
 }

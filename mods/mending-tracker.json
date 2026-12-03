@@ -9,7 +9,7 @@
  "author": "RedstoneDisorder",
  "description": "Track the amount of XP left until all mending equipment is full.",
  "needs": [
-  "net.minecraft.client.gui.components.debug.DebugEntryCategory",
+  "DebugEntryCategory.SCREEN_TEXT",
   "DebugScreenEntries.allEntries()",
   "DebugScreenEntry.category()"
  ],
@@ -18,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mending-tracker-1.0.0_mc26.2.jar",
   "published": "2026-09-08"
  },

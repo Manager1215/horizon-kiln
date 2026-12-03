@@ -11,21 +11,14 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "org.lwjgl.sdl.SDLDialog",
-  "org.lwjgl.system.MemoryStack",
-  "org.lwjgl.system.MemoryUtil",
-  "NativeImage.read()",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setNormal()",
-  "ChatComponent.addPlayerMessage()",
-  "Blocks.CUT_COPPER"
+  "org.lwjgl.system.MemoryUtil"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "DBTools-2.4.4+MC26.3-AX6.1.5.jar",
   "published": "2026-11-22"
  },
@@ -59,5 +52,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 9
+ "lacks": 2
 }

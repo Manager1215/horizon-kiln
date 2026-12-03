@@ -11,22 +11,14 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.world.entity.monster.Enderman.EndermanTakeBlockGoal",
-  "EntityRenderState.LeashState.end",
-  "EntityRenderState.LeashState.endBlockLight",
-  "EntityRenderState.LeashState.endSkyLight",
-  "EntityRenderState.LeashState.offset",
-  "EntityRenderState.LeashState.slack",
-  "EntityRenderState.LeashState.start",
-  "EntityRenderState.LeashState.startBlockLight",
-  "EntityRenderState.LeashState.startSkyLight",
-  "MinecartRenderState.leashStates"
+  "EntityRenderState.LeashState.offset"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "justtweaks-fabric-26.3-v1.0.0.jar",
   "published": "2026-10-18"
  },
@@ -60,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 2
 }

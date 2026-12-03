@@ -11,17 +11,16 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowResettingTime",
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.renderer.state.level.SkyRenderState",
-  "PoseStack.rotate()",
-  "EntitySleepEvents.ALLOW_RESETTING_TIME"
+  "EntitySleepEvents.ALLOW_RESETTING_TIME",
+  "SkyRenderState.moonAngle",
+  "SkyRenderState.starAngle"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "solarbound-0.3.0.jar",
   "published": "2026-10-21"
  },
@@ -54,5 +53,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 4
 }

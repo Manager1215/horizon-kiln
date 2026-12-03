@@ -10,7 +10,6 @@
  "description": "A small development tool for NeoForge mod developers to work with Fabric.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.main.Main",
   "net.minecraft.server.Main",
   "org.lwjgl.sdl.SDLMessageBox"
  ],
@@ -19,7 +18,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "twill-1.1.3+26.3.jar",
   "published": "2026-11-21"
  },
@@ -53,5 +52,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 2
 }

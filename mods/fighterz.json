@@ -11,32 +11,15 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "net.minecraft.world.entity.ai.goal.MoveBackToVillageGoal",
-  "net.minecraft.world.entity.ai.goal.OpenDoorGoal",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
-  "ModelLayers.PLAYER",
-  "ModelLayers.PLAYER_ARMOR",
-  "ArmorModelSet.bake()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getEquipmentRenderer()",
-  "EntityRendererProvider.Context.getModelSet()",
   "HumanoidMobRenderer.<init>()",
-  "HumanoidMobRenderer.extractRenderState()",
-  "TickTask.getTick()",
-  "EntityType.Builder.notInPeaceful()",
   "LivingEntity.getArrowCount()",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.setArrowCount()",
   "LivingEntity.shouldDropExperience()",
   "LivingEntity.wasExperienceConsumed()",
   "Monster.awardKillScore()",
   "AbstractArrow.doKnockback()",
   "AbstractArrow.doPostHurtEffects()",
-  "Arrow.shoot()",
-  "Items.registerItem()",
+  "AbstractArrow.setCritArrow()",
   "NodeEvaluator.setCanOpenDoors()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -44,7 +27,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fighterz_remaster-6.0.0R-fabric-26.3.jar",
   "published": "2026-11-04"
  },
@@ -77,5 +60,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 27
+ "lacks": 10
 }

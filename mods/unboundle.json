@@ -10,36 +10,13 @@
  "description": "Use items directly out of the bundle, and manage them easily with a dynamic tooltip!",
  "needs": [
   "Mixin: 20 points inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback",
   "net.minecraft.client.gui.BundleMouseActions",
-  "net.minecraft.world.item.ArmorStandItem",
-  "net.minecraft.world.item.CompassItem",
   "net.minecraft.world.item.DebugStickItem",
-  "net.minecraft.world.item.EmptyMapItem",
-  "net.minecraft.world.item.EndCrystalItem",
-  "net.minecraft.world.item.EnderEyeItem",
-  "net.minecraft.world.item.EnderpearlItem",
-  "net.minecraft.world.item.ExperienceBottleItem",
-  "net.minecraft.world.item.FoodOnAStickItem",
-  "net.minecraft.world.item.GlowInkSacItem",
-  "net.minecraft.world.item.HangingEntityItem",
-  "net.minecraft.world.item.InkSacItem",
-  "net.minecraft.world.item.InstrumentItem",
-  "net.minecraft.world.item.KnowledgeBookItem",
-  "net.minecraft.world.item.MinecartItem",
-  "net.minecraft.world.item.NameTagItem",
-  "net.minecraft.world.item.SnowballItem",
-  "net.minecraft.world.item.WindChargeItem",
-  "net.minecraft.world.item.WritableBookItem",
-  "Mth.mulAndTruncate()",
   "Inventory.removeFromSelected()",
-  "ItemCooldowns.addCooldown()",
-  "ItemCooldowns.getCooldownGroup()",
-  "ItemCooldowns.getCooldownPercent()",
   "SignApplicator.canApplyToSign()",
-  "BundleContents.asMutable()",
   "BundleContents.Mutable.removeOne()",
   "BundleContents.Mutable.toggleSelectedItem()",
+  "GrowableMutableContainer.items",
   "SignBlockEntity.executeClickCommandsIfPresent()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -47,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "unboundle-1.0.2+26.3.jar",
   "published": "2026-10-18"
  },
@@ -85,5 +62,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 31
+ "lacks": 8
 }

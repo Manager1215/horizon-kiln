@@ -9,16 +9,14 @@
  "author": "grim3212",
  "description": "Adds sensors that give off a redstone signal when something is in front of them, plus the GPS and GPS sensors that watch a stored position.",
  "needs": [
-  "net.minecraft.client.gui.components.ComponentRenderUtils",
-  "AbstractContainerScreen.containerTick()",
-  "BlockEntityRenderer.extractRenderState()"
+  "ComponentRenderUtils.clipText()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedsensors-fabric-26.3-2.0.1.jar",
   "published": "2026-11-25"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 3
+ "lacks": 1
 }

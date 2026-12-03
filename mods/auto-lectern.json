@@ -10,23 +10,20 @@
  "description": "Automatically cycles librarian villager trades for you.",
  "needs": [
   "Mixin: 10 points inside the game's methods",
-  "org.lwjgl.sdl.SDLVideo",
-  "ChatComponent.resetChatScroll()",
   "ClientLevel.addBreakingBlockEffects()",
   "MultiPlayerGameMode.startDestroyBlock()",
   "Commands.createValidationContext()",
-  "HashedStack.create()",
   "ClientboundContainerClosePacket.getContainerId()",
   "ClientboundMerchantOffersPacket.getContainerId()",
   "ClientboundMerchantOffersPacket.getOffers()",
-  "InteractionResult.SwingSource.PREDICTED"
+  "SDLVideo.SDL_FlashWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "autolec-mc26.3-1.1.2.jar",
   "published": "2026-09-25"
  },
@@ -57,5 +54,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 10
+ "lacks": 7
 }

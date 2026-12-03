@@ -9,18 +9,9 @@
  "author": "Leonxkingx",
  "description": "This mod adds a Pale Garden Villager and Creaking Armor to the Game",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer",
   "net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer.Factory",
-  "net.minecraft.client.model.geom.PartNames",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "RenderTypes.armorCutoutNoCull()",
-  "RenderTypes.armorCutoutNoCullGlint()",
+  "ArmorRenderer.register()",
+  "ArmorRenderer.submitTransformCopyingModel()",
   "SoundType.CREAKING_HEART"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -28,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "leons_pale_garden_trader-1.0.0 Fabric 26.3.jar",
   "published": "2026-10-23"
  },
@@ -61,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 13
+ "lacks": 4
 }

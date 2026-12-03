@@ -9,19 +9,15 @@
  "author": "FNT_1",
  "description": "Shift-click a villager trade to repeat it until stock or payment runs out, search the trade list, and find any villager's trades again in a notebook.",
  "needs": [
-  "EditBox.SEARCH_HINT_STYLE",
   "ClientboundMerchantOffersPacket.getOffers()",
-  "ClientboundMerchantOffersPacket.getVillagerLevel()",
-  "MerchantMenu.setSelectionHint()",
-  "MerchantMenu.tryMoveItems()",
-  "MerchantOffer.getMaxUses()"
+  "ClientboundMerchantOffersPacket.getVillagerLevel()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tradewise-fabric-26.3-1.1.0.jar",
   "published": "2026-11-29"
  },
@@ -53,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 2
 }

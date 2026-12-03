@@ -9,7 +9,6 @@
  "author": "grim3212",
  "description": "Adds chests in many materials that hold far more than a vanilla chest.",
  "needs": [
-  "ChestBlockEntity.canOpen()",
   "ChestBlockEntity.getOpenCount()"
  ],
  "roadmap": "Machines (0.4)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedchests-fabric-26.3-2.0.0.jar",
   "published": "2026-10-24"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 1
 }

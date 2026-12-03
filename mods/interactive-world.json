@@ -9,19 +9,14 @@
  "author": "Gjorgdy",
  "description": "A bunch of small in-world interactions that would fit right into vanilla",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.level.block.ConcretePowderBlock",
-  "net.minecraft.world.level.block.TintedGlassBlock",
-  "ServerPlayer.gameMode",
-  "ItemStack.hurtWithoutBreaking()",
-  "HopperBlockEntity.addItem()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Interactive World-1.1.0+26.3.jar",
   "published": "2026-10-03"
  },
@@ -53,5 +48,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 5
+ "lacks": 0
 }

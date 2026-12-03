@@ -10,11 +10,11 @@
  "description": "Expands the TierTagger mod with official support for PvPHQ ranked tiers.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (12 classes, 22 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (12 classes, 22 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "PvPHQ-TierTagger-Addon-1.0.8+mc26.1-26.3.jar",
   "published": "2026-12-02"
  },

@@ -10,46 +10,22 @@
  "description": "Adds frozen version of waterlogged blocks",
  "needs": [
   "Mixin: 6 points inside the game's methods",
-  "net.minecraft.client.renderer.feature.FeatureRendererMap",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer.Unbaked",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "net.minecraft.world.level.block.FrostedIceBlock",
-  "PoseStack.last()",
-  "PoseStack.mulPose()",
-  "PoseStack.setIdentity()",
-  "PoseStack.Pose.pose()",
-  "QuadInstance.setColor()",
-  "QuadInstance.setLightCoords()",
-  "VertexConsumer.putBakedQuad()",
-  "Minecraft.getBlockEntityRenderDispatcher()",
   "SubmitNodeCollection.outline",
-  "SubmitNodeCollection.solid",
-  "SubmitNodeCollection.translucentBlocksAndItems",
-  "SubmitNodeStorage.order()",
-  "ModelBlockRenderer.forceOpaque()",
   "ModelBlockRenderer.tesselateBlock()",
-  "BlockEntityRenderDispatcher.getRenderer()",
-  "BlockEntityRenderer.extractRenderState()",
-  "FeatureRendererType.create()",
-  "TranslucentSubmit.computeDistanceToCameraSq()",
-  "RenderType.outline()",
-  "RenderTypes.cutoutMovingBlock()",
-  "RenderTypes.solidMovingBlock()",
-  "RenderTypes.translucentMovingBlock()",
-  "GameRenderState.levelRenderState",
   "OptionsRenderState.ambientOcclusion",
   "OptionsRenderState.cutoutLeaves",
   "BlockTags.ICE_MELTS_WHEN_DESTROYED_ABOVE",
   "EnchantmentTags.PREVENTS_ICE_MELTING",
-  "BlockPredicate.allOf()"
+  "EntityBlock.registerDefaultState()",
+  "EntityBlock.stateDefinition",
+  "FrostedIceBlock.AGE"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "iceloggedblocks-fabric-26.3-1.1.1.jar",
   "published": "2026-10-11"
  },
@@ -81,5 +57,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 33
+ "lacks": 9
 }

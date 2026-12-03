@@ -9,14 +9,14 @@
  "author": "parad0xx.info",
  "description": "Solo LifeSteal brings the classic LifeSteal loop to singleplayer worlds and small Fabric servers: every death costs a heart, and a crafted Nether Star Heart restores one.",
  "needs": [
-  "UserBanListEntry.<init>()"
+  "AbstractCraftingMenu.owner()"
  ],
- "roadmap": "Code next to data (0.3)",
+ "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "solo_lifesteal-1.2.0-mc26.3.jar",
   "published": "2026-10-31"
  },

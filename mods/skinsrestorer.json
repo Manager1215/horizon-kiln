@@ -12,7 +12,6 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.server.network.ServerLoginPacketListenerImpl.State",
-  "MinecraftServer.wrapRunnable()",
   "ServerPlayer.containerCounter",
   "ServerPlayer.createCommonSpawnInfo()",
   "ServerPlayer.initMenu()",
@@ -24,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SkinsRestorer-Mod-Fabric-15.12.6.jar",
   "published": "2026-09-20"
  },
@@ -58,5 +57,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 7
+ "lacks": 6
 }

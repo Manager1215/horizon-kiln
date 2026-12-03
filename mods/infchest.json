@@ -9,14 +9,17 @@
  "author": "Kotori316",
  "description": "Add a chest which can hold nearly unlimited items of one kind of item",
  "needs": [
-  "LootItemConditionalFunction.simpleBuilder()"
+  "ExtendedMenuProvider.level",
+  "ExtendedMenuProvider.worldPosition",
+  "BlockEntity.runUpdates()",
+  "BlockEntity.stopOpen()"
  ],
- "roadmap": "Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "InfChest-Fabric-26.3-26.3.2.jar",
   "published": "2026-10-20"
  },
@@ -49,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 4
 }

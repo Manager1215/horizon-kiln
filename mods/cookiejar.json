@@ -17,15 +17,15 @@
   "org.lwjgl.sdl.SDL_DialogFileCallback",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
-  "org.lwjgl.system.MemoryStack",
-  "org.lwjgl.system.MemoryUtil"
+  "org.lwjgl.system.MemoryUtil",
+  "MemoryStack.UTF8()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cookiejar-0.2.7+26.3.jar",
   "published": "2026-09-17"
  },

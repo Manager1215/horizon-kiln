@@ -10,21 +10,14 @@
  "description": "The cleanest Minecraft experience (no hacks included). By Polyfrost, best with OneClient.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.components.spectator.SpectatorGui",
-  "net.minecraft.client.gui.spectator.categories.SpectatorPage",
-  "VertexConsumer.addVertexWith2DPose()",
-  "GuiGraphicsExtractor.blurBeforeThisStratum()",
-  "TextureSetup.noTexture()",
-  "ConnectScreen.startConnecting()",
-  "GuiRenderState.addGuiElement()",
-  "GuiRenderState.addText()"
+  "net.minecraft.client.gui.spectator.categories.SpectatorPage"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "REDACTION-2.2.0+26.3.jar",
   "published": "2026-11-29"
  },
@@ -57,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 8
+ "lacks": 1
 }

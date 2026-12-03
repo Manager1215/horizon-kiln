@@ -2,23 +2,19 @@
  "id": "burosound",
  "name": "BuroSound",
  "version": "1.1.0-mc26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/burosound",
  "author": "p4pingvin4ik",
  "description": "Lets map‑makers and resource‑pack creators place custom music and ambience directly in the world",
- "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "LevelRenderEvents.BEFORE_GIZMOS",
-  "GameRenderer.mainCamera()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (64 classes, 112 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BuroSound-1.1.0-mc26.3.jar",
   "published": "2026-10-29"
  },
@@ -50,5 +46,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 0
 }

@@ -10,11 +10,11 @@
  "description": "Makes Minecraft not untoggle your sprint if you die (and at any other similar event)\n\nalso works with immediate respawn",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (7 classes, 8 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (7 classes, 8 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sprint-after-death-1.0.2.jar",
   "published": "2026-01-29"
  },

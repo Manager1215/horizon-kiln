@@ -12,13 +12,8 @@
   "an access widener",
   "ChunkMap.createEmptyChunk()",
   "ChunkMap.isChunkTracked()",
-  "WorldGenRegion.getBiomeManager()",
   "StaticCache2D.forEach()",
-  "StructureManager.forWorldGenRegion()",
   "ChunkAccess.collectBiomesInPalette()",
-  "ProtoChunk.getPersistedStatus()",
-  "ProtoChunk.getPos()",
-  "ProtoChunk.setPersistedStatus()",
   "ChunkStatus.FINAL_HEIGHTMAPS",
   "ChunkStatus.isBefore()",
   "ChunkStatus.isOrBefore()",
@@ -29,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Regenerate-chunks-26.3-0.4.7.jar",
   "published": "2026-10-26"
  },
@@ -60,5 +55,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 13
+ "lacks": 8
 }

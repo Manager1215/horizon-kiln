@@ -10,11 +10,11 @@
  "description": "A client side mod for Minecraft featuring instant inventory sorting, chest sorting, slot locking, and advanced item search.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (59 classes, 152 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (59 classes, 161 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "inventory-manager-1.26.3.jar",
   "published": "2026-09-18"
  },

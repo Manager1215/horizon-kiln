@@ -9,24 +9,20 @@
  "author": "fzzyhmstrs",
  "description": "Config API with automatic GUIs, powerful validation options, server-client sync, and more!",
  "needs": [
-  "net.minecraft.client.gui.components.ImageWidget",
-  "FabricRegistryBuilder.create()",
-  "FabricRegistryBuilder.createDefaulted()",
-  "GuiGraphicsExtractor.blurBeforeThisStratum()",
-  "AbstractWidget.narrationPriority()",
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setMaxWidth()",
-  "Tooltip.toCharSequence()",
-  "ContainerEventHandler.getCurrentFocusPath()",
-  "NarratableEntry.isActive()",
-  "NarrationElementOutput.add()",
-  "NarrationThunk.EMPTY",
-  "NarrationThunk.from()",
-  "NarrationThunk.getText()",
-  "ScreenDirection.isPositive()",
-  "Screen.INWORLD_FOOTER_SEPARATOR",
-  "Screen.INWORLD_HEADER_SEPARATOR",
-  "Screen.updateNarrationState()",
+  "ContainerEventHandler.activeWidget()",
+  "ContainerEventHandler.blurBackground()",
+  "ContainerEventHandler.getJustClosedWidget()",
+  "ContainerEventHandler.getLastSelected()",
+  "ContainerEventHandler.getPopupWidgets()",
+  "ContainerEventHandler.postRender()",
+  "ContainerEventHandler.preRender()",
+  "ContainerEventHandler.resetHover()",
+  "ContainerEventHandler.setJustClosedWidget()",
+  "ContainerEventHandler.setLastSelected()",
+  "ContainerEventHandler.setPopup()",
+  "ContainerEventHandler.setPopupImmediate()",
+  "ContainerEventHandler.setPopupInternal()",
+  "LayoutElement.extractRenderState()",
   "DefaultedMappedRegistry.<init>()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -34,7 +30,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fzzy_config-0.7.7+fix3+26.3.jar",
   "published": "2026-10-03"
  },
@@ -69,5 +65,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 19
+ "lacks": 15
 }

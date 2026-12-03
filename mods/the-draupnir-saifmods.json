@@ -10,27 +10,10 @@
  "description": "A highly detailed, mythical spear mod bringing epic remote explosive detonations and satisfying combat mechanics to your world.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
   "net.minecraft.client.renderer.entity.BatRenderer",
-  "net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "PoseStack.mulPose()",
-  "HumanoidModel.body",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.rightArm",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ArmedEntityRenderState.mainArm",
-  "AvatarRenderState.leftArmPose",
-  "AvatarRenderState.rightArmPose",
-  "HumanoidRenderState.mainArm",
-  "ItemModelResolver.updateForNonLiving()",
-  "EntityDataSerializers.FLOAT",
-  "SoundEvents.SHIELD_BREAK",
-  "DamageSources.source()",
+  "EntityRenderer.getPackedLightCoords()",
   "Bat.createAttributes()",
   "EnderDragon.head",
-  "AbstractArrow.addAdditionalSaveData()",
-  "AbstractArrow.defineSynchedData()",
   "AbstractArrow.setSoundEvent()",
   "Item.hurtEnemy()"
  ],
@@ -39,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "the-draupnir-fabric-2.0R-fabric-26.3.jar",
   "published": "2026-12-02"
  },
@@ -71,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 23
+ "lacks": 6
 }

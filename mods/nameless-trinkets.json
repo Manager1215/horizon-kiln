@@ -11,40 +11,30 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents.AfterKilledOtherEntity",
   "net.minecraft.world.entity.ai.goal.ClimbOnTopOfPowderSnowGoal",
-  "GpuBuffer.slice()",
-  "Minecraft.getShaderManager()",
-  "GameRenderer.clearSpectatedEntityPostEffect()",
-  "GameRenderer.mainCamera()",
-  "PostChain.MAIN_TARGET_ID",
-  "ShaderManager.getPostChain()",
   "SoundEvents.RESPAWN_ANCHOR_DEPLETE",
+  "BiomeTags.PRODUCES_CORALS_FROM_BONEMEAL",
+  "BlockTags.UNDERWATER_BONEMEALS",
+  "DamageSources.onFire()",
   "DamageSources.sonicBoom()",
-  "LivingEntity.getExperienceReward()",
-  "GoalSelector.removeAllGoals()",
   "AbstractBoat.deltaRotation",
   "AbstractBoat.inputDown",
   "AbstractBoat.inputLeft",
   "AbstractBoat.inputRight",
   "AbstractBoat.inputUp",
   "AbstractBoat.setPaddleState()",
-  "ItemCooldowns.getCooldownPercent()",
   "ItemStack.hashStackList()",
   "ItemStack.listMatches()",
   "ItemUtils.onContainerDestroyed()",
   "MerchantOffer.addToSpecialPriceDiff()",
-  "MerchantOffer.getPriceMultiplier()",
-  "Scoreboard.addPlayerToTeam()",
-  "Scoreboard.removePlayerFromTeam()"
+  "FrostedIceBlock.meltsInto()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Nameless Trinkets-fabric-26.3-1.4.0-beta.1.jar",
   "published": "2026-11-27"
  },
@@ -77,5 +67,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 27
+ "lacks": 17
 }

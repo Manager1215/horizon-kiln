@@ -9,16 +9,15 @@
  "author": "xfl03",
  "description": "Custom Skin Loader mod for Minecraft.",
  "needs": [
-  "net.minecraft.client.main.Main",
   "net.minecraft.launchwrapper.IClassTransformer",
   "net.minecraft.launchwrapper.LaunchClassLoader"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "CustomSkinLoader_Universal-15.1.jar",
   "published": "2026-10-11"
  },
@@ -35,5 +34,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

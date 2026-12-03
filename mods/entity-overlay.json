@@ -9,19 +9,14 @@
  "author": "R7X2",
  "description": "Entity Overlay displays a customizable overlay around an entity's hitbox whenever it's within your reach.",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "LevelRenderEvents.BEFORE_GIZMOS",
-  "RenderTypes.debugFilledBox()",
-  "RenderTypes.secondaryBlockOutline()"
+  "RenderTypes.debugFilledBox()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "entityoverlay-1.0.9-mc26.3.jar",
   "published": "2026-09-23"
  },
@@ -54,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 1
 }

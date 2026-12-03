@@ -13,35 +13,16 @@
   "net.minecraft.client.gui.contextualbar.ContextualBar",
   "net.minecraft.core.dispenser.EquipmentDispenseItemBehavior",
   "net.minecraft.network.protocol.ProtocolInfoBuilder",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiGraphicsExtractor.entity()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "MultiPlayerGameMode.createPlayer()",
-  "EntityRenderDispatcher.getRenderer()",
-  "AvatarRenderState.nameTag",
-  "AvatarRenderState.scoreText",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.shadowPieces",
-  "RenderTypes.entityTranslucent()",
   "RenderTypes.linesTranslucent()",
-  "CameraRenderState.orientation",
   "Packet.codec()",
   "ServerScoreboard.forAllObjectives()",
-  "InclusiveRange.<init>()",
-  "DamageSources.thorns()",
-  "DamageTypes.THORNS",
   "AgeableMob.getBreedOffspring()",
-  "Entity.hasControllingPassenger()",
+  "Entity.moveTowardsClosestSpace()",
   "LivingEntity.dropExperience()",
-  "LivingEntity.is()",
-  "AbstractArrow.setBaseDamage()",
+  "LivingEntity.shouldDropExperience()",
   "FoodData.eat()",
   "AbstractContainerMenu.setRemoteSlot()",
-  "ItemUtils.startUsingInstantly()",
   "MerchantOffer.addToSpecialPriceDiff()",
   "GameEvent.DRINK",
   "ScoreAccess.increment()"
@@ -51,7 +32,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "levelz-fabric-2.1.0+26.3.jar",
   "published": "2026-11-17"
  },
@@ -89,5 +70,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 35
+ "lacks": 16
 }

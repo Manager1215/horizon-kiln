@@ -10,7 +10,6 @@
  "description": "Adds 8 unique textures for goats based on which horn they drop. The textures can be fully customised with a resource pack",
  "needs": [
   "net.minecraft.client.renderer.entity.GoatRenderer",
-  "net.minecraft.client.renderer.entity.state.GoatRenderState",
   "Goat.createHorn()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "markedgoats-2.0.0-alpha.0-fabric+26.3.jar",
   "published": "2026-11-13"
  },
@@ -40,5 +39,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

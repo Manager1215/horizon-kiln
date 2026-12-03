@@ -9,14 +9,16 @@
  "author": "MottBot",
  "description": "Add logic gates as redstone components.",
  "needs": [
-  "SignalGetter.getControlInputSignal()"
+  "SignalGetter.getControlInputSignal()",
+  "DiodeBlock.POWERED",
+  "DiodeBlock.checkTickOnNeighbor()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "redstone-logic-gates-1.3.2.jar",
   "published": "2026-09-22"
  },
@@ -49,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 3
 }

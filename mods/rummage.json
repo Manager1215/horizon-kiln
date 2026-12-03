@@ -9,16 +9,14 @@
  "author": "JonnyP0g",
  "description": "a server/client side fabric mod that searches loaded chunks for storage container data which can be searched through by opening a menu.",
  "needs": [
-  "GameRenderer.mainCamera()",
-  "AbstractChestedHorse.getInventorySize()",
-  "AbstractChestedHorse.getSlot()"
+  "AbstractChestedHorse.getInventorySize()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rummage-0.5.1.jar",
   "published": "2026-10-01"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

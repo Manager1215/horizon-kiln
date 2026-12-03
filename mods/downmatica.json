@@ -12,17 +12,17 @@
   "org.lwjgl.sdl.SDLDialog",
   "org.lwjgl.sdl.SDLMisc",
   "org.lwjgl.sdl.SDLProperties",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_DialogFileCallback",
   "org.lwjgl.system.MemoryUtil",
-  "org.lwjgl.system.NativeResource"
+  "org.lwjgl.system.NativeResource",
+  "SDLVideo.SDL_GetWindowProperties()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "downmatica-v3.0.0-mc26.3.jar",
   "published": "2026-11-20"
  },

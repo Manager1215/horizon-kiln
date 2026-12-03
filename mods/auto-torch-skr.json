@@ -9,18 +9,10 @@
  "author": "sakurakugu",
  "description": "[1.7.10~26.3] Automatically places torches in selected areas or near the player, with a client-side light level overlay for identifying mob-spawnable blocks. 在选定区域或玩家附近自动放置火把，并提供客户端光照等级显示，快速定位可能刷怪的位置。(AutoTorch、自动插火把、自动火把）",
  "needs": [
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "GameRenderer.mainCamera()",
-  "RenderPipelines.LINES",
   "RenderTypes.debugFilledBox()",
   "RenderTypes.linesTranslucent()",
-  "RenderTypes.text()",
-  "RenderTypes.textSeeThrough()",
   "ServerPlayer.mayInteract()",
   "BiomeTags.MORE_FREQUENT_DROWNED_SPAWNS",
-  "InteractionResult.SwingSource.PREDICTED",
-  "EntityType.getSpawnAABB()",
   "Inventory.contains()",
   "LevelReader.noBlockCollision()"
  ],
@@ -29,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "autotorch-v1.11.0-mc26.3-fabric.jar",
   "published": "2026-11-28"
  },
@@ -62,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 14
+ "lacks": 6
 }

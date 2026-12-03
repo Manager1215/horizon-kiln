@@ -10,24 +10,11 @@
  "description": "A extremely efficent and optimized generator for voxy, with SERVER support! Previously \"Voxy WorldGen\"",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.components.debug.DebugEntryCategory",
   "net.minecraft.world.level.levelgen.placement.FeaturePlacer",
-  "LevelRenderer.isSectionCompiledAndVisible()",
-  "FriendlyByteBuf.readNullable()",
-  "FriendlyByteBuf.writeNullable()",
   "ChunkMap.isChunkTracked()",
-  "ServerChunkCache.addTicket()",
-  "BlockState.useShapeForLightOcclusion()",
-  "ChunkGenerator.getBiomeGenerationSettings()",
   "DataLayer.isDefinitelyFilledWith()",
   "LevelChunkSection.<init>()",
-  "ProtoChunk.<init>()",
-  "ProtoChunk.getAllStarts()",
-  "ProtoChunk.getPersistedStatus()",
-  "ProtoChunk.getPos()",
-  "ProtoChunk.getSections()",
   "ProtoChunk.setAllStarts()",
-  "ProtoChunk.setPersistedStatus()",
   "ChunkDependencies.size()",
   "ChunkStatus.FINAL_HEIGHTMAPS",
   "ChunkStatus.isBefore()",
@@ -35,12 +22,12 @@
   "WorldgenRandom.setFeatureSeed()",
   "LightEngine.getOcclusionShape()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "voxygen-26.3-3.0.0.jar",
   "published": "2026-10-24"
  },
@@ -74,5 +61,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 24
+ "lacks": 11
 }

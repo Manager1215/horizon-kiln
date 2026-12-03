@@ -2,28 +2,19 @@
  "id": "clicksigns",
  "name": "Click Signs",
  "version": "2.0+26.3-fabric",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/clicksigns",
  "author": "Clickism",
  "description": "Create custom highway & street signs for city building and more!",
- "needs": [
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.entityTranslucentCull()",
-  "FriendlyByteBuf.readNullable()",
-  "FriendlyByteBuf.writeNullable()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (144 classes, 294 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ClickSigns-2.0+26.3-fabric.jar",
   "published": "2026-11-14"
  },
@@ -57,5 +48,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 8
+ "lacks": 0
 }

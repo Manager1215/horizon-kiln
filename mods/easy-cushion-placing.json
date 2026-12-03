@@ -9,15 +9,14 @@
  "author": "deborn",
  "description": "Shift Click to place cushions on top of each other!",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.world.item.CushionItem"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "easy-cushion-placing-1.0.0.jar",
   "published": "2026-10-08"
  },
@@ -49,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 0
 }

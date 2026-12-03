@@ -9,11 +9,6 @@
  "author": "Tomeko",
  "description": "Minecraft mod for Hypixel adding chat related features like autogg, chat coordinates waypoints and more!",
  "needs": [
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setNormal()",
-  "GameRenderer.mainCamera()",
-  "RenderTypes.beaconBeam()",
   "RenderTypes.debugFilledBox()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -21,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "HyChatter-1.1.3-26.3+_fabric.jar",
   "published": "2026-12-02"
  },
@@ -56,5 +51,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 6
+ "lacks": 1
 }

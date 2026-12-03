@@ -11,28 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 13 points inside the game's methods",
-  "net.minecraft.client.CommandHistory",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.gui.screens.multiplayer.WarningScreen",
-  "net.minecraft.core.registries.codec.RegistryFileCodec",
-  "org.apache.logging.log4j.core.util.Integers",
-  "RenderSystem.assertOnRenderThread()",
-  "ChatComponent.addRecentChat()",
-  "ChatComponent.discardDraft()",
-  "ChatComponent.getLinesPerPage()",
-  "ChatComponent.getRecentChat()",
-  "ChatComponent.isChatFocused()",
-  "ChatComponent.rescaleChat()",
-  "ChatComponent.scrollChat()",
-  "ConfirmLinkScreen.confirmLinkNow()",
-  "MutableComponent.<init>()"
+  "net.minecraft.core.registries.codec.RegistryFileCodec"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "chatpatches-8.0.0+26.3-fabric.jar",
   "published": "2026-10-04"
  },
@@ -68,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 15
+ "lacks": 1
 }

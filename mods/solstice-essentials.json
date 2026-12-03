@@ -1,7 +1,7 @@
 {
  "id": "solstice-essentials",
  "name": "Solstice Essentials",
- "version": "1.9.7-alpha+26.3",
+ "version": "1.9.7+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -18,22 +18,12 @@
   "EntitySleepEvents.ALLOW_RESETTING_TIME",
   "PlayerChatMessage.filter()",
   "PlayerChatMessage.isFullyFiltered()",
-  "MinecraftServer.playerDataStorage",
   "CustomBossEvent.setPlayers()",
   "ServerLevel.canSleepThroughNights()",
   "ServerLevel.updateSleepingPlayerList()",
   "ServerPlayer.getIpAddress()",
   "ServerGamePacketListenerImpl.sendDisguisedChatMessage()",
   "UserBanList.remove()",
-  "UserBanListEntry.<init>()",
-  "UserBanListEntry.getCreated()",
-  "UserBanListEntry.getExpires()",
-  "UserBanListEntry.getReason()",
-  "UserBanListEntry.getSource()",
-  "EntityType.create()",
-  "LivingEntity.startSleeping()",
-  "AttributeInstance.addOrUpdateTransientModifier()",
-  "AnvilMenu.<init>()",
   "ChestMenu.threeRows()",
   "GrindstoneMenu.<init>()",
   "SmithingMenu.<init>()",
@@ -45,9 +35,9 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
-  "file": "solstice-1.9.7-alpha+26.3.jar",
-  "published": "2026-11-05"
+  "kiln": "0.5.0",
+  "file": "solstice-1.9.7+26.3.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,
@@ -69,5 +59,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own"
  },
- "lacks": 28
+ "lacks": 18
 }

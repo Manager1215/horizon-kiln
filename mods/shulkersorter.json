@@ -10,11 +10,11 @@
  "description": "Sort, merge and label your shulker boxes with a single keypress.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (41 classes, 88 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (42 classes, 91 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shulkersorter-fabric-1.2.1+mc26.3.jar",
   "published": "2026-09-27"
  },

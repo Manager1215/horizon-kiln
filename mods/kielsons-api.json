@@ -12,17 +12,14 @@
   "an access widener",
   "Mixin: 13 points inside the game's methods",
   "SoundEvents.CROSSBOW_LOADING_END",
-  "SoundEvents.SHIELD_BREAK",
-  "DamageTypeTags.BYPASSES_SHIELD",
   "DamageTypes.FREEZE",
-  "LivingEntity.getLastHurtByPlayer()",
-  "AbstractArrow.setBaseDamage()",
   "AbstractArrow.setCritArrow()",
   "CrossbowItem.createProjectile()",
+  "CrossbowItem.getShootingPower()",
+  "CrossbowItem.performShooting()",
   "CrossbowItem.shootProjectile()",
   "CrossbowItem.tryLoadProjectiles()",
   "ChargedProjectiles.isEmpty()",
-  "EnchantmentHelper.modifyCrossbowChargingTime()",
   "MerchantOffer.addToSpecialPriceDiff()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -30,7 +27,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "kielsonsapi-1.4.3-26.3.jar",
   "published": "2026-11-27"
  },
@@ -63,5 +60,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 13
+ "lacks": 10
 }

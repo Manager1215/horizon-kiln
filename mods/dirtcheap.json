@@ -10,11 +10,11 @@
  "description": "Dirt must be dirt cheap. But in Minecraft cobblestone is cheaper than dirt, because it is free. I did not like it, so I made dirt really cheap by adding a few recipes that allow duplication of dirt blocks.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (1 classes, 0 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (1 classes, 0 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dirtcheap-1.1.9+fabric+mc26.3.jar",
   "published": "2026-11-26"
  },

@@ -10,22 +10,11 @@
  "description": "A Polymer Patch mod for Enderscape, allowing it to work fully server side!",
  "needs": [
   "Mixin: 9 points inside the game's methods",
-  "net.minecraft.server.dialog.ActionButton",
-  "net.minecraft.server.dialog.CommonButtonData",
-  "net.minecraft.server.dialog.MultiActionDialog",
-  "net.minecraft.server.dialog.action.StaticAction",
-  "net.minecraft.server.dialog.body.PlainMessage",
-  "ClientboundEntityEventPacket.getEventId()",
   "SynchedEntityData.DataValue.create()",
-  "ServerLevel.sendParticles()",
   "ServerPlayer.getLastClientInput()",
   "AttributeInstance.<init>()",
   "RecipeBookCategories.CAMPFIRE",
   "BarrierBlock.WATERLOGGED",
-  "CampfireBlock.WATERLOGGED",
-  "ChainBlock.WATERLOGGED",
-  "LanternBlock.WATERLOGGED",
-  "ShelfBlock.FACING",
   "ShelfBlock.WATERLOGGED",
   "GameEvent.FLAP"
  ],
@@ -34,7 +23,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enderscape-polymer-patch-3.0.3.0+26.3.jar",
   "published": "2026-10-12"
  },
@@ -68,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 18
+ "lacks": 7
 }

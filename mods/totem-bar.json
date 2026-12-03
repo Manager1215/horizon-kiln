@@ -9,15 +9,14 @@
  "author": "Yomna",
  "description": "Displays a totem counter above the hunger bar using small icons. Easily keep track of how many Totems of Undying you have at a glance.",
  "needs": [
-  "Options.hideGui",
-  "GuiGraphicsExtractor.blit()"
+  "Options.hideGui"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "totembar-1.0.3.jar",
   "published": "2026-12-01"
  },
@@ -50,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

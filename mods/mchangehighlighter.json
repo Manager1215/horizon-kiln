@@ -2,36 +2,19 @@
  "id": "mchangehighlighter",
  "name": "MChangeHighlighter",
  "version": "1.1.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/mchangehighlighter",
  "author": "x_Kiva_x",
  "description": "Now we actually SEE the CoreProtect!",
- "needs": [
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.DynamicGpuData.Transform",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getSequentialBuffer()",
-  "RenderSystem.setShaderFog()",
-  "BufferBuilder.buildOrThrow()",
-  "MeshData.drawState()",
-  "MeshData.vertexBuffer()",
-  "PoseStack.mulPose()",
-  "GpuBuffer.slice()",
-  "BlendFunction.TRANSLUCENT",
-  "VertexFormat.getVertexSize()",
-  "GameRenderer.mainCamera()",
-  "ItemStackRenderState.isEmpty()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (88 classes, 160 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "MChangeHighlighter-26.3-1.1.0.jar",
   "published": "2026-12-01"
  },
@@ -65,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 16
+ "lacks": 0
 }

@@ -9,13 +9,11 @@
  "author": "LevelsFR",
  "description": "A dynamic, localized weather and atmospheric simulation system for Minecraft.",
  "needs": [
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.renderer.fog.FogData",
-  "net.minecraft.client.renderer.state.level.SkyRenderState",
   "net.minecraft.server.commands.WeatherCommand",
   "Options.getCloudStatus()",
   "OptionsRenderState.cloudStatus",
   "LevelRenderState.cloudColor",
+  "SkyRenderState.starBrightness",
   "LightningBolt.setCause()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -23,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "osweather-26.3-fabric-1.1.jar",
   "published": "2026-11-10"
  },
@@ -56,5 +54,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 8
+ "lacks": 6
 }

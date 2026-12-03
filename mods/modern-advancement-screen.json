@@ -10,29 +10,19 @@
  "description": "Improved Advancements screen with a more modern feel and modern features",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.advancements.AdvancementsScreen",
   "org.lwjgl.stb.STBImageResize",
   "org.lwjgl.system.MemoryUtil",
-  "NativeImage.getPointer()",
-  "NativeImage.writeToFile()",
   "Advancement.name()",
   "AdvancementHolder.STREAM_CODEC",
-  "AdvancementNode.children()",
-  "AdvancementProgress.getCompletedCriteria()",
   "AdvancementProgress.getFirstProgressDate()",
-  "AdvancementRequirements.count()",
-  "AdvancementRequirements.isEmpty()",
-  "AdvancementRewards.CODEC",
-  "AdvancementTree.addAll()",
-  "Criterion.CODEC",
-  "GuiGraphicsExtractor.blit()"
+  "AdvancementRewards.CODEC"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ModernAdvancementsScreen-1.13.0-1.26.3.jar",
   "published": "2026-11-18"
  },
@@ -65,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 16
+ "lacks": 6
 }

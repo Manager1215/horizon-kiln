@@ -9,37 +9,14 @@
  "author": "Beef",
  "description": "Adds puddles and rain fog, makes water drip from the edges of surfaces during rainfall, and adds realistic rain droplets that drip and flow down glass blocks and glass panes.",
  "needs": [
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getModelViewMatrixCopy()",
-  "SamplerCache.getClampToEdge()",
-  "PoseStack.last()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "GpuBuffer.slice()",
-  "BlendFunction.TRANSLUCENT",
-  "TextureSetup.singleTextureWithLightmap()",
-  "GameRenderer.lightmap()",
-  "GameRenderer.overlayTexture()",
-  "RenderPipelines.ENTITY_TRANSLUCENT",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endFrame()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()",
-  "AbstractTexture.getTextureView()",
-  "OverlayTexture.getTextureView()"
+  "TextureSetup.singleTextureWithLightmap()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rainy-atmosphere-0.1.0-mc26.3.jar",
   "published": "2026-11-29"
  },
@@ -72,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 24
+ "lacks": 1
 }

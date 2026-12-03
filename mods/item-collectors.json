@@ -9,16 +9,14 @@
  "author": "SuperMartijn642",
  "description": "Item Collectors adds Collectors which collect items in a specified range!",
  "needs": [
-  "an access widener",
-  "LevelRenderState.getData()",
-  "LevelRenderState.setData()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "itemcollectors-1.1.12-fabric-mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -53,5 +51,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 0
 }

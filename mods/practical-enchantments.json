@@ -11,24 +11,17 @@
  "needs": [
   "an access widener",
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
-  "BlockEntityRenderer.extractRenderState()",
   "LightningBolt.setCause()",
-  "LivingEntity.damageCooldownTime",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getProjectile()",
-  "AbstractArrow.getWeaponItem()",
-  "ThrownTrident.getWeaponItem()",
   "ChargedProjectiles.isEmpty()",
   "ChargedProjectiles.ofNonEmpty()",
   "EnchantmentHelper.updateEnchantments()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "practical_enchantments-1.9.1.263-fabric-26.3.jar",
   "published": "2026-11-22"
  },
@@ -65,5 +58,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 4
 }

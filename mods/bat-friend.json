@@ -10,8 +10,6 @@
  "description": "Turn Minecraft's ambient cave-dwellers into loyal companions. Bat Friend lets you tame, perch, and explore alongside your very own bat buddy.",
  "needs": [
   "net.minecraft.client.renderer.entity.BatRenderer",
-  "net.minecraft.client.renderer.entity.state.BatRenderState",
-  "Bat.setResting()",
   "LeashFenceKnotEntity.playPlacementSound()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -19,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "timeabat-1.1.jar",
   "published": "2026-09-17"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 4
+ "lacks": 2
 }

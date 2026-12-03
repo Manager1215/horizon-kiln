@@ -10,20 +10,9 @@
  "description": "More and better tools for better gameplay",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.model.object.projectile.TridentModel",
-  "net.minecraft.client.renderer.entity.ThrownTridentRenderer",
-  "net.minecraft.client.renderer.entity.state.ThrownTridentRenderState",
-  "net.minecraft.client.renderer.item.SpecialModelWrapper",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer",
   "net.minecraft.client.renderer.special.TridentSpecialRenderer",
-  "FabricCreativeModeTabOutput.insertAfter()",
-  "ModelPart.getExtentsForGui()",
-  "OrderedSubmitNodeCollector.submitModel()",
-  "ItemStackRenderState.LayerRenderState.setupSpecialModel()",
   "RenderTypes.entitySolidGlint()",
   "ThrownTrident.setNoPhysics()",
-  "Item.Properties.horseArmor()",
-  "Item.Properties.nautilusArmor()",
   "TridentItem.createToolProperties()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -31,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mbtools-1.2.5.jar",
   "published": "2026-09-25"
  },
@@ -66,5 +55,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; generates in the world"
  },
- "lacks": 15
+ "lacks": 4
 }

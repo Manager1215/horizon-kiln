@@ -10,26 +10,16 @@
  "description": "Iron Golems are now smarter and better at killing mobs.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.model.animal.golem.IronGolemModel",
-  "net.minecraft.client.renderer.entity.IronGolemRenderer",
-  "net.minecraft.client.renderer.entity.layers.EyesLayer",
-  "net.minecraft.client.renderer.entity.state.IronGolemRenderState",
   "net.minecraft.world.entity.ai.behavior.VillagerPanicTrigger",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.TargetGoal",
   "net.minecraft.world.level.PathNavigationRegion",
   "net.minecraft.world.level.pathfinder.PathFinder",
-  "RenderTypes.eyes()",
-  "EntityDataSerializers.FLOAT",
+  "EyesLayer.submit()",
   "EntityDataSerializers.OPTIONAL_BLOCK_POS",
-  "Mob.is()",
-  "AttributeInstance.addOrUpdateTransientModifier()",
-  "MemoryModuleType.NEAREST_HOSTILE",
+  "TargetGoal.targetMob",
   "PathNavigation.isStuck()",
   "AbstractGolem.getMaxFallDistance()",
-  "Path.getEndNode()",
+  "NodeEvaluator.mob",
   "Path.getNextEntityPos()",
-  "Path.isDone()",
   "Path.setNextNodeIndex()",
   "WalkNodeEvaluator.canWalkOverFences()",
   "WalkNodeEvaluator.setCanOpenDoors()"
@@ -39,7 +29,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "golems_actually_protect_villagers-fabric-26.3-3.0.0.jar",
   "published": "2026-11-21"
  },
@@ -71,5 +61,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 23
+ "lacks": 13
 }

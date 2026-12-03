@@ -9,29 +9,9 @@
  "author": "Naeryth",
  "description": "This mod lets you borrow or steal items from your friends when they are offline.",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "KeyframeAnimation.apply()",
-  "HumanoidModel.setupAnim()",
-  "ModelLayers.PLAYER_ARMOR",
-  "ModelPart.getChild()",
-  "ModelPart.visible",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "CubeDeformation.NONE",
-  "CubeDeformation.extend()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "PartDefinition.getChild()",
-  "LocalPlayer.getSkin()",
-  "ArmorModelSet.bake()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getEquipmentRenderer()",
-  "EntityRendererProvider.Context.getModelSet()",
   "HumanoidMobRenderer.<init>()",
-  "HumanoidMobRenderer.extractRenderState()",
-  "DamageTypes.GENERIC_KILL",
-  "Mob.isLeftHanded()",
+  "Mob.getItem()",
+  "Mob.setItem()",
   "Player.isWithinEntityInteractionRange()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -39,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sleepydis-1.0.11mc26.3.jar",
   "published": "2026-11-23"
  },
@@ -73,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 24
+ "lacks": 4
 }

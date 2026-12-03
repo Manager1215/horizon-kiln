@@ -10,11 +10,11 @@
  "description": "Avengers Mod is a custom Minecraft Fabric mod focused first on Iron Man, with a full progression system built around exploration, crafting, armor upgrading, energy-powered flight, and combat abilities. Future expands to all other heros",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (120 classes, 251 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (120 classes, 261 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "avengersmod-1.0.0.jar",
   "published": "2026-10-20"
  },

@@ -11,35 +11,23 @@
  "needs": [
   "an access widener",
   "Mixin: 42 points inside the game's methods",
-  "com.mojang.authlib.services.MinecraftServicesSessionService",
-  "net.minecraft.client.gui.screens.inventory.ItemCombinerScreen",
   "net.minecraft.server.commands.EnchantCommand",
   "net.minecraft.server.players.ProfileResolver.Cached",
-  "net.minecraft.world.item.CushionItem",
   "net.minecraft.world.level.levelgen.PhantomSpawner",
   "net.minecraft.world.level.storage.loot.entries.UniformContainerBase.EntryBase",
-  "Direction.getUnitVec3()",
-  "DefaultDispenseItemBehavior.spawnItem()",
-  "MinecraftServer.wrapRunnable()",
   "NameAndId.appendTo()",
   "NameAndId.fromJson()",
   "ProfileResolver.fetchByNameOrId()",
   "UserWhiteList.getEntries()",
   "UserWhiteList.remove()",
-  "ItemStackTemplate.getMaxStackSize()",
-  "ItemStackTemplate.is()",
-  "CookingFuel.<init>()",
-  "ShelfBlock.FACING",
-  "ShelfBlock.POWERED",
-  "HopperBlockEntity.addItem()",
-  "HopperBlockEntity.getContainerAt()"
+  "ItemStackTemplate.getMaxStackSize()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lpcCarpetAddition-0.0.22+mc26.3.jar",
   "published": "2026-09-27"
  },
@@ -73,5 +61,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 22
+ "lacks": 10
 }

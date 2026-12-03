@@ -10,7 +10,6 @@
  "description": "The official mod for the PureVanilla server. Easily connect to the server using the best possible ping.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "ConfirmLinkScreen.confirmLinkNow()",
   "JoinMultiplayerScreen.getPinger()",
   "JoinMultiplayerScreen.join()",
   "ServerData.players"
@@ -20,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "purevanilla-server-list-1.2.1.jar",
   "published": "2026-10-23"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 4
+ "lacks": 3
 }

@@ -9,7 +9,6 @@
  "author": "Wudji",
  "description": "Automatically reel in and recast the fishing rod when fish bites. Including useful options and bugfixs.",
  "needs": [
-  "EditBox.SEARCH_HINT_STYLE",
   "SoundManager.addListener()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "xplus-autofish-2.0.0-fabric-mc26.3.jar",
   "published": "2026-10-01"
  },
@@ -48,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

@@ -9,17 +9,14 @@
  "author": "VesMaybeVesper",
  "description": "Efficient & customizable update notifications for modpacks on the main menu and in chat. Supports FancyMenu & Rinku!",
  "needs": [
-  "an access widener",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "WidgetTooltipHolder.get()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "aiutd-2.7.2-fabric+26.3.jar",
   "published": "2026-10-17"
  },
@@ -55,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 0
 }

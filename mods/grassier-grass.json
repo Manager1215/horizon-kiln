@@ -10,12 +10,6 @@
  "description": "Grassier Grass turns Minecraft's flat, static grass into a lush field that actually moves!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "com.mojang.renderpearl.api.vertex.VertexFormat.Builder",
-  "net.minecraft.client.model.geom.builders.UVPair",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuData",
   "org.lwjgl.opengl.GL",
   "org.lwjgl.opengl.GL11C",
   "org.lwjgl.opengl.GL13C",
@@ -23,41 +17,14 @@
   "org.lwjgl.opengl.GL30C",
   "org.lwjgl.opengl.GL42C",
   "org.lwjgl.opengl.GL43C",
-  "org.lwjgl.opengl.GLCapabilities",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putVec4()",
-  "Std140SizeCalculator.get()",
-  "Std140SizeCalculator.putVec4()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getSequentialBuffer()",
-  "SamplerCache.getClampToEdge()",
-  "BufferBuilder.build()",
-  "MeshData.drawState()",
-  "MeshData.vertexBuffer()",
-  "VertexConsumer.setLight()",
-  "GpuBuffer.slice()",
-  "BindGroupLayout.builder()",
-  "BlendFunction.TRANSLUCENT",
-  "DepthStencilState.DEFAULT",
-  "VertexFormat.builder()",
-  "VertexFormat.getVertexSize()",
-  "Minecraft.levelRenderer",
-  "GameRenderer.lightmap()",
-  "GameRenderer.mainCamera()",
-  "LevelRenderer.invalidateCompiledGeometry()",
-  "MappableRingBuffer.currentBuffer()",
-  "MappableRingBuffer.rotate()",
-  "BlockStateModel.createGeometryKey()",
-  "BlockStateModel.emitQuads()",
-  "and 10 more"
+  "org.lwjgl.opengl.GLCapabilities"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "grassiergrass-fabric-1.4.5+mc26.3.jar",
   "published": "2026-10-21"
  },
@@ -91,5 +58,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 50
+ "lacks": 8
 }

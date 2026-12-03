@@ -11,24 +11,41 @@
  "needs": [
   "an access widener",
   "Mixin: 9 points inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
+  "net.fabricmc.loader.launch.common.FabricLauncher",
+  "net.fabricmc.loader.launch.common.FabricLauncherBase",
   "net.minecraft.commands.synchronization.ArgumentUtils",
   "net.minecraft.network.protocol.game.ClientboundCommandsPacket.ArgumentNodeStub",
-  "Minecraft.levelExtractor",
-  "LivingEntityRenderState.x",
-  "LivingEntityRenderState.y",
-  "LivingEntityRenderState.z",
-  "LevelExtractor.allChanged()",
-  "FixedPathPackResources.getRootResource()"
+  "org.lwjgl.sdl.SDLClipboard",
+  "org.lwjgl.sdl.SDLDialog",
+  "org.lwjgl.sdl.SDLError",
+  "org.lwjgl.sdl.SDLMessageBox",
+  "org.lwjgl.sdl.SDLMisc",
+  "org.lwjgl.sdl.SDLProperties",
+  "org.lwjgl.sdl.SDL_ClipboardCleanupCallback",
+  "org.lwjgl.sdl.SDL_ClipboardDataCallback",
+  "org.lwjgl.sdl.SDL_DialogFileCallback",
+  "org.lwjgl.sdl.SDL_DialogFileFilter",
+  "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
+  "org.lwjgl.sdl.SDL_MessageBoxButtonData",
+  "org.lwjgl.sdl.SDL_MessageBoxButtonData.Buffer",
+  "org.lwjgl.sdl.SDL_MessageBoxData",
+  "org.lwjgl.system.MemoryUtil",
+  "org.lwjgl.system.Pointer",
+  "MouseHandler.resyncMousePosition()",
+  "NarratorStatus.shouldNarrateSystem()",
+  "SoundManager.refreshCategoryVolume()",
+  "SDLEvents.SDL_PumpEvents()",
+  "SDLEvents.SDL_SetEventEnabled()",
+  "SDLVideo.SDL_RaiseWindow()",
+  "MemoryStack.UTF8()",
+  "MemoryStack.pointers()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "OneConfig-26.3-fabric-1.10.4.jar",
   "published": "2026-12-02"
  },
@@ -63,5 +80,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 11
+ "lacks": 28
 }

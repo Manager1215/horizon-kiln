@@ -10,28 +10,14 @@
  "description": "BetterF3 is a mod that replaces Minecraft's original debug HUD with a highly customizable, more human-readable HUD.",
  "needs": [
   "an access widener",
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.debug.DebugEntryNoop",
-  "net.minecraft.client.gui.components.debug.DebugEntrySystemSpecs",
-  "Minecraft.levelExtractor",
-  "Minecraft.levelRenderer",
-  "DebugScreenOverlay.showNetworkCharts()",
-  "DebugScreenOverlay.showProfilerChart()",
-  "GameRenderer.getAppliedPostEffects()",
-  "LevelRenderer.sectionRenderDispatcher()",
-  "SectionRenderDispatcher.getCompileQueueSize()",
-  "SectionRenderDispatcher.getFreeBufferCount()",
-  "LevelExtractor.countRenderedSections()",
-  "GameRenderState.levelRenderState",
-  "LevelRenderState.entityRenderStates",
-  "FluidState.getValues()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterF3-20.0.0-Fabric-26.3.jar",
   "published": "2026-10-04"
  },
@@ -64,5 +50,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 14
+ "lacks": 0
 }

@@ -10,17 +10,14 @@
  "description": "Modify the contents of your chat with additional information. By Polyfrost, best with OneClient.",
  "needs": [
   "Options.chatColors()",
-  "Options.chatDelay()",
-  "ChatComponent.addRecentChat()",
-  "ConfirmScreen.setDelay()",
-  "TooltipRenderUtil.extractTooltipBackground()"
+  "Options.chatDelay()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "chattweaks-1.2.5+26.3.jar",
   "published": "2026-11-29"
  },
@@ -51,5 +48,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 2
 }

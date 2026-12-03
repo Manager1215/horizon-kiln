@@ -2,19 +2,19 @@
  "id": "saros-book-renamer",
  "name": "Saro´s Book Renamer",
  "version": "1.0.2",
- "status": "works",
- "statusLabel": "Works",
- "statusMeaning": "Tried in the game with Kiln.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/saros-book-renamer",
  "author": "Sarocesch",
  "description": "Rename written books using a simple client-side command.",
  "needs": [],
  "roadmap": "",
- "evidence": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (18 classes, 23 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Saros-Book-Renamer-Fabric-26.3-1.0.2.jar",
   "published": "2026-09-19"
  },
@@ -46,13 +46,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 0,
- "works": "Client command /bockrename <name> <author> (sic) that changes the title and author of the written book in the main hand, client-side.",
- "checked": {
-  "kiln": "0.4.6",
-  "commit": "f0aef231b0dbb0ca77ccf2470ac6875586f83377",
-  "date": "2026-11-16",
-  "horizon": "Nightly 2026-11-04 · 3fb4c31",
-  "by": "kiln/proof.py on the Linux PC"
- }
+ "lacks": 0
 }

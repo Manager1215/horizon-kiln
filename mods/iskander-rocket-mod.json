@@ -9,23 +9,15 @@
  "author": "rcatlab",
  "description": "Build a missile launcher, set the target on the fire control panel and press FIRE: the rocket flies up to 10,000 blocks and leaves a giant crater.",
  "needs": [
-  "net.minecraft.client.renderer.entity.state.ThrownItemRenderState",
-  "PoseStack.mulPose()",
-  "EditBox.setTextShadow()",
-  "AbstractContainerScreen.containerTick()",
-  "Frustum.isVisible()",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ItemModelResolver.updateForNonLiving()",
-  "StreamCodec.composite()",
-  "EntityDataSerializers.FLOAT",
+  "ThrownItemRenderState.item",
   "LinearInterpolationHandler.create()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "iskander-2.0.2+mc26.1-26.3-fabric.jar",
   "published": "2026-11-29"
  },
@@ -58,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 2
 }

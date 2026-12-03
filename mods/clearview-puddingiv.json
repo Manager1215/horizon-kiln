@@ -10,36 +10,14 @@
  "description": "Allows you to customise the opacity/transparency of non-solid foliage blocks for better visibility, with customisable fade speed and distance.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.client.renderer.v1.sprite.FabricTextureAtlas",
-  "net.minecraft.client.renderer.chunk.CompiledSectionMesh",
-  "net.minecraft.client.renderer.chunk.SectionCompiler.Results",
-  "net.minecraft.client.renderer.chunk.SectionMesh",
-  "net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.CompileTask",
-  "PoseStack.last()",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
-  "QuadInstance.getColor()",
-  "QuadInstance.getLightCoords()",
-  "QuadInstance.overlayCoords()",
-  "QuadInstance.setColor()",
-  "QuadInstance.setLightCoords()",
-  "QuadInstance.setOverlayCoords()",
-  "VertexConsumer.putBakedQuad()",
-  "Camera.getCullFrustum()",
-  "Minecraft.levelExtractor",
-  "LevelRenderer.visibleSections()",
-  "SectionRenderDispatcher.RenderSection.getSectionMesh()",
-  "Frustum.isVisible()",
-  "LevelExtractor.setSectionDirty()",
-  "RenderTypes.translucentMovingBlock()",
-  "CameraRenderState.cullFrustum"
+  "net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection.CompileTask"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "transparent-foliage-V1.0.0+mc26.3.jar",
   "published": "2026-11-18"
  },
@@ -72,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 23
+ "lacks": 1
 }

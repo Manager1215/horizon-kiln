@@ -9,15 +9,14 @@
  "author": "McShinyShoe",
  "description": "Unofficial mod for TheCavern Minecraft Server, that added chat filters for channels, and various server messages.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "ChatComponent.rescaleChat()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cavern-chat-1.5.1+26.3.jar",
   "published": "2026-10-23"
  },
@@ -51,5 +50,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 1
+ "lacks": 0
 }

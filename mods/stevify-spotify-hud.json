@@ -10,11 +10,11 @@
  "description": "A clean, lightweight Minecraft mod that displays your currently playing Spotify track directly on your HUD.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (43 classes, 80 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (43 classes, 88 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Stevify-HUD-1.1.jar",
   "published": "2026-11-28"
  },

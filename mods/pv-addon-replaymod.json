@@ -11,15 +11,14 @@
  "needs": [
   "org.lwjgl.openal.ALC10",
   "org.lwjgl.openal.ALC11",
-  "org.lwjgl.openal.SOFTLoopback",
-  "org.lwjgl.system.MemoryStack"
+  "org.lwjgl.openal.SOFTLoopback"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pv-addon-replaymod-26.1.2-2.1.5.jar",
   "published": "2026-04-21"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 4
+ "lacks": 3
 }

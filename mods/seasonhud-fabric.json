@@ -2,21 +2,19 @@
  "id": "seasonhud-fabric",
  "name": "SeasonHud-Fabric",
  "version": "26.3-2.0.12",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/seasonhud-fabric",
  "author": "lanAnderson",
  "description": "Display the current season on the Hud or under the minimap",
- "needs": [
-  "CycleButton.Builder.withTooltip()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (71 classes, 160 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "seasonhud-fabric-26.3-2.0.12.jar",
   "published": "2026-11-13"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 0
 }

@@ -10,18 +10,7 @@
  "description": "See what a filled map shows without putting it in your hand — as the item icon, in tooltips, in chests, and on the ground.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.ItemEntityRenderer",
-  "net.minecraft.client.renderer.entity.ItemFrameRenderer",
-  "net.minecraft.client.renderer.entity.state.ItemEntityRenderState",
-  "net.minecraft.client.renderer.entity.state.ItemFrameRenderState",
-  "net.minecraft.client.renderer.state.MapRenderState",
-  "RenderStateDataKey.create()",
-  "Minecraft.getMapRenderer()",
-  "GuiGraphicsExtractor.map()",
   "ClientLevel.overrideMapData()",
-  "GameRenderer.mainCamera()",
-  "MapRenderer.extractRenderState()",
-  "MapRenderer.render()",
   "MapTextureManager.update()",
   "ItemEntity.getSpin()",
   "MapItem.update()",
@@ -32,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SHOW_MY_MAPS-1.3.0+26.3.jar",
   "published": "2026-12-01"
  },
@@ -66,5 +55,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 16
+ "lacks": 5
 }

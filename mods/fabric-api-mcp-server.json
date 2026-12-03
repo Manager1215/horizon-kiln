@@ -12,30 +12,19 @@
   "an access widener",
   "net.fabricmc.fabric.api.block.v1.FluidFlowEvents",
   "net.fabricmc.fabric.api.block.v1.FluidFlowEvents.Allow",
-  "net.fabricmc.fabric.api.registry.FlammableBlockRegistry.Entry",
   "net.fabricmc.fabric.impl.attachment.AttachmentRegistryImpl",
   "net.minecraft.world.level.storage.loot.LootDataType",
   "ResourceCondition.CODEC",
-  "Advancement.CODEC",
-  "AdvancementProgress.getCompletedCriteria()",
-  "AdvancementProgress.hasProgress()",
-  "ServerFunctionManager.get()",
   "ServerFunctionManager.getFunctionNames()",
-  "ServerScoreboard.getObjectives()",
   "ServerLevel.canHaveWeather()",
   "ServerLevel.explode()",
-  "ServerPlayer.gameMode",
   "ContextMap.EMPTY",
   "PoiRecord.getFreeTickets()",
   "PoiRecord.isOccupied()",
   "FeatureFlags.printMissingFlags()",
-  "AnvilMenu.<init>()",
   "GrindstoneMenu.<init>()",
   "SmithingMenu.<init>()",
   "Recipe.group()",
-  "BlastFurnaceBlockEntity.<init>()",
-  "BrewingStandBlockEntity.<init>()",
-  "FurnaceBlockEntity.<init>()",
   "WorldBorder.getDamagePerBlock()",
   "WorldBorder.getLerpTarget()",
   "WorldBorder.getLerpTime()",
@@ -45,7 +34,6 @@
   "GameRule.category()",
   "StructureTemplateManager.listTemplates()",
   "StructureTemplateManager.remove()",
-  "MapColor.id",
   "DispatcherProvider.Case.test()",
   "NumberDispatcher.cases()",
   "NumberDispatcher.defaultValue()"
@@ -55,7 +43,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "minecraft-fabric-mcp-1.2.0+26.3.jar",
   "published": "2026-10-27"
  },
@@ -88,5 +76,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 39
+ "lacks": 27
 }

@@ -11,7 +11,6 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.client.gui.contextualbar.ExperienceBar",
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
   "net.minecraft.client.renderer.entity.DisplayRenderer.TextDisplayRenderer",
   "net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState"
  ],
@@ -20,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "totemcounter-fabric-1.14.0+mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -53,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 4
+ "lacks": 3
 }

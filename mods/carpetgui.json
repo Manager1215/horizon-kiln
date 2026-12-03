@@ -13,21 +13,24 @@
   "Mixin: 4 points inside the game's methods",
   "Window.selectCursor()",
   "AbstractWidget.carpetGUI$onFocusGained()",
+  "Button.sizing()",
+  "Button.sizing()",
+  "EditBox.carpetGUI$focusGained()",
+  "EditBox.carpetGUI$focusLost()",
+  "EditBox.carpetGUI$margins()",
   "EditBox.carpetGUI$updateX()",
   "EditBox.carpetGUI$updateY()",
-  "RenderPipelines.GUI",
+  "EditBox.carpetGUI$widgetWrapper()",
+  "EditBox.sizing()",
   "GameRule.argument()",
-  "GameRule.category()",
-  "GameRule.getIdentifier()",
-  "GameRule.valueClass()",
-  "GameRuleCategory.getDescriptionId()"
+  "GameRule.category()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "carpetgui-2.1.0+26.3.jar",
   "published": "2026-10-25"
  },
@@ -60,5 +63,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 10
+ "lacks": 13
 }

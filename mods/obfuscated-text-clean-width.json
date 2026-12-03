@@ -2,23 +2,19 @@
  "id": "obfuscated-text-clean-width",
  "name": "Obfuscated Text Clean Width",
  "version": "1.2.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/obfuscated-text-clean-width",
  "author": "JustAlittleWolf",
  "description": "Fixes \"jittery\" text following obfuscated text",
- "needs": [
-  "com.mojang.blaze3d.font.GlyphProvider.Conditional",
-  "GlyphInfo.getAdvance()",
-  "GlyphProvider.getGlyph()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (9 classes, 13 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ObfuscatedTextCleanWidth-1.2.0.jar",
   "published": "2026-09-29"
  },
@@ -38,5 +34,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 3
+ "lacks": 0
 }

@@ -10,13 +10,8 @@
  "description": "Smooth zoom, a film-style cinematic camera, freecam and keyframed camera paths, all configured from one clean in-game settings screen.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.WeatherEffectRenderer",
-  "net.minecraft.client.renderer.fog.FogData",
   "net.minecraft.client.renderer.state.level.WeatherRenderState",
-  "Hud.toggle()",
-  "ConfirmLinkScreen.confirmLinkNow()",
   "ClientLevel.setSectionRangeDirty()",
-  "GameRenderer.mainCamera()",
   "Entity.collideBoundingBox()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -24,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "zocular-2.6.0+26.3.jar",
   "published": "2026-11-30"
  },
@@ -57,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 8
+ "lacks": 3
 }

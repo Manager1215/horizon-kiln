@@ -10,31 +10,14 @@
  "description": "This mod adds loads of cozy features to minecraft. Crops, Decorations and more!",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.model.object.boat.BoatModel",
-  "net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer",
-  "net.minecraft.client.renderer.entity.BoatRenderer",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "net.minecraft.world.level.block.ConcretePowderBlock",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.openal.AL10",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "Sheets.SHULKER_SHEET",
-  "Sheets.getShulkerBoxSprite()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.isEmpty()",
-  "DefaultedRegistry.addAlias()",
-  "Registry.addAlias()",
-  "BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE",
-  "BuiltInRegistries.ENCHANTMENT_LOCATION_BASED_EFFECT_TYPE",
-  "ServerPlayer.resetRecipes()",
+  "AbstractSoundInstance.soundEvent",
   "SoundEvents.HARNESS_EQUIP",
   "SoundEvents.LLAMA_CARPET_UNEQUIP",
   "SoundEvents.LLAMA_SWAG",
   "BlockTags.CANNOT_SUPPORT_SEAGRASS",
   "BlockTags.GRASS_BLOCKS",
-  "Util.getRandomSafe()",
   "Painting.playPlacementSound()",
   "Painting.survives()",
   "ResultContainer.awardUsedRecipes()",
@@ -47,17 +30,17 @@
   "Equippable.Builder.setCanBeSheared()",
   "Equippable.Builder.setEquipOnInteract()",
   "Equippable.Builder.setShearingSound()",
-  "Mirror.mirror()",
-  "BlockEntityType.addValidBlock()",
-  "BlockEntityTypes.SHULKER_BOX",
-  "and 3 more"
+  "BlockEntity.getContainerSize()",
+  "BlockEntity.getItem()",
+  "BlockEntity.removeItem()",
+  "BlockEntity.setItem()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "B - Simply Cozy 1.9.66.jar",
   "published": "2026-11-29"
  },
@@ -92,5 +75,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 43
+ "lacks": 24
 }

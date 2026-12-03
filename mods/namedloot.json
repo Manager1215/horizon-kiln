@@ -9,23 +9,15 @@
  "author": "GrennKren",
  "description": "Displays customizable item name tags above dropped items with enchantment details, color formatting, and distance controls - making loot instantly recognizable",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer.Content",
   "net.minecraft.client.renderer.feature.TextFeatureRenderer.Content.Text",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit",
-  "PoseStack.last()",
-  "PoseStack.rotate()",
-  "PoseStack.Pose.pose()",
-  "GameRenderer.mainCamera()",
-  "SubmitNodeCollector.submitCustom()"
+  "SubmitRenderPhases.AFTER_TERRAIN"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "namedloot-1.2.9+26.3.jar",
   "published": "2026-12-02"
  },
@@ -59,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 10
+ "lacks": 2
 }

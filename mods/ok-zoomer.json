@@ -11,14 +11,11 @@
  "needs": [
   "Mixin: 9 points inside the game's methods",
   "net.minecraft.client.gui.components.SubtitleOverlay",
-  "net.minecraft.util.Ease",
   "ClientTags.isInWithLocalFallback()",
-  "GuiGraphicsExtractor.fill()",
-  "CycleButton.Builder.withTooltip()",
-  "RenderPipelines.GUI",
-  "RenderPipelines.VIGNETTE",
-  "CameraRenderState.cameraEntityPartialTicks",
   "CommonComponents.joinLines()",
+  "Ease.outCubic()",
+  "Ease.outExpo()",
+  "Ease.outSine()",
   "Inventory.contains()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -26,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ok_zoomer-19.0.0-beta.3.jar",
   "published": "2026-10-26"
  },
@@ -60,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 7
 }

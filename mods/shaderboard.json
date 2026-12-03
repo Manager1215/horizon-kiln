@@ -10,27 +10,21 @@
  "description": "A Minecraft mod that exposes client-side scoreboard values to post-effect shaders via named bindings.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "org.lwjgl.system.MemoryStack",
-  "Std140Builder.putInt()",
-  "Std140SizeCalculator.putInt()",
-  "GpuBuffer.slice()",
   "Registry.freeze()",
   "ServerScoreboard.getObjectiveDisplaySlotCount()",
   "ServerScoreboard.getStartTrackingPackets()",
   "ServerScoreboard.startTrackingObjective()",
   "ServerScoreboard.stopTrackingObjective()",
   "MobEffect.CODEC",
-  "Attribute.CODEC",
   "Attribute.isClientSyncable()",
-  "Objective.getFormattedDisplayName()",
-  "PlayerScoreEntry.isHidden()"
+  "Objective.getFormattedDisplayName()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shaderboard-2.5.0+fn-26.3.jar",
   "published": "2026-11-20"
  },
@@ -66,5 +60,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 14
+ "lacks": 8
 }

@@ -9,19 +9,8 @@
  "author": "scaldings",
  "description": "This mod adds Gilded Netherite, it increases the power of a regular Netherite armor and tools and protects you from Piglin aggravation.",
  "needs": [
-  "net.minecraft.client.model.object.equipment.ShieldModel",
-  "net.minecraft.client.renderer.blockentity.BannerRenderer",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getExtentsForGui()",
+  "ShieldModel.createLayer()",
   "Sheets.SHIELD_MAPPER",
-  "SpriteMapper.apply()",
-  "SubmitNodeCollector.submitModel()",
-  "RenderTypes.patternedShieldGlint()",
-  "SoundEvents.SHIELD_BREAK",
-  "DamageTypeTags.BYPASSES_SHIELD",
-  "DamageSources.thorns()",
-  "Item.Properties.equippableUnswappable()",
   "ItemStack.immutableComponents()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -29,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "gildednetherite-1.7.0.jar",
   "published": "2026-10-26"
  },
@@ -63,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 3
 }

@@ -9,6 +9,7 @@
  "author": "MD22",
  "description": "Real ecosystems for Minecraft. Wolves pack-hunt, sheep alert their herd, foxes stalk at night, and populations balance naturally",
  "needs": [
+  "TamableAnimal.rw$hungrig()",
   "Fox.setIsCrouching()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -16,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "realistic-wildlife-2.0.0+mc26.3.jar",
   "published": "2026-10-10"
  },
@@ -36,5 +37,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 2
 }

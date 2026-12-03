@@ -11,17 +11,18 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.util.datafix.schemas.V1460",
-  "net.minecraft.world.level.gameevent.vibrations.VibrationSystem.Ticker",
   "StorageUtil.getRedstoneSignal()",
   "SculkSensorBlock.ownSignal()",
-  "VibrationSystem.getGameEventFrequency()"
+  "SculkSensorBlockEntity.VibrationUser.blockPos",
+  "VibrationSystem.getGameEventFrequency()",
+  "VibrationSystem.Ticker.tick()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterMod-3.2.0.jar",
   "published": "2026-09-18"
  },
@@ -55,5 +56,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 6
 }

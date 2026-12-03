@@ -15,15 +15,14 @@
   "LivingEntity.getDeathSound()",
   "LivingEntity.getHurtSound()",
   "BeaconBlockEntity.beamSections",
-  "ConduitBlockEntity.isActive()",
-  "FluidState.getValue()"
+  "ConduitBlockEntity.isActive()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shut-up-dead-entities-1.3.1+fabric-mc26.3.jar",
   "published": "2026-09-22"
  },
@@ -55,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 6
+ "lacks": 5
 }

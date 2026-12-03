@@ -11,22 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked",
-  "GameRenderer.mainCamera()",
-  "SubmitNodeStorage.order()",
-  "BlockModelRenderState.setupMesh()",
-  "BlockModelRenderState.tintLayers()",
-  "BlockStateModel.emitQuads()",
-  "BlockStateModel.hasMaterialFlag()",
-  "ServerLevel.sendParticles()",
   "Player.mayInteract()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "warpanchors-1.0.0-fabric-mc26.3.jar",
   "published": "2026-11-20"
  },
@@ -61,5 +53,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 1
 }

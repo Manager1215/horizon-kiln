@@ -11,12 +11,6 @@
  "needs": [
   "Mixin: 5 points inside the game's methods",
   "net.minecraft.commands.functions.StringTemplate",
-  "net.minecraft.server.dialog.action.CommandTemplate",
-  "net.minecraft.server.dialog.action.CustomAll",
-  "net.minecraft.server.dialog.action.ParsedTemplate",
-  "net.minecraft.server.dialog.action.StaticAction",
-  "net.minecraft.server.dialog.input.BooleanInput",
-  "net.minecraft.server.dialog.input.TextInput",
   "PacketContext.CONNECTION",
   "StringTag.escapeWithoutQuotes()"
  ],
@@ -25,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "remove-dialog-warning-2.0.0+26.2.jar",
   "published": "2026-07-17"
  },
@@ -56,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 9
+ "lacks": 3
 }

@@ -9,16 +9,14 @@
  "author": "sunnyeuro",
  "description": "Adds music to combat, it will make it so when you get hit by hostile entity or vice versa, drums kick in \nPRESS K FOR MENU",
  "needs": [
-  "org.lwjgl.sdl.SDLScancode",
-  "Channel.pause()",
-  "Channel.unpause()"
+  "org.lwjgl.sdl.SDLScancode"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "combat-drums-1.0.0-mc26.3.jar",
   "published": "2026-11-09"
  },
@@ -51,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

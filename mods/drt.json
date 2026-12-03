@@ -11,8 +11,6 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "com.mojang.authlib.exceptions.InvalidCredentialsException",
-  "com.mojang.renderpearl.backend.opengl.DirectStateAccess",
-  "com.mojang.renderpearl.backend.opengl.GlConst",
   "org.lwjgl.nanovg.NVGColor",
   "org.lwjgl.nanovg.NanoVG",
   "org.lwjgl.nanovg.NanoVGGL3",
@@ -22,22 +20,23 @@
   "org.lwjgl.sdl.SDLError",
   "org.lwjgl.sdl.SDLMisc",
   "org.lwjgl.sdl.SDLScancode",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.system.MemoryUtil",
-  "GlStateManager._disableCull()",
-  "GlStateManager._glBindFramebuffer()",
-  "GlStateManager._viewport()",
-  "GuiGraphicsExtractor.scissorStack",
-  "Hud.getTabList()",
-  "EntityRenderState.nameTag",
-  "PlayerScoreEntry.isHidden()"
+  "SDLVideo.SDL_CreateWindow()",
+  "SDLVideo.SDL_DestroyWindow()",
+  "SDLVideo.SDL_GL_CreateContext()",
+  "SDLVideo.SDL_GL_DestroyContext()",
+  "SDLVideo.SDL_GL_GetCurrentContext()",
+  "SDLVideo.SDL_GL_GetCurrentWindow()",
+  "SDLVideo.SDL_GL_MakeCurrent()",
+  "SDLVideo.SDL_GL_ResetAttributes()",
+  "SDLVideo.SDL_GL_SetAttribute()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "DungeonRunTracker-1.1.0+26.3.jar",
   "published": "2026-11-18"
  },
@@ -71,5 +70,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 21
+ "lacks": 20
 }

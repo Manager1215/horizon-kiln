@@ -9,11 +9,7 @@
  "author": "periklis20m",
  "description": "Smooth drag-and-drop reordering for multiplayer servers and selected resource packs.",
  "needs": [
-  "JoinMultiplayerScreen.getServers()",
   "ServerSelectionList.setSelected()",
-  "ServerSelectionList.OnlineServerEntry.getServerData()",
-  "PackSelectionModel.getSelected()",
-  "PackSelectionModel.getUnselected()",
   "PackSelectionModel.Entry.canSelect()",
   "PackSelectionModel.Entry.canUnselect()",
   "ServerList.swap()",
@@ -24,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RowGlide-Fabric-1.1+26.3.jar",
   "published": "2026-11-21"
  },
@@ -57,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 9
+ "lacks": 5
 }

@@ -11,33 +11,20 @@
  "needs": [
   "Mixin: 3 points inside the game's methods",
   "net.minecraft.world.entity.monster.warden.AngerManagement",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "DataComponentPredicates.ENCHANTMENTS",
-  "BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE",
   "SoundEvents.HONEY_DRINK",
-  "SoundEvents.TRIDENT_THROW",
-  "EntityTypeTags.SENSITIVE_TO_SMITE",
   "LivingEntity.igniteForTicks()",
-  "LivingEntity.is()",
-  "Phantom.setLastHurtByPlayer()",
-  "Vex.setLastHurtByPlayer()",
   "Warden.getAngerManagement()",
   "Inventory.removeItem()",
   "FishingHook.retrieve()",
-  "ThrownTrident.pickup",
-  "ItemStack.hurtWithoutBreaking()",
   "MaceItem.canSmashAttack()",
-  "EnchantmentEffectComponents.TRIDENT_SOUND",
-  "EnchantmentHelper.pickHighestLevel()",
-  "GameEvent.DRINK",
-  "EnchantRandomlyFunction.Builder.withOneOf()"
+  "GameEvent.DRINK"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enchantments-ex-1.0.6+fabric26.3.jar",
   "published": "2026-09-17"
  },
@@ -71,5 +58,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 21
+ "lacks": 8
 }

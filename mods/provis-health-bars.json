@@ -10,33 +10,14 @@
  "description": "Adds sleek and expansive health bars / damage indicators.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.renderer.state.level.ParticlesRenderState",
-  "PoseStack.mulPose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiGraphicsExtractor.entity()",
-  "GuiGraphicsExtractor.scissorStack",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.displayFireAnimation",
-  "EntityRenderState.distanceToCameraSq",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.isInvisible",
-  "EntityRenderState.nameTagAttachment",
-  "RenderTypes.text()",
-  "GuiRenderState.addGuiElement()",
-  "CameraRenderState.viewRotationMatrix",
-  "AbstractTexture.getSampler()",
-  "AbstractTexture.getTextureView()",
-  "LivingEntity.is()"
+  "ParticlesRenderState.add()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "provihealth-2.4.3+26.3.jar",
   "published": "2026-09-30"
  },
@@ -72,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 20
+ "lacks": 1
 }

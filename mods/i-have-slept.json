@@ -9,16 +9,14 @@
  "author": "gizmo-ds",
  "description": "This mod resets all players' sleep counters after skipping the night in multiplayer mode, ensuring no phantoms spawn for those who didn't sleep.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "ServerPlayer.resetStat()",
-  "GameRuleCategory.PLAYER"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "i_have_slept-fabric-1.2.0-26.3.jar",
   "published": "2026-11-20"
  },
@@ -49,5 +47,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 2
+ "lacks": 0
 }

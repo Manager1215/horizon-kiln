@@ -11,20 +11,14 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.OptionInstance.LazyEnum",
-  "OptionInstance.<init>()",
-  "OptionInstance.<init>()",
-  "OptionInstance.UnitDouble.xmap()",
-  "OptionsList.addBig()",
-  "OptionsList.addHeader()",
-  "OptionsList.addSmall()",
-  "OptionsList.findOption()"
+  "OptionInstance.UnitDouble.xmap()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "glowing_trims-1.1.26.3.x.jar",
   "published": "2026-10-31"
  },
@@ -58,5 +52,5 @@
   "class": "restart",
   "why": "@modify-args into the game's classes; runs threads of its own"
  },
- "lacks": 8
+ "lacks": 2
 }

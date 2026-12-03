@@ -10,19 +10,17 @@
  "description": "Use your crafting table, stonecutter, loom, anvil and more straight from your inventory: middle-click the item and it opens, no need to place it.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "InputConstants.releaseMouse()",
   "Inventory.createInventoryUpdatePacket()",
-  "AnvilMenu.<init>()",
   "CraftingMenu.handlePlacement()",
   "GrindstoneMenu.<init>()",
   "SmithingMenu.<init>()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "handy-tables-1.0.0.jar",
   "published": "2026-10-24"
  },
@@ -56,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 6
+ "lacks": 4
 }

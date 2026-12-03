@@ -9,10 +9,6 @@
  "author": "Novogodnich",
  "description": "A lightweight Fabric server-side mod that adds native support for the HAProxy PROXY protocol v2 to forward real player IPs.",
  "needs": [
-  "io.netty.channel.Channel",
-  "io.netty.channel.ChannelHandlerContext",
-  "io.netty.channel.ChannelInboundHandlerAdapter",
-  "io.netty.channel.ChannelPipeline",
   "io.netty.handler.codec.haproxy.HAProxyMessage",
   "io.netty.handler.codec.haproxy.HAProxyMessageDecoder",
   "net.minecraft.server.network.ServerConnectionListener.1"
@@ -22,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "minecraft_mod_ppv2-1.1-26.3.jar",
   "published": "2026-10-13"
  },
@@ -54,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 7
+ "lacks": 3
 }

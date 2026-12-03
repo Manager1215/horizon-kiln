@@ -10,11 +10,9 @@
  "description": "Improvements for your signs and frames on your Fabric server. Passthrough signs, retain sign text, copy signs & more!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.world.item.HangingEntityItem",
-  "AttributeInstance.addOrUpdateTransientModifier()",
+  "HangingEntity.hasLevelCollision()",
   "Player.isWithinEntityInteractionRange()",
   "Level.noBorderCollision()",
-  "SignText.withColor()",
   "SignText.withGlowingText()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -22,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "improved-signs-1.8.0+mc26.3.jar",
   "published": "2026-09-28"
  },
@@ -54,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 4
 }

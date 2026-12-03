@@ -10,25 +10,9 @@
  "description": "FCF is a highly configurable elytra enhancement, compatible with do a barrel roll and fresh player animations.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.model.object.equipment.ElytraModel",
-  "PoseStack.last()",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
-  "HumanoidModel.root()",
-  "PlayerModel.leftArm",
-  "PlayerModel.rightArm",
-  "PlayerModel.root()",
-  "AvatarRenderState.elytraRotX",
-  "AvatarRenderState.elytraRotY",
-  "AvatarRenderState.elytraRotZ",
   "AvatarRenderState.fallFlyingTimeInTicks",
   "AvatarRenderState.flyingYRot",
-  "AvatarRenderState.isFallFlying",
-  "AvatarRenderState.isVisuallySwimming",
   "AvatarRenderState.shouldApplyFlyingYRot",
-  "AvatarRenderState.speedValue",
-  "AvatarRenderState.swimAmount",
-  "BlockPos.betweenClosed()",
   "ServerboundPlayerCommandPacket.getAction()",
   "SynchedEntityData.DataValue.create()",
   "Level.playSeededSound()"
@@ -38,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "first-class-flying-mc26.3-1.2.1+port.20261019.jar",
   "published": "2026-10-21"
  },
@@ -72,5 +56,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes; has network channels"
  },
- "lacks": 22
+ "lacks": 6
 }

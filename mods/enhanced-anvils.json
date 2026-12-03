@@ -10,15 +10,15 @@
  "description": "Allows you to use colors / fonts and set lore when renaming items in an anvil.",
  "needs": [
   "an access widener",
-  "AnvilScreen.containerTick()",
-  "TooltipRenderUtil.extractTooltipBackground()"
+  "Button.SPRITES",
+  "AnvilScreen.onNameChanged()"
  ],
- "roadmap": "Machines (0.4), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "EnhancedAnvils-fabric-26.3-0.7.2.jar",
   "published": "2026-10-21"
  },

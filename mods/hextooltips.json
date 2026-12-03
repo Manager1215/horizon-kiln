@@ -10,11 +10,11 @@
  "description": "Adds hex tooltips to leather armor. Doesnt show if another mod is already displaying one, such as skyblocker's glitched/exotic hexes.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (16 classes, 20 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (16 classes, 20 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "leather-hex-tooltip-1.0.1.jar",
   "published": "2026-11-29"
  },

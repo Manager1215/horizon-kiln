@@ -9,15 +9,9 @@
  "author": "lefroge_temp",
  "description": "The new minecraft throwing disc item to 26.3 with 4 new custom enchants for it!",
  "needs": [
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "net.minecraft.client.renderer.entity.state.ThrownItemRenderState",
-  "PoseStack.mulPose()",
-  "ItemStackRenderState.isEmpty()",
-  "SoundEvents.TRIDENT_THROW",
+  "ThrownItemRenderState.item",
   "Entity.canBeHitByProjectile()",
-  "Projectile.addAdditionalSaveData()",
   "EnchantmentHelper.doPostAttackEffectsWithItemSource()",
-  "EnchantmentHelper.modifyDamage()",
   "BlockState.onProjectileHit()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -25,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "throwing-disc-1.0.0.jar",
   "published": "2026-11-18"
  },
@@ -58,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 4
 }

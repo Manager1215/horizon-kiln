@@ -9,24 +9,17 @@
  "author": "iamkaf",
  "description": "Kaf's Valentine Special adds a bunch of special cookies to Minecraft, made originally to celebrate Valentine's day.",
  "needs": [
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
   "ServerLevel.resetWeatherCycle()",
   "BlockTags.CONSUMABLE_DOES_NOT_TELEPORT_TO",
   "MobEffect.applyEffectTick()",
-  "EntityTypes.BAT",
-  "LivingEntity.randomTeleport()",
-  "Item.Properties.useCooldown()",
-  "Compostable.<init>()",
-  "Level.explode()",
-  "GameEvent.TELEPORT",
-  "GameEvent.Context.of()"
+  "Level.explode()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "kafvalentine-fabric-5.3.1+26.3.jar",
   "published": "2026-09-26"
  },
@@ -61,5 +54,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 11
+ "lacks": 4
 }

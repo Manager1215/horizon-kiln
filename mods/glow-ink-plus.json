@@ -10,14 +10,8 @@
  "description": "Add more functions to the glow ink, in this mod you can make the wool and carpets glow",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.blockentity.BannerRenderer",
-  "net.minecraft.client.renderer.blockentity.state.BannerRenderState",
   "net.minecraft.client.renderer.entity.SheepRenderer",
-  "net.minecraft.client.renderer.entity.layers.SheepWoolLayer",
-  "net.minecraft.client.renderer.entity.state.SheepRenderState",
   "net.minecraft.client.renderer.special.BannerSpecialRenderer",
-  "net.minecraft.client.renderer.special.ShieldSpecialRenderer",
-  "net.minecraft.world.level.block.ConcretePowderBlock",
   "LayeredCauldronBlock.lowerFillLevel()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -25,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "glow_ink_plus-fabric-26.3-2.3.jar",
   "published": "2026-10-04"
  },
@@ -58,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 3
 }

@@ -15,31 +15,27 @@
   "org.lwjgl.openal.AL10",
   "org.lwjgl.openal.ALCapabilities",
   "org.lwjgl.openal.EXTEfx",
-  "org.lwjgl.sdl.SDL_Event",
   "org.lwjgl.sdl.SDL_MouseMotionEvent",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
   "Options.invertMouseX()",
   "ClientLevel.playSeededSound()",
   "ClientPacketListener.handleSoundEntityEvent()",
   "LocalPlayer.invulnerableTime",
   "LocalPlayer.setMainArm()",
-  "GameRenderer.mainCamera()",
   "ClientboundAnimatePacket.getAction()",
-  "ClientboundSoundPacket.getPitch()",
   "ClientboundSoundPacket.getSeed()",
   "Entity.invulnerableTime",
   "LivingEntity.getHurtSound()",
   "LivingEntity.handleDamageEvent()",
   "LivingEntity.invulnerableTime",
-  "WalkAnimationState.setSpeed()"
+  "WalkAnimationState.setSpeed()",
+  "SDL_Event.motion()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterHitreg-1.0.8-BETA+26.3.jar",
   "published": "2026-10-09"
  },
@@ -70,5 +66,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 22
+ "lacks": 18
 }

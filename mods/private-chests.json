@@ -10,8 +10,6 @@
  "description": "Protect chests and barrels with wall signs! Add [private] to lock containers, list player names to share access. Blocks hoppers, explosions, and unauthorized opening. Server-side only.",
  "needs": [
   "net.minecraft.server.network.FilteredText",
-  "net.minecraft.world.level.block.DropperBlock",
-  "HopperBlockEntity.getBlockState()",
   "SignBlockEntity.getUpdatePacket()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
@@ -19,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "private-chests-1.5.0+26.3.jar",
   "published": "2026-11-01"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 2
 }

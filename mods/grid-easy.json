@@ -10,21 +10,17 @@
  "description": "A lightweight 3D grid overlay for precise building, alignment, and per-axis spacing control.\n\n 정밀한 건축과 축별 간격 조절을 위한 가볍고 최적화된 3D Grid Overlay 모드입니다.",
  "needs": [
   "org.lwjgl.PointerBuffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.util.tinyfd.TinyFileDialogs",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setNormal()",
-  "Camera.getCullFrustum()",
-  "GameRenderer.mainCamera()",
-  "Frustum.isVisible()",
-  "RenderTypes.linesTranslucent()"
+  "RenderTypes.linesTranslucent()",
+  "MemoryStack.UTF8()",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "grid-easy-1.5.3-mc26.3.jar",
   "published": "2026-10-28"
  },
@@ -58,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 9
+ "lacks": 5
 }

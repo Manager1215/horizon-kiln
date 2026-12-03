@@ -9,14 +9,14 @@
  "author": "denomine82",
  "description": "Adds functional, themed kitchen appliances to Minecraft, including fridges, ranges, ovens, cooktops, sinks, microwaves, mixers, pots, pans, and matching kitchen decor.",
  "needs": [
-  "GameRuleCategory.PLAYER"
+  "BlockEntity.getMaxStackSize()"
  ],
- "roadmap": "Code next to data (0.3)",
+ "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "delicious-kitchen-appliances-2.3.0-mc26.3-fabric.jar",
   "published": "2026-10-27"
  },

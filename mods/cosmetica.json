@@ -9,28 +9,14 @@
  "author": "eyezah",
  "description": "Free custom capes and cosmetics for Minecraft",
  "needs": [
-  "Mixin: 9 points inside the game's methods",
-  "net.minecraft.client.gui.screens.inventory.ItemCombinerScreen",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.model.object.armorstand.ArmorStandModel",
-  "net.minecraft.client.model.object.equipment.ElytraModel",
-  "net.minecraft.client.model.player.PlayerCapeModel",
-  "net.minecraft.client.renderer.entity.ArmorStandRenderer",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.renderer.entity.layers.WingsLayer",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit",
-  "net.minecraft.client.resources.model.EquipmentClientInfo",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.Layer",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
-  "GuiGraphicsExtractor.blit()"
+  "Mixin: 9 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cosmetica-fabric-2.0.2-26.3.jar",
   "published": "2026-11-02"
  },
@@ -63,5 +49,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 14
+ "lacks": 0
 }

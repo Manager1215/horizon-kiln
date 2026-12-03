@@ -10,14 +10,10 @@
  "description": "This mod adds 6 new enchantments for the bow and rewards skilled archery with bonus damage for perfect draws, headshots and longshots, plus an in-game config for all of it, BOWS ARE BETTER!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
   "LocalPlayer.getTicksUsingItem()",
   "Projectile.spawnProjectile()",
-  "AbstractArrow.pickup",
   "AbstractArrow.setCritArrow()",
-  "AbstractArrow.shootFromRotation()",
   "ArrowItem.createArrow()",
-  "BowItem.getUseDuration()",
   "ExplosionDamageCalculator.getEntityDamageAmount()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -25,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bows-are-better-1.2.1+26.3.jar",
   "published": "2026-11-15"
  },
@@ -58,5 +54,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 5
 }

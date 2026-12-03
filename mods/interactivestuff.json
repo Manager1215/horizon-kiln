@@ -11,30 +11,11 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "org.lwjgl.sdl.SDLMisc",
-  "PoseStack.last()",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "Tooltip.splitTooltip()",
-  "LocalPlayer.getPermissionContext()",
   "LocalPlayer.isAutoJumpEnabled()",
   "LocalPlayer.isFlyingVehicle()",
   "LocalPlayer.isInClouds()",
   "LocalPlayer.isJumping()",
   "LocalPlayer.isOnRails()",
-  "LocalPlayer.portalEffectIntensity",
-  "BiomeColors.getAverageDryFoliageColor()",
-  "BiomeColors.getAverageFoliageColor()",
-  "BiomeColors.getAverageGrassColor()",
-  "BiomeColors.getAverageWaterColor()",
-  "GameRenderer.mainCamera()",
-  "AvatarRenderState.mainArm",
-  "ItemStackRenderState.LayerRenderState.setFoilType()",
-  "RenderTypes.text()",
-  "RenderTypes.textSeeThrough()",
-  "PlayerRenderState.avatarRenderState",
-  "LivingEntity.canBreatheUnderwater()",
   "LivingEntity.getArrowCount()",
   "LivingEntity.getLuck()",
   "LivingEntity.hasLandedInLiquid()",
@@ -47,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "interactivestuff-26.3-0.8.0.jar",
   "published": "2026-11-03"
  },
@@ -81,5 +62,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 31
+ "lacks": 12
 }

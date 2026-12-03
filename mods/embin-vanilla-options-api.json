@@ -12,21 +12,8 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.OptionInstance.SliderableEnum",
-  "net.minecraft.client.gui.screens.CreditsAndAttributionScreen",
-  "net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen",
-  "net.minecraft.client.gui.screens.options.ChatOptionsScreen",
-  "net.minecraft.client.gui.screens.options.MouseSettingsScreen",
-  "net.minecraft.client.gui.screens.options.OnlineOptionsScreen",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.gui.screens.options.SoundOptionsScreen",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.client.gui.screens.options.controls.ControlsScreen",
-  "net.minecraft.client.gui.screens.telemetry.TelemetryInfoScreen",
   "Minecraft.allowsTelemetry()",
-  "OptionInstance.<init>()",
   "OptionInstance.createBoolean()",
-  "OptionsList.addHeader()",
-  "OptionsList.addSmall()",
   "OptionsList.addSmall()",
   "OptionsScreen.CONTROLS"
  ],
@@ -35,7 +22,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "vanillaoptionsapi-1.2.0.jar",
   "published": "2026-05-28"
  },
@@ -67,5 +54,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 18
+ "lacks": 5
 }

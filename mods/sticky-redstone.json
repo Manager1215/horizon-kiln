@@ -11,33 +11,23 @@
  "needs": [
   "an access widener",
   "Mixin: 15 points inside the game's methods",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
-  "net.minecraft.util.context.ContextKeySet.Builder",
   "net.minecraft.world.level.redstone.CollectingNeighborUpdater.MultiNeighborUpdate",
   "ConventionalItemTags.SLIME_BALLS",
   "ConventionalItemTags.STONES",
-  "BlockStateModel.createGeometryKey()",
-  "BlockStateModel.emitQuads()",
-  "BlockStateModel.hasMaterialFlag()",
-  "BlockStateModel.materialFlags()",
-  "BlockStateModel.particleMaterial()",
-  "Direction.Axis.getPositive()",
+  "ContextKeySet.Builder.optional()",
   "ItemFrame.getAnalogOutput()",
-  "Level.hasSignal()",
   "Level.updateNeighborsAtExceptFromFacing()",
-  "LevelAccessor.neighborShapeChanged()",
   "SignalGetter.getControlInputSignal()",
-  "Mirror.mirror()",
   "RedstoneWireBlock.getColorForPower()",
   "BlockState.getAnalogOutputSignal()",
   "ExperimentalRedstoneUtils.withFront()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "stickyredstone-1.0.3-fabric-mc26.3.jar",
   "published": "2026-11-07"
  },
@@ -71,5 +61,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 20
+ "lacks": 10
 }

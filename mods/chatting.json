@@ -10,34 +10,14 @@
  "description": "Chatting is a chat mod adding utilities such as extremely customizable chat tabs, chat shortcuts, chat screenshots, and message copying. By Polyfrost, best with OneClient.",
  "needs": [
   "an access widener",
-  "Mixin: 5 points inside the game's methods",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "net.minecraft.client.gui.components.ComponentRenderUtils",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.renderer.fog.FogRenderer.FogMode",
-  "RenderTarget.destroyBuffers()",
-  "RenderTarget.width",
-  "NativeImage.writeToFile()",
-  "Options.chatHeightFocused()",
-  "Options.chatScale()",
-  "ChatComponent.clearMessages()",
-  "ChatComponent.getHeight()",
-  "ChatComponent.getLinesPerPage()",
-  "ChatComponent.getWidth()",
-  "ChatComponent.isChatFocused()",
-  "ChatComponent.rescaleChat()",
-  "ChatComponent.resetChatScroll()",
-  "ChatComponent.scrollChat()",
-  "CommandSuggestions.setAllowSuggestions()",
-  "CommandSuggestions.updateCommandInfo()",
-  "FogRenderer.getBuffer()"
+  "Mixin: 5 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "chatting-3.2.8+26.3.jar",
   "published": "2026-12-02"
  },
@@ -70,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 20
+ "lacks": 0
 }

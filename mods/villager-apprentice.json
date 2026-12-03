@@ -12,19 +12,14 @@
   "net.minecraft.world.entity.ai.gossip.GossipContainer",
   "net.minecraft.world.entity.ai.gossip.GossipType",
   "Villager.getPlayerReputation()",
-  "Villager.setUnhappyCounter()",
-  "Villager.setVillagerXp()",
-  "Inventory.clearOrCountMatchingItems()",
-  "InventoryMenu.getCraftSlots()",
-  "MerchantOffer.addToSpecialPriceDiff()",
-  "MerchantOffer.getPriceMultiplier()"
+  "MerchantOffer.addToSpecialPriceDiff()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "apprentice-fabric-1.0.0+26.3.jar",
   "published": "2026-11-11"
  },
@@ -57,5 +52,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 4
 }

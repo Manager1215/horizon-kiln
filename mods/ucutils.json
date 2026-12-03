@@ -11,17 +11,7 @@
  "needs": [
   "Mixin: 9 points inside the game's methods",
   "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer",
-  "net.minecraft.client.renderer.entity.ItemEntityRenderer",
-  "net.minecraft.client.renderer.entity.state.ItemEntityRenderState",
-  "NativeImage.writeToFile()",
-  "ChatComponent.isChatFocused()",
-  "CycleButton.Builder.withTooltip()",
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setMaxWidth()",
-  "ConfirmLinkScreen.confirmLink()",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
+  "Screen.getMenu()",
   "Component.contains()",
   "Team.getCollisionRule()"
  ],
@@ -30,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ucutils-3.5.0.jar",
   "published": "2026-12-02"
  },
@@ -65,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own"
  },
- "lacks": 14
+ "lacks": 4
 }

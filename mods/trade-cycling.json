@@ -10,8 +10,6 @@
  "description": "Refresh villager trades without needing to break workstations",
  "needs": [
   "org.lwjgl.sdl.SDLScancode",
-  "AbstractButton.handleCursor()",
-  "ServerPlayer.sendMerchantOffers()",
   "Villager.setOffers()",
   "MerchantMenu.getTraderXp()"
  ],
@@ -20,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "trade-cycling-fabric-1.0.23+26.3.jar",
   "published": "2026-10-13"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 5
+ "lacks": 3
 }

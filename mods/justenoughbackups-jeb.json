@@ -18,9 +18,7 @@
   "org.apache.commons.compress.archivers.zip.ZipFile",
   "org.apache.commons.compress.archivers.zip.ZipMethod",
   "MinecraftServer.isAutoSave()",
-  "MinecraftServer.saveEverything()",
   "MinecraftServer.setAutoSave()",
-  "ChunkMap.synchronize()",
   "PoiManager.flushAll()",
   "RegionFileVersion.isValidVersion()"
  ],
@@ -29,7 +27,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "justenoughbackups-1.2.0.11+26.3.jar",
   "published": "2026-11-24"
  },
@@ -63,5 +61,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 14
+ "lacks": 12
 }

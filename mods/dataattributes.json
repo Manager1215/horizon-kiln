@@ -10,8 +10,6 @@
  "description": "Customize Minecraft’s attributes with configurable bounds, attribute functions, entity base values, datapack support, and live configuration for Fabric and NeoForge.",
  "needs": [
   "Mixin: 8 points inside the game's methods",
-  "Attribute.sanitizeValue()",
-  "AttributeInstance.removeModifier()",
   "AttributeInstance.replaceFrom()",
   "AttributeSupplier.createInstance()"
  ],
@@ -20,7 +18,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Data Attributes-3.1.1-fabric.jar",
   "published": "2026-12-02"
  },
@@ -54,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; has network channels"
  },
- "lacks": 4
+ "lacks": 2
 }

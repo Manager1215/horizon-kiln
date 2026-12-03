@@ -10,11 +10,11 @@
  "description": "One Eye fortress finder updated for 26.2. Saves alot of time working out the maths on servers and personally I find it far to useful",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (27 classes, 36 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (27 classes, 36 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "one_eye_stronghold_finder-1.1+26.3.jar",
   "published": "2026-09-17"
  },

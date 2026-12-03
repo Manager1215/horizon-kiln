@@ -9,19 +9,14 @@
  "author": "Elpu7",
  "description": "Tiny configuration library for my mods.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "GuiGraphicsExtractor.blit()",
-  "Screen.INWORLD_FOOTER_SEPARATOR",
-  "Screen.INWORLD_HEADER_SEPARATOR",
-  "LocalPlayer.getSkin()",
-  "Language.inject()"
+  "PlayerFaceExtractor.extractRenderState()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "elib-1.5.1+26.3-fabric.jar",
   "published": "2026-11-11"
  },
@@ -54,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 1
 }

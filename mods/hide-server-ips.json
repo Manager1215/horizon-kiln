@@ -9,16 +9,14 @@
  "author": "ToGetAUsername",
  "description": "Censors server IPs. Toggleable",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.DirectJoinServerScreen",
-  "net.minecraft.client.gui.screens.ManageServerScreen"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hide-server-ips-0.2.4+26.2.jar",
   "published": "2026-09-19"
  },
@@ -38,5 +36,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 0
 }

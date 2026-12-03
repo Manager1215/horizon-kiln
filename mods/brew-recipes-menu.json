@@ -9,15 +9,14 @@
  "author": "MattyouMC",
  "description": "A client-side Fabric mod that adds a searchable potion recipe book and a step-by-step brewing guide to the Brewing Stand.",
  "needs": [
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "BrewingStandMenu.getFuel()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
+ "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "brew-recipes-mc-26.3-1.2.8.jar",
   "published": "2026-11-10"
  },
@@ -49,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

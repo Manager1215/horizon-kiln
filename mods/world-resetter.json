@@ -10,29 +10,17 @@
  "description": "A mod to reset worlds (for speedrunning, etc.)",
  "needs": [
   "an access widener",
-  "net.minecraft.world.entity.raid.Raids",
-  "net.minecraft.world.level.dimension.end.EnderDragonFight",
-  "AdvancementProgress.getCompletedCriteria()",
-  "AdvancementProgress.hasProgress()",
   "MinecraftServer.createLevels()",
   "MinecraftServer.forceGameTimeSynchronization()",
   "MinecraftServer.getLevelLoadListener()",
   "MinecraftServer.setInitialSpawn()",
   "MinecraftServer.weatherData",
-  "PlayerAdvancements.revoke()",
-  "ServerLevel.getDragonFight()",
   "ServerLevel.getDragons()",
-  "ServerLevel.getRaids()",
   "ServerLevel.serverLevelData",
   "ServerPlayer.adjustSpawnLocation()",
-  "ServerPlayer.resetRecipes()",
-  "ServerPlayer.setExperienceLevels()",
-  "ServerPlayer.setExperiencePoints()",
   "ServerStatsCounter.stats",
-  "Raid.stop()",
-  "WorldOptions.generateBonusChest()",
+  "EnderDragonFight.dragonEvent",
   "WorldOptions.randomSeed()",
-  "WorldOptions.seed",
   "WeatherData.TYPE"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -40,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "worldresetter-1.0.1.jar",
   "published": "2026-12-01"
  },
@@ -72,5 +60,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 24
+ "lacks": 12
 }

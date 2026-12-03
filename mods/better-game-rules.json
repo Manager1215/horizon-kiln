@@ -10,14 +10,16 @@
  "description": "Improves the Game Rules menu: type filters, rule pinning, presets and a reworked layout.",
  "needs": [
   "net.minecraft.client.gui.components.LoadingDotsWidget",
-  "net.minecraft.client.gui.screens.options.InWorldGameRulesScreen",
-  "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationGameRulesScreen",
-  "EditBox.SEARCH_HINT_STYLE",
+  "InWorldGameRulesScreen.closeAndApplyChanges()",
+  "InWorldGameRulesScreen.closeAndDiscardChanges()",
+  "InWorldGameRulesScreen.gameRules",
+  "InWorldGameRulesScreen.layout",
+  "WorldCreationGameRulesScreen.closeAndApplyChanges()",
+  "WorldCreationGameRulesScreen.closeAndDiscardChanges()",
+  "WorldCreationGameRulesScreen.gameRules",
+  "WorldCreationGameRulesScreen.layout",
   "GameRule.category()",
   "GameRule.deserialize()",
-  "GameRuleCategory.getDescriptionId()",
-  "GameRuleCategory.label()",
   "GameRuleMap.get()",
   "GameRuleMap.keySet()",
   "GameRuleMap.of()",
@@ -28,7 +30,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bettergamerules-1.0.0+26.3-fabric.jar",
   "published": "2026-10-08"
  },
@@ -60,5 +62,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 13
+ "lacks": 15
 }

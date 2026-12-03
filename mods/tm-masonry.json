@@ -2,19 +2,25 @@
  "id": "tm-masonry",
  "name": "Masonry",
  "version": "0.7.0",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/tm-masonry",
  "author": "Shadowclaimr",
  "description": "Create new decorative blocks using the Stonecutter!",
- "needs": [],
- "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (28 classes, 54 members). Not run yet.",
+ "needs": [
+  "net.minecraft.core.RegistrySetBuilder.RegistryBootstrap",
+  "DefaultedMappedRegistry.<init>()",
+  "RegistrySetBuilder.add()",
+  "RegistrySetBuilder.build()",
+  "RegistryDataLoader.WORLDGEN_REGISTRIES"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Masonry-fabric-26.2-0.7.0.jar",
   "published": "2026-10-30"
  },
@@ -46,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 0
+ "lacks": 5
 }

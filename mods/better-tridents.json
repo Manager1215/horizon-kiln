@@ -12,22 +12,18 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.renderer.entity.ExperienceOrbRenderer",
-  "net.minecraft.client.renderer.entity.ItemEntityRenderer",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
   "EntityPredicate.Builder.put()",
-  "Registries.ENTITY_SUB_PREDICATE_TYPE",
-  "EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE",
-  "EntityTypeTags.SENSITIVE_TO_IMPALING",
-  "EntityReference.getEntity()",
   "EntityReference.store()",
-  "ExperienceOrb.addAdditionalSaveData()",
+  "ExperienceOrb.DATA_VALUE",
   "ExperienceOrb.defineSynchedData()",
   "ItemEntity.bobOffs",
-  "ItemEntity.getAge()",
+  "AbstractArrow.isNoPhysics()",
   "AbstractArrow.onBelowWorld()",
+  "AbstractArrow.ownedBy()",
+  "AbstractArrow.playerTouch()",
+  "AbstractArrow.setNoPhysics()",
   "AbstractArrow.tryPickup()",
   "ThrownTrident.ID_LOYALTY",
-  "Enchantment.Builder.withEffect()",
   "LootItemEntityPropertyCondition.hasProperties()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -35,7 +31,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bettertridents-v26.3.1-mc26.3.x+fabric.jar",
   "published": "2026-09-29"
  },
@@ -69,5 +65,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 14
 }

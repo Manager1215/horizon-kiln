@@ -11,22 +11,12 @@
  "needs": [
   "Mixin: 4 points inside the game's methods",
   "com.mojang.blaze3d.pipeline.MainTarget",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
   "com.mojang.blaze3d.resource.RenderTargetDescriptor",
   "com.mojang.blaze3d.resource.RenderTargetDescriptor.TextureProperties",
-  "net.minecraft.client.gui.components.debug.DebugScreenProfile",
   "org.lwjgl.opengl.GL11",
   "org.lwjgl.opengl.GL30",
-  "RenderTarget.destroyBuffers()",
-  "RenderTarget.width",
-  "RenderSystem.assertOnRenderThread()",
-  "RenderSystem.getCompiledPipeline()",
-  "SamplerCache.getClampToEdge()",
-  "GpuFormat.hasDepthAspect()",
   "GpuFormat.hasStencilAspect()",
-  "CommandEncoder.createRenderPass()",
   "Screenshot.takeScreenshot()",
-  "GameRenderer.levelLightmap()",
   "PostChain.closePersistentTargets()",
   "PostChain.id()",
   "RenderPipelines.TRACY_BLIT"
@@ -36,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cbbg-1.5.0+mc26.3-fabric.jar",
   "published": "2026-10-11"
  },
@@ -72,5 +62,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method into the game's classes; runs threads of its own"
  },
- "lacks": 20
+ "lacks": 10
 }

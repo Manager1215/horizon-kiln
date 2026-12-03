@@ -10,17 +10,14 @@
  "description": "ESSX Rank Manager is a rank mod who adds ranks with permission color codes and prefixes.",
  "needs": [
   "net.minecraft.world.clock.ClockTimeMarkers",
-  "net.minecraft.world.clock.ServerClockManager.MoveResult",
-  "ServerScoreboard.removePlayerFromTeam()",
-  "ServerClockManager.moveToTimeMarker()",
-  "Scoreboard.addPlayerToTeam()"
+  "ServerClockManager.moveToTimeMarker()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "essx-rankmanager-26.3_0.3.10.jar",
   "published": "2026-11-12"
  },
@@ -55,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 2
 }

@@ -10,6 +10,7 @@
  "description": "Mod that makes launches you when a creeper explodes, instead of you taking damage.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
+  "Monster.triggerOnDeathMobEffects()",
   "Explosion.getDefaultDamageSource()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -17,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "creeperlauncher-1.0.0+26.3.jar",
   "published": "2026-09-16"
  },
@@ -49,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 2
 }

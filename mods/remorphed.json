@@ -9,15 +9,7 @@
  "author": "ToCraft",
  "description": "Kill. Collect. Transform. Enjoy.",
  "needs": [
-  "net.minecraft.client.model.Model.Simple",
   "GuiGraphicsExtractor.skin()",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.PLAYER",
-  "ModelLayers.PLAYER_SLIM",
-  "GameRenderer.renderBuffers()",
-  "RenderBuffers.stagedVertexBuffer()",
-  "StagedVertexBuffer.endDraw()",
-  "RenderTypes.entityTranslucent()",
   "Tag.asIntArray()",
   "AbstractCubeMob.setSize()"
  ],
@@ -26,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "remorphed-fabric-8.2.0.jar",
   "published": "2026-10-13"
  },
@@ -59,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 11
+ "lacks": 3
 }

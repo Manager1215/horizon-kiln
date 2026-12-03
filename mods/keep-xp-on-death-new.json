@@ -2,23 +2,19 @@
  "id": "keep-xp-on-death-new",
  "name": "Keep XP on Death",
  "version": "2.0.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/keep-xp-on-death-new",
  "author": "FNewel",
  "description": "Keep XP on death with optional penalty!\nFor all players or based by permission.",
- "needs": [
-  "net.fabricmc.fabric.api.permission.v1.PermissionEvents",
-  "CommandSourceStack.checkPermission()",
-  "ServerPlayer.checkPermission()"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.5.0 (42 classes, 71 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "keep-xp-2.0.0+26.3.jar",
   "published": "2026-10-25"
  },
@@ -51,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 0
 }

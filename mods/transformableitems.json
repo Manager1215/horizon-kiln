@@ -10,23 +10,14 @@
  "description": "Lets you move and resize held items, with the additional option of disabling Item Height Animations(Held item moving up and down when switching items or attacking)",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "AvatarRenderState.isUsingItem",
-  "AvatarRenderState.mainArm",
-  "FirstPersonHandsAndItemsRenderState.mainHandHeight",
-  "FirstPersonHandsAndItemsRenderState.mainHandItem",
-  "FirstPersonHandsAndItemsRenderState.offHandHeight",
-  "FirstPersonHandsAndItemsRenderState.offHandItem",
-  "FirstPersonHandsAndItemsRenderState.oldMainHandHeight",
-  "FirstPersonHandsAndItemsRenderState.oldOffHandHeight",
-  "PlayerRenderState.avatarRenderState"
+  "net.minecraft.client.renderer.ScreenEffectRenderer"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "transformableitems-mc26.3-fabric-v1.2.jar",
   "published": "2026-09-24"
  },
@@ -58,5 +49,5 @@
   "class": "restart",
   "why": "@modify-args into the game's classes"
  },
- "lacks": 10
+ "lacks": 1
 }

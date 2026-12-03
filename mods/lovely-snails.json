@@ -14,25 +14,9 @@
   "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType",
   "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder",
   "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.Mob",
-  "net.minecraft.client.model.geom.PartNames",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "EntityModel.setupAnim()",
-  "ModelPart.getChild()",
-  "ModelPart.setRotation()",
-  "ModelPart.visible",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "CubeDeformation.NONE",
-  "CubeDeformation.extend()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRendererProvider.Context.bakeLayer()",
   "MobRenderer.scale()",
   "Leashable.createQuadLeashOffsets()",
-  "AttributeInstance.removeModifier()",
+  "TamableAnimal.isLocalClientAuthoritative()",
   "ItemStack.interactLivingEntity()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -40,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lovely_snails-1.4.0+26.3.jar",
   "published": "2026-10-09"
  },
@@ -66,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 23
+ "lacks": 7
 }

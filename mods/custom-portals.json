@@ -9,19 +9,13 @@
  "author": "Palyon-dev",
  "description": "Custom Portals is a mod for Minecraft that allows you to construct inter- and intradimensional portals out of any block.",
  "needs": [
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
-  "net.minecraft.client.gui.screens.LevelLoadingScreen.Reason",
-  "net.minecraft.client.particle.PortalParticle",
-  "RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND",
+  "AbstractClientPlayer.processPortalCooldown()",
   "ServerLevel.addDuringTeleport()",
   "ServerLevel.isSpawningMonsters()",
   "ServerLevel.removePlayerImmediately()",
   "PlayerList.sendActivePlayerEffects()",
-  "Entity.setPortalCooldown()",
-  "PortalProcessor.setAsInsidePortalThisTick()",
   "PositionMoveRotation.of()",
-  "GameRules.PLAYERS_NETHER_PORTAL_CREATIVE_DELAY",
-  "MapColor.id",
+  "FaceAttachedHorizontalDirectionalBlock.getConnectedDirection()",
   "PortalShape.findAnyShape()",
   "PortalShape.isComplete()"
  ],
@@ -30,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "CustomPortals-4.1.0+26.3.jar",
   "published": "2026-12-01"
  },
@@ -66,5 +60,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 15
+ "lacks": 9
 }

@@ -11,16 +11,10 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal",
   "LivingEntityRenderState.addGeckolibData()",
-  "SoundEvents.ARMOR_EQUIP_CHAIN",
-  "EntityType.CODEC",
   "EntityType.STREAM_CODEC",
   "EntityType.Builder.passengerAttachments()",
+  "TamableAnimal.isAngry()",
   "PanicGoal.shouldPanic()",
   "CustomData.COMPOUND_TAG_CODEC",
   "GameRules.UNIVERSAL_ANGER"
@@ -30,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "racoons-rabies+26.3-2.2.2.jar",
   "published": "2026-09-17"
  },
@@ -66,5 +60,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 13
+ "lacks": 7
 }

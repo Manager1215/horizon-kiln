@@ -10,25 +10,18 @@
  "description": "A standalone, upgradeable multitool with replaceable energy cells and modules. Works as pickaxe, axe, shovel, hoe, shears and more.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "SingleVariantStorage.amount",
-  "SingleVariantStorage.variant",
-  "AbstractContainerScreen.containerTick()",
-  "AbstractContainerScreen.extractSlots()",
   "ServerPlayer.crit()",
-  "ServerPlayer.gameMode",
-  "LivingEntity.is()",
   "ArmorStand.setRightArmPose()",
   "ArmorStand.setShowArms()",
   "CustomModelData.getString()",
-  "EnchantmentHelper.modifyDamage()",
   "BlockState.getAnalogOutputSignal()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "scrap_tech_multitool-fabric-26.3-1.1.0.jar",
   "published": "2026-11-05"
  },
@@ -61,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 12
+ "lacks": 5
 }

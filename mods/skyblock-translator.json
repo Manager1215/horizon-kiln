@@ -9,16 +9,14 @@
  "author": "fridorin",
  "description": "Client-side Fabric translation for Hypixel SkyBlock. Bundled Russian/French dictionaries and online translation for other phrases and languages.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.screens.AlertScreen",
-  "ConfirmLinkScreen.confirmLinkNow()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "skyblock_translator-1.3.0+mc26.3.jar",
   "published": "2026-11-23"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 2
+ "lacks": 0
 }

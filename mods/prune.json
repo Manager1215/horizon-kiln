@@ -18,25 +18,15 @@
   "net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction",
   "QuartPos.toSection()",
   "WorldGenRegion.setBlock()",
-  "Entity.hasControllingPassenger()",
   "Entity.hasExactlyOnePlayerPassenger()",
-  "OwnableEntity.getOwnerReference()",
   "BiomeManager.withDifferentSource()",
   "BiomeSource.createResolverForChunk()",
   "PistonStructureResolver.getPushDirection()",
-  "ProtoChunk.<init>()",
-  "ProtoChunk.getHeight()",
-  "ProtoChunk.getHeight()",
-  "ProtoChunk.getHeightAccessorForGeneration()",
-  "ProtoChunk.getMinY()",
-  "ProtoChunk.getNoiseBiome()",
-  "ProtoChunk.setPersistedStatus()",
   "ChunkStatus.isBefore()",
   "RandomState.acquireDensityBufferPool()",
   "RandomState.releaseDensityBufferPool()",
   "BlendingData.getAreaWithOldGeneration()",
   "BlendingData.unpack()",
-  "DensityFunctions.add()",
   "DensityVolume.maxBlockX()",
   "DensityVolume.maxBlockZ()",
   "SamplerContext.Builder.useBufferArena()"
@@ -46,7 +36,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "PandaPrune-2.2.2+26.3.jar",
   "published": "2026-11-23"
  },
@@ -78,5 +68,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 30
+ "lacks": 20
 }

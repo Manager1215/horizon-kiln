@@ -11,40 +11,13 @@
  "needs": [
   "an access widener",
   "net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.LayerTextureKey",
-  "net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.TrimTextureKey",
-  "net.minecraft.client.resources.model.EquipmentClientInfo",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.Layer",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
-  "HumanoidModel.body",
   "HumanoidModel.copyTransforms()",
-  "HumanoidModel.hat",
-  "HumanoidModel.head",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.leftLeg",
-  "HumanoidModel.rightArm",
-  "HumanoidModel.rightLeg",
-  "ModelPart.visible",
-  "EquipmentLayerRenderer.getColorForLayer()",
-  "RenderTypes.armorCutoutNoCull()",
-  "RenderTypes.armorCutoutNoCullGlint()",
-  "RenderTypes.armorTrim()",
-  "RenderTypes.trimmedArmorGlint()",
-  "EquipmentAssetManager.get()",
-  "TickTask.getTick()",
-  "SoundEvents.SHIELD_BREAK",
-  "DamageTypeTags.BYPASSES_SHIELD",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.shouldDropExperience()",
   "LivingEntity.wasExperienceConsumed()",
-  "Inventory.clearOrCountMatchingItems()",
   "Inventory.removeFromSelected()",
   "AbstractContainerMenu.findSlot()",
   "AbstractContainerMenu.setRemoteSlot()",
-  "InventoryMenu.getCraftSlots()",
   "Item.mineBlock()",
-  "Item.Properties.equippableUnswappable()",
-  "Items.registerItem()",
   "EnchantmentHelper.updateEnchantments()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -52,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "emeraldsplus-fabric-3.3.0+mc26.3.jar",
   "published": "2026-11-28"
  },
@@ -85,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 36
+ "lacks": 9
 }

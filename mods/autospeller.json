@@ -9,15 +9,14 @@
  "author": "Oblivia",
  "description": "A mod which adds advanced spell checking and suggestions to chat.",
  "needs": [
-  "an access widener",
-  "org.lwjgl.sdl.SDLKeyboard"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "autospeller-1.8.0-fabric+26.3.jar",
   "published": "2026-11-25"
  },
@@ -54,5 +53,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 1
+ "lacks": 0
 }

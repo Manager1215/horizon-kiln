@@ -2,19 +2,19 @@
  "id": "armor-durability-gregoryam",
  "name": "Armor Durability",
  "version": "1.0.0",
- "status": "works",
- "statusLabel": "Works",
- "statusMeaning": "Tried in the game with Kiln.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/armor-durability-gregoryam",
  "author": "GregoryAM",
  "description": "Shows your equipped armor icons and durability bars to the left of the hotbar.",
  "needs": [],
  "roadmap": "",
- "evidence": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (13 classes, 24 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "armor-durability-1.0.0-mc26.3.jar",
   "published": "2026-10-25"
  },
@@ -46,13 +46,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 0,
- "works": "Draws each worn armour piece's icon with a durability bar in a row left of the hotbar (and left of the offhand slot), gui x 19..89, y 221..237 at 1280x720 scale 3; nothing while no armour is worn.",
- "checked": {
-  "kiln": "0.4.6",
-  "commit": "d1387ddf567d03424b94e458808d861bc67baebf",
-  "date": "2026-11-18",
-  "horizon": "Nightly 2026-11-04 · 3fb4c31",
-  "by": "kiln/proof.py on the Linux PC"
- }
+ "lacks": 0
 }

@@ -11,15 +11,15 @@
  "needs": [
   "net.minecraft.client.sounds.MusicManager.MusicFrequency",
   "Options.musicFrequency()",
-  "Sound.SOUND_LISTER",
-  "Level.recipeAccess()"
+  "AbstractSoundInstance.soundEvent",
+  "Sound.SOUND_LISTER"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "madoku-craft-utility-26.3-1.1.8-V1.jar",
   "published": "2026-11-27"
  },

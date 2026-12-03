@@ -10,35 +10,14 @@
  "description": "Add waypoints into the advancements screen and navigate to them.",
  "needs": [
   "Mixin: 8 points inside the game's methods",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.client.gui.components.MultilineTextField.StringView",
-  "net.minecraft.client.gui.components.Whence",
   "net.minecraft.client.gui.contextualbar.ContextualBar",
   "net.minecraft.client.gui.contextualbar.LocatorBar",
-  "net.minecraft.client.gui.screens.advancements.AdvancementTab",
-  "net.minecraft.client.gui.screens.advancements.AdvancementsScreen",
   "net.minecraft.client.waypoints.ClientWaypointManager",
   "net.minecraft.world.waypoints.PartialTickSupplier",
-  "net.minecraft.world.waypoints.WaypointStyleAssets",
-  "AdvancementHolder.<init>()",
-  "AdvancementNode.children()",
   "AdvancementNode.setLocation()",
   "AdvancementProgress.grantProgress()",
-  "AdvancementProgress.update()",
-  "AdvancementRewards.EMPTY",
-  "AdvancementTree.addAll()",
   "AdvancementTree.remove()",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setCharacterLimit()",
-  "MultiLineEditBox.setValue()",
-  "MultilineTextField.cursor()",
-  "MultilineTextField.getLineCount()",
-  "MultilineTextField.getLineView()",
-  "MultilineTextField.hasCharacterLimit()",
-  "MultilineTextField.seekCursor()",
-  "MultilineTextField.value()",
-  "AdvancementTabType.getMax()",
+  "AdvancementTab.isMouseOver()",
   "ClientPacketListener.getWaypointManager()",
   "TrackedWaypoint.distanceSquared()",
   "TrackedWaypoint.id()",
@@ -46,14 +25,14 @@
   "TrackedWaypoint.setAzimuth()",
   "TrackedWaypoint.setPosition()",
   "TrackedWaypoint.yawAngleToCamera()",
-  "Waypoint.Icon.style"
+  "WaypointStyleAssets.DEFAULT"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "advancement-waypoints-0.6.1+26.3.jar",
   "published": "2026-11-26"
  },
@@ -88,5 +67,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 37
+ "lacks": 16
 }

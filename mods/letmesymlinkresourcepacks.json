@@ -10,11 +10,11 @@
  "description": "Removes the annoying feature from 1.20.6+ that prevents resource packs to be contained in a symbolic link.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (8 classes, 9 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (8 classes, 11 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "LetMeSymlink-fabric-2.0.0.jar",
   "published": "2026-08-14"
  },

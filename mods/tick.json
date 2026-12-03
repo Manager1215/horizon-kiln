@@ -12,15 +12,10 @@
   "an access widener",
   "Mixin: 35 points inside the game's methods",
   "net.fabricmc.fabric.api.attachment.v1.GlobalAttachments",
-  "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.AfterSave",
-  "net.minecraft.client.gui.components.ChatComponent.ChatMethod",
   "net.minecraft.client.particle.ElderGuardianParticle",
   "net.minecraft.client.particle.ElderGuardianParticleGroup.ElderGuardianParticleRenderState",
-  "net.minecraft.client.particle.ItemPickupParticle",
-  "net.minecraft.client.particle.QuadParticleGroup",
   "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer",
   "net.minecraft.server.commands.TickCommand",
-  "ServerLifecycleEvents.AFTER_SAVE",
   "DeltaTracker.tickRate$getClientPlayerDeltaTrackerInfo()",
   "DeltaTracker.tickRate$getDeltaTrackerInfo()",
   "DeltaTracker.tickRate$getMovingTicksToDo()",
@@ -32,10 +27,10 @@
   "ClientLevel.tick()",
   "ClientLevel.tickBlockEntities()",
   "ClientLevel.tickEntities()",
+  "ItemPickupParticle.tickRate$getBlockPos()",
   "Particle.tickRate$getBlockPos()",
   "SingleQuadParticle.tickRate$getBlockPos()",
   "TrackingEmitter.tickRate$getBlockPos()",
-  "GameRenderer.mainCamera()",
   "TimeArgument.time()",
   "BlockPosArgument.ERROR_OUT_OF_WORLD",
   "NbtOps.getMap()",
@@ -51,14 +46,19 @@
   "ServerTickRateManager.tickRate$getChunkTickStateShallow()",
   "ServerTickRateManager.tickRate$getEntityRate()",
   "ServerTickRateManager.tickRate$getEntityTickStateDeep()",
-  "and 29 more"
+  "ServerTickRateManager.tickRate$getServerRate()",
+  "ServerTickRateManager.tickRate$getServerTickState()",
+  "ServerTickRateManager.tickRate$isIndividualSprint()",
+  "ServerTickRateManager.tickRate$isServerOverride()",
+  "ServerTickRateManager.tickRate$isServerSprint()",
+  "and 25 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tickrate-0.7.2-26.3.jar",
   "published": "2026-09-16"
  },
@@ -91,5 +91,5 @@
   "class": "restart",
   "why": "@overwrite and @redirect and @wrap-operation into the game's classes; has network channels"
  },
- "lacks": 74
+ "lacks": 67
 }

@@ -12,35 +12,18 @@
   "an access widener",
   "Mixin: 11 points inside the game's methods",
   "com.mojang.blaze3d.platform.InputConstants.Value",
-  "net.minecraft.client.gui.components.ComponentRenderUtils",
-  "net.minecraft.client.renderer.blockentity.BeaconRenderer",
-  "net.minecraft.client.renderer.feature.ItemFeatureRenderer",
-  "net.minecraft.client.renderer.feature.ItemFeatureRenderer.Submit",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "ColorTargetState.DEFAULT",
-  "Minecraft.getEntityRenderDispatcher()",
-  "Hud.getTabList()",
   "Hud.titleTime",
-  "ChatComponent.getWidth()",
-  "GameRenderer.mainCamera()",
-  "EntityRenderDispatcher.getPackedLightCoords()",
-  "ModelManager.getItemModel()",
-  "Entity.isCurrentlyGlowing()",
   "EntityAttachments.get()",
-  "LivingEntity.dead",
   "DataLayer.isDefinitelyFilledWith()",
   "DataLayer.isDefinitelyHomogenous()",
-  "LevelChunk.<init>()",
-  "LevelChunkSection.copy()",
-  "PlayerScoreEntry.isHidden()"
+  "LevelChunkSection.copy()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SBO-0.8.1-beta.3+26.3-fabric.jar",
   "published": "2026-12-02"
  },
@@ -77,5 +60,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 23
+ "lacks": 6
 }

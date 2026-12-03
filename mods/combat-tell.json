@@ -9,17 +9,14 @@
  "author": "TheSmoothRere",
  "description": "Displays damage and healing as particles whenever an entity takes damage or is healed.",
  "needs": [
-  "GameRenderer.mainCamera()",
-  "Frustum.pointInFrustum()",
-  "CameraRenderState.xRot",
-  "CameraRenderState.yRot"
+  "Frustum.pointInFrustum()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "combattell-0.1.2+26.3.jar",
   "published": "2026-09-30"
  },
@@ -53,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 1
 }

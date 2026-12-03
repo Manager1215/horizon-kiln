@@ -2,19 +2,21 @@
  "id": "antiblocksrechiseled",
  "name": "AntiBlocksReChiseled",
  "version": "26.3.1.1",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/antiblocksrechiseled",
  "author": "manmaed",
  "description": "This Mod Readds the Antiblocks from Chisel with new colors!",
- "needs": [],
- "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (42 classes, 53 members). Not run yet.",
+ "needs": [
+  "PressurePlateBlock.TOUCH_AABB"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "antiblocksrechiseled-fabric-26.3.1.1.jar",
   "published": "2026-10-20"
  },
@@ -47,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 0
+ "lacks": 1
 }

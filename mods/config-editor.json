@@ -10,11 +10,11 @@
  "description": "a improvement for modmenu, supports modmenu, make you can just edit the configure file like text editor, this mod on join reduces lag",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (74 classes, 176 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (74 classes, 196 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "config-editor-1.1.11+26.3.jar",
   "published": "2026-09-20"
  },

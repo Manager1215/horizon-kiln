@@ -14,12 +14,6 @@
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent",
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent.OverlayRecipeButton",
   "org.lwjgl.sdl.SDLScancode",
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setMaxWidth()",
-  "ConfirmLinkScreen.confirmLink()",
-  "CreativeModeInventoryScreen.isInventoryOpen()",
-  "RecipeBookPage.getLastClickedRecipe()",
-  "RecipeBookPage.getLastClickedRecipeCollection()",
   "RecipeBookPage.mouseClicked()",
   "RecipeBookTabButton.select()",
   "RecipeBookTabButton.unselect()",
@@ -27,7 +21,6 @@
   "RecipeButton.getCurrentRecipe()",
   "RecipeButton.isOnlyOption()",
   "RecipeCollection.isCraftable()",
-  "AbstractCraftingMenu.getInputGridSlots()",
   "AbstractCraftingMenu.getResultSlot()",
   "AbstractFurnaceMenu.getResultSlot()"
  ],
@@ -36,7 +29,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "moremousetweaks-fabric-2.104.0+26.3.jar",
   "published": "2026-09-16"
  },
@@ -70,5 +63,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 19
+ "lacks": 12
 }

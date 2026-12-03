@@ -9,15 +9,15 @@
  "author": "ThePoultryMan",
  "description": "Allows the placement of lanterns on walls.",
  "needs": [
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
   "net.minecraft.world.level.block.LevelEvent.Value",
+  "DisplayRenderer.BLOCK_DISPLAY_CONTEXT",
   "ExtraCodecs.JAVA",
-  "Items.COPPER_LANTERN",
   "Level.explode()",
   "Level.playSeededSound()",
   "Level.playSeededSound()",
   "Level.playSeededSound()",
-  "Level.recipeAccess()",
+  "EntityBlock.defaultBlockState()",
+  "EntityBlock.registerDefaultState()",
   "WeatheringCopper.WeatherState.BY_ID"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -25,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "walllanterns-3.5.1.jar",
   "published": "2026-11-14"
  },

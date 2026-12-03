@@ -10,21 +10,16 @@
  "description": "Ru:Русификатор Шахта и Ремесла(Майнкрафта) с сильным внимании на культурную адаптацию достижений и сплешей и переводом дебагг оверлей на кнопку F3.\nEng:Rusificator for Minecraft focusing on culturally adapted advancements and splashes, plus the F3 screen.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.components.SplashRenderer",
   "net.minecraft.client.gui.components.debug.DebugFact",
   "net.minecraft.client.gui.components.debug.DebugFacts",
-  "net.minecraft.client.gui.components.debug.DebugGroup.Builder",
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
-  "OptionsList.addSmall()",
-  "LoadingOverlay.MOJANG_STUDIOS_LOGO_LOCATION",
-  "TextureManager.registerAndLoad()"
+  "net.minecraft.client.gui.components.debug.DebugGroup.Builder"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Russian_Language_Extended-2.6.0.jar",
   "published": "2026-11-28"
  },
@@ -55,5 +50,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 8
+ "lacks": 3
 }

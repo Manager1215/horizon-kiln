@@ -10,23 +10,11 @@
  "description": "Stargaze through a spyglass or telescope to find constellations, planets and comets, fill your Star Atlas, and unlock charms and weather bending blocks under a sky that’s different every night.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "FakePlayer.get()",
-  "GameRenderer.mainCamera()",
-  "BlockStateModel.emitQuads()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ModelManager.getModel()",
   "SoundInstance.getSoundEvent()",
   "BlockPosArgument.getLoadedBlockPos()",
   "ServerLevel.tickPrecipitation()",
-  "BlockTags.SAPLINGS",
-  "Item.getCraftingRemainder()",
   "Biome.shouldFreeze()",
   "Block.handlePrecipitation()",
-  "Block.triggerEvent()",
   "BlockState.getAnalogOutputSignal()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -34,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "starstruck-1.1.4+26.3-fabric.jar",
   "published": "2026-11-22"
  },
@@ -68,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 6
 }

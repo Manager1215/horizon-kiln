@@ -11,15 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "OptionInstance.<init>()"
+  "net.minecraft.client.renderer.LightmapRenderStateExtractor"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "brightness-aura-1.6.7+26.3-fabric.jar",
   "published": "2026-11-10"
  },
@@ -51,5 +50,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 2
+ "lacks": 1
 }

@@ -9,19 +9,15 @@
  "author": "HelluPeptic",
  "description": "A cozy, hand-drawn atlas the fills itself in as you venture. Set waypoints and keep track of the villages, temples and dungeons you discover!",
  "needs": [
-  "EditBox.setTextShadow()",
   "BiomeTags.IS_SAVANNA",
-  "BlockTags.AZALEA_ROOT_REPLACEABLE",
-  "BlockTags.SCULK_REPLACEABLE",
-  "FluidState.getValue()",
-  "FluidState.hasProperty()"
+  "BlockTags.AZALEA_ROOT_REPLACEABLE"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "peptics-atlas-map-1.6.4+26.3.jar",
   "published": "2026-11-30"
  },
@@ -53,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 6
+ "lacks": 2
 }

@@ -11,7 +11,6 @@
  "needs": [
   "MobEffectInstance.withScaledDuration()",
   "PotionContents.applyToLivingEntity()",
-  "Consumable.emitParticlesAndSounds()",
   "GameEvent.DRINK"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -19,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "brewext-mc26.3-1.1.jar",
   "published": "2026-11-12"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 4
+ "lacks": 3
 }

@@ -10,18 +10,14 @@
  "description": "This is a mod for the association called PYKA on the Pepeland server.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.PlayerSkinWidget",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "SkinManager.createLookup()"
+  "net.minecraft.client.gui.components.PlayerSkinWidget"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pyka-fabric-1.0+mc26.3.jar",
   "published": "2026-11-15"
  },
@@ -54,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 1
 }

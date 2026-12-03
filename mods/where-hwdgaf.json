@@ -10,24 +10,18 @@
  "description": "beam, player locator bar, text display indicators for compass, lodestone and recovery compass, treasure, structure, abandoned camp maps for vanilla minecraft better navigation",
  "needs": [
   "net.minecraft.client.waypoints.ClientWaypointManager",
-  "net.minecraft.world.waypoints.WaypointStyleAssets",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
   "ClientPacketListener.getWaypointManager()",
   "RenderTypes.debugFilledBox()",
-  "CameraRenderState.orientation",
-  "Language.inject()",
-  "Player.getLastDeathLocation()",
   "TrackedWaypoint.empty()",
   "TrackedWaypoint.setPosition()",
-  "Waypoint.Icon.style"
+  "WaypointStyleAssets.DEFAULT"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "exotherm-but-where-universal-2.2.0 (latest).jar",
   "published": "2026-11-20"
  },
@@ -59,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 12
+ "lacks": 6
 }

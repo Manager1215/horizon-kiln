@@ -11,22 +11,20 @@
  "needs": [
   "an access widener",
   "Mixin: 11 points inside the game's methods",
-  "net.minecraft.client.gui.screens.inventory.StructureBlockEditScreen",
   "net.minecraft.world.level.levelgen.feature.BambooFeature",
   "net.minecraft.world.level.levelgen.feature.DeltaFeature",
   "net.minecraft.world.level.levelgen.feature.GeodeFeature",
   "net.minecraft.world.level.levelgen.feature.MonsterRoomFeature",
   "net.minecraft.world.level.levelgen.feature.SnowAndFreezeFeature",
   "net.minecraft.world.level.levelgen.feature.SteppedColumnClusterFeature",
-  "net.minecraft.world.level.levelgen.feature.VinesFeature",
-  "WorldGenRegion.getChunk()"
+  "net.minecraft.world.level.levelgen.feature.VinesFeature"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "repurposed_structures-7.8.5+26.3-fabric.jar",
   "published": "2026-11-20"
  },
@@ -60,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 9
+ "lacks": 7
 }

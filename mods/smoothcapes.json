@@ -10,41 +10,14 @@
  "description": "Turns the stiff vanilla cape into cloth that bends back when you walk and flutters when you sprint, LabyMod cloaks included.",
  "needs": [
   "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents.AllowCapeRender",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.resources.model.EquipmentClientInfo",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
-  "PoseStack.Pose.pose()",
-  "PoseStack.Pose.transformNormal()",
-  "VertexConsumer.addVertex()",
-  "OptionInstance.<init>()",
-  "OptionInstance.IntRange.xmap()",
-  "OptionsList.addSmall()",
-  "OptionsList.addSmall()",
-  "OptionsList.findOption()",
-  "PlayerModel.body",
-  "PlayerModel.root()",
-  "GameRenderer.mainCamera()",
-  "EntityRendererProvider.Context.getEquipmentAssets()",
-  "AvatarRenderState.appearsGlowing()",
-  "AvatarRenderState.chestEquipment",
-  "AvatarRenderState.getData()",
-  "AvatarRenderState.isInvisible",
-  "AvatarRenderState.setData()",
-  "RenderType.outline()",
-  "RenderTypes.entityTranslucent()",
-  "EquipmentAssetManager.get()",
-  "Vec3.horizontal()"
+  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents.AllowCapeRender"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "smooth-capes-1.0.0+mc26.3.jar",
   "published": "2026-10-18"
  },
@@ -77,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 29
+ "lacks": 2
 }

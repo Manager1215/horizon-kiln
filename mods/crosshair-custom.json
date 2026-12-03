@@ -10,11 +10,11 @@
  "description": "Fully Customizable Crosshair System – Adjust the shape, size, color, and opacity of your crosshair to match your playstyle, with options for dynamic or static designs.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (65 classes, 134 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (65 classes, 142 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pvpcrosshair-mc26-1.8.0.jar",
   "published": "2026-11-26"
  },

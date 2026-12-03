@@ -12,7 +12,6 @@
   "net.minecraft.world.level.block.entity.BeehiveBlockEntity.BeeReleaseStatus",
   "ServerLevel.getMoonBrightness()",
   "ServerLevel.precipitationAt()",
-  "BlockTags.BEE_ATTRACTIVE",
   "BeehiveBlockEntity.emptyAllLivingFromHive()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
@@ -20,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "apiary-5.1-mc26.3.jar",
   "published": "2026-12-02"
  },
@@ -52,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 4
 }

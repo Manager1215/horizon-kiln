@@ -9,16 +9,14 @@
  "author": "ssoggytacoman",
  "description": "Plugin that improves Hardcore experience in various ways (cross server, lives, reviving)",
  "needs": [
-  "MinecraftServer.getRespawnData()",
-  "ServerPlayer.gameMode",
-  "ItemEntity.setUnlimitedLifetime()"
+  "MinecraftServer.getRespawnData()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SSoggySouls-Fabric-4.6.25.jar",
   "published": "2026-11-14"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

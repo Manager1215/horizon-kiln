@@ -13,7 +13,6 @@
   "net.minecraft.util.debug.LevelDebugSynchronizers",
   "net.minecraft.world.entity.ai.Brain.Visitor",
   "net.minecraft.world.entity.ai.behavior.AssignProfessionFromJobSite",
-  "net.minecraft.world.entity.ai.behavior.GiveGiftToHero",
   "net.minecraft.world.entity.ai.behavior.GoToClosestVillage",
   "net.minecraft.world.entity.ai.behavior.GoToPotentialJobSite",
   "net.minecraft.world.entity.ai.behavior.HarvestFarmland",
@@ -50,14 +49,15 @@
   "net.minecraft.world.entity.ai.behavior.VillagerGoalPackages",
   "net.minecraft.world.entity.ai.behavior.VillagerMakeLove",
   "net.minecraft.world.entity.ai.behavior.VillagerPanicTrigger",
-  "and 31 more"
+  "net.minecraft.world.entity.ai.behavior.WorkAtComposter",
+  "and 20 more"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Sepals-fabric-1.0.31.jar",
   "published": "2026-10-15"
  },
@@ -89,5 +89,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 71
+ "lacks": 60
 }

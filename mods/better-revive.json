@@ -10,31 +10,22 @@
  "description": "A death & revive system with graves, revive potions, grave compass, revive scroll, Hardcore Support and more!",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "net.minecraft.world.item.SplashPotionItem",
-  "Identifier.resolveAgainst()",
   "ServerScoreboard.forAllObjectives()",
   "ServerLevel.noBlockCollision()",
-  "ServerLevel.setChunkForced()",
-  "ServerPlayer.gameMode",
   "ServerPlayer.onLeaveCombat()",
-  "ServerPlayer.resetStat()",
-  "ServerPlayer.setLastHurtByPlayer()",
   "LivingEntity.awardKillScore()",
   "AttributeInstance.<init>()",
-  "AttributeInstance.addOrUpdateTransientModifier()",
   "AttributeInstance.replaceFrom()",
-  "InventoryMenu.broadcastFullState()",
   "GameType.CODEC",
   "ScoreAccess.increment()",
   "ObjectiveCriteria.DEATH_COUNT"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Better Revive - 2.2.5 - Fabric - 26.3.jar",
   "published": "2026-11-22"
  },
@@ -70,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 9
 }

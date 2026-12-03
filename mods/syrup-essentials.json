@@ -1,7 +1,7 @@
 {
  "id": "syrup-essentials",
  "name": "Syrup Essentials",
- "version": "0.5.0+26.3-fabric",
+ "version": "0.6.0+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,8 +10,7 @@
  "description": "Essential Minecraft server commands including /tpa, /home, /warp, /back, /spawn, nicknames, and player leaderboards!",
  "needs": [
   "net.minecraft.server.commands.TeleportCommand",
-  "ServerPlayer.gameMode",
-  "AnvilMenu.<init>()",
+  "GrindstoneMenu.<init>()",
   "SmithingMenu.<init>()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
@@ -19,8 +18,8 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
-  "file": "syrup_essentials-0.5.0+26.3-fabric.jar",
+  "kiln": "0.5.0",
+  "file": "syrup_essentials-0.6.0+26.3-fabric.jar",
   "published": "2026-12-03"
  },
  "reports": {
@@ -32,7 +31,7 @@
  "run": {
   "passed": false,
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -52,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 3
 }

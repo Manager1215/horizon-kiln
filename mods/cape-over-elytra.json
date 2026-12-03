@@ -2,28 +2,19 @@
  "id": "cape-over-elytra",
  "name": "Cape Over Elytra",
  "version": "1.2.2+26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/cape-over-elytra",
  "author": "ElmerLion",
  "description": "Keeps your cape visible by hiding the equipped elytra model on the client.",
- "needs": [
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.renderer.entity.layers.WingsLayer",
-  "net.minecraft.client.resources.model.EquipmentClientInfo",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
-  "AvatarRenderState.chestEquipment",
-  "AvatarRenderState.isFallFlying",
-  "AvatarRenderState.isInvisible",
-  "EquipmentAssetManager.get()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (26 classes, 32 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hide-elytra-for-cape-1.2.2+26.3.jar",
   "published": "2026-09-21"
  },
@@ -56,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 0
 }

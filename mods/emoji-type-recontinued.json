@@ -10,11 +10,11 @@
  "description": "A recontinued version of the Emoji Type mod that allows you to easily enter emoji into text fields by typing a specific key\nword (e.g. :skull:).",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (17 classes, 32 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (17 classes, 33 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "emoji-type-1.104.0-fabric.jar",
   "published": "2026-11-01"
  },

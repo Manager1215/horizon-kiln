@@ -10,11 +10,11 @@
  "description": "BBS Server Sync lets server admins easily distribute BBS custom content like skins and models to all players. Players automatically download this content upon joining, eliminating the need for manual file transfers.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (102 classes, 184 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (102 classes, 205 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bbs-server-sync-fabric-26.3-3.1.1.jar",
   "published": "2026-11-28"
  },

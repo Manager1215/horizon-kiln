@@ -9,33 +9,15 @@
  "author": "Energyboy-OwO",
  "description": "A silly little mod that adds, well, cat ears and meows :3c",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants",
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants.SoundSet",
-  "HumanoidModel.head",
-  "HumanoidModel.root()",
   "HumanoidModel.translateToHead()",
-  "ModelPart.visible",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "HumanoidRenderState.headEquipment",
-  "RenderTypes.armorCutoutNoCullGlint()",
-  "PlayerChatMessage.signedBody()",
-  "SoundEvents.CAT_SOUNDS"
+  "PlayerChatMessage.signedBody()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "catears-fabric-26.3-1.2.2.jar",
   "published": "2026-11-04"
  },
@@ -68,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 20
+ "lacks": 2
 }

@@ -10,15 +10,14 @@
  "description": "Strips away blocks to reveal the underground world gen. A must have tool for all map-makers, pack-makers or developers.",
  "needs": [
   "net.minecraft.world.level.pathfinder.PathTypeCache",
-  "ServerLevel.getPathTypeCache()",
-  "ServerLevel.setChunkForced()"
+  "ServerLevel.getPathTypeCache()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "worldstripper-26.3-6.0.0-fabric.jar",
   "published": "2026-10-25"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 2
 }

@@ -1,0 +1,39 @@
+{
+ "id": "not-enough-trials",
+ "name": "Not Enough Trials",
+ "version": "7.0",
+ "status": "may-work",
+ "statusLabel": "Should work",
+ "statusMeaning": "Its content is data; Kiln 0.2.0 generates its structures in Horizon's worlds. Not tried in the game.",
+ "url": "https://modrinth.com/mod/not-enough-trials",
+ "author": "Danmatisk",
+ "description": "Completely overhauled trial chambers",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Data only, with 463 structure files: Kiln 0.2.0 generates structures from data in Horizon's worlds. Not tried in the game.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "file": "NotEnoughTrials-26.3-v7.0.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "fabric-api-base",
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "generates in the world; resource pack files stay"
+ },
+ "lacks": 0
+}

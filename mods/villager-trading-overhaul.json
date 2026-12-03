@@ -9,25 +9,15 @@
  "author": "Wudji",
  "description": "A fully client-side mod that enhances vanilla villager trading screen with mod supports",
  "needs": [
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "Hud.extractDeferredSubtitles()",
-  "EditBox.setTextShadow()",
-  "AbstractContainerScreen.containerTick()",
-  "MerchantScreen.<init>()",
-  "VillagerData.canLevelUp()",
-  "VillagerData.getMaxXpPerLevel()",
   "VillagerData.getMinXpPerLevel()",
-  "MerchantMenu.getTraderXp()",
-  "MerchantMenu.setSelectionHint()",
-  "MerchantMenu.tryMoveItems()",
-  "MerchantOffer.getMaxUses()"
+  "MerchantMenu.getTraderXp()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "villagertradingoverhanful-0.2.0.263-fabric-26.3.jar",
   "published": "2026-11-25"
  },
@@ -61,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 12
+ "lacks": 2
 }

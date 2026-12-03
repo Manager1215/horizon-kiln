@@ -10,18 +10,15 @@
  "description": "Turns vanilla Minecraft melee into more RPG-like combat: chain hits into a finisher, parry and counter, sneak past or silently take down enemies, and managing a stamina bar",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "LevelRenderEvents.BEFORE_GIZMOS",
   "Gizmos.billboardTextOverMob()",
-  "ServerPlayer.awardStat()",
   "ServerPlayer.getLastClientMoveIntent()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "combo-fabric-26.3-0.1.2.jar",
   "published": "2026-11-12"
  },
@@ -56,5 +53,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 5
+ "lacks": 2
 }

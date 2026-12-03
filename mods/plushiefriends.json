@@ -10,30 +10,15 @@
  "description": "Turn any Minecraft player's skin into a collectible 3D plushie! Create custom player plushies to decorate your world, servers, and modpacks.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getChild()",
-  "ModelPart.getExtentsForGui()",
-  "ModelPart.visible",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "PlayerSkinRenderCache.getOrDefault()",
-  "PlayerSkinRenderCache.RenderInfo.playerSkin()",
-  "BlockEntityRendererProvider.Context.bakeLayer()",
   "UUIDUtil.createOfflineProfile()",
-  "Mirror.mirror()",
   "RotationSegment.getMaxSegmentIndex()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "plushie_friends-1.1.0+26.3-fabric.jar",
   "published": "2026-11-26"
  },
@@ -67,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 2
 }

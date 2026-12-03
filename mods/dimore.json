@@ -9,13 +9,7 @@
  "author": "AlgorithmLX",
  "description": "Add ore generation to your dimension!",
  "needs": [
-  "net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback",
-  "net.fabricmc.fabric.api.event.registry.DynamicRegistryView",
   "DataComponentMatchers.Builder.exact()",
-  "DataComponentExactPredicate.builder()",
-  "DataComponentExactPredicate.Builder.expect()",
-  "BlockReplacement.replace()",
-  "UniformContainerBase.Builder.when()",
   "ContextIntProviders.fromFloat()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -23,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dimore-fabric-1.6.0+mc26.3.jar",
   "published": "2026-09-21"
  },
@@ -57,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 8
+ "lacks": 2
 }

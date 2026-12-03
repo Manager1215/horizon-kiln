@@ -9,14 +9,14 @@
  "author": "w00t",
  "description": "A minecraft mod that add market system where you can buy anything.",
  "needs": [
-  "AbstractContainerScreen.containerTick()"
+  "AbstractContainerScreen.getTooltipFromContainerItem()"
  ],
  "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "veloria-trading-and-creation-1.0.1.jar",
   "published": "2026-09-25"
  },

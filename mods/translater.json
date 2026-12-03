@@ -11,24 +11,17 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "com.mojang.blaze3d.font.GlyphProvider.Conditional",
-  "net.minecraft.client.gui.font.FontOption",
-  "net.minecraft.client.gui.font.FontOption.Filter",
-  "net.minecraft.client.gui.font.providers.GlyphProviderDefinition",
-  "net.minecraft.client.gui.font.providers.GlyphProviderDefinition.Loader",
-  "net.minecraft.client.gui.font.providers.GlyphProviderType",
-  "Minecraft.getShaderManager()",
-  "Font.<init>()",
+  "FontOption.Filter.ALWAYS_PASS",
   "FontSet.reload()",
-  "FontSet.source()",
-  "FontSet.whiteGlyph()"
+  "FontSet.whiteGlyph()",
+  "GlyphProviderType.mapCodec()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "translater-26.3.0.jar",
   "published": "2026-09-15"
  },
@@ -61,5 +54,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 11
+ "lacks": 4
 }

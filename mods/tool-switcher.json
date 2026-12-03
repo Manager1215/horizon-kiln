@@ -10,8 +10,6 @@
  "description": "Automatically switches to the correct tool when breaking blocks.",
  "needs": [
   "BlockTags.SHEARS_EXTREME_BREAKING_SPEED",
-  "BlockTags.SHEARS_MAJOR_BREAKING_SPEED",
-  "BlockTags.SHEARS_MINOR_BREAKING_SPEED",
   "EnchantmentTags.MINING_EXCLUSIVE",
   "ExtraCodecs.TAG_OR_ELEMENT_ID"
  ],
@@ -20,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tool-switcher-3.2.6.jar",
   "published": "2026-10-30"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 5
+ "lacks": 3
 }

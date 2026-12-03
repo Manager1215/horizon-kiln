@@ -9,7 +9,6 @@
  "author": "CysticTurtle85",
  "description": "A Mining Helmet that emits light to assist travelling through caves",
  "needs": [
-  "PoseStack.last()",
   "HumanoidRenderState.addGeckolibData()",
   "HumanoidRenderState.getOrDefaultGeckolibData()"
  ],
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mininghelmet-fabric-1.1.0+26.3.jar",
   "published": "2026-09-29"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 3
+ "lacks": 2
 }

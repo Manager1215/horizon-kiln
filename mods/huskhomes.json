@@ -9,14 +9,22 @@
  "author": "WiIIiam278",
  "description": "The powerful & intuitive set homes, warps, and teleports plugin/mod",
  "needs": [
+  "DedicatedServerModInitializer.enable()",
+  "DedicatedServerModInitializer.getDumpOptions()",
+  "DedicatedServerModInitializer.getOnlineUser()",
+  "DedicatedServerModInitializer.getOnlineUser()",
+  "DedicatedServerModInitializer.isWarmingUp()",
+  "DedicatedServerModInitializer.load()",
+  "DedicatedServerModInitializer.loadCommands()",
+  "DedicatedServerModInitializer.shutdown()",
   "Identifier.asString()"
  ],
- "roadmap": "Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "HuskHomes-Fabric-4.11.1+mc.26.3.jar",
   "published": "2026-10-29"
  },
@@ -39,5 +47,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 1
+ "lacks": 9
 }

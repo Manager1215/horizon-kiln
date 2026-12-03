@@ -10,14 +10,12 @@
  "description": "Alternate short commands for complex commands (with tab completion)",
  "needs": [
   "net.minecraft.commands.arguments.HeightmapTypeArgument",
-  "net.minecraft.commands.arguments.OperationArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument.DialogArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument.LootModifierArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument.LootPredicateArgument",
   "net.minecraft.commands.arguments.ResourceOrIdArgument.LootTableArgument",
   "net.minecraft.commands.arguments.SlotsArgument",
-  "net.minecraft.commands.arguments.StyleArgument",
   "net.minecraft.commands.arguments.TemplateMirrorArgument",
   "net.minecraft.commands.arguments.TemplateRotationArgument",
   "net.minecraft.commands.arguments.item.FunctionArgument"
@@ -27,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "commandaliases-fabric-1.1.0+mc26.3.jar",
   "published": "2026-09-29"
  },
@@ -60,5 +58,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 12
+ "lacks": 10
 }

@@ -10,24 +10,15 @@
  "description": "Thnder's Quality of Life Enhancements adds gameplay improvements to inventory(sorting, open shulker box), hotbar (no looping) and more.",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.renderer.chunk.RenderRegionCache",
-  "net.minecraft.client.renderer.chunk.SectionCompiler.Results",
   "net.minecraft.server.commands.ClearInventoryCommands",
-  "FramerateLimitTracker.onInputReceived()",
-  "VertexConsumer.setLight()",
-  "Minecraft.getFramerateLimitTracker()",
-  "Minecraft.levelExtractor",
-  "Screen.getTooltipFromItem()",
-  "SectionRenderDispatcher.RenderSection.getRenderOrigin()",
-  "LevelExtractor.setSectionRangeDirty()",
-  "EntityDataSerializers.FLOAT"
+  "LevelExtractor.setSectionRangeDirty()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ThndersQOLEnhancements-2.0.0-106.jar",
   "published": "2026-11-20"
  },
@@ -61,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 11
+ "lacks": 2
 }

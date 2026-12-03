@@ -12,7 +12,6 @@
   "Mixin: 2 points inside the game's methods",
   "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.AllowResettingTime",
   "EntitySleepEvents.ALLOW_RESETTING_TIME",
-  "ServerPlayer.stopSleepInBed()",
   "BedRule.asProblem()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -20,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "daynap-fabric-26.3-1.1.1.jar",
   "published": "2026-11-08"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 3
 }

@@ -10,25 +10,10 @@
  "description": "Client-side projectile prediction for arrows, pearls, potions, and more",
  "needs": [
   "Mixin: 15 points inside the game's methods",
-  "net.minecraft.world.item.EnderpearlItem",
-  "net.minecraft.world.item.ExperienceBottleItem",
-  "net.minecraft.world.item.LingeringPotionItem",
-  "net.minecraft.world.item.SplashPotionItem",
-  "net.minecraft.world.item.WindChargeItem",
   "ClientLevel.trackExplosionEffects()",
-  "ClientboundAddEntityPacket.getMovement()",
-  "ClientboundAddEntityPacket.getX()",
-  "ClientboundAddEntityPacket.getY()",
-  "ClientboundAddEntityPacket.getZ()",
   "ClientboundLevelEventPacket.getType()",
-  "SoundEvents.WIND_CHARGE_BURST",
-  "LivingEntity.getProjectile()",
-  "Projectile.setOwner()",
-  "Projectile.shoot()",
-  "Projectile.shootFromRotation()",
   "AbstractArrow.setCritArrow()",
   "ArrowItem.createArrow()",
-  "ChargedProjectiles.EMPTY",
   "ChargedProjectiles.isEmpty()",
   "EnchantmentEffectComponents.PROJECTILE_SPREAD"
  ],
@@ -37,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ClientProjectiles-1.1.1+26.3.jar",
   "published": "2026-10-10"
  },
@@ -70,5 +55,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 21
+ "lacks": 6
 }

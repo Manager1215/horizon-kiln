@@ -2,23 +2,19 @@
  "id": "music-player-extended",
  "name": "Music Player Extended",
  "version": "1.2.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/music-player-extended",
  "author": "naoticaa",
  "description": "Play your music inside Minecraft with zero ads! A lightweight, standalone Fabric mod to stream YouTube, SoundCloud, and local files in-game.",
- "needs": [
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.config.Configuration",
-  "org.apache.logging.log4j.core.config.LoggerConfig"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (61 classes, 121 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "music-player-extended-fabric-1.2.0+26.3.jar",
   "published": "2026-11-27"
  },
@@ -50,5 +46,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 0
 }

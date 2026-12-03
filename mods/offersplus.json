@@ -9,17 +9,11 @@
  "author": "Shinoame",
  "description": "See villager and wandering trader offers on your HUD just by looking at them — no right-click, no trade screen.",
  "needs": [
-  "net.minecraft.client.gui.components.tabs.MenuTabBar.Builder",
-  "net.minecraft.client.renderer.entity.VillagerRenderer",
-  "net.minecraft.client.renderer.entity.state.VillagerRenderState",
   "OptionsList.addBig()",
-  "OptionsList.addHeader()",
   "OptionsList.addSmall()",
-  "MenuTabBar.builder()",
-  "TabNavigationBar.arrangeElements()",
-  "TabNavigationBar.selectTab()",
   "MenuScreens.create()",
   "LocalPlayer.isWithinEntityInteractionRange()",
+  "VillagerRenderState.isUnhappy",
   "PacketProcessor.isSameThread()",
   "ClientboundContainerClosePacket.getContainerId()",
   "ClientboundMerchantOffersPacket.canRestock()",
@@ -28,21 +22,15 @@
   "ClientboundMerchantOffersPacket.getVillagerLevel()",
   "ClientboundMerchantOffersPacket.getVillagerXp()",
   "ClientboundMerchantOffersPacket.showProgress()",
-  "Entity.isCurrentlyGlowing()",
-  "AbstractVillager.getUnhappyCounter()",
-  "Villager.getUnhappyCounter()",
-  "VillagerData.canLevelUp()",
-  "VillagerData.getMaxXpPerLevel()",
   "VillagerData.getMinXpPerLevel()",
-  "MerchantOffer.copy()",
-  "MerchantOffer.getMaxUses()"
+  "MerchantOffer.copy()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "offersplus-1.3.0+26.3.jar",
   "published": "2026-11-21"
  },
@@ -75,5 +63,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 27
+ "lacks": 15
 }

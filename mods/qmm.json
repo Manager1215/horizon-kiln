@@ -13,7 +13,6 @@
   "OptionInstance.<init>()",
   "OptionInstance.createBoolean()",
   "OptionInstance.UnitDouble.xmap()",
-  "ServerPlayer.gameMode",
   "ServerPlayer.mayInteract()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -21,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "qsmultiblockminer-1.1.0.jar",
   "published": "2026-11-12"
  },
@@ -55,5 +54,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 6
+ "lacks": 5
 }

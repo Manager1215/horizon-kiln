@@ -10,26 +10,15 @@
  "description": "Changes Sodium's video settings screen to match the style of vanilla screens better",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.components.tabs.MenuTabBar.MenuTabButton",
-  "EditBox.SEARCH_HINT_STYLE",
-  "TabButton.tab()",
-  "TabManager.getCurrentTab()",
-  "TabManager.setTabArea()",
-  "TabNavigationBar.arrangeElements()",
-  "TabNavigationBar.selectTab()",
-  "Screen.INWORLD_FOOTER_SEPARATOR",
-  "Screen.INWORLD_HEADER_SEPARATOR",
-  "TooltipRenderUtil.extractTooltipBackground()",
-  "CreateWorldScreen.TAB_HEADER_BACKGROUND"
+  "AbstractSliderButton.resetToDefault()",
+  "Button.resetToDefault()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enchanteds_sodium_options-1.4.2+0.9.3-mc26.3-fabric.jar",
   "published": "2026-12-02"
  },
@@ -62,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 13
+ "lacks": 2
 }

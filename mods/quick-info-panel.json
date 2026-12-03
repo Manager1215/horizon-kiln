@@ -10,33 +10,23 @@
  "description": "A simple client-only mod for Minecraft that adds a little heads-up display with info about directions, coordinates and time of the day.\nIt also displays the corresponding current coordinates in the Nether, the current Biome and weather",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.components.tabs.MenuTabBar.Builder",
   "net.minecraft.client.waypoints.ClientWaypointManager",
-  "net.minecraft.world.waypoints.WaypointStyleAssets",
   "org.lwjgl.sdl.SDLDialog",
   "org.lwjgl.sdl.SDL_DialogFileCallback",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
   "org.lwjgl.system.MemoryUtil",
-  "MenuTabBar.builder()",
-  "TabManager.setTabArea()",
-  "TabNavigationBar.arrangeElements()",
-  "TabNavigationBar.selectTab()",
   "ClientLevel.canHaveWeather()",
   "ClientPacketListener.getWaypointManager()",
   "LivingEntity.showVehicleHealth()",
-  "TrackedWaypoint.setPosition()",
-  "Waypoint.Icon.style"
+  "TrackedWaypoint.setPosition()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "quickinfopanel-1.4.0-beta.1+fabric-26.3.jar",
   "published": "2026-12-01"
  },
@@ -70,5 +60,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 20
+ "lacks": 10
 }

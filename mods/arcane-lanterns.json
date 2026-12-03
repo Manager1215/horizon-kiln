@@ -10,23 +10,23 @@
  "description": "Imbue a lantern with different catalysts to manipulate its effects!",
  "needs": [
   "an access widener",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.isEmpty()",
   "DamageSources.wither()",
   "Animal.dropExperience()",
-  "Animal.setLastHurtByPlayer()",
   "Animal.shouldDropExperience()",
   "Animal.skipDropExperience()",
   "ShapelessRecipe.MAP_CODEC",
-  "ShapelessRecipe.STREAM_CODEC",
-  "LanternBlock.triggerEvent()"
+  "BlockEntity.asCraftInput()",
+  "BlockEntity.getContainerSize()",
+  "BlockEntity.getItem()",
+  "BlockEntity.removeItem()",
+  "BlockEntity.setItem()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "arcanelanterns-v26.3.1-mc26.3.x+fabric.jar",
   "published": "2026-09-29"
  },

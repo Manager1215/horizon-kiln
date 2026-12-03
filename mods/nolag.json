@@ -12,10 +12,7 @@
   "Mixin: 3 points inside the game's methods",
   "net.minecraft.world.level.chunk.storage.EntityStorage",
   "Entity.checkDespawn()",
-  "Entity.hasControllingPassenger()",
   "Mob.removeWhenFarAway()",
-  "EatBlockGoal.canContinueToUse()",
-  "EatBlockGoal.canUse()",
   "SimpleRegionStorage.upgradeChunkTag()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -23,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "panda-anti-lag-2.5.5+26.3.jar",
   "published": "2026-11-24"
  },
@@ -55,5 +52,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 7
+ "lacks": 4
 }

@@ -12,35 +12,15 @@
   "an access widener",
   "Mixin: 64 points inside the game's methods",
   "com.mojang.authlib.services.MinecraftServicesKeyInfo",
-  "com.mojang.authlib.services.MinecraftServicesSessionService",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
   "com.mojang.text2speech.Narrator",
-  "net.minecraft.client.gui.render.GuiRenderer.Draw",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData",
-  "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.resources.SkinManager.1",
-  "net.minecraft.world.entity.player.PlayerEquipment",
-  "RenderTarget.resize()",
-  "RenderTarget.width",
-  "NativeImage.copyFrom()",
-  "SamplerCache.getSampler()",
-  "VertexConsumer.addVertexWith2DPose()",
-  "BindGroupLayout.builder()",
-  "BlendFunction.TRANSLUCENT",
-  "GuiGraphicsExtractor.scissorStack",
-  "Hud.getTabList()",
-  "TextureSetup.noTexture()",
-  "GuiRenderState.addGuiElement()"
+  "net.minecraft.client.renderer.ScreenEffectRenderer"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "CustomScoreboard-1.13.2-26.3.jar",
   "published": "2026-10-10"
  },
@@ -78,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 23
+ "lacks": 3
 }

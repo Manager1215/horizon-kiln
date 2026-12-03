@@ -10,18 +10,14 @@
  "description": "This Mod adds new decorative blocks and a entire woodset",
  "needs": [
   "net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer",
-  "BiomeColors.getAverageFoliageColor()",
-  "BiomeTags.IS_SAVANNA",
-  "BlockEntityType.addValidBlock()",
-  "BlockReplacement.replace()",
-  "ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL"
+  "BiomeTags.IS_SAVANNA"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dormix-blocks-1.1.2.jar",
   "published": "2026-11-09"
  },
@@ -55,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 6
+ "lacks": 2
 }

@@ -9,12 +9,7 @@
  "author": "rcatlab",
  "description": "Call in airstrikes with a laser designator: precision bombs, carpet bombing, cluster, smoke and chemical strikes, plus a cruise missile and a gas mask.",
  "needs": [
-  "net.minecraft.client.renderer.entity.NoopRenderer",
-  "net.minecraft.client.renderer.entity.state.ThrownItemRenderState",
-  "PoseStack.mulPose()",
-  "Frustum.isVisible()",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ItemModelResolver.updateForNonLiving()",
+  "ThrownItemRenderState.item",
   "SoundEvents.NOTE_BLOCK_BIT",
   "LinearInterpolationHandler.create()",
   "Equippable.Builder.setCameraOverlay()"
@@ -24,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "airstrike-2.0.1+mc26.1-26.3-fabric.jar",
   "published": "2026-11-28"
  },
@@ -57,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 4
 }

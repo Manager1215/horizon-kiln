@@ -9,17 +9,14 @@
  "author": "Racapio",
  "description": "Hypixel Skyblock Rat pet helper: highlights and enlarges the cheese before it despawns, tracks Magic Find buffs and rat loot on a movable HUD, and adds 24 cheese-themed achievements.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "GameRenderer.mainCamera()",
-  "EntityRenderState.getDataOrDefault()",
-  "EntityRenderState.setData()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ratcheese-1.1.1+26.3.jar",
   "published": "2026-11-03"
  },
@@ -52,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 0
 }

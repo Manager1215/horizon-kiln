@@ -2,25 +2,19 @@
  "id": "sodium-shadowy-path-blocks",
  "name": "Sodium Shadowy Path Blocks (SSPB)",
  "version": "8.0.0-fabric",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/sodium-shadowy-path-blocks",
  "author": "Rynnavinx",
  "description": "Reintroduces vanilla-like smooth lighting to non-full blocks (e.g. dirt paths and how they have dark shading when directly next to a full block) when using Sodium.",
- "needs": [
-  "net.minecraft.client.renderer.block.BlockModelLighter",
-  "QuadInstance.getColor()",
-  "QuadInstance.getLightCoords()",
-  "Sheets.cutoutBlockItemGlintSheet()",
-  "Sheets.cutoutBlockItemGlintSpecialSheet()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (18 classes, 29 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sodium-shadowy-path-blocks-fabric-8.0.0.jar",
   "published": "2026-09-17"
  },
@@ -52,5 +46,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 0
 }

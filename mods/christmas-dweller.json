@@ -10,33 +10,26 @@
  "description": "The Christmas dweller is a modification inspired by Gargin's Cave dweller. Beware, this festive character will track and seize you when the chance arises.\n\nNOTE: GeckoLib is required for this mod to work.",
  "needs": [
   "an access widener",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AfterEntityChange",
   "net.minecraft.util.SpawnUtil",
   "net.minecraft.util.SpawnUtil.Strategy",
   "net.minecraft.world.entity.ai.goal.BreakDoorGoal",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
-  "ServerEntityLevelChangeEvents.AFTER_ENTITY_CHANGE_LEVEL",
   "ConventionalBiomeTags.IS_CAVE",
   "ConventionalBiomeTags.IS_UNDERGROUND",
-  "RenderTypes.entityCutoutCull()",
   "Vec3i.offset()",
-  "EntityType.create()",
   "GoalSelector.tick()",
   "PathNavigation.isStuck()",
   "WallClimberNavigation.setMaxVisitedNodesMultiplier()",
-  "Monster.tickDeath()",
+  "Monster.swingForAttack()",
   "Node.cloneAndMove()",
   "Node.distanceTo()",
-  "Path.getEndNode()",
-  "Path.isDone()",
   "Path.replaceNode()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "santa_dweller-26.3-1.12.0-fabric.jar",
   "published": "2026-11-25"
  },
@@ -70,5 +63,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 20
+ "lacks": 13
 }

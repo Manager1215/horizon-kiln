@@ -10,20 +10,9 @@
  "description": "Client-side quality of life tweaks for MCC Island. The mod aims to add features to MCCI that are not available natively. It features: Fishtance automation with a configurable target instance, toggleable flashing for MCC",
  "needs": [
   "Mixin: 8 points inside the game's methods",
-  "net.minecraft.client.gui.components.ResettableOptionWidget",
-  "net.minecraft.client.gui.components.tabs.MenuTabBar.MenuTabButton",
   "net.minecraft.client.renderer.ItemInHandRenderer",
-  "Options.chatScale()",
-  "Hud.getTabList()",
-  "ChatComponent.getWidth()",
-  "ChatComponent.resetChatScroll()",
+  "AbstractButton.resetValue()",
   "ChatComponent.setVisibleMessageFilter()",
-  "ChatComponent.DisplayMode.foreground",
-  "MenuTabBar.arrangeElements()",
-  "MenuTabBar.getTabs()",
-  "TabManager.getCurrentTab()",
-  "TabManager.setTabArea()",
-  "CreateWorldScreen.TAB_HEADER_BACKGROUND",
   "ItemStack.immutableComponents()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -31,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mcci-tweaks+26.3.jar",
   "published": "2026-11-29"
  },
@@ -66,5 +55,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 15
+ "lacks": 4
 }

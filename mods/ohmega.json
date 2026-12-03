@@ -10,26 +10,19 @@
  "description": "A modernised and lightweight data-driven accessory API for Minecraft",
  "needs": [
   "net.minecraft.world.item.AirItem",
-  "GsonHelper.convertToBoolean()",
   "GsonHelper.fromJson()",
   "GsonHelper.getType()",
   "GsonHelper.isNumberValue()",
-  "Util.getRandomSafe()",
-  "AttributeInstance.removeModifier()",
   "AbstractContainerMenu.dropOrPlaceInInventory()",
-  "CraftingMenu.slotChangedCraftingGrid()",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_HELMET",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS",
-  "Enchantment.matchingSlot()"
+  "AbstractContainerMenu.stateId",
+  "CraftingMenu.slotChangedCraftingGrid()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ohmega-1.5.22-fabric-mc26.3.jar",
   "published": "2026-10-09"
  },
@@ -46,5 +39,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 7
 }

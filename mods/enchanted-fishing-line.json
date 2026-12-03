@@ -9,32 +9,14 @@
  "author": "PunchyDevGuy",
  "description": "Replaces the stiff vanilla fishing line with a realistic, physics simulated line thas bends, and collides with blocks! 100% Client-Side.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "RenderSystem.getModelViewMatrixCopy()",
-  "PoseStack.last()",
-  "PoseStack.Pose.copy()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "EntityRenderDispatcher.camera",
-  "EntityRenderState.ageInTicks",
-  "EntityRenderState.x",
-  "EntityRenderState.y",
-  "EntityRenderState.z",
-  "ItemModelResolver.swapAnimationScale()",
-  "RenderType.primitiveTopology()",
-  "GameRenderState.levelRenderState",
-  "CameraRenderState.hudFov",
-  "CameraRenderState.projectionMatrix",
-  "CameraRenderState.viewRotationMatrix"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enchanted_fishing_line-1.1.1-fabric-26.3.jar",
   "published": "2026-11-14"
  },
@@ -66,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 18
+ "lacks": 0
 }

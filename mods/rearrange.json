@@ -10,13 +10,7 @@
  "description": "Drag and drop to reorder and sort your multiplayer server list, singleplayer worlds, resource packs and data packs.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen",
-  "net.minecraft.client.gui.screens.worldselection.WorldSelectionList.Entry",
-  "net.minecraft.client.gui.screens.worldselection.WorldSelectionList.EntryType",
-  "net.minecraft.client.gui.screens.worldselection.WorldSelectionList.WorldListEntry",
-  "JoinMultiplayerScreen.getServers()",
   "PackSelectionModel.Entry.canUnselect()",
-  "WorldSelectionList.children()",
   "WorldSelectionList.reloadWorldList()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
@@ -24,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rearrange-1.1.2+26.3-fabric.jar",
   "published": "2026-11-24"
  },
@@ -45,5 +39,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 2
 }

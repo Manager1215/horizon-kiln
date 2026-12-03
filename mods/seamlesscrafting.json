@@ -10,9 +10,6 @@
  "description": "Craft using ingredients in nearby chests and inventories, with searchable item counts, storage highlights and safe ingredient returns.",
  "needs": [
   "net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent",
-  "PoseStack.Pose.pose()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "RenderTypes.debugQuads()",
   "Inventory.placeItemBackInInventory()",
   "StackedItemContents.canCraft()",
   "StackedItemContents.getBiggestCraftableStack()"
@@ -22,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "seamless-crafting-2.1.1+mc26.3-fabric.jar",
   "published": "2026-10-05"
  },
@@ -57,5 +54,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 7
+ "lacks": 4
 }

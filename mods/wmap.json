@@ -9,20 +9,16 @@
  "author": "Runterya",
  "description": "A simple vanilla like minecraft world map mod. Server side saving and coop mapping.",
  "needs": [
-  "net.minecraft.client.renderer.blockentity.BeaconRenderer",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "ChunkTrackingView.EMPTY",
-  "ChunkTrackingView.contains()",
   "ChunkTrackingView.difference()",
   "Display.TextDisplay.setBillboardConstraints()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "worldmap-1.5.0-mc26.3.jar",
   "published": "2026-12-02"
  },
@@ -56,5 +52,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 3
 }

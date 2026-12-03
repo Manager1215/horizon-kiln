@@ -9,14 +9,14 @@
  "author": "Xaunther",
  "description": "A mod that allows to reset villager trades of any experience level, at a cost.",
  "needs": [
-  "VillagerData.withLevel()"
+  "AbstractVillager.getVillagerData()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "villagertradereset-fabric-26.3-1.1.4.jar",
   "published": "2026-11-11"
  },

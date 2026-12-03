@@ -10,46 +10,25 @@
  "description": "A Minecraft mod that restores the 1.21.11 pre-Tiny Takeover baby models for everybody, but you can toggle it on or off entirely client sided.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.model.AdultAndBabyModelPair",
-  "net.minecraft.client.model.geom.builders.MeshTransformer",
-  "net.minecraft.client.model.monster.zombie.BabyDrownedModel",
-  "net.minecraft.client.model.monster.zombie.BabyZombieVillagerModel",
-  "net.minecraft.client.model.monster.zombie.DrownedModel",
-  "net.minecraft.client.model.npc.BabyVillagerModel",
-  "net.minecraft.client.model.npc.VillagerModel",
-  "net.minecraft.client.renderer.entity.AbstractZombieRenderer",
-  "net.minecraft.client.renderer.entity.DrownedRenderer",
   "net.minecraft.client.renderer.entity.HuskRenderer",
-  "net.minecraft.client.renderer.entity.VillagerRenderer",
-  "net.minecraft.client.renderer.entity.ZombieVillagerRenderer",
-  "net.minecraft.client.renderer.entity.layers.VillagerProfessionLayer",
-  "EntityModel.root()",
   "HumanoidModel.BABY_TRANSFORMER",
   "HumanoidModel.createArmorMeshSet()",
-  "HumanoidModel.createMesh()",
-  "Model.root()",
-  "ModelLayers.DROWNED_BABY_ARMOR",
   "ModelLayers.HUSK_BABY",
-  "ModelLayers.HUSK_BABY_ARMOR",
   "ModelLayers.ZOMBIE_BABY",
-  "ModelLayers.ZOMBIE_BABY_ARMOR",
-  "ModelLayers.ZOMBIE_VILLAGER_BABY_ARMOR",
-  "CubeDeformation.NONE",
-  "LayerDefinition.apply()",
-  "LayerDefinition.create()",
   "MeshDefinition.apply()",
+  "DrownedModel.createBodyLayer()",
   "ZombieVillagerModel.createArmorLayerSet()",
   "ZombieVillagerModel.createBodyLayer()",
   "ZombieVillagerModel.createNoHatLayer()",
-  "ArmorModelSet.map()",
-  "ArmorModelSet.putFrom()"
+  "VillagerModel.createBodyModel()",
+  "VillagerModel.createNoHatModel()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "old_baby_villager_and_zombie-2.0.0-26.3.x.jar",
   "published": "2026-11-23"
  },
@@ -83,5 +62,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 33
+ "lacks": 12
 }

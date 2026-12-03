@@ -9,25 +9,14 @@
  "author": "pustoykishka",
  "description": "Shared library for the mods of akicater: custom block and item models, shading, item poses and compat helpers.",
  "needs": [
-  "net.minecraft.client.model.geom.builders.UVPair",
-  "QuadEmitter.postMaterialBake()",
-  "ItemStackRenderState.LayerRenderState.emitter()",
-  "ItemStackRenderState.LayerRenderState.setFoilType()",
-  "ItemStackRenderState.LayerRenderState.setItemTransform()",
-  "ItemStackRenderState.LayerRenderState.setParticleMaterial()",
-  "ItemStackRenderState.LayerRenderState.setUsesBlockLight()",
-  "TextureAtlasSprite.transparency()",
-  "ItemTransform.NO_TRANSFORM",
-  "BakedQuad.MaterialInfo.flags()",
-  "BakedQuad.MaterialInfo.isTinted()",
-  "BakedQuad.MaterialInfo.of()"
+  "QuadEmitter.postMaterialBake()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "akilib-mc26.3-fabric-0.3.0.jar",
   "published": "2026-11-22"
  },
@@ -60,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 12
+ "lacks": 1
 }

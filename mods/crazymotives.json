@@ -10,14 +10,8 @@
  "description": "A Minecraft Mod that adds way more stuff to do with Minecarts",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.model.object.cart.MinecartModel",
   "net.minecraft.core.dispenser.MinecartDispenseItemBehavior",
   "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
-  "net.minecraft.world.item.MinecartItem",
-  "ModelLayers.MINECART",
-  "SubmitNodeCollector.submitModel()",
-  "EntityRenderer.getRenderOffset()",
-  "EntityRendererProvider.Context.bakeLayer()",
   "MinecartRenderState.backPos",
   "MinecartRenderState.damageTime",
   "MinecartRenderState.displayBlockModel",
@@ -29,31 +23,28 @@
   "MinecartRenderState.offsetSeed",
   "MinecartRenderState.posOnRail",
   "MinecartRenderState.renderPos",
-  "MinecartRenderState.x",
   "MinecartRenderState.xRot",
-  "MinecartRenderState.y",
   "MinecartRenderState.yRot",
-  "MinecartRenderState.z",
   "ServerPlayer.openItemGui()",
   "AbstractMinecart.getBehavior()",
   "AbstractMinecart.getCurrentBlockPosOrRailBelow()",
-  "AbstractMinecart.getDamage()",
   "AbstractMinecart.getHurtDir()",
-  "AbstractMinecart.getHurtTime()",
   "Minecart.getMaxSpeed()",
   "NewMinecartBehavior.cartHasPosRotLerp()",
   "NewMinecartBehavior.getCartLerpPosition()",
   "NewMinecartBehavior.getCartLerpXRot()",
   "NewMinecartBehavior.getCartLerpYRot()",
+  "BaseRailBlock.WATERLOGGED",
   "BaseRailBlock.mirror()",
-  "BaseRailBlock.rotate()"
+  "BaseRailBlock.rotate()",
+  "BaseRailBlock.updateDir()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "crazymotives-2.0.0.jar",
   "published": "2026-11-18"
  },
@@ -87,5 +78,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 37
+ "lacks": 28
 }

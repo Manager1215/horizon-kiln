@@ -9,24 +9,14 @@
  "author": "Michado",
  "description": "Mine underground with an Enderman behind you and it may grab you and blink you into a nearby cave. Face it to stay safe.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.monster.enderman.EndermanModel",
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "net.minecraft.client.renderer.entity.EndermanRenderer",
-  "net.minecraft.client.renderer.entity.state.EndermanRenderState",
-  "Minecraft.getShaderManager()",
-  "PostChain.process()",
-  "ShaderManager.getPostChain()",
-  "EntityRendererProvider.Context.getModelSet()",
-  "EntityRendererProvider.Context.getPlayerSkinRenderCache()",
-  "CustomHeadLayer.submit()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ender-undertow-fabric-26.3-0.2.0-beta.10.2.jar",
   "published": "2026-11-22"
  },
@@ -48,5 +38,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 0
 }

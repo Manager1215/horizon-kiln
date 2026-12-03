@@ -10,11 +10,7 @@
  "description": "Zombie Infection Mod - This Mod adds the functionality that Zombies are able to give you a deadly infection.",
  "needs": [
   "Mixin: 6 points inside the game's methods",
-  "net.minecraft.world.entity.ConversionParams.AfterConversion",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
   "net.minecraft.world.entity.ai.gossip.GossipContainer",
-  "net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor",
-  "net.minecraft.world.entity.monster.zombie.Zombie.ZombieGroupData",
   "MobEffect.applyEffectTick()",
   "ConversionParams.single()",
   "HoglinBase.hurtAndThrowTarget()",
@@ -22,15 +18,14 @@
   "ZombieVillager.setTradeOffers()",
   "ZombieVillager.setVillagerXp()",
   "Villager.convertTo()",
-  "Villager.getGossips()",
-  "MerchantOffers.copy()"
+  "Villager.getGossips()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Contagion-2.3.0-Fabric-mc26.3.jar",
   "published": "2026-11-29"
  },
@@ -66,5 +61,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 9
 }

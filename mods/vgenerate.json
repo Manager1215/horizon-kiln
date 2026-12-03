@@ -10,15 +10,8 @@
  "description": "New generation terrain with flexible settings, 94 fantasy biomes for all dimensions, 33 furnished medieval structures and trial dungeons with custom mobs.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationContext",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState.WorldTypeEntry",
   "net.minecraft.world.level.levelgen.WorldgenRandom.Algorithm",
-  "GuiGraphicsExtractor.blit()",
-  "CreateWorldScreen.getUiState()",
-  "Registries.NOISE_SETTINGS",
-  "BlockTags.SAPLINGS",
-  "BiomeGenerationSettings.PlainBuilder.addCarver()",
+  "WorldCreationUiState.setSeed()",
   "BiomeGenerationSettings.PlainBuilder.addFeature()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -26,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "vGenerate-fabric-26.3-0.3.1.jar",
   "published": "2026-12-02"
  },
@@ -59,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; generates in the world"
  },
- "lacks": 10
+ "lacks": 3
 }

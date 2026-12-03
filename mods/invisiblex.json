@@ -2,28 +2,19 @@
  "id": "invisiblex",
  "name": "InvisibleX",
  "version": "1.0.0q",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/invisiblex",
  "author": "Chetwerka",
  "description": "See invisible players with customizable visibility, teammate markers, glow and distance settings",
- "needs": [
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.setValue()",
-  "MultiLineEditBox.setValueListener()",
-  "EntityRenderState.isInvisible",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "RenderTypes.entityTranslucentCull()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (44 classes, 75 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "InvisibleX-Quilt-26.3-2.0.0.jar",
   "published": "2026-11-27"
  },
@@ -58,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 0
 }

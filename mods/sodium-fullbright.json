@@ -10,7 +10,6 @@
  "description": "Changes the maximum brightness option in Sodium from 100% to 1000%",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "OptionInstance.<init>()",
   "OptionInstance.NO_ACTION"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sodium-fullbright-1.3.0.jar",
   "published": "2026-11-26"
  },
@@ -38,5 +37,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

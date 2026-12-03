@@ -10,24 +10,14 @@
  "description": "A compass that will help you find any mob, block or item nearby",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper",
-  "net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper.Wobbler",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
-  "net.minecraft.world.item.AirItem",
-  "GuiGraphicsExtractor.setComponentTooltipForNextFrame()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "CreativeModeInventoryScreen.isInventoryOpen()",
-  "EntityType.by()",
-  "SpawnData.getEntityToSpawn()"
+  "net.minecraft.world.item.AirItem"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "travelerscompass-fabric-26.3-4.3.05.jar",
   "published": "2026-09-15"
  },
@@ -64,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 1
 }

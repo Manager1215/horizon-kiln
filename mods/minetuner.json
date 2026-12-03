@@ -2,22 +2,19 @@
  "id": "minetuner",
  "name": "MineTuner HUD",
  "version": "1.4.3+26.3-fabric",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/minetuner",
  "author": "bottledpepsi",
  "description": "Highly customizable performance HUD for Minecraft.",
- "needs": [
-  "Minecraft.levelExtractor",
-  "LevelExtractor.countRenderedSections()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (81 classes, 179 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "minetuner-1.4.3.jar",
   "published": "2026-10-24"
  },
@@ -52,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 2
+ "lacks": 0
 }

@@ -10,32 +10,23 @@
  "description": "Crafted wrong item? Uncraft everything with this mod!",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.appender.AbstractAppender",
-  "org.apache.logging.log4j.core.appender.AbstractAppender.Builder",
-  "org.apache.logging.log4j.core.appender.FileAppender",
-  "org.apache.logging.log4j.core.appender.FileAppender.Builder",
-  "org.apache.logging.log4j.core.config.Configuration",
-  "org.apache.logging.log4j.core.layout.PatternLayout",
-  "org.apache.logging.log4j.core.layout.PatternLayout.Builder",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setValue()",
-  "Screen.INWORLD_FOOTER_SEPARATOR",
-  "Screen.INWORLD_HEADER_SEPARATOR",
+  "AbstractContainerScreen.getTooltipFromContainerItem()",
   "FormattedCharSequence.composite()",
-  "ItemStackTemplate.is()",
+  "MenuProvider.getBlockPos()",
+  "MenuProvider.getBlockState()",
+  "MenuProvider.level",
+  "MenuProvider.setChanged()",
+  "MenuProvider.worldPosition",
+  "SimpleContainer.canPlaceItemThroughFace()",
+  "SimpleContainer.canTakeItemThroughFace()",
   "SmithingTrimRecipe.SERIALIZER"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "uncrafteverything-fabric-26.3-26.3.0.5.jar",
   "published": "2026-11-04"
  },
@@ -70,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 10
 }

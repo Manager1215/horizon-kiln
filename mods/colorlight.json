@@ -9,9 +9,6 @@
  "author": "Hikmen",
  "description": "ColorLight is a mod that adds colored lighting and is compatible with many popular mods. The mod has support for some mods: Voxy, Distant Horizon, Sable (Create aeronautical), LambDinamycLight, FlyWheel (Create).",
  "needs": [
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "net.minecraft.client.renderer.ShaderDefines.Builder",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
   "org.lwjgl.opengl.GL11C",
   "org.lwjgl.opengl.GL15C",
   "org.lwjgl.opengl.GL20C",
@@ -21,7 +18,6 @@
   "org.lwjgl.opengl.GL43C",
   "org.lwjgl.opengl.GL44C",
   "org.lwjgl.opengl.GL45C",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.vulkan.VK10",
   "org.lwjgl.vulkan.VkDescriptorBufferInfo",
@@ -30,17 +26,14 @@
   "org.lwjgl.vulkan.VkPhysicalDeviceLimits",
   "org.lwjgl.vulkan.VkPhysicalDeviceProperties",
   "org.lwjgl.vulkan.VkWriteDescriptorSet",
-  "GpuBuffer.slice()",
-  "BindGroupLayout.builder()",
-  "ClientLevel.setSectionRangeDirty()",
-  "BlockStateModel.emitQuads()"
+  "ClientLevel.setSectionRangeDirty()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "colorlight-26.3-0.2.7-beta.5.jar",
   "published": "2026-11-28"
  },
@@ -74,5 +67,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 25
+ "lacks": 18
 }

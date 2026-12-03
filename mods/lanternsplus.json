@@ -9,22 +9,18 @@
  "author": "BreadofishWasTaken",
  "description": "A mod that adds new Lanterns and Campfires.",
  "needs": [
-  "net.minecraft.client.particle.FlameParticle",
-  "net.minecraft.client.particle.FlameParticle.Provider",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.isEmpty()",
-  "Util.fetchChoiceType()",
   "ItemStack.consumeAndReturn()",
+  "AbstractCookingRecipe.cookingMapCodec()",
+  "AbstractCookingRecipe.cookingStreamCodec()",
   "RecipeBookCategories.CAMPFIRE",
-  "CampfireBlock.makeParticles()",
-  "BlockEntityType.addValidBlock()"
+  "CampfireBlock.makeParticles()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lantersplus-1.0.1.jar",
   "published": "2026-09-25"
  },
@@ -58,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 5
 }

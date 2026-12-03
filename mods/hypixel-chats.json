@@ -10,11 +10,11 @@
  "description": "A client-side Fabric mod that adds quick-switch buttons for Hypixel chat modes (Normal, Party, Guild). Click buttons to instantly switch chat channels without typing /pc or /gc prefixes.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (16 classes, 13 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (16 classes, 18 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hypixel-chat-modes.jar",
   "published": "2026-10-30"
  },

@@ -10,11 +10,11 @@
  "description": "A transmitter and receiver to transmit all your redstone signals wirelessly.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (84 classes, 124 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (84 classes, 133 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "wireless-redstone-signals-0.1.1-26.3.jar",
   "published": "2026-09-16"
  },

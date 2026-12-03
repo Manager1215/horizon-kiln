@@ -11,20 +11,15 @@
  "needs": [
   "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.StartSleeping",
   "net.minecraft.world.clock.ClockTimeMarkers",
-  "net.minecraft.world.clock.ServerClockManager.MoveResult",
   "EntitySleepEvents.START_SLEEPING",
-  "ServerPlayer.gameMode",
-  "ServerPlayer.stopSleeping()",
-  "ServerClockManager.addTicks()",
-  "ServerClockManager.moveToTimeMarker()",
-  "GameRules.PLAYERS_SLEEPING_PERCENTAGE"
+  "ServerClockManager.moveToTimeMarker()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Onlysleep-Fabric-1.4.4.jar",
   "published": "2026-10-18"
  },
@@ -56,5 +51,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 9
+ "lacks": 4
 }

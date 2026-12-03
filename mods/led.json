@@ -14,14 +14,16 @@
   "BlockTransformer.BlockTransformData.Builder.loot()",
   "BlockTransformer.BlockTransformData.Builder.particle()",
   "BlockTransformer.BlockTransformData.Builder.transformType()",
-  "BlockTransformer.BlockTransformData.Builder.updateFromNeighbors()"
+  "BlockTransformer.BlockTransformData.Builder.updateFromNeighbors()",
+  "ButtonBlock.getConnectedDirection()",
+  "ButtonBlock.playSound()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "led-1.15.0.jar",
   "published": "2026-09-25"
  },
@@ -54,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 8
 }

@@ -9,18 +9,14 @@
  "author": "Sparkless101",
  "description": "Adds useful, quality of life, indicators (\"hints\") next to the crosshair!",
  "needs": [
-  "VertexConsumer.addVertexWith2DPose()",
-  "TextureSetup.noTexture()",
-  "LocalPlayer.raycastHitResult()",
-  "RenderPipelines.GUI",
-  "GuiRenderState.addGuiElement()"
+  "LocalPlayer.raycastHitResult()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "helpful-crosshair_mc26.3_v-0.2.jar",
   "published": "2026-11-13"
  },
@@ -52,5 +48,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 1
 }

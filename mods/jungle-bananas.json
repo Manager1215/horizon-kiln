@@ -9,16 +9,14 @@
  "author": "rcatlab",
  "description": "Adds banana bunches on jungle trees, bananas, banana cookies and slippery banana peels.",
  "needs": [
-  "net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder",
-  "BlockTags.JUNGLE_LOGS",
-  "LootPool.CODEC"
+  "BlockTags.JUNGLE_LOGS"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jungle-bananas-1.0.0+mc26.1-26.3-fabric.jar",
   "published": "2026-11-11"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 3
+ "lacks": 1
 }

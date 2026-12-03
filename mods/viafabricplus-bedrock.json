@@ -11,26 +11,12 @@
  "needs": [
   "an access widener",
   "Mixin: 15 points inside the game's methods",
-  "io.netty.bootstrap.AbstractBootstrap",
-  "io.netty.bootstrap.Bootstrap",
-  "io.netty.channel.Channel",
-  "io.netty.channel.ChannelConfig",
-  "io.netty.channel.ChannelFuture",
-  "io.netty.channel.ChannelHandlerContext",
-  "io.netty.channel.ChannelOption",
-  "io.netty.channel.ChannelPipeline",
-  "io.netty.channel.SimpleChannelInboundHandler",
-  "io.netty.handler.timeout.ReadTimeoutHandler",
   "net.minecraft.client.gui.screens.ConnectScreen.1",
   "net.minecraft.network.Connection.1",
-  "net.minecraft.world.level.block.ConduitBlock",
-  "net.minecraft.world.level.block.DragonEggBlock",
-  "net.minecraft.world.level.block.HoneyBlock",
   "ChannelFutureListener.FIRE_EXCEPTION_ON_FAILURE",
-  "MultiLineTextWidget.setMessage()",
-  "ConnectScreen.startConnecting()",
   "ServerData.players",
   "ServerStatusPinger.formatPlayerCount()",
+  "Avatar.isJumping()",
   "Player.isJumping()",
   "Xoroshiro128PlusPlus.nextLong()",
   "VoxelShape.move()"
@@ -40,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "viafabricplus-bedrock-1.2.0.jar",
   "published": "2026-11-01"
  },
@@ -63,5 +49,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 23
+ "lacks": 9
 }

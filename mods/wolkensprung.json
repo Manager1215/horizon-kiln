@@ -2,24 +2,19 @@
  "id": "wolkensprung",
  "name": "Wolkensprung",
  "version": "0.2.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/wolkensprung",
  "author": "topasmusic",
  "description": "Wolkensprung is a Fabric quest mod for adventure maps and parkour courses. It lets you place quest NPCs, define one or more courses, spawn a personal case/chest target for each runner, and reward players based on their finish time.",
- "needs": [
-  "CubeDeformation.NONE",
-  "LayerDefinition.create()",
-  "PlayerModel.createMesh()",
-  "EntityRendererProvider.Context.bakeLayer()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (114 classes, 248 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "wolkensprung-0.2.3-mc26.3.jar",
   "published": "2026-10-03"
  },
@@ -52,5 +47,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 4
+ "lacks": 0
 }

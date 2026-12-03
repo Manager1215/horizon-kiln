@@ -1,0 +1,52 @@
+{
+ "id": "ultraborder",
+ "name": "Ultraborder",
+ "version": "1.2.8",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/ultraborder",
+ "author": "Aleyz",
+ "description": "A Minecraft Plugin that allows you to create custom worldborders and walls!",
+ "needs": [
+  "net.minecraft.client.renderer.WorldBorderRenderer"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "file": "UltraBorderClient-26.3-1.2.8.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "has network channels"
+ },
+ "lacks": 1
+}

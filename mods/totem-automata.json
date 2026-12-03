@@ -9,26 +9,20 @@
  "author": "Yunitrish",
  "description": "Turn copper golems into configurable sorting and gathering helpers, with manual filters, tools, furnace routing, and optional AI classification.",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "LevelRenderEvents.BEFORE_GIZMOS",
-  "AbstractContainerScreen.preeditUpdated()",
   "ServerLevel.getEntityInAnyDimension()",
-  "ServerPlayer.gameMode",
   "Entity.setComponent()",
-  "PathfinderMob.setGuaranteedDrop()",
   "TransportItemsBetweenContainers.TransportItemTarget.tryCreatePossibleTarget()",
   "MemoryModuleType.TRANSPORT_ITEMS_COOLDOWN_TICKS",
   "MemoryModuleType.UNREACHABLE_TRANSPORT_BLOCK_POSITIONS",
   "MemoryModuleType.VISITED_BLOCK_POSITIONS",
-  "EnchantmentHelper.forEachModifier()",
-  "EnchantmentHelper.processDurabilityChange()"
+  "EnchantmentHelper.forEachModifier()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "totem-automata-0.1.28.jar",
   "published": "2026-09-20"
  },
@@ -63,5 +57,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 13
+ "lacks": 7
 }

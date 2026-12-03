@@ -9,7 +9,6 @@
  "author": "isylxnt",
  "description": "A server-side Fabric mod that lets administrators create customizable presents with editable loot, particles, and ambient sounds.",
  "needs": [
-  "PermissionContextOwner.checkPermission()",
   "PermissionNode.of()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "duskpresents-1.1+mc26.3.jar",
   "published": "2026-09-27"
  },
@@ -49,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

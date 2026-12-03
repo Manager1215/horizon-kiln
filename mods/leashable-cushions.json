@@ -13,8 +13,17 @@
   "Mixin: 4 points inside the game's methods",
   "net.minecraft.client.renderer.entity.CushionRenderer",
   "net.minecraft.client.renderer.entity.state.CushionRenderState",
+  "Entity.checkSupportingBlock()",
+  "Entity.mainSupportingBlockPos",
   "Leashable.mayBeLeashed()",
   "LivingEntity.resetForwardDirectionOfRelativePortalPosition()",
+  "BlockAttachedEntity.checkBelowWorld()",
+  "BlockAttachedEntity.dropItem()",
+  "BlockAttachedEntity.mayBeLeashed()",
+  "BlockAttachedEntity.readLeashData()",
+  "BlockAttachedEntity.survives()",
+  "BlockAttachedEntity.tickAtCheckInterval()",
+  "BlockAttachedEntity.writeLeashData()",
   "AbstractBoat.canVehicleCollide()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -22,7 +31,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "LeashableCushions-Fabric-0.2.1.jar",
   "published": "2026-09-15"
  },
@@ -44,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 5
+ "lacks": 14
 }

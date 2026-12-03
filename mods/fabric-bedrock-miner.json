@@ -10,13 +10,8 @@
  "description": "Client mod to help you break bedrock (and other blocks like obsidian)",
  "needs": [
   "an access widener",
-  "net.minecraft.client.renderer.chunk.RenderRegionCache",
-  "BufferBuilder.build()",
-  "Minecraft.levelRenderer",
   "MultiPlayerGameMode.startDestroyBlock()",
-  "LevelRenderer.viewArea()",
   "ViewArea.getRenderSectionAt()",
-  "SectionRenderDispatcher.RenderSection.compileAsync()",
   "MobEffectUtil.getDigSpeedAmplification()",
   "MobEffectUtil.hasDigSpeed()",
   "RedstoneWallTorchBlock.FACING",
@@ -30,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bedrock-miner-2.0.11+26.3.jar",
   "published": "2026-09-22"
  },
@@ -66,5 +61,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 14
+ "lacks": 9
 }

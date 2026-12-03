@@ -14,14 +14,12 @@
   "org.lwjgl.glfw.GLFWNativeCocoa",
   "org.lwjgl.opengl.GL30",
   "org.lwjgl.sdl.SDLProperties",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.system.APIUtil",
   "org.lwjgl.system.Callback",
   "org.lwjgl.system.Callback.Descriptor",
   "org.lwjgl.system.CallbackI",
   "org.lwjgl.system.JNI",
   "org.lwjgl.system.Library",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.system.Platform",
   "org.lwjgl.system.SharedLibrary",
@@ -49,14 +47,16 @@
   "org.lwjgl.vulkan.VkPhysicalDevice",
   "org.lwjgl.vulkan.VkPhysicalDeviceMemoryProperties",
   "org.lwjgl.vulkan.VkSemaphoreCreateInfo",
-  "and 2 more"
+  "org.lwjgl.vulkan.VkSemaphoreTypeCreateInfo",
+  "SDLVideo.SDL_GetWindowProperties()",
+  "and 9 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "slipstream-26.3-fabric-0.1.0.jar",
   "published": "2026-10-25"
  },
@@ -77,5 +77,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 42
+ "lacks": 49
 }

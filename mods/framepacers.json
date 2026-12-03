@@ -10,20 +10,14 @@
  "description": "Allows for custom FPS limit and multiple frame pacing options which improves frametime stability and overall smoothness when FPS is capped.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "com.mojang.blaze3d.platform.FramerateLimitTracker.FramerateThrottleReason",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "FramerateLimitTracker.getFramerateLimit()",
-  "Minecraft.getFramerateLimitTracker()",
-  "OptionInstance.<init>()",
-  "OptionInstance.IntRange.xmap()",
-  "OptionsList.addBig()"
+  "com.mojang.blaze3d.platform.FramerateLimitTracker.FramerateThrottleReason"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "framepacer-1.1-26.3.jar",
   "published": "2026-10-23"
  },
@@ -57,5 +51,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 7
+ "lacks": 1
 }

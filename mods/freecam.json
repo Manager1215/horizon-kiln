@@ -10,24 +10,14 @@
  "description": "A highly customizable freecam mod.",
  "needs": [
   "an access widener",
-  "Mixin: 5 points inside the game's methods",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GameRenderer.mainCamera()",
-  "EntityRenderDispatcher.getPackedLightCoords()",
-  "AvatarRenderState.shadowPieces",
-  "FirstPersonHandsAndItemsRenderState.viewXRot",
-  "FirstPersonHandsAndItemsRenderState.viewYRot",
-  "FirstPersonHandsAndItemsRenderState.xBob",
-  "FirstPersonHandsAndItemsRenderState.yBob",
-  "LevelRenderState.entityRenderStates",
-  "LevelRenderState.shouldShowEntityOutlines"
+  "Mixin: 5 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "freecam-fabric-1.5.1+mc26.3.jar",
   "published": "2026-10-20"
  },
@@ -60,7 +50,7 @@
  ],
  "softOff": {
   "class": "restart",
-  "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
+  "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 10
+ "lacks": 0
 }

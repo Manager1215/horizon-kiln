@@ -9,22 +9,31 @@
  "author": "grim3212",
  "description": "Adds colorizer blocks that take on the look of any block you brush onto them, from slopes and stairs to chairs, tables and fireplaces.",
  "needs": [
-  "net.minecraft.client.renderer.block.dispatch.SingleVariant",
-  "net.minecraft.client.resources.model.SimpleModelWrapper",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
-  "ModelState.transformation()",
   "ResolvedModel.findTopAmbientOcclusion()",
   "ResolvedModel.findTopGeometry()",
-  "UnbakedModel.textureSlots()",
-  "MaterialBaker.reportMissingReference()",
-  "MaterialBaker.resolveSlot()",
+  "Block.getVisualShape()",
+  "DoorBlock.copyStoredState()",
+  "DoorBlock.getStoredState()",
   "DoorBlock.getVisualShape()",
+  "FenceBlock.getStoredState()",
   "FenceBlock.getVisualShape()",
+  "FenceGateBlock.getStoredState()",
   "FenceGateBlock.getVisualShape()",
-  "Mirror.mirror()",
+  "MultifaceBlock.getStateForPlacement()",
+  "MultifaceBlock.getVisualShape()",
+  "MultifaceBlock.hasAnyFace()",
+  "SimpleWaterloggedBlock.asItem()",
+  "SimpleWaterloggedBlock.copyStoredState()",
+  "SimpleWaterloggedBlock.defaultBlockState()",
+  "SimpleWaterloggedBlock.registerDefaultState()",
+  "SimpleWaterloggedBlock.stateDefinition",
+  "SlabBlock.getStoredState()",
   "SlabBlock.getVisualShape()",
+  "StairBlock.getStoredState()",
   "StairBlock.getVisualShape()",
+  "TrapDoorBlock.getStoredState()",
   "TrapDoorBlock.getVisualShape()",
+  "WallBlock.getStoredState()",
   "WallBlock.getVisualShape()",
   "Shapes.rotateHorizontalAxis()"
  ],
@@ -33,7 +42,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedcolorizer-fabric-26.3-2.0.0.jar",
   "published": "2026-10-24"
  },
@@ -67,5 +76,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 27
 }

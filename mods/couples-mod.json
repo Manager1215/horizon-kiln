@@ -9,15 +9,14 @@
  "author": "Linceros",
  "description": "Bring romance to your server! Date players by gifting bouquets, track your love in an Anniversary Journal, and level up your relationship through kisses and gifts. Reach level 10 to marry your partner for permanent saturation buffs and bonus XP!",
  "needs": [
-  "GameRenderer.clearSpectatedEntityPostEffect()",
   "SoundEvents.CAT_PURREOW_BABY"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "couplesmod-fabric-26.3-1.0.4.jar",
   "published": "2026-12-01"
  },
@@ -50,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 1
 }

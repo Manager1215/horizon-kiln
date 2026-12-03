@@ -11,33 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer",
-  "PoseStack.last()",
-  "QuadInstance.setColor()",
-  "QuadInstance.setLightCoords()",
-  "QuadInstance.setOverlayCoords()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.putBakedQuad()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "Model.setupAnim()",
-  "EntityRenderDispatcher.camera",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderer.getRenderOffset()",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "EntityRenderState.x",
-  "EntityRenderState.y",
-  "EntityRenderState.z",
-  "RenderTypes.entityTranslucent()",
-  "UvMapping.wrap()",
-  "BakedQuad.MaterialInfo.isTinted()"
+  "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "NoPearlInterpolation-1.0.0+26.3.jar",
   "published": "2026-11-29"
  },
@@ -70,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 20
+ "lacks": 1
 }

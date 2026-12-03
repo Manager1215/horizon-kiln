@@ -9,25 +9,18 @@
  "author": "grim3212",
  "description": "Adds the alloy forge and the grinding mill, with the dusts, gears and alloys they make.",
  "needs": [
-  "net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.TabInfo",
-  "GuiGraphicsExtractor.setComponentTooltipForNextFrame()",
-  "Screen.getTooltipFromItem()",
   "RecipeBookComponent.<init>()",
-  "RecipeBookComponent.extractTooltip()",
-  "RecipeBookComponent.init()",
-  "RecipeBookComponent.slotClicked()",
-  "RecipeCollection.selectRecipes()",
+  "RecipeBookComponent.minecraft",
   "ServerRecipeBook.contains()",
   "Inventory.findSlotMatchingCraftingIngredient()",
-  "Inventory.placeItemBackInInventory()",
-  "Block.getAnalogOutputSignal()"
+  "Inventory.placeItemBackInInventory()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedmachines-fabric-26.3-2.0.0.jar",
   "published": "2026-10-23"
  },
@@ -62,5 +55,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 12
+ "lacks": 5
 }

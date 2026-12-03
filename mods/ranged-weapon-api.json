@@ -10,24 +10,15 @@
  "description": "🏹 Create fully functional bows and crossbows, with ease",
  "needs": [
   "Mixin: 21 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.AbstractSkeletonRenderer",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
-  "net.minecraft.client.renderer.item.properties.numeric.UseDuration",
   "net.minecraft.world.entity.ai.behavior.CrossbowAttack",
-  "net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal",
-  "DataComponentInitializers.Initializer.andThen()",
-  "MobEffect.addAttributeModifier()",
-  "ProjectileUtil.getWeaponHoldingHand()",
-  "AbstractArrow.setBaseDamage()",
-  "EnchantmentHelper.modifyCrossbowChargingTime()"
+  "net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ranged_weapon_api-fabric-4.0.0+26.3.jar",
   "published": "2026-09-28"
  },
@@ -61,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 2
 }

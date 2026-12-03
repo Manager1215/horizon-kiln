@@ -10,24 +10,10 @@
  "description": "Tired of glass limitations in vanilla? This mod is for you",
  "needs": [
   "net.fabricmc.fabric.impl.client.rendering.fluid.FluidRenderingImpl",
-  "net.minecraft.client.renderer.block.FluidRenderer.Output",
-  "net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked",
-  "net.minecraft.client.renderer.item.SpecialModelWrapper",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
   "FluidRenderingRegistry.setBlockTransparency()",
-  "Minecraft.levelRenderer",
-  "GameRenderer.mainCamera()",
-  "LevelRenderer.invalidateCompiledGeometry()",
-  "Sheets.cutoutBlockItemGlintSheet()",
-  "Sheets.translucentBlockItemGlintSheet()",
-  "Sheets.translucentBlockItemSheet()",
-  "BlockStateModel.emitQuads()",
   "Block.getLightDampening()",
   "Block.propagatesSkylightDown()",
+  "EntityBlock.asItem()",
   "IronBarsBlock.getLightDampening()",
   "IronBarsBlock.propagatesSkylightDown()"
  ],
@@ -36,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ultimate-glass-0.2.3+mc26.3.jar",
   "published": "2026-11-05"
  },
@@ -70,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 21
+ "lacks": 7
 }

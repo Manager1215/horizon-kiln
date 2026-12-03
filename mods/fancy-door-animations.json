@@ -9,21 +9,14 @@
  "author": "Yomna",
  "description": "Adds smooth, fresh door opening and closing animations in Minecraft for better movement, visual immersion, and vanilla-style enhancement",
  "needs": [
-  "PoseStack.Pose.normal()",
-  "QuadInstance.setColor()",
-  "QuadInstance.setLightCoords()",
-  "VertexConsumer.putBakedQuad()",
-  "Minecraft.levelExtractor",
-  "GameRenderer.mainCamera()",
-  "LevelExtractor.setBlockDirty()",
-  "RenderTypes.cutoutMovingBlock()"
+  "LevelExtractor.setBlockDirty()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fancy-door-anim-1.4.2.jar",
   "published": "2026-12-01"
  },
@@ -56,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 1
 }

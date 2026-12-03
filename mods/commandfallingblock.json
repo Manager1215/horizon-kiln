@@ -9,26 +9,14 @@
  "author": "Yancey2023",
  "description": "A fabric mod to summon falling block.",
  "needs": [
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "net.minecraft.world.level.block.ConcretePowderBlock",
-  "Minecraft.getBlockEntityRenderDispatcher()",
-  "MovingBlockRenderState.biome",
-  "MovingBlockRenderState.blockPos",
-  "MovingBlockRenderState.blockState",
-  "MovingBlockRenderState.cardinalLighting",
-  "MovingBlockRenderState.lightEngine",
-  "MovingBlockRenderState.randomSeedPos",
-  "BlockEntityRenderDispatcher.getRenderer()",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityDataSerializers.BLOCK_POS",
   "Fallable.onLand()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "commandfallingblock-26.3-fabric-1.13.jar",
   "published": "2026-09-15"
  },
@@ -59,5 +47,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 13
+ "lacks": 1
 }

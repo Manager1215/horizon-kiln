@@ -11,16 +11,19 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "ChunkAccess.<init>()",
-  "FlowingFluid.createFluidStateDefinition()",
-  "FluidState.getValue()"
+  "WorldlyContainerHolder.getStateDefinition()",
+  "WorldlyContainerHolder.registerDefaultState()",
+  "EntityBlock.affectNeighborsAfterRemoval()",
+  "EntityBlock.playerWillDestroy()",
+  "EntityBlock.useWithoutItem()",
+  "BlockEntity.canBeUpgraded()"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RebornCore-6.2.2.jar",
   "published": "2026-11-24"
  },
@@ -53,5 +56,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 3
+ "lacks": 6
 }

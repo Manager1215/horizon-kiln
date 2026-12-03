@@ -1,7 +1,7 @@
 {
  "id": "restricted-inventory",
  "name": "Restricted Inventory",
- "version": "26.3.0.1",
+ "version": "26.3.0.2",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,23 +9,16 @@
  "author": "CoolerProMC",
  "description": "Restrict player inventory slots to specific items or item tags. Configure which slots accept which items via JSON config — server-wide or per-client. Restricted slots display a visual preview of what belongs there.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.setValue()",
-  "MultiLineEditBox.setValueListener()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
-  "file": "restrictedinventory-fabric-26.3-26.3.0.1.jar",
-  "published": "2026-09-26"
+  "kiln": "0.5.0",
+  "file": "restrictedinventory-fabric-26.3-26.3.0.2.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,
@@ -35,8 +28,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -57,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 7
+ "lacks": 0
 }

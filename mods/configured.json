@@ -11,7 +11,6 @@
  "needs": [
   "Mixin: 10 points inside the game's methods",
   "net.minecraft.server.dedicated.DedicatedPlayerList",
-  "net.minecraft.world.item.EnderEyeItem",
   "DedicatedServer.setSimulationDistance()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -19,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Configured-mc26.3-v1.9.8.jar",
   "published": "2026-10-04"
  },
@@ -43,5 +42,5 @@
   "class": "restart",
   "why": "@modify-arg Kiln doesn't guard"
  },
- "lacks": 3
+ "lacks": 2
 }

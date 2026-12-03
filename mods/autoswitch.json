@@ -10,16 +10,17 @@
  "description": "Automatic switching of tools when you perform an action.",
  "needs": [
   "Mixin: 6 points inside the game's methods",
+  "ClientTags.isInWithLocalFallback()",
   "BlockTags.SHEARS_EXTREME_BREAKING_SPEED",
-  "BlockTags.SHEARS_MAJOR_BREAKING_SPEED",
-  "BlockTags.SHEARS_MINOR_BREAKING_SPEED"
+  "AttackRange.defaultFor()",
+  "AttackRange.isInRange()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "autoswitch-fabric-17.1.0-alpha.1.jar",
   "published": "2026-11-28"
  },
@@ -51,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 3
+ "lacks": 4
 }

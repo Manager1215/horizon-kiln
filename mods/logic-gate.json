@@ -9,14 +9,14 @@
  "author": "Duppy-Conqueror",
  "description": "All-in-one, toggleable logic gate as a redstone component.",
  "needs": [
-  "Level.hasSignal()"
+  "DiodeBlock.POWERED"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "logic_gate-1.0.4+26.3-fabric.jar",
   "published": "2026-11-03"
  },

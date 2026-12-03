@@ -1,7 +1,7 @@
 {
  "id": "drinkingcraft-ptbr",
  "name": "DrinkingCraft [PT/BR]",
- "version": "4.0+mod",
+ "version": "4.1+mod",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -14,9 +14,9 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
-  "file": "drinkingcraft-4.0.jar",
-  "published": "2026-11-20"
+  "kiln": "0.5.0",
+  "file": "drinkingcraft-ptbr-4.1.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,

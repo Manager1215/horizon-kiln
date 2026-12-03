@@ -10,34 +10,23 @@
  "description": "Create your custom weapons voxel by voxel with dynamic stats!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.opengl.GL33C",
   "org.lwjgl.system.APIUtil",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setValue()",
-  "ConfirmLinkScreen.confirmLinkNow()",
   "ServerLevel.explode()",
-  "LivingEntity.damageCooldownTime",
-  "Projectile.getWeaponItem()",
-  "Projectile.shootFromRotation()",
-  "Arrow.pickup",
   "Arrow.setCritArrow()",
-  "ItemAttributeModifiers.STREAM_CODEC"
+  "BowItem.shootProjectile()",
+  "Item.postHurtEnemy()",
+  "ItemAttributeModifiers.STREAM_CODEC",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "blocksmith-1.1.0+26.3.jar",
   "published": "2026-11-03"
  },
@@ -72,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 21
+ "lacks": 10
 }

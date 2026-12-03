@@ -10,13 +10,6 @@
  "description": "Paste large texts into writable books and signs with automatic page splitting",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.components.Whence",
-  "org.lwjgl.sdl.SDLKeyboard",
-  "MultiLineEditBox.getValue()",
-  "MultilineTextField.cursor()",
-  "MultilineTextField.seekCursor()",
-  "MultilineTextField.setSelecting()",
-  "TextFieldHelper.getCursorPos()",
   "TextFieldHelper.getSelectionPos()",
   "TextFieldHelper.setSelectionRange()",
   "ByteBufCodecs.readCount()",
@@ -27,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bookpaste-fabric-2.3.1+26.3.jar",
   "published": "2026-11-29"
  },
@@ -63,5 +56,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 11
+ "lacks": 4
 }

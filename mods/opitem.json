@@ -9,9 +9,6 @@
  "author": "alihmx67",
  "description": "We created this mod to make the game easier and eliminate the need to search for Netherite, while also enhancing the game's atmosphere.",
  "needs": [
-  "TickTask.getTick()",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.shouldDropExperience()",
   "LivingEntity.wasExperienceConsumed()"
  ],
@@ -20,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sowrd_cool-1.0.0-fabric-26.3 (1).jar",
   "published": "2026-10-26"
  },
@@ -53,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 5
+ "lacks": 2
 }

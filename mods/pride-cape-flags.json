@@ -9,26 +9,14 @@
  "author": "App24",
  "description": "This mod adds different pride flags that can be used as capes and elytra.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.components.LogoRenderer",
-  "net.minecraft.client.gui.components.SplashRenderer",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "GuiGraphicsExtractor.entity()",
-  "LocalPlayer.getSkin()",
-  "AvatarRenderState.boundingBoxHeight",
-  "AvatarRenderState.boundingBoxWidth",
-  "AvatarRenderState.chestEquipment",
-  "AvatarRenderState.elytraRotX",
-  "AvatarRenderState.elytraRotZ",
-  "SplashManager.literalSplash()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pridecapeflags-1.2.3-26.3.jar",
   "published": "2026-10-13"
  },
@@ -63,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 12
+ "lacks": 0
 }

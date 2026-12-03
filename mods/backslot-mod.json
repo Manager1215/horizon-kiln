@@ -10,24 +10,14 @@
  "description": "This mod adds Another inventory Slot: The Backslot!",
  "needs": [
   "Mixin: 6 points inside the game's methods",
-  "net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "PlayerModel.body",
-  "PlayerModel.head",
-  "PlayerModel.leftArm",
-  "PlayerModel.leftLeg",
-  "PlayerModel.rightArm",
-  "PlayerModel.rightLeg",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ModelManager.getItemModel()",
-  "ItemStack.inventoryTick()"
+  "net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "backslot-1.2.3.jar",
   "published": "2026-11-21"
  },
@@ -62,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 11
+ "lacks": 1
 }

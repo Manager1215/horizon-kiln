@@ -9,17 +9,14 @@
  "author": "8y_.",
  "description": "Flush Maps makes framed maps appear paper thin, hides the item frame, and places the map flush against the wall.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.entity.ItemFrameRenderer",
-  "net.minecraft.client.renderer.entity.state.ItemFrameRenderState",
-  "BlockModelRenderState.clear()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "flush-maps-1.0.14.jar",
   "published": "2026-11-02"
  },
@@ -40,5 +37,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 0
 }

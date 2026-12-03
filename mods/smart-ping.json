@@ -10,11 +10,11 @@
  "description": "Quickly mark blocks, mobs and players with compact on-screen pings that show the name and live distance. Press a single key (V) to ping what you are looking at. SmartPing Smart Ping Fabric 26.3",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (60 classes, 120 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (60 classes, 127 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "smart-ping-26.3-1.0.0.jar",
   "published": "2026-10-04"
  },

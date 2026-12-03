@@ -9,29 +9,18 @@
  "author": "Miguelki",
  "description": "Popped: Turn player skins into collectible vinyl Pop figures with display boxes, custom poses, and mini editions! Just like Funko-pops!",
  "needs": [
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
   "org.lwjgl.sdl.SDLDialog",
   "org.lwjgl.sdl.SDL_DialogFileCallback",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
-  "org.lwjgl.system.MemoryUtil",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.isEmpty()",
-  "ClientboundEntityEventPacket.getEventId()",
-  "DeathProtection.TOTEM_OF_UNDYING"
+  "org.lwjgl.system.MemoryUtil"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "popped-fabric-26.3-1.5.1.jar",
   "published": "2026-12-01"
  },
@@ -64,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 16
+ "lacks": 5
 }

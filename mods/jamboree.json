@@ -9,7 +9,6 @@
  "author": "jmy",
  "description": "A mod containing miscellaneous utility stuff (including for MCC Island/MCCI)",
  "needs": [
-  "org.lwjgl.sdl.SDLVideo",
   "SoundEvents.NOTE_BLOCK_BANJO",
   "SoundEvents.NOTE_BLOCK_BIT",
   "SoundEvents.NOTE_BLOCK_COW_BELL",
@@ -23,14 +22,15 @@
   "SoundEvents.NOTE_BLOCK_TRUMPET_EXPOSED",
   "SoundEvents.NOTE_BLOCK_TRUMPET_OXIDIZED",
   "SoundEvents.NOTE_BLOCK_TRUMPET_WEATHERED",
-  "SoundEvents.NOTE_BLOCK_XYLOPHONE"
+  "SoundEvents.NOTE_BLOCK_XYLOPHONE",
+  "SDLVideo.SDL_FlashWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jamboree-0.0.20+26.3.jar",
   "published": "2026-09-15"
  },

@@ -9,18 +9,7 @@
  "author": "SunnyMp",
  "description": "Display images, GIFs, videos, audio and YouTube links on screen or on Screen blocks inside the world.",
  "needs": [
-  "io.netty.channel.Channel",
-  "net.minecraft.client.gui.screens.advancements.AdvancementsScreen",
   "org.lwjgl.system.MemoryUtil",
-  "NativeImage.getPointer()",
-  "SamplerCache.getClampToEdge()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "GuiGraphicsExtractor.blit()",
-  "GameRenderer.mainCamera()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.text()",
-  "DynamicTexture.getTexture()",
   "ServerPlayer.getIpAddress()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -28,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "[AF]AnimatedFrames-1.8-fabric-26.3.jar",
   "published": "2026-11-11"
  },
@@ -45,5 +34,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 13
+ "lacks": 2
 }

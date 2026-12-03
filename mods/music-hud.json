@@ -10,19 +10,9 @@
  "description": "Enjoy music in all situations powered by Netease Cloud Music (NCM) | 基于网易云的全场景音乐模组",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
   "com.mojang.renderpearl.backend.vulkan.VulkanCommandPool",
-  "com.mojang.renderpearl.backend.vulkan.VulkanConst",
-  "com.mojang.renderpearl.backend.vulkan.VulkanGpuTexture",
   "com.mojang.renderpearl.backend.vulkan.VulkanQueue.Submission",
-  "com.mojang.renderpearl.backend.vulkan.VulkanUtils",
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData",
-  "net.minecraft.client.renderer.DynamicGpuDataStorageMapped",
   "org.apache.commons.codec.binary.Hex",
-  "org.apache.logging.log4j.core.config.Configurator",
   "org.lwjgl.openal.AL",
   "org.lwjgl.openal.AL10",
   "org.lwjgl.openal.AL11",
@@ -48,16 +38,26 @@
   "org.lwjgl.sdl.SDL_DialogFileCallback",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
-  "and 54 more"
+  "org.lwjgl.system.NativeResource",
+  "org.lwjgl.system.Pointer",
+  "org.lwjgl.vulkan.VK10",
+  "org.lwjgl.vulkan.VK11",
+  "org.lwjgl.vulkan.VK12",
+  "org.lwjgl.vulkan.VkBufferMemoryBarrier",
+  "org.lwjgl.vulkan.VkBufferMemoryBarrier.Buffer",
+  "org.lwjgl.vulkan.VkCommandBuffer",
+  "org.lwjgl.vulkan.VkCommandBufferBeginInfo",
+  "org.lwjgl.vulkan.VkImageMemoryBarrier",
+  "org.lwjgl.vulkan.VkImageMemoryBarrier.Buffer",
+  "and 8 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "music_hud-fabric-1.4.0-alpha-1-hotfix+26.3.jar",
   "published": "2026-11-22"
  },
@@ -93,5 +93,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 94
+ "lacks": 48
 }

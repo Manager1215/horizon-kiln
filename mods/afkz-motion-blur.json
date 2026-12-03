@@ -9,21 +9,14 @@
  "author": "Neerajisafk",
  "description": "This mod gives you the cleanest blur\nAlmost 90% similar to lunar motion blur",
  "needs": [
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "RenderTarget.destroyBuffers()",
-  "RenderTarget.resize()",
-  "RenderTarget.width",
-  "Minecraft.getShaderManager()",
-  "GameRenderer.getAppliedPostEffects()",
-  "GameRenderer.getRequestedPostEffects()",
-  "ShaderManager.getPostChain()"
+  "GameRenderer.getRequestedPostEffects()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "afkzmotionblur-1.0+26.3.jar",
   "published": "2026-09-20"
  },
@@ -54,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 1
 }

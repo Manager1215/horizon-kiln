@@ -10,24 +10,26 @@
  "description": "Brick Furnaces made of clay. (configurable, datapack support)",
  "needs": [
   "an access widener",
-  "PoiTypes.ARMORER",
-  "PoiTypes.BUTCHER",
   "BlastFurnaceMenu.<init>()",
-  "FurnaceMenu.<init>()",
   "SmokerMenu.<init>()",
+  "AbstractCookingRecipe.cookingMapCodec()",
+  "AbstractCookingRecipe.cookingStreamCodec()",
   "RecipeBookCategories.BLAST_FURNACE_BLOCKS",
   "RecipeBookCategories.BLAST_FURNACE_MISC",
-  "RecipeBookCategories.FURNACE_BLOCKS",
-  "RecipeBookCategories.FURNACE_FOOD",
-  "RecipeBookCategories.FURNACE_MISC",
-  "RecipeBookCategories.SMOKER_FOOD"
+  "RecipeBookCategories.SMOKER_FOOD",
+  "AbstractFurnaceBlockEntity.burn()",
+  "AbstractFurnaceBlockEntity.canBurn()",
+  "AbstractFurnaceBlockEntity.consumeFuel()",
+  "AbstractFurnaceBlockEntity.getSpeedMultiplier()",
+  "AbstractFurnaceBlockEntity.litTotalTime",
+  "AbstractFurnaceBlockEntity.speedMultiplier"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "brickfurnace-fabric-26.3-5.3.1.0.jar",
   "published": "2026-10-22"
  },
@@ -64,5 +66,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 13
 }

@@ -9,16 +9,15 @@
  "author": "craisinlord",
  "description": "Adding the cutest Apple Cows out there!",
  "needs": [
-  "RenderTypes.armorCutoutNoCullGlint()",
-  "Animal.checkAnimalSpawnRules()",
-  "AbstractCow.createAttributes()"
+  "AbstractCow.isPanicking()",
+  "AbstractCow.triggerAnim()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "apple_cows-fabric-26.3-1.0.2.jar",
   "published": "2026-10-12"
  },
@@ -52,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 3
+ "lacks": 2
 }

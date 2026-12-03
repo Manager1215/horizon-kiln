@@ -9,7 +9,6 @@
  "author": "marcsanz-dev",
  "description": "Add immersive survival realism! Heavy items sink, rain extinguishes fires, and leaves cushion falls. ⚓🌧️🍃",
  "needs": [
-  "AbstractCandleBlock.LIT",
   "AbstractCandleBlock.extinguish()",
   "LayeredCauldronBlock.lowerFillLevel()"
  ],
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "realistic-mechanics-1.0.1+mc26.3-fabric.jar",
   "published": "2026-10-19"
  },
@@ -52,5 +51,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 3
+ "lacks": 2
 }

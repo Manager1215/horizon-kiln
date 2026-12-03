@@ -10,38 +10,32 @@
  "description": "Ready to build smarter, and cheaper contraptions? New hoppers are here to complement your lineup.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.model.object.cart.MinecartModel",
-  "net.minecraft.client.renderer.entity.MinecartRenderer",
-  "net.minecraft.world.item.MinecartItem",
-  "MinecartHopper.<init>()",
-  "MinecartHopper.addAdditionalSaveData()",
+  "MinecartModel.createBodyLayer()",
+  "WorldlyContainer.addItem()",
+  "WorldlyContainer.facing",
+  "WorldlyContainer.getContainerAt()",
+  "WorldlyContainer.isFullContainer()",
+  "WorldlyContainer.setChanged()",
+  "WorldlyContainer.setItems()",
   "MinecartHopper.chestVehicleDestroyed()",
-  "MinecartHopper.readAdditionalSaveData()",
-  "MinecartHopper.remove()",
-  "HopperBlockEntity.<init>()",
   "HopperBlockEntity.addItem()",
-  "HopperBlockEntity.canPlaceItem()",
   "HopperBlockEntity.cooldownTime",
-  "HopperBlockEntity.getItemsAtAndAbove()",
+  "HopperBlockEntity.facing",
+  "HopperBlockEntity.getSlots()",
   "HopperBlockEntity.getSourceContainer()",
-  "HopperBlockEntity.getSuckAabb()",
-  "HopperBlockEntity.isEmpty()",
+  "HopperBlockEntity.isFullContainer()",
   "HopperBlockEntity.isOnCooldown()",
-  "HopperBlockEntity.loadAdditional()",
-  "HopperBlockEntity.preRemoveSideEffects()",
-  "HopperBlockEntity.saveAdditional()",
-  "HopperBlockEntity.setChanged()",
   "HopperBlockEntity.setCooldown()",
-  "HopperBlockEntity.setItems()",
   "HopperBlockEntity.tickedGameTime",
-  "HopperBlockEntity.tryMoveItems()"
+  "HopperBlockEntity.tryMoveItems()",
+  "HopperBlockEntity.tryTakeInItemFromSlot()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hoppergadgetry-v26.3.1-mc26.3.x+fabric.jar",
   "published": "2026-11-12"
  },
@@ -75,5 +69,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 25
+ "lacks": 19
 }

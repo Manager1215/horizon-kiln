@@ -10,11 +10,11 @@
  "description": "32 colored and inverted redstone lamps plus 96 panels, slabs and stairs. Every vanilla dye color, 100% redstone compatible. NeoForge & Fabric.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (81 classes, 139 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (81 classes, 152 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "colorful_redstone_lamps-1.0.8-mc26.3-fabric.jar",
   "published": "2026-12-01"
  },

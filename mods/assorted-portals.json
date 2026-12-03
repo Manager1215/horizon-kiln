@@ -9,13 +9,12 @@
  "author": "grim3212",
  "description": "Adds void crystal and void portal frames, which build an end portal anywhere.",
  "needs": [
-  "net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer",
-  "net.minecraft.client.renderer.blockentity.state.EndPortalRenderState",
+  "AbstractEndPortalRenderer.extractRenderState()",
+  "AbstractEndPortalRenderer.submitCube()",
   "RenderTypes.endPortal()",
   "ServerPlayer.seenCredits",
   "ServerPlayer.showEndCredits()",
   "RotatedPillarBlock.rotatePillar()",
-  "BlockReplacement.replace()",
   "Shapes.rotateHorizontalAxis()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -23,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedportals-fabric-26.3-2.1.0.jar",
   "published": "2026-11-29"
  },
@@ -57,5 +56,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 8
+ "lacks": 7
 }

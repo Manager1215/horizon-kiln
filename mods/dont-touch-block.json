@@ -10,11 +10,11 @@
  "description": "Adds a \"donttouch\" command, which specifies a block that cannot be stepped on.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (28 classes, 32 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (28 classes, 32 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dont-touch-block-1.0.1.jar",
   "published": "2026-11-11"
  },

@@ -9,28 +9,20 @@
  "author": "Denizoz",
  "description": "A client-side Fabric mod that replaces spiders and cave spiders with cute, non-spider creatures for players with arachnophobia.",
  "needs": [
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.client.model.monster.slime.SlimeModel",
   "net.minecraft.client.renderer.entity.CaveSpiderRenderer",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "net.minecraft.client.renderer.entity.SlimeRenderer",
-  "net.minecraft.client.renderer.entity.SpiderRenderer",
-  "net.minecraft.client.renderer.entity.layers.SlimeOuterLayer",
-  "net.minecraft.client.renderer.entity.state.SlimeRenderState",
   "OptionsList.addBig()",
-  "OptionsList.addHeader()",
   "ModelLayers.SLIME",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getModelSet()",
   "MobRenderer.getBoundingBoxForCulling()",
-  "MobRenderer.scale()"
+  "MobRenderer.scale()",
+  "SlimeRenderer.SLIME_LOCATION",
+  "SlimeRenderState.size"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "no_more_arachnophobia-fabric-1.2.1+26.3.jar",
   "published": "2026-10-22"
  },
@@ -61,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 15
+ "lacks": 7
 }

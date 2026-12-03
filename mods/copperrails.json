@@ -10,10 +10,9 @@
  "description": "Enhances minecart transportation with new rails : oxidizable copper rails and crossings",
  "needs": [
   "Mixin: 12 points inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
   "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
   "net.minecraft.world.level.block.RailState",
-  "GameRuleCategory.register()",
+  "PoweredRailBlock.findPoweredRailSignal()",
   "GameRules.MAX_MINECART_SPEED"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -21,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "copperrails-1.1.1+mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -54,5 +53,5 @@
   "class": "restart",
   "why": "@overwrite and @redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 4
 }

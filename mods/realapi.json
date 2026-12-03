@@ -11,30 +11,22 @@
  "needs": [
   "an access widener",
   "Mixin: 14 points inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.ExtractItemDecorationsCallback",
-  "net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry",
-  "net.minecraft.client.gui.ItemSlotMouseAction",
-  "net.minecraft.client.renderer.fog.FogData",
-  "net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties",
-  "net.minecraft.world.damagesource.CombatRules",
-  "RenderStateDataKey.create()",
-  "GuiGraphicsExtractor.fill()",
-  "RenderPipelines.CROSSHAIR",
-  "RenderPipelines.GUI",
+  "EntityModel.getThis()",
+  "AbstractClientPlayer.getThis()",
   "ItemModelResolver.appendItemLayers()",
   "ItemStackRenderState.getData()",
   "ItemStackRenderState.getDataOrDefault()",
   "ItemStackRenderState.setData()",
+  "ConditionalItemModelProperties.MAP_CODEC",
+  "DataComponentHolder.getThis()",
   "DataComponentType.STREAM_CODEC",
   "PatchedDataComponentMap.requestTypes()",
   "PatchedDataComponentMap.setCache()",
   "ServerRecipeBook.contains()",
-  "Mth.mulAndTruncate()",
-  "Entity.is()",
-  "LivingEntity.is()",
-  "AttributeInstance.getModifiers()",
+  "Avatar.getThis()",
+  "Entity.getThis()",
+  "Player.getThis()",
   "Item.onDestroyed()",
-  "Item.onUseTick()",
   "ItemDisplayContext.leftHand()",
   "ItemStack.getAllOfClass()",
   "ItemStack.runAllOfClass()",
@@ -45,7 +37,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "realapi-0.4.100.jar",
   "published": "2026-10-03"
  },
@@ -80,5 +72,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 28
+ "lacks": 20
 }

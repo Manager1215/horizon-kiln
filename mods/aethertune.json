@@ -9,17 +9,15 @@
  "author": "Matttdc",
  "description": "Automatic optimizer for Sodium. Tunes everything to your RAM",
  "needs": [
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
   "org.lwjgl.opengl.GL",
-  "org.lwjgl.opengl.GL11",
-  "GuiGraphicsExtractor.blit()"
+  "org.lwjgl.opengl.GL11"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "aethertune-1.1.0-26x.jar",
   "published": "2026-11-27"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 2
 }

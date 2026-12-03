@@ -9,22 +9,9 @@
  "author": "Provismet",
  "description": "Adds many new enchantments, offering many new playstyles and options. Part of the Combat+ collection.",
  "needs": [
-  "net.minecraft.world.item.enchantment.effects.ApplyMobEffect",
-  "DamageSourcePredicate.Builder.isDirect()",
-  "TagPredicate.is()",
-  "BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE",
-  "ServerPlayer.resetStat()",
-  "EnchantmentTags.ARMOR_EXCLUSIVE",
   "EnchantmentTags.BOOTS_EXCLUSIVE",
   "Enchantment.Builder.withEffect()",
-  "Enchantment.Builder.withEffect()",
-  "EnchantmentEffectComponents.DAMAGE_PROTECTION",
   "EnchantmentEffectComponents.LOCATION_CHANGED",
-  "GameEvent.TELEPORT",
-  "GameEvent.Context.of()",
-  "Validatable.listValidatorForContext()",
-  "LootContextParamSets.ENCHANTED_ENTITY",
-  "DamageSourceCondition.hasDamageSource()",
   "LootItemEntityPropertyCondition.hasProperties()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -32,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "extended-enchanting-2.0.0+26.3.jar",
   "published": "2026-11-17"
  },
@@ -67,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 4
 }

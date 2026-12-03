@@ -9,18 +9,7 @@
  "author": "CC_PCT",
  "description": "client configure item, entity, xp stacking",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer.Content",
   "net.minecraft.client.renderer.feature.TextFeatureRenderer.Content.Text",
-  "net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit",
-  "PoseStack.last()",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
-  "LevelRenderEvents.BEFORE_GIZMOS",
-  "GameRenderer.mainCamera()",
-  "TranslucentFeatureRenderPhase.submit()",
-  "CameraRenderState.orientation",
   "Vec3.Y_AXIS"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -28,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Better-Stacking-26.3-1.0.0-beta1.jar",
   "published": "2026-09-24"
  },
@@ -63,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 13
+ "lacks": 2
 }

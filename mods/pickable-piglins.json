@@ -10,23 +10,18 @@
  "description": "Turn Piglins into Items an keep them in your pocket!",
  "needs": [
   "an access widener",
-  "net.minecraft.client.renderer.entity.PiglinRenderer",
-  "net.minecraft.client.renderer.entity.state.PiglinRenderState",
-  "Minecraft.getEntityRenderDispatcher()",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityRenderDispatcher.getRenderer()",
+  "PiglinRenderState.isConverting",
   "MemoryModuleType.UNIVERSAL_ANGER",
   "PiglinAi.isWearingSafeArmor()",
   "Item.Properties.arch$tab()",
-  "GameRules.UNIVERSAL_ANGER",
-  "LootContextParamSets.PIGLIN_BARTER"
+  "GameRules.UNIVERSAL_ANGER"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "PickablePiglins-fabric-26.3.jar",
   "published": "2026-11-14"
  },
@@ -63,5 +58,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 5
 }

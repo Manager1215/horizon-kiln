@@ -9,15 +9,14 @@
  "author": "pajic",
  "description": "Displays the durability of items on the item itself, updated for 1.21 and above",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "ItemStackTemplate.is()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tillitbreaks-fabric-1.1.5+26.3.jar",
   "published": "2026-09-20"
  },
@@ -50,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 0
 }

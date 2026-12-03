@@ -11,38 +11,19 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.model.object.equipment.ElytraModel",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
   "org.apache.commons.codec.binary.Base64",
   "org.apache.commons.codec.digest.DigestUtils",
-  "Minecraft.isLocalPlayer()",
-  "GuiGraphicsExtractor.scissorStack",
-  "CycleButton.Builder.withTooltip()",
+  "org.apache.commons.compress.utils.SeekableInMemoryByteChannel",
   "OptionsList.addSmall()",
-  "OptionsList.addSmall()",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.ELYTRA",
-  "ModelLayers.PLAYER",
   "ModelLayers.PLAYER_CAPE",
-  "ModelLayers.PLAYER_SLIM",
-  "ModelPart.getChild()",
-  "SubmitNodeCollector.submitModel()",
-  "SubmitNodeCollector.submitModelPart()",
-  "AvatarRenderState.elytraRotX",
-  "AvatarRenderState.elytraRotZ",
-  "RenderTypes.armorCutoutNoCull()",
-  "WindowRenderState.guiScale",
-  "PictureInPictureRenderState.getBounds()"
+  "SubmitNodeCollector.submitModelPart()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cape-provider-x-5.6.2-fp1.jar",
   "published": "2026-10-18"
  },
@@ -70,5 +51,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method into the game's classes; runs threads of its own"
  },
- "lacks": 25
+ "lacks": 6
 }

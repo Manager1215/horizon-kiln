@@ -10,17 +10,15 @@
  "description": "A compatibility mod that unifies similar status effects from different mods to prevent duplication and improve cross-mod compatibility.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.screens.DisconnectedScreen",
-  "CycleButton.Builder.withTooltip()",
   "MobEffect.applyEffectTick()",
   "MobEffect.shouldApplyEffectTickThisTick()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "effectification-fabric-2.2.0+26.3.jar",
   "published": "2026-12-01"
  },
@@ -53,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 4
+ "lacks": 2
 }

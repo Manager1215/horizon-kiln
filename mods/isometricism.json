@@ -10,24 +10,9 @@
  "description": "A mod which adds an isometric camera into Minecraft",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.renderer.DynamicGpuData",
   "net.minecraft.client.renderer.DynamicGpuData.TerrainTransform",
-  "net.minecraft.client.renderer.state.level.PlayerRenderState.BlockOverlay",
-  "VertexConsumer.addVertex()",
-  "ClientLevel.clipIncludingBorder()",
-  "GameRenderer.mainCamera()",
-  "BlockEntityRenderState.blockPos",
   "RenderTypes.entityCutout()",
-  "GameRenderState.guiRenderState",
-  "GameRenderState.optionsRenderState",
-  "OptionsRenderState.bobView",
-  "OptionsRenderState.cameraType",
-  "GuiRenderState.isHudHidden",
-  "CameraRenderState.cameraEntityPartialTicks",
   "CameraRenderState.isFirstPerson",
-  "CameraRenderState.projectionMatrix",
-  "CameraRenderState.smartCull",
-  "PlayerRenderState.blockOverlay",
   "BucketItem.getFluidContext()",
   "AttackRange.isInRange()",
   "AABB.collidedAlongVector()"
@@ -37,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "isometricism-fabric-26.3-26.3.0.0.jar",
   "published": "2026-11-01"
  },
@@ -59,5 +44,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 21
+ "lacks": 6
 }

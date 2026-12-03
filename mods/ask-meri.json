@@ -10,11 +10,11 @@
  "description": "Brings the helpfulness of Minecrafts’s AI chatbot into your game! Fully client-side and works on any server.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (27 classes, 28 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (27 classes, 30 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ask-merl-1.0.0-26.2.jar",
   "published": "2026-09-17"
  },

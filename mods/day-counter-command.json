@@ -9,7 +9,6 @@
  "author": "lugosieben",
  "description": "Client-side command that shows you the day count of the current world / server",
  "needs": [
-  "net.minecraft.world.timeline.Timelines",
   "Timeline.getPeriodCount()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "day-counter-command-1.0.0.jar",
   "published": "2026-10-13"
  },
@@ -50,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

@@ -10,11 +10,11 @@
  "description": "Free Inventory removes the vanilla restriction that forces your inventory and other GUI screens to close when standing inside a Nether portal or other similar portals (with mods).",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (15 classes, 20 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (15 classes, 20 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "free-inventory-1.2.3.jar",
   "published": "2026-06-19"
  },

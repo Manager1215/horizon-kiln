@@ -15,16 +15,17 @@
   "ModelPart.offsetRotation()",
   "ModelPart.offsetScale()",
   "LocalPlayer.isWithinEntityInteractionRange()",
-  "EntityRenderState.ageInTicks",
-  "EntityRenderState.entityType",
-  "Mth.binarySearch()"
+  "Entity.frog_Petting$getPettingAmbientSound()",
+  "Entity.frog_Petting$getPettingSound()",
+  "Entity.frog_Petting$getPettingSoundPitch()",
+  "Entity.frog_Petting$getPettingSoundVolume()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "frog_petting-5.1+26.3.jar",
   "published": "2026-09-20"
  },
@@ -59,5 +60,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 8
+ "lacks": 9
 }

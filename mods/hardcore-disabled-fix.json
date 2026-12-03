@@ -10,16 +10,15 @@
  "description": "A lightweight client-side mod that fixes and restores usability of certain world options when playing in Hardcore mode.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.gui.screens.WorldOptionsScreen",
   "PlayerList.deop()",
   "PlayerList.op()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "HDF-fabric-1.1+mc26.3.jar",
   "published": "2026-10-19"
  },
@@ -40,5 +39,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

@@ -9,14 +9,14 @@
  "author": "aliendev",
  "description": "Adds a Mailbox item that can be used to send and receive mail. Includes multiple states to show you if you have items waiting for you and if your mailbox is full.",
  "needs": [
-  "AbstractContainerMenu.stillValid()"
+  "BlockEntity.getMaxStackSize()"
  ],
  "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "aps-fabric-26.3-1.2.1.jar",
   "published": "2026-10-03"
  },

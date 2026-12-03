@@ -9,19 +9,14 @@
  "author": "At0m_W",
  "description": "This mod adds the possibility to grab villager, easy transportation no more boat or minecart.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.npc.VillagerModel",
-  "net.minecraft.client.renderer.entity.state.VillagerRenderState",
-  "PlayerModel.leftArm",
-  "PlayerModel.rightArm",
-  "HumanoidRenderState.ageInTicks"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "grabvillager-1.0.13-26.3.jar",
   "published": "2026-11-20"
  },
@@ -54,5 +49,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 0
 }

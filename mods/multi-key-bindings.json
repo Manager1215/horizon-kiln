@@ -11,9 +11,6 @@
  "needs": [
   "an access widener",
   "Mixin: 7 points inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.screens.options.controls.KeyBindsList.CategoryEntry",
   "KeyMapping.get()",
   "Options.autoJump()",
   "Options.debugKeys",
@@ -25,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "multi-key-bindings-1.4.1+26.3.jar",
   "published": "2026-11-16"
  },
@@ -57,5 +54,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 8
+ "lacks": 5
 }

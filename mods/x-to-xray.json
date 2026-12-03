@@ -9,16 +9,15 @@
  "author": "1_st_Cat",
  "description": "An Powerfull Xray Mod That Allows You To See Ores And More By Pressing X! [Requires Serverside!]",
  "needs": [
-  "net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents",
   "net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents.Init",
-  "Minecraft.levelRenderer"
+  "ClientLoginConnectionEvents.INIT"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "xtoxray-2026.32.jar",
   "published": "2026-11-14"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 2
 }

@@ -11,23 +11,22 @@
  "needs": [
   "an access widener",
   "Mixin: 7 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
   "net.minecraft.client.renderer.entity.SnowGolemRenderer",
   "VegetationPlacements.PATCH_PUMPKIN",
   "BlockTags.SNOW_GOLEM_IMMUNE_TO",
   "EntityType.Builder.immuneTo()",
   "IronGolem.setPlayerCreated()",
-  "SnowGolem.is()",
-  "Equippable.Builder.setCameraOverlay()",
-  "Equippable.Builder.setSwappable()",
-  "BlockBehaviour.Properties.mapColor()"
+  "SnowGolem.createAttributes()",
+  "SnowGolem.dropFromShearingLootTable()",
+  "SnowGolem.setPumpkin()",
+  "Equippable.Builder.setCameraOverlay()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "WhitePumpkins-fabric-26.3-1.4.0.jar",
   "published": "2026-11-09"
  },
@@ -61,5 +60,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; generates in the world"
  },
- "lacks": 10
+ "lacks": 9
 }

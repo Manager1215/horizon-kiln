@@ -10,11 +10,11 @@
  "description": "Auto-deploy your elytra when you use a Lunge spear mid-jump for even smoother movement tech.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (32 classes, 57 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (32 classes, 58 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lunge-launch-2.2.0.jar",
   "published": "2026-09-15"
  },

@@ -9,25 +9,19 @@
  "author": "CrepsMan",
  "description": "The Ultimate Furnace Mod adds a fuel-free, solar-powered furnace that levels up to smelt faster and store more energy. At night, it uses stored power. The mod also adds the Copper Plate Block, which reacts to temperature.",
  "needs": [
-  "net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.TabInfo",
-  "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory",
-  "net.minecraft.world.level.block.FrostedIceBlock",
   "AbstractFurnaceScreen.<init>()",
   "EnchantmentTags.PREVENTS_ICE_MELTING",
   "AbstractFurnaceMenu.<init>()",
-  "RecipeBookCategories.FURNACE_BLOCKS",
-  "RecipeBookCategories.FURNACE_FOOD",
-  "RecipeBookCategories.FURNACE_MISC",
-  "RecipePropertySet.FURNACE_INPUT",
+  "FrostedIceBlock.AGE",
   "IceBlock.meltsInto()",
   "PowderSnowBlock.canEntityWalkOnPowderSnow()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ultimate_furnace-fabric-1.4.0+mc26.3.jar",
   "published": "2026-11-26"
  },
@@ -60,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 12
+ "lacks": 6
 }

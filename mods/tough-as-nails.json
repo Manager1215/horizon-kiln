@@ -11,15 +11,11 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
   "Hud.extractTextureOverlay()",
-  "BiomeColors.getAverageFoliageColor()",
   "Entity.showVehicleHealth()",
+  "Player.setClimateClemencyGranted()",
   "FoodData.tickTimer",
-  "ItemUtils.startUsingInstantly()",
   "PlacementInfo.create()",
-  "Level.recipeAccess()",
   "LayeredCauldronBlock.lowerFillLevel()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -27,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ToughAsNails-fabric-26.3-21.11.0.17.jar",
   "published": "2026-11-25"
  },
@@ -52,5 +48,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own; generates in the world"
  },
- "lacks": 10
+ "lacks": 6
 }

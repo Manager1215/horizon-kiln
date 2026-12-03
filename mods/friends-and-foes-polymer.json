@@ -11,19 +11,15 @@
  "needs": [
   "Mixin: 6 points inside the game's methods",
   "net.fabricmc.fabric.impl.object.builder.FabricEntityDataRegistryImpl",
-  "Registry.addAlias()",
   "SynchedEntityData.DataValue.create()",
-  "AttributeInstance.<init>()",
-  "AbstractIllager.getArmPose()",
-  "Villager.getUnhappyCounter()",
-  "MapDecorationTypes.RED_X"
+  "AttributeInstance.<init>()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "friends-and-foes-patch-5.0.4-0+26.3.jar",
   "published": "2026-11-04"
  },
@@ -56,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 7
+ "lacks": 3
 }

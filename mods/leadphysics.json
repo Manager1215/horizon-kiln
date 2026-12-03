@@ -9,10 +9,6 @@
  "author": "manukq_",
  "description": "Physical lead simulation with configurable rendering and collisions. Not changes vanilla lead physics.",
  "needs": [
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "EntityRenderState.leashStates",
   "RenderTypes.leash()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -20,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "LeadPhysics-1.0.0.jar",
   "published": "2026-10-05"
  },
@@ -54,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 1
 }

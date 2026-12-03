@@ -9,7 +9,6 @@
  "author": "PrimordialMoros",
  "description": "A lightweight arena management mod/plugin",
  "needs": [
-  "ServerPlayer.gameMode",
   "ServerPlayer.get()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "gaia-fabric-mc26.3-2.0.13.jar",
   "published": "2026-09-28"
  },
@@ -42,5 +41,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

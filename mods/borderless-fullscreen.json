@@ -11,23 +11,29 @@
  "needs": [
   "an access widener",
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.sdl.SDLHints",
   "org.lwjgl.sdl.SDLKeycode",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_DisplayMode",
   "org.lwjgl.sdl.SDL_Rect",
-  "org.lwjgl.system.MemoryStack",
   "Window.updateFullscreenIfChanged()",
-  "OptionInstance.<init>()"
+  "SDLVideo.SDL_GetCurrentDisplayMode()",
+  "SDLVideo.SDL_GetDesktopDisplayMode()",
+  "SDLVideo.SDL_GetDisplayBounds()",
+  "SDLVideo.SDL_GetDisplayName()",
+  "SDLVideo.SDL_GetDisplays()",
+  "SDLVideo.SDL_GetFullscreenDisplayModes()",
+  "SDLVideo.SDL_GetPrimaryDisplay()",
+  "SDLVideo.SDL_GetWindowPosition()",
+  "SDLVideo.SDL_GetWindowSize()",
+  "SDLVideo.SDL_SetWindowFullscreenMode()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BorderlessFullscreen-v2.5.1-mc26.3.jar",
   "published": "2026-10-01"
  },
@@ -51,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 10
+ "lacks": 16
 }

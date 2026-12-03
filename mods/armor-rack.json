@@ -10,19 +10,8 @@
  "description": "An upgraded armor stand that stores armor like a shulker box",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry",
-  "net.minecraft.client.model.object.armorstand.ArmorStandArmorModel",
-  "net.minecraft.client.renderer.entity.ArmorStandRenderer",
-  "net.minecraft.client.renderer.entity.state.ArmorStandRenderState",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
   "net.minecraft.world.entity.decoration.ArmorStand.ArmorStandPose",
-  "net.minecraft.world.item.ArmorStandItem",
-  "Minecraft.getEntityRenderDispatcher()",
-  "ModelPart.getExtentsForGui()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderDispatcher.getRenderer()",
-  "DefaultedRegistry.addAlias()",
-  "EquipmentSlot.STREAM_CODEC",
+  "ArmorStandRenderer.extractRenderState()",
   "ArmorStand.getArmorStandPose()",
   "ArmorStand.isSmall()",
   "ArmorStand.showArms()",
@@ -35,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "armorrack-2.0.1+mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -69,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 8
 }

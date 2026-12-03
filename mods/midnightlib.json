@@ -9,35 +9,20 @@
  "author": "Motschen",
  "description": "Common library providing a lightweight configuration system",
  "needs": [
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.components.tabs.MenuTabBar.Builder",
   "org.lwjgl.sdl.SDLDialog",
   "org.lwjgl.sdl.SDL_DialogFileCallbackI",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.system.Pointer",
-  "MultiLineTextWidget.extractRenderState()",
-  "MultiLineTextWidget.getWidth()",
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setMaxWidth()",
-  "MultiLineTextWidget.setTooltip()",
-  "MultiLineTextWidget.setX()",
-  "MultiLineTextWidget.setY()",
-  "MenuTabBar.builder()",
-  "TabManager.getCurrentTab()",
-  "TabNavigationBar.arrangeElements()",
-  "TabNavigationBar.selectTab()",
-  "Screen.INWORLD_FOOTER_SEPARATOR"
+  "MemoryStack.UTF8()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "midnightlib-fabric-1.10.0+26.3.jar",
   "published": "2026-10-14"
  },
@@ -69,5 +54,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 22
+ "lacks": 7
 }

@@ -9,18 +9,16 @@
  "author": "peterwolfpl",
  "description": "Water World - Atolls is an immersive Minecraft mod (Fabric) that breathes life into ocean biomes by introducing procedurally generated Atoll structures, complete with custom villager AI behaviors, dynamic fishing, and unique blocks to ease water buildin",
  "needs": [
-  "Villager.setVillagerXp()",
   "AbstractBoat.setPaddleState()",
-  "Blocks.CUT_COPPER",
-  "Blocks.CUT_COPPER_SLAB",
-  "LadderBlock.FACING"
+  "StructurePiece.createChest()",
+  "StructurePiece.setOrientation()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "water-world-atoll-1.0.6.jar",
   "published": "2026-09-18"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 5
+ "lacks": 3
 }

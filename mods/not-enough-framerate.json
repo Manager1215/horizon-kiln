@@ -9,18 +9,14 @@
  "author": "Thedustbuster",
  "description": "A small mod that increases Minecraft's FPS limit limit to 1000",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "FramerateLimitTracker.setFramerateLimit()",
-  "Minecraft.getFramerateLimitTracker()",
-  "OptionInstance.<init>()",
-  "OptionInstance.IntRange.xmap()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "not-enough-fps-26.3-1.1.2.jar",
   "published": "2026-10-17"
  },
@@ -43,5 +39,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 0
 }

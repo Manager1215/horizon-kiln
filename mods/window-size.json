@@ -10,22 +10,18 @@
  "description": "Permanently modify the Minecraft game's (non-fullscreen) window size without having to edit options.txt!",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "org.lwjgl.sdl.SDLVideo",
-  "VideoMode.getHeight()",
-  "VideoMode.getWidth()",
-  "OptionInstance.<init>()",
   "Options.overrideHeight",
   "Options.overrideWidth",
-  "OptionsList.addBig()",
-  "LevelStorageSource.LevelStorageAccess.getLevelDirectory()"
+  "VideoSettingsScreen.windowsize$onResolutionChange()",
+  "LevelStorageSource.LevelStorageAccess.getLevelDirectory()",
+  "SDLVideo.SDL_SetWindowSize()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "windowsize-fabric-2.0.0+26.3.jar",
   "published": "2026-09-17"
  },
@@ -56,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 9
+ "lacks": 5
 }

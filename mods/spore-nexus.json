@@ -9,16 +9,15 @@
  "author": "Okamiz",
  "description": "The mod focuses on offering an organic, mushroom-based method of gathering resources while adding depth and variety to the farming gameplay experience.",
  "needs": [
-  "BlockEntityRenderer.extractRenderState()",
   "Item.Properties.arch$tab()",
-  "Mirror.mirror()"
+  "CropBlock.asBlock()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sporenexus-fabric-1.1-26.3.jar",
   "published": "2026-10-23"
  },
@@ -35,5 +34,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 3
+ "lacks": 2
 }

@@ -11,15 +11,12 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
   "net.minecraft.client.gui.components.SubtitleOverlay",
   "net.minecraft.client.gui.contextualbar.LocatorBar",
   "net.minecraft.client.waypoints.ClientWaypointManager",
+  "PlayerFaceExtractor.extractRenderState()",
   "ClientPacketListener.getWaypointManager()",
-  "PlayerInfo.<init>()",
-  "GameRenderer.mainCamera()",
   "TrackedWaypoint.empty()",
-  "TrackedWaypoint.icon()",
   "TrackedWaypoint.id()",
   "TrackedWaypoint.setPosition()",
   "TrackedWaypoint.yawAngleToCamera()"
@@ -29,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "talking-huds-1.0.2+26.3+fabric.jar",
   "published": "2026-11-19"
  },
@@ -64,5 +61,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 12
+ "lacks": 9
 }

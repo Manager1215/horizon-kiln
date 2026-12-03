@@ -10,29 +10,8 @@
  "description": "Give your friends and your pets a second chance at life!",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.rightArm",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.PLAYER",
-  "ModelLayers.PLAYER_SLIM",
-  "ModelPart.visible",
   "PlayerModel.setupAnim()",
   "MultiPlayerGameMode.releaseUsingItem()",
-  "EntityRendererProvider.Context.getModelSet()",
-  "AvatarRenderState.getData()",
-  "AvatarRenderState.isInvisible",
-  "LivingEntityRenderState.getData()",
-  "LivingEntityRenderState.isDiscrete",
-  "LivingEntityRenderState.nameTag",
-  "LivingEntityRenderState.nameTagAttachment",
-  "LivingEntityRenderState.scoreText",
-  "LivingEntityRenderState.setData()",
-  "NeutralMob.getPersistentAngerTarget()",
-  "NeutralMob.stopBeingAngry()",
-  "OwnableEntity.getOwnerReference()",
   "TamableAnimal.wantsToAttack()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -40,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "re-downed-1.0.2+26.3.jar",
   "published": "2026-11-23"
  },
@@ -74,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 24
+ "lacks": 3
 }

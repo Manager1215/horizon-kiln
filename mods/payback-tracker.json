@@ -10,11 +10,11 @@
  "description": "Client-side mod that highlights player nametags in red after they kill you",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (31 classes, 39 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (31 classes, 39 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "grudge-tracker-1.2.1.jar",
   "published": "2026-09-15"
  },

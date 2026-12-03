@@ -9,7 +9,6 @@
  "author": "Freef",
  "description": "Adds the entire CPDV translation of the Bible as an item.",
  "needs": [
-  "net.minecraft.world.entity.ConversionParams.AfterConversion",
   "ConversionParams.single()",
   "CamelHusk.convertTo()",
   "AbstractHorse.convertTo()",
@@ -24,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "freefbible-FABRIC-26.3-1.0.0.jar",
   "published": "2026-11-14"
  },
@@ -57,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 8
 }

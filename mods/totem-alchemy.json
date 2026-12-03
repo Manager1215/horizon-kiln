@@ -10,20 +10,16 @@
  "description": "Discover multi-effect potions, research ingredients, manage cauldron heat, and turn everyday materials into gunpowder and new drinks.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.world.item.SnowballItem",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
+  "Animal.canAgeUp()",
   "Foods.HONEY_BOTTLE",
-  "ItemUtils.startUsingInstantly()",
-  "RecipePropertySet.create()",
-  "Level.recipeAccess()",
-  "BrewingStandBlockEntity.getItem()"
+  "RecipePropertySet.create()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "totem-alchemy-0.1.53.jar",
   "published": "2026-09-18"
  },
@@ -57,5 +53,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 3
 }

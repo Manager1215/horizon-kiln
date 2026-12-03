@@ -9,21 +9,17 @@
  "author": "PatchNote",
  "description": "Get realtime feedback for your attribute swaps",
  "needs": [
-  "net.minecraft.client.gui.render.GuiItemAtlas.SlotView",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "BlendFunction.TRANSLUCENT",
-  "GuiGraphicsExtractor.fill()",
-  "RenderPipelines.GUI",
-  "RenderPipelines.GUI_INVERT",
-  "Player.isMobilityRestricted()"
+  "GuiItemRenderState.pose()",
+  "GuiItemRenderState.scissorArea()",
+  "GuiItemRenderState.x()",
+  "GuiItemRenderState.y()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "visual-swap-v1.2.0+mc-26.3.jar",
   "published": "2026-09-25"
  },
@@ -57,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 4
 }

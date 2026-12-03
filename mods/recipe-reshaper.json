@@ -10,7 +10,6 @@
  "description": "Dynamically replaces whole categories of recipes with (subjectively) improved ones. Data driven.",
  "needs": [
   "an access widener",
-  "net.minecraft.server.ReloadableServerRegistries.LoadResult",
   "net.minecraft.util.ExtraCodecs.StrictUnboundedMapCodec",
   "ExtraCodecs.strictUnboundedMap()"
  ],
@@ -19,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "recipe_reshaper-1.11.0+MC26.3.x.jar",
   "published": "2026-09-27"
  },
@@ -50,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

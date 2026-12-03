@@ -11,38 +11,15 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "QuadInstance.setLightCoords()",
-  "VertexConsumer.putBakedQuad()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "BlendFunction.LIGHTNING",
-  "BlendFunction.TRANSLUCENT",
-  "DepthStencilState.DEFAULT",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.PLAYER",
-  "ModelLayers.PLAYER_SLIM",
   "PlayerModel.setupAnim()",
-  "ModelBlockRenderer.tesselateBlock()",
-  "AvatarRenderState.ageInTicks",
-  "RenderTypes.cutoutMovingBlock()",
-  "RenderTypes.entityTranslucent()",
-  "RenderTypes.entityTranslucentEmissive()",
-  "RenderTypes.solidMovingBlock()",
-  "RenderTypes.translucentMovingBlock()",
-  "PictureInPictureRenderState.getBounds()",
-  "StreamCodec.composite()",
-  "ServerPlayer.setExperienceLevels()",
-  "ServerPlayer.setExperiencePoints()"
+  "ModelBlockRenderer.tesselateBlock()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "graveless-fabric-26.3-1.4.3.jar",
   "published": "2026-11-06"
  },
@@ -76,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 25
+ "lacks": 2
 }

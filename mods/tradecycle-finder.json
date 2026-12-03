@@ -1,0 +1,50 @@
+{
+ "id": "tradecycle-finder",
+ "name": "Tradecycle Finder",
+ "version": "1.5.0+mc26.3",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/tradecycle-finder",
+ "author": "Aleyz",
+ "description": "Automatically cycles TradeCycle librarian offers until the selected enchanted book, level, and optional emerald-price condition appears.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (36 classes, 68 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "file": "tradecycle-finder-1.5.0-mc26.3.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

@@ -9,20 +9,16 @@
  "author": "EnotikSergo",
  "description": "Keeps track of the many embarrassing times you died",
  "needs": [
-  "net.minecraft.client.gui.screens.achievement.StatsScreen",
   "org.apache.commons.codec.digest.DigestUtils",
-  "FabricRegistryBuilder.create()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "MultiPlayerGameMode.handleCreativeModeItemDrop()",
-  "ByteBufCodecs.TRUSTED_COMPOUND_TAG",
-  "ServerPlayer.setExperienceLevels()"
+  "ByteBufCodecs.TRUSTED_COMPOUND_TAG"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "deathlog-0.4.4.jar",
   "published": "2026-11-02"
  },
@@ -56,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 7
+ "lacks": 3
 }

@@ -9,17 +9,14 @@
  "author": "Bogdan_Tokarev",
  "description": "Helps to find structures. (Сompatible with mods)",
  "needs": [
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
-  "GameRenderer.mainCamera()",
   "StructureManager.startsForStructure()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "structure-finder-26.3-universal-modern-1.7.0.jar",
   "published": "2026-11-27"
  },
@@ -52,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 4
+ "lacks": 1
 }

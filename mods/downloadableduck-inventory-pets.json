@@ -11,13 +11,9 @@
  "needs": [
   "an access widener",
   "net.minecraft.client.model.animal.feline.AdultCatModel",
-  "CubeDeformation.NONE",
-  "LayerDefinition.create()",
-  "EntityTypes.GLOW_SQUID",
   "WalkAnimationState.setSpeed()",
   "Chicken.setVariant()",
   "Fox.setVariant()",
-  "VillagerData.withType()",
   "VillagerData.withType()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -25,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "inventory_pets-fabric-0.5.3-26.3.jar",
   "published": "2026-09-15"
  },
@@ -57,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 9
+ "lacks": 5
 }

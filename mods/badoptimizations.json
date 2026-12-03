@@ -13,10 +13,8 @@
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.core.registries.ClientRegistries",
   "net.minecraft.client.gui.components.debug.DebugGroups",
-  "net.minecraft.client.renderer.EndFlashState",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
   "DebugScreenDisplayer.addToGroup()",
-  "ClientLevel.endFlashState()",
   "Registry.register()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -24,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BadOptimizations-3.0.1-26.1-4.jar",
   "published": "2026-11-28"
  },
@@ -46,5 +44,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 7
+ "lacks": 5
 }

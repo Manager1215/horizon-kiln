@@ -9,7 +9,6 @@
  "author": "dennis.thegamer96",
  "description": "Tracks your entity kills during gameplay sessions and displays live statistics via a configurable in-game HUD overlay.",
  "needs": [
-  "EntityTypes.GLOW_SQUID",
   "ItemStack.is()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "killstats-fabric-1.1.1+mc26.3.jar",
   "published": "2026-09-27"
  },
@@ -50,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

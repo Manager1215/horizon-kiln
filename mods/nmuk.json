@@ -10,15 +10,14 @@
  "description": "Allows you to add alternative key combinations to every key binding!",
  "needs": [
   "an access widener",
-  "Mixin: 2 points inside the game's methods",
-  "KeyBindsList.refreshEntries()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "nmuk-1.2.5+mc26.3.jar",
   "published": "2026-11-15"
  },
@@ -37,5 +36,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 0
 }

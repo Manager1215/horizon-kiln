@@ -12,16 +12,14 @@
   "Mixin: 5 points inside the game's methods",
   "net.minecraft.client.gui.components.SubtitleOverlay",
   "net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "net.minecraft.client.renderer.state.gui.TiledBlitRenderState",
-  "net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState"
+  "net.minecraft.client.renderer.state.gui.TiledBlitRenderState"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hudmanager-4.1.1.jar",
   "published": "2026-10-22"
  },
@@ -52,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 5
+ "lacks": 3
 }

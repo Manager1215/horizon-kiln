@@ -10,16 +10,15 @@
  "description": "Herds just start to panic when a member panics",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.world.entity.ai.goal.FleeSunGoal",
-  "net.minecraft.world.entity.ai.goal.RestrictSunGoal",
-  "net.minecraft.world.entity.ai.util.GoalUtils"
+  "net.minecraft.world.entity.ai.util.GoalUtils",
+  "FleeSunGoal.setWantedPos()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "herdspanic-fabric-1.1.0+26.3.jar",
   "published": "2026-11-15"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

@@ -10,25 +10,15 @@
  "description": "Gives the advancements screen a new look",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.screens.advancements.AdvancementTab",
-  "net.minecraft.client.gui.screens.advancements.AdvancementsScreen",
-  "VertexConsumer.addVertexWith2DPose()",
-  "GuiGraphicsExtractor.scissorStack",
-  "TextureSetup.noTexture()",
-  "AdvancementWidget.extractConnectivity()",
-  "AdvancementWidget.extractHover()",
-  "AdvancementWidget.extractRenderState()",
-  "AdvancementWidget.isMouseOver()",
-  "RenderPipelines.GUI",
-  "GuiRenderState.addGuiElement()",
-  "GuiRenderState.nextStratum()"
+  "AdvancementTab.canScrollHorizontally()",
+  "AdvancementTab.canScrollVertically()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RefreshedAdvancements-1.1+26.3.jar",
   "published": "2026-10-26"
  },
@@ -61,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 12
+ "lacks": 2
 }

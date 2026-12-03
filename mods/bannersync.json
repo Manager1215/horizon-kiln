@@ -9,27 +9,16 @@
  "author": "ZN9IK",
  "description": "BannerSync is a simple mod quality of life mod that keeps your shield perfectly synchronized with your banner.",
  "needs": [
-  "net.minecraft.client.model.Model.Simple",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.blockentity.BannerRenderer",
-  "net.minecraft.client.renderer.special.ShieldSpecialRenderer",
-  "PartPose.ZERO",
-  "LayerDefinition.bakeRoot()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
   "Sheets.SHIELD_BASE",
   "Sheets.SHIELD_BASE_NO_PATTERN",
-  "SubmitNodeCollector.submitModel()",
-  "RenderTypes.entitySolidGlint()",
-  "RenderTypes.patternedShieldGlint()"
+  "RenderTypes.entitySolidGlint()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bannersync-1.0.2.jar",
   "published": "2026-11-24"
  },
@@ -51,5 +40,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes"
  },
- "lacks": 14
+ "lacks": 3
 }

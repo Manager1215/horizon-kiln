@@ -9,20 +9,21 @@
  "author": "toml",
  "description": "A client-side auto-fishing mod.",
  "needs": [
-  "OptionsList.addHeader()",
   "OptionsList.addSmall()",
   "ConfirmLinkScreen.<init>()",
-  "Util.OS.openUri()",
-  "Villager.isTrading()",
-  "MerchantMenu.setSelectionHint()",
-  "MerchantMenu.tryMoveItems()"
+  "ConfirmLinkScreen.callback",
+  "ConfirmLinkScreen.copyToClipboard()",
+  "ConfirmLinkScreen.noButtonComponent",
+  "ConfirmLinkScreen.yesButton",
+  "ConfirmLinkScreen.yesButtonComponent",
+  "Util.OS.openUri()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "autofishbox-26.x-1.0.6.jar",
   "published": "2026-09-16"
  },
@@ -56,5 +57,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 7
+ "lacks": 8
 }

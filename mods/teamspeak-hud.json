@@ -10,11 +10,11 @@
  "description": "TeamSpeak Integration is a lightweight Fabric mod that connects to your local TeamSpeak 3 client and shows a small HUD overlay listing everyone currently in your TeamSpeak channel including who's talking, muted, or away.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (50 classes, 110 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (50 classes, 118 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "teamspeak-hud-1.2.0+26.3.jar",
   "published": "2026-12-01"
  },

@@ -10,8 +10,7 @@
  "description": "Makes mobs rarely spawn with buffs and drop rewards based on how strong they are",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.world.entity.monster.spider.Spider.SpiderEffectsGroupData",
-  "Util.getRandomSafe()",
+  "LivingEntity.lastHurtByPlayerMemoryTime",
   "AttributeInstance.addOrReplacePermanentModifier()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -19,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "smbs-fabric-1.2.0+26.3.jar",
   "published": "2026-11-05"
  },
@@ -53,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 3
+ "lacks": 2
 }

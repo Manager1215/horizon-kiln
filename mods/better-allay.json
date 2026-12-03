@@ -10,6 +10,7 @@
  "description": "Customize how allay differentiates between potions and tipped arrows. Optionally can make allays pick up items even when mob griefing is off and set time for how long allay likes noteblock.",
  "needs": [
   "net.minecraft.world.entity.animal.allay.AllayAi",
+  "PathfinderMob.getPickupReach()",
   "MemoryModuleType.LIKED_NOTEBLOCK_COOLDOWN_TICKS",
   "MemoryModuleType.LIKED_NOTEBLOCK_POSITION"
  ],
@@ -18,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "betterallay-FABRIC-1.6.0-26.3.jar",
   "published": "2026-11-09"
  },
@@ -50,5 +51,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes"
  },
- "lacks": 3
+ "lacks": 4
 }

@@ -9,13 +9,7 @@
  "author": "Wyvest",
  "description": "Well-rounded client-side optimization mod, works with Sodium + all other mods. Extremely compatible Vulkan backend for 1.21.11-26.1.2. By Polyfrost, best with OneClient.",
  "needs": [
-  "com.mojang.renderpearl.api.device.BackendCreationException",
-  "com.mojang.renderpearl.backend.vulkan.VulkanBackend",
-  "com.mojang.renderpearl.frontend.FrontendRenderPipeline",
-  "net.minecraft.client.gui.components.ImageWidget",
-  "net.minecraft.client.gui.screens.AlertScreen",
   "org.lwjgl.PointerBuffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.vulkan.EXTFullScreenExclusive",
   "org.lwjgl.vulkan.KHRSynchronization2",
   "org.lwjgl.vulkan.VK10",
@@ -49,14 +43,17 @@
   "org.lwjgl.vulkan.VkSurfaceFullScreenExclusiveInfoEXT",
   "org.lwjgl.vulkan.VkSwapchainCreateInfoKHR",
   "org.lwjgl.vulkan.VkTimelineSemaphoreSubmitInfo",
-  "and 4 more"
+  "VulkanBackend.checkBackendAvailable()",
+  "VulkanDevice.vkDevice()",
+  "CommonComponents.joinLines()",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "polydium-1.4.30+26.3.jar",
   "published": "2026-12-03"
  },
@@ -93,5 +90,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 44
+ "lacks": 38
 }

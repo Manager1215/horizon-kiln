@@ -11,18 +11,16 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "com.mojang.blaze3d.audio.SoundBuffer",
-  "ChatComponent.isChatFocused()",
-  "ChatComponent.refreshTrimmedMessages()",
-  "GuiMessageTag.systemSinglePlayer()",
-  "WeighedSoundEvents.addSound()"
+  "GuiGraphicsExtractor.ScissorStack.stack",
+  "SDLMouse.SDL_BUTTON_X1MASK",
+  "SDLMouse.SDL_BUTTON_X2MASK"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pridge-1.1.9+26.3.jar",
   "published": "2026-10-29"
  },
@@ -54,5 +52,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 3
 }

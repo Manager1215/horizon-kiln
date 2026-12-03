@@ -9,21 +9,14 @@
  "author": "sal-fish",
  "description": "This mod lets you edit custom set effects through a visual GUI with intuitive operations.",
  "needs": [
-  "an access widener",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setValue()",
-  "Language.inject()",
-  "Entity.is()",
-  "AttributeInstance.getModifiers()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "visual-set-edit-26.3-1.0.0.0-fabric26.3.jar",
   "published": "2026-10-17"
  },
@@ -56,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 7
+ "lacks": 0
 }

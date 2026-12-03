@@ -10,15 +10,14 @@
  "description": "In-game music player with plugin-based multiple music sources and server-synced playback. 游戏内音乐播放器，支持安装多个插件音源，支持服务器同步点歌。",
  "needs": [
   "org.lwjgl.openal.AL10",
-  "org.lwjgl.openal.ALC10",
-  "Button.narrationPriority()"
+  "org.lwjgl.openal.ALC10"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "moemusic-fabric-1.5.1+26.3.jar",
   "published": "2026-09-17"
  },
@@ -54,5 +53,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 2
 }

@@ -10,12 +10,15 @@
  "description": "Beautiful tree-specific falling leaves with branches, acorns, cones, and more.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.particle.FallingLeavesParticle",
-  "net.minecraft.world.level.BlockCollisions",
   "net.minecraft.world.phys.shapes.EntityCollisionContext.Empty",
-  "TextureAtlas.LOCATION_PARTICLES",
-  "TextureAtlas.missingSprite()",
-  "Entity.collideWithShapes()",
+  "FallingLeavesParticle.flowAway",
+  "FallingLeavesParticle.rotSpeed",
+  "FallingLeavesParticle.spinAcceleration",
+  "FallingLeavesParticle.swirl",
+  "FallingLeavesParticle.swirlPeriod",
+  "FallingLeavesParticle.windBig",
+  "FallingLeavesParticle.xaFlowScale",
+  "FallingLeavesParticle.zaFlowScale",
   "Level.getClientLeafTintColor()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -23,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fallingleavesplus-v26.3.2-mc26.3.x+fabric.jar",
   "published": "2026-09-26"
  },
@@ -57,5 +60,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 7
+ "lacks": 10
 }

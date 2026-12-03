@@ -9,15 +9,14 @@
  "author": "knoppid",
  "description": "This mod adds a new \"Express Minecart\".\nA fuel-driven, player-controlled minecart, with player-controlled turns at junctions.",
  "needs": [
-  "ServerPlayer.getLastClientInput()",
-  "Minecart.getRemovalReason()"
+  "ServerPlayer.getLastClientInput()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "interbiome_express-1.0.1.jar",
   "published": "2026-11-09"
  },
@@ -50,5 +49,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 1
 }

@@ -9,17 +9,14 @@
  "author": "shiri47s",
  "description": "It is a supplementary mod and provides several complementary equipment.",
  "needs": [
-  "net.minecraft.client.renderer.fog.FogData",
-  "SoundEvents.ARMOR_EQUIP_CHAIN",
-  "BlockTags.INCORRECT_FOR_GOLD_TOOL",
-  "GameEvent.ITEM_INTERACT_FINISH"
+  "Item.hurtEnemy()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SupplementalTools-3.1.1+26.3-fabric.jar",
   "published": "2026-10-01"
  },
@@ -53,5 +50,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 4
+ "lacks": 1
 }

@@ -10,11 +10,11 @@
  "description": "This mod adds rice and rice-related food in a vanilla, survival ready way.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (79 classes, 103 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (79 classes, 108 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "vanillarice-v0.1.8-mc26.3.jar",
   "published": "2026-09-15"
  },

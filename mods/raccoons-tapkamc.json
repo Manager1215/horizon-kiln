@@ -9,41 +9,25 @@
  "author": "TapkaMC",
  "description": "Hide your snacks. The raccoons are here.",
  "needs": [
-  "net.minecraft.world.entity.ai.goal.OpenDoorGoal",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.rightArm",
   "BlockEntityRenderState.addGeckolibData()",
   "BlockEntityRenderState.getOrDefaultGeckolibData()",
-  "AvatarRenderState.ageInTicks",
-  "AvatarRenderState.mainArm",
-  "RenderTypes.entityTranslucent()",
-  "RenderTypes.eyes()",
+  "LivingEntityRenderState.getOrDefaultGeckolibData()",
   "SoundEvents.CAT_PURR_BABY",
   "BiomeTags.IS_SAVANNA",
   "BiomeTags.SPAWNS_SNOW_FOXES",
-  "TamableAnimal.getOwnerReference()",
-  "TamableAnimal.setOwnerReference()",
+  "TamableAnimal.feed()",
+  "TamableAnimal.stopTriggeredAnim()",
+  "TamableAnimal.triggerAnim()",
   "MoveControl.setWait()",
-  "LookAtPlayerGoal.canContinueToUse()",
-  "RandomLookAroundGoal.canContinueToUse()",
   "GroundPathNavigation.setCanWalkOverFences()",
-  "Animal.checkAnimalSpawnRules()",
-  "CaveVines.BERRIES",
-  "BarrelBlockEntity.startOpen()",
-  "BarrelBlockEntity.stopOpen()",
-  "ChestBlockEntity.startOpen()",
-  "ChestBlockEntity.stopOpen()",
-  "HopperBlockEntity.addItem()"
+  "CaveVines.BERRIES"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "raccoons-1.5.0+mc26.3.jar",
   "published": "2026-12-01"
  },
@@ -77,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 28
+ "lacks": 12
 }

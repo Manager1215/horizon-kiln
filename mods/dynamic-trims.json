@@ -10,18 +10,15 @@
  "description": "Dynamically render Armor Trim patterns! Updated fork of Bawnorton's mod.",
  "needs": [
   "Mixin: 6 points inside the game's methods",
-  "net.minecraft.client.renderer.texture.atlas.SpriteSourceList",
   "net.minecraft.client.renderer.texture.atlas.SpriteSources",
-  "net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations",
-  "net.minecraft.client.resources.model.ClientItemInfoLoader",
-  "ItemStackRenderState.pickParticleMaterial()"
+  "net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dynamic-trims-26.3-fabric-build-2.jar",
   "published": "2026-10-03"
  },
@@ -53,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 5
+ "lacks": 2
 }

@@ -9,7 +9,6 @@
  "author": "Fayber",
  "description": "Allows ominous (and normal) trial vaults to be opened repeatedly with keys, plus configurable spawner cooldowns.",
  "needs": [
-  "net.minecraft.world.level.block.entity.vault.VaultBlockEntity.Server",
   "net.minecraft.world.level.block.entity.vault.VaultServerData"
  ],
  "roadmap": "Machines (0.4)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "unlimited-trial-vaults-1.0.9.jar",
   "published": "2026-10-10"
  },
@@ -50,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

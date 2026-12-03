@@ -9,16 +9,14 @@
  "author": "GallonEmilien",
  "description": "A mod that makes it possible for two players to ride one horse.",
  "needs": [
-  "AbstractHorse.calculateEntityAnimation()",
-  "AbstractHorse.shouldDiscardFriction()",
-  "AbstractHorse.tameWithName()"
+  "AbstractHorse.shouldDiscardFriction()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ridetogether-fabric-1.0.3-26.3.jar",
   "published": "2026-10-02"
  },
@@ -49,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

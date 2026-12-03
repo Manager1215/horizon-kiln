@@ -10,11 +10,11 @@
  "description": "My attempt at making trimmable Tools.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (7 classes, 3 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (7 classes, 3 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "goats_tool_trims.jar",
   "published": "2026-10-03"
  },

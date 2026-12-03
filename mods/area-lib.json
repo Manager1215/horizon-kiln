@@ -9,8 +9,6 @@
  "author": "Tomate0613",
  "description": "Library mod that allows for creating arbitrary areas",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "LevelRenderEvents.BEFORE_GIZMOS",
   "Minecraft.showDebugChat()",
   "HexColorArgument.ERROR_INVALID_HEX",
   "Identifier.ERROR_INVALID"
@@ -20,7 +18,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "area_lib-0.9.1+26.3.jar",
   "published": "2026-09-20"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 5
+ "lacks": 3
 }

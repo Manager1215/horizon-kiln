@@ -10,23 +10,22 @@
  "description": "The End update everyone wants",
  "needs": [
   "Mixin: 8 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.state.EnderDragonRenderState",
   "net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance",
   "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase",
   "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager",
-  "net.minecraft.world.level.dimension.end.EnderDragonFight",
   "RenderTypes.entityCutoutDissolve()",
-  "ServerLevel.getDragonFight()",
   "ServerLevel.getDragons()",
   "ServerLevel.getNearestPlayer()",
   "EnderDragon.createAttributes()",
   "EnderDragon.getFightOrigin()",
+  "EnderDragon.getPhaseManager()",
+  "EnderDragon.head",
   "Vex.setBoundOrigin()",
   "Vex.setLimitedLife()",
   "Vex.setOwner()",
-  "GameEvent.Context.of()",
+  "EnderDragonFight.init()",
+  "EnderDragonFight.tick()",
   "NoiseBasedChunkGenerator.stable()",
-  "NoiseGeneratorSettings.END",
   "RandomState.seed()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -34,7 +33,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "the-next-generation-1.0.2.jar",
   "published": "2026-10-01"
  },
@@ -67,5 +66,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 18
+ "lacks": 17
 }

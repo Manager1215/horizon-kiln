@@ -11,42 +11,18 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "net.minecraft.client.gui.components.debug.DebugScreenProfile",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.DynamicGpuData.Transform",
   "org.lwjgl.system.MemoryUtil",
-  "RenderSystem.assertOnRenderThread()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getSequentialBuffer()",
-  "SamplerCache.getClampToEdge()",
-  "SamplerCache.getSampler()",
-  "BufferBuilder.build()",
-  "MeshData.drawState()",
-  "MeshData.vertexBuffer()",
-  "GpuBuffer.slice()",
-  "GpuBuffer.slice()",
-  "BlendFunction.TRANSLUCENT",
-  "Camera.getCullFrustum()",
-  "Minecraft.levelExtractor",
-  "GameRenderer.lightmap()",
-  "GameRenderer.mainCamera()",
-  "Frustum.isVisible()",
-  "LevelExtractor.allChanged()",
-  "CameraRenderState.viewRotationMatrix",
-  "TextureAtlas.getTextureView()",
-  "ChunkTrackingView.isInViewDistance()",
-  "Block.hasDynamicShape()",
-  "FluidState.getValue()",
-  "FluidState.hasProperty()"
+  "RenderSystem.AutoStorageIndexBuffer.getBuffer()",
+  "RenderSystem.AutoStorageIndexBuffer.hasStorage()",
+  "RenderSystem.AutoStorageIndexBuffer.requestIndexCount()",
+  "ChunkTrackingView.isInViewDistance()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rustling_leaves-fabric-26.3-2.9.0.jar",
   "published": "2026-11-26"
  },
@@ -80,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 29
+ "lacks": 5
 }

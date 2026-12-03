@@ -13,16 +13,14 @@
   "net.minecraft.client.resources.sounds.SoundEventRegistration",
   "net.minecraft.client.resources.sounds.SoundEventRegistrationSerializer",
   "net.minecraft.client.sounds.SoundManager.Preparations",
-  "GameRenderer.mainCamera()",
-  "Sound.getType()",
-  "BlockState.getAppearance()"
+  "Sound.getType()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "TheSoundOfWalking-fabric-1.0.0+mc26.3.jar",
   "published": "2026-11-30"
  },
@@ -56,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 6
+ "lacks": 4
 }

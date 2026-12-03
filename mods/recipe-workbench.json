@@ -10,11 +10,11 @@
  "description": "A lightweight Fabric mod that adds custom crafting recipes with a single command.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (28 classes, 42 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (28 classes, 42 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "recipeworkbench-1.0.0.jar",
   "published": "2026-10-11"
  },

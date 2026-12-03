@@ -11,14 +11,15 @@
  "needs": [
   "an access widener",
   "SharedConstants.ILLEGAL_FILE_CHARACTERS",
-  "MultilineTextField.insertText()"
+  "ConfirmScreen.callback",
+  "ConfirmScreen.yesButton"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Notes-26.3-2.3.0-fabric.jar",
   "published": "2026-09-19"
  },
@@ -49,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 3
 }

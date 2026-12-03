@@ -10,11 +10,11 @@
  "description": "Fly using a Totem of Undying with modern, animated particle effects.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (12 classes, 21 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (12 classes, 21 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "totem_flight-2.0.0.jar",
   "published": "2026-10-30"
  },

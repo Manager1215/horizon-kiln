@@ -12,7 +12,6 @@
   "an access widener",
   "ServerChunkCache.isPositionTicking()",
   "ServerLevel.isSpawningMonsters()",
-  "EntityType.getSpawnAABB()",
   "EntityType.isAllowedInPeaceful()",
   "Mob.isMaxGroupSizeReached()",
   "Mob.removeWhenFarAway()",
@@ -29,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "scarecrowsterritory-1.1.12-fabric-mc26.3.jar",
   "published": "2026-09-18"
  },
@@ -64,5 +63,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 13
+ "lacks": 12
 }

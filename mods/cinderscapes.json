@@ -11,45 +11,26 @@
  "needs": [
   "an access widener",
   "Mixin: 16 points inside the game's methods",
-  "net.fabricmc.fabric.api.biome.v1.TheEndBiomes",
-  "net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback",
-  "net.fabricmc.fabric.api.event.registry.DynamicRegistryView",
   "net.fabricmc.fabric.impl.biome.TheEndBiomeData.Overrides",
-  "net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked",
-  "net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty",
-  "net.minecraft.client.renderer.texture.atlas.SpriteSourceList",
   "net.minecraft.core.CompositeDirection",
   "net.minecraft.core.CompositeDirection.Direction8",
   "net.minecraft.data.worldgen.features.NetherFeatures",
   "net.minecraft.util.datafix.fixes.ChunkHeightAndBiomeFix",
-  "net.minecraft.world.level.block.NetherrackBlock",
   "net.minecraft.world.level.levelgen.feature.ReplaceBlobsFeature",
-  "FabricCreativeModeTabOutput.insertAfter()",
   "DefaultItemComponentEvents.ModifyContext.modify()",
   "BiomeDefaultFeatures.addAncientDebris()",
   "NetherPlacements.SPRING_CLOSED_DOUBLE",
   "NetherPlacements.SPRING_DELTA",
   "OrePlacements.ORE_GOLD_DELTAS",
   "OrePlacements.ORE_QUARTZ_DELTAS",
-  "PlacementUtils.RANGE_8_8",
-  "PlacementUtils.register()",
-  "PlacementUtils.register()",
-  "Mob.checkMobSpawnRules()",
-  "Compostable.<init>()",
-  "Biome.BiomeBuilder.putAttributes()",
-  "BiomeGenerationSettings.Builder.addFeature()",
-  "Climate.parameters()",
-  "MobSpawnSettings.Builder.addSpawn()",
-  "BlockEntityType.addValidBlock()",
-  "BlockReplacement.replace()",
-  "OffsetPlacement.of()"
+  "PlacementUtils.register()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cinderscapes-6.2.0-alpha.1.jar",
   "published": "2026-11-22"
  },
@@ -88,5 +69,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 32
+ "lacks": 13
 }

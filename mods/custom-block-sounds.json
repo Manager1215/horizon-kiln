@@ -9,7 +9,6 @@
  "author": "Glam_Ardor",
  "description": "Resource-pack-driven block sound overrides: break, fall, hit, place, step and ambient (idle) sounds per blockstate, with volume, pitch, chance and condition settings in blockmap.json.",
  "needs": [
-  "ClientboundSoundPacket.getPitch()",
   "ClientboundSoundPacket.getSeed()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "customblocksounds-1.0.1+26.jar",
   "published": "2026-10-16"
  },
@@ -49,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

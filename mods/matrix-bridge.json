@@ -10,7 +10,6 @@
  "description": "Bridge Minecraft and Matrix chats together!",
  "needs": [
   "Advancement.name()",
-  "ChatType.CHAT",
   "UserWhiteList.isWhiteListed()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "matrix-bridge-26.3-1.5-BETA1.jar",
   "published": "2026-09-20"
  },
@@ -49,5 +48,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 2
 }

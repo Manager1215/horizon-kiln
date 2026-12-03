@@ -9,18 +9,14 @@
  "author": "TCD1234",
  "description": "Force any Aspect Ratio (4:3, 5:4, Custom) on any monitor for wider player models. Includes a built-in View Model editor",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "AvatarRenderState.mainArm",
-  "GameRenderState.levelRenderState",
-  "CameraRenderState.projectionMatrix",
-  "PlayerRenderState.avatarRenderState"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Rescale-1.1.0-26.3-fabric.jar",
   "published": "2026-09-24"
  },
@@ -54,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 0
 }

@@ -10,20 +10,12 @@
  "description": "A transparent proxy that ZSTD-compresses relayed client↔server traffic to cut public bandwidth by up to ~95% on high-repetition (Create / big modpack / FRP) servers — players notice nothing.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.screens.DirectJoinServerScreen",
-  "net.minecraft.client.gui.screens.WorldOptionsScreen",
   "net.minecraft.network.protocol.handshake.ClientIntentionPacket",
   "net.minecraft.network.protocol.login.custom.DiscardedQueryPayload",
   "net.minecraft.server.network.ServerHandshakePacketListenerImpl",
-  "EditBox.<init>()",
-  "ConnectScreen.startConnecting()",
-  "ServerSelectionList.OnlineServerEntry.getServerData()",
   "ServerList.get()",
   "ServerNameResolver.resolveAddress()",
   "LanServer.getMotd()",
-  "ByteBufCodecs.byteArray()",
-  "DedicatedServer.getPort()",
-  "DedicatedServer.isSingleplayer()",
   "DedicatedServer.setPort()",
   "DedicatedServerProperties.serverPort",
   "ServerGamePacketListenerImpl.getRemoteAddress()"
@@ -33,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "zstdnet-26.3-fabric-1.4.2-m2.10.jar",
   "published": "2026-11-07"
  },
@@ -66,5 +58,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 17
+ "lacks": 9
 }

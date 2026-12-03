@@ -9,39 +9,16 @@
  "author": "Luke100000",
  "description": "A fast, client-side 3D world map of the chunks you explore.",
  "needs": [
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
   "org.lwjgl.system.MemoryUtil",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putMat4f()",
-  "Std140Builder.putVec4()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getSequentialBuffer()",
-  "SamplerCache.getClampToEdge()",
-  "BufferBuilder.buildOrThrow()",
-  "ByteBufferBuilder.clear()",
-  "MeshData.vertexBuffer()",
-  "GpuBuffer.slice()",
-  "GpuBuffer.slice()",
-  "BindGroupLayout.builder()",
-  "ColorTargetState.DEFAULT",
-  "DepthStencilState.DEFAULT",
-  "VertexFormat.getVertexSize()",
-  "GuiGraphicsExtractor.blit()",
-  "Hud.toggle()",
-  "AvatarRenderer.isPlayerUpsideDown()",
-  "PictureInPictureRenderState.getBounds()",
-  "DynamicTexture.getTextureView()",
-  "FriendlyByteBuf.writeLongArray()",
-  "MapColor.id"
+  "PlayerFaceExtractor.extractRenderState()",
+  "FriendlyByteBuf.writeLongArray()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "immersive_worldmap-fabric-26.3-0.2.0.jar",
   "published": "2026-11-26"
  },
@@ -73,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 26
+ "lacks": 3
 }

@@ -11,24 +11,16 @@
  "needs": [
   "Mixin: 35 points inside the game's methods",
   "com.mojang.authlib.services.MinecraftServicesKeyInfo",
-  "com.mojang.authlib.services.MinecraftServicesSessionService",
   "com.mojang.blaze3d.platform.ClipboardManager",
   "com.mojang.text2speech.Narrator",
-  "net.minecraft.client.resources.SkinManager.1",
-  "net.minecraft.world.entity.player.PlayerEquipment",
-  "SamplerCache.getClampToEdge()",
-  "ClientMannequin.DEFAULT_SKIN",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.blurBeforeThisStratum()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "LocalPlayer.getSkin()"
+  "ClientMannequin.DEFAULT_SKIN"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SkyHUD-1.0.14+mc26.3.jar",
   "published": "2026-11-27"
  },
@@ -62,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 12
+ "lacks": 4
 }

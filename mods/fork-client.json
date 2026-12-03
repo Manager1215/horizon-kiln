@@ -9,33 +9,11 @@
  "author": "Mahidx7",
  "description": "The modern utility mod for Fabric with a customizable HUD, Click GUI, rendering, and QoL additions for Minecraft.",
  "needs": [
-  "com.mojang.blaze3d.framegraph.FrameGraphBuilder",
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
-  "net.minecraft.client.renderer.LevelTargetBundle",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "net.minecraft.client.renderer.PostChain.TargetBundle",
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putFloat()",
-  "RenderTarget.width",
-  "LevelRenderEvents.BEFORE_GIZMOS",
-  "Minecraft.getShaderManager()",
-  "ChatComponent.addPlayerMessage()",
-  "ChatComponent.addServerSystemMessage()",
   "ClientLevel.setTimeFromServer()",
-  "GameRenderer.mainCamera()",
-  "PostChain.MAIN_TARGET_ID",
-  "PostChain.addToFrame()",
-  "ShaderManager.getPostChain()",
-  "EntityRenderDispatcher.submit()",
-  "EntityRenderState.eyeHeight",
-  "EntityRenderState.x",
-  "EntityRenderState.y",
-  "EntityRenderState.z",
-  "LevelRenderState.entityRenderStates",
-  "LivingEntity.getLastHurtByPlayer()",
+  "LevelTargetBundle.MAIN_TARGET_ID",
   "LevelChunkSection.copy()",
-  "MapColor.id",
   "MapColor.Brightness.id"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -43,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fork-client-1.3.1+26.3.jar",
   "published": "2026-09-20"
  },
@@ -76,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 28
+ "lacks": 6
 }

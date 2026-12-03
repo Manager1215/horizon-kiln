@@ -15,22 +15,14 @@
   "ClientRecipeBook.add()",
   "ClientRecipeBook.rebuildCollections()",
   "ClientRecipeBook.remove()",
-  "ClientPacketListener.decoratedHashOpsGenenerator()",
   "SessionSearchTrees.updateRecipes()",
-  "HashedStack.create()",
-  "FileToIdConverter.registry()",
-  "Inventory.fillStackedContents()",
   "StackedItemContents.canCraft()",
   "StackedItemContents.getBiggestCraftableStack()",
   "AbstractCraftingMenu.getGridHeight()",
   "AbstractCraftingMenu.getGridWidth()",
-  "AbstractCraftingMenu.getInputGridSlots()",
   "RecipeBookMenu.fillCraftSlotsStackedContents()",
   "Recipe.group()",
   "Recipe.recipeBookCategory()",
-  "RecipeBookCategories.FURNACE_BLOCKS",
-  "RecipeBookCategories.FURNACE_FOOD",
-  "RecipeBookCategories.FURNACE_MISC",
   "RecipeDisplay.CODEC"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -38,7 +30,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "recipe-book-reveal-1.3+26.3.jar",
   "published": "2026-11-12"
  },
@@ -68,5 +60,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 22
+ "lacks": 14
 }

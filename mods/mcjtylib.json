@@ -10,41 +10,17 @@
  "description": "Library mod used by most mods by McJty and romelo333 (RFTools, XNet, Deep Resonance, Not Enough Wands, SignTastic, etc.)",
  "needs": [
   "an access widener",
-  "net.fabricmc.fabric.api.loot.v3.LootTableEvents.Loaded",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.oit.OitPipelineSet.Builder",
-  "PoseStack.last()",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "BlendFunction.ADDITIVE",
-  "BlendFunction.LIGHTNING",
-  "BlendFunction.TRANSLUCENT",
-  "LootTableEvents.ALL_LOADED",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiGraphicsExtractor.entity()",
-  "GuiGraphicsExtractor.textHighlight()",
-  "EntityRenderDispatcher.extractEntity()",
-  "EntityRenderState.boundingBoxHeight",
-  "OitPipelineSet.builder()",
-  "RenderTypes.LINES",
   "RenderTypes.LINES_TRANSLUCENT",
-  "RenderTypes.debugQuads()",
-  "RenderTypes.translucentMovingBlock()",
   "ExtraCodecs.optionalEmptyMap()",
-  "AbstractContainerMenu.addDataSlot()",
   "ItemStack.hashStackList()",
-  "ItemStack.listMatches()",
-  "ShapedRecipe.STREAM_CODEC",
-  "Block.triggerEvent()",
-  "LootItemFunction.apply()"
+  "ItemStack.listMatches()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mcjtylib-fabric-26.3-11.0.6-fabric.jar",
   "published": "2026-11-22"
  },
@@ -80,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 28
+ "lacks": 4
 }

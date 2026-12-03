@@ -10,14 +10,15 @@
  "description": "Copper rail is a directional rail. It would push any minecart over it, without the need of a block on one side to start the movement.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior"
+  "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
+  "PoweredRailBlock.WATERLOGGED"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "thecopperrail-0.9.12.jar",
   "published": "2026-11-09"
  },
@@ -49,5 +50,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 2
 }

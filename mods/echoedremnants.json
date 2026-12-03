@@ -12,19 +12,8 @@
   "an access widener",
   "Mixin: 24 points inside the game's methods",
   "net.minecraft.client.particle.SpellParticle.Provider",
-  "net.minecraft.client.renderer.fog.FogData",
   "net.minecraft.client.renderer.fog.environment.BlindnessFogEnvironment",
-  "net.minecraft.world.damagesource.CombatRules",
-  "net.minecraft.world.item.equipment.ArmorMaterials",
-  "RenderStateDataKey.create()",
-  "SubmitNodeCollector.submitModelPart()",
-  "BlockEntityRenderer.extractRenderState()",
-  "LivingEntityRenderState.getDataOrDefault()",
-  "LivingEntityRenderState.setData()",
   "ItemModelResolver.appendItemLayers()",
-  "Items.registerBlock()",
-  "Items.registerItem()",
-  "Items.registerItem()",
   "Block.popResourceFromFace()",
   "SculkShriekerBlock.SHRIEKING",
   "BlockEntityTypes.SCULK_SHRIEKER",
@@ -41,6 +30,7 @@
   "VibrationSystem.Data.setTravelTimeInTicks()",
   "VibrationSystem.Listener.distanceBetweenInBlocks()",
   "VibrationSystem.User.calculateTravelTimeInTicks()",
+  "VibrationSystem.User.isValidVibration()",
   "VibrationSystem.User.onDataChanged()",
   "VibrationSystem.User.requiresAdjacentChunksToBeTicking()"
  ],
@@ -49,7 +39,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "echoedremnants-2.1.0.jar",
   "published": "2026-10-03"
  },
@@ -85,5 +75,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 32
+ "lacks": 22
 }

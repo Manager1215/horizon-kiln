@@ -11,10 +11,7 @@
  "needs": [
   "net.minecraft.world.entity.animal.cow.CowSoundVariants",
   "net.minecraft.world.entity.animal.cow.CowSoundVariants.SoundSet",
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants",
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants.SoundSet",
   "net.minecraft.world.entity.animal.wolf.WolfSoundVariants.SoundSet",
-  "SoundEvents.CAT_SOUNDS",
   "SoundEvents.COW_SOUNDS",
   "SoundEvents.WOLF_SOUNDS"
  ],
@@ -23,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "remind-me-1.0.2-26.3.jar",
   "published": "2026-09-17"
  },
@@ -56,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 5
 }

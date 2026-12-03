@@ -10,7 +10,6 @@
  "description": "Brew potions from golden food items instead of eating them",
  "needs": [
   "Mixin: 8 points inside the game's methods",
-  "net.minecraft.world.item.TippedArrowItem",
   "Foods.ENCHANTED_GOLDEN_APPLE",
   "Foods.GOLDEN_APPLE",
   "Foods.GOLDEN_CARROT",
@@ -22,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "goldenpotions-fabric-1.0.9+26.3.jar",
   "published": "2026-09-24"
  },
@@ -58,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 6
+ "lacks": 5
 }

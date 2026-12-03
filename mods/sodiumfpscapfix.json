@@ -9,14 +9,15 @@
  "author": "Riqqqque",
  "description": "Adds an FPS cap textbox and removes Minecraft's 260 FPS ceiling. Works with or without Sodium.",
  "needs": [
-  "Mixin: 4 points inside the game's methods"
+  "Mixin: 4 points inside the game's methods",
+  "EditBox.updateWidgetNarration()"
  ],
- "roadmap": "Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sodiumfpscapfix-fabric-26.3-1.0.37.jar",
   "published": "2026-10-15"
  },
@@ -37,5 +38,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 0
+ "lacks": 1
 }

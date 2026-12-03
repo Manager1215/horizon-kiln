@@ -11,7 +11,7 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "VillagerData.withLevel()",
+  "AbstractVillager.addOffersFromTradeSet()",
   "VillagerProfession.getTrades()",
   "MerchantMenu.getTraderXp()"
  ],
@@ -20,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "villager-trade-tweaks-26.3-1.2.2.jar",
   "published": "2026-09-17"
  },

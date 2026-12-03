@@ -15,8 +15,6 @@
   "GuiGraphicsExtractor.blitSprite()",
   "GuiGraphicsExtractor.blitSprite()",
   "DebugScreenOverlay.showFpsCharts()",
-  "DebugScreenOverlay.showNetworkCharts()",
-  "DebugScreenOverlay.showProfilerChart()",
   "RenderPipelines.GUI_TEXTURED"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -24,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "herosgotmotion-26.2-26.3-6.6.0+v261003.jar",
   "published": "2026-10-03"
  },
@@ -56,5 +54,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 9
+ "lacks": 7
 }

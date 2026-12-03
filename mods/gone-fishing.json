@@ -25,16 +25,14 @@
   "FishingHook.retrieve()",
   "Consumables.CHORUS_FRUIT",
   "EnchantmentHelper.getFishingLuckBonus()",
-  "EnchantmentHelper.getFishingTimeReduction()",
-  "UniformContainerBase.Builder.when()",
-  "ContextIntProviders.COOKING_TIME_COAL"
+  "EnchantmentHelper.getFishingTimeReduction()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "go-fish-1.13.0+26.3-rc-1.jar",
   "published": "2026-09-12"
  },
@@ -66,5 +64,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 17
+ "lacks": 15
 }

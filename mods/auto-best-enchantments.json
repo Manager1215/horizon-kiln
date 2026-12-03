@@ -10,21 +10,20 @@
  "description": "Automates the process of breaking and replacing lecterns to refresh librarian villager trades.",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "org.lwjgl.sdl.SDLVideo",
-  "ChatComponent.resetChatScroll()",
   "ClientLevel.addBreakingBlockEffects()",
   "MultiPlayerGameMode.startDestroyBlock()",
   "HashedStack.EMPTY",
   "ClientboundContainerClosePacket.getContainerId()",
   "ClientboundMerchantOffersPacket.getContainerId()",
-  "ClientboundMerchantOffersPacket.getOffers()"
+  "ClientboundMerchantOffersPacket.getOffers()",
+  "SDLVideo.SDL_FlashWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "AutoBestEnchantments-1.0.2_2.jar",
   "published": "2026-11-24"
  },
@@ -57,5 +56,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 7
 }

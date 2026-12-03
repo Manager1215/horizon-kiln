@@ -11,24 +11,17 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.world.entity.ConversionParams.AfterConversion",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.config.Configuration",
-  "org.apache.logging.log4j.core.config.LoggerConfig",
   "ServerChunkCache.setViewDistance()",
-  "ServerPlayer.gameMode",
   "Bee.hasHive()",
-  "AbstractArrow.pickup",
   "Raider.hasActiveRaid()",
   "GameRules.ELYTRA_MOVEMENT_CHECK"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "adaptive_performance_tweaks-fabric-26.3-12.10.0.jar",
   "published": "2026-10-09"
  },
@@ -62,5 +55,5 @@
   "class": "restart",
   "why": "@modify-args and @redirect into the game's classes; runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 4
 }

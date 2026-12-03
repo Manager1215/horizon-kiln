@@ -10,17 +10,7 @@
  "description": "Mine an entire vein of ore, chop an entire tree or break any group of blocks by holding a hotkey.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.oit.OitPipelineSet.Builder",
-  "Window.getAppropriateLineWidth()",
-  "VertexConsumer.addVertex()",
   "VertexConsumer.setNormal()",
-  "BlendFunction.TRANSLUCENT",
-  "GameRenderer.mainCamera()",
-  "OitPipelineSet.builder()",
-  "LayeringTransform.VIEW_OFFSET_Z_LAYERING",
-  "GameRenderState.guiRenderState",
-  "GuiRenderState.isHudHidden",
   "BlockTags.ICE_MELTS_WHEN_DESTROYED_ABOVE",
   "EnchantmentTags.PREVENTS_ICE_MELTING",
   "IceBlock.meltsInto()"
@@ -30,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "liteminer-fabric-4.5.2+26.3.jar",
   "published": "2026-10-10"
  },
@@ -65,5 +55,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 4
 }

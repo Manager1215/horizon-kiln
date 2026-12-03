@@ -11,21 +11,12 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType",
-  "net.minecraft.world.item.JukeboxSongPlayer",
-  "net.minecraft.world.level.block.SculkBehaviour",
-  "net.minecraft.world.level.block.SculkBlock",
-  "FabricCreativeModeTabOutput.insertAfter()",
-  "FabricItem.getCraftingRemainder()",
   "Foods.COOKIE",
-  "ItemStack.getCraftingRemainder()",
-  "Items.registerBlock()",
-  "Items.registerItem()",
-  "Items.registerItem()",
+  "JukeboxSongPlayer.getTicksSinceSongStarted()",
+  "MaceItem.canSmashAttack()",
   "MaceItem.createAttributes()",
   "MaceItem.createToolProperties()",
   "MaceItem.postHurtEnemy()",
-  "JukeboxBlockEntity.getSongPlayer()",
   "JukeboxBlockEntity.onSongChanged()",
   "JukeboxBlockEntity.removeTheItem()",
   "VibrationSystem.getResonanceEventByFrequency()"
@@ -35,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cookiejukes-26.3-1.1.1.jar",
   "published": "2026-11-11"
  },
@@ -69,5 +60,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 9
 }

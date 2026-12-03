@@ -9,31 +9,18 @@
  "author": "Hackartem",
  "description": "Animated in-world container contents preview",
  "needs": [
-  "PoseStack.last()",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "GameRenderer.mainCamera()",
   "ItemModelResolver.appendItemLayers()",
-  "RenderTypes.text()",
   "AbstractFurnaceMenu.getBurnProgress()",
   "AbstractFurnaceMenu.getLitProgress()",
   "AbstractFurnaceMenu.isLit()",
-  "CrafterMenu.isSlotDisabled()",
-  "ChestBlockEntity.getBlockPos()",
-  "ChestBlockEntity.getCustomName()",
-  "CrafterBlockEntity.createMenu()",
-  "CrafterBlockEntity.getContainerSize()",
-  "CrafterBlockEntity.isSlotDisabled()"
+  "CrafterMenu.isSlotDisabled()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "chest-preview-1.0.0+26.3.jar",
   "published": "2026-09-19"
  },
@@ -66,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 18
+ "lacks": 5
 }

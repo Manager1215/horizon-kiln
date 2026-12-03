@@ -12,7 +12,6 @@
   "an access widener",
   "Mixin: 38 points inside the game's methods",
   "com.mojang.authlib.exceptions.AuthenticationUnavailableException",
-  "io.netty.channel.Channel",
   "net.minecraft.server.notifications.ServerActivityMonitor",
   "net.minecraft.util.debug.DebugValueSource",
   "net.minecraft.world.effect.WeavingMobEffect",
@@ -20,12 +19,6 @@
   "net.minecraft.world.entity.ai.behavior.TryLaySpawnOnFluidNearLand",
   "net.minecraft.world.entity.monster.Enderman.EndermanLeaveBlockGoal",
   "net.minecraft.world.entity.monster.Enderman.EndermanTakeBlockGoal",
-  "net.minecraft.world.level.block.RootedDirtBlock",
-  "net.minecraft.world.level.block.SculkBehaviour",
-  "net.minecraft.world.level.block.SculkBlock",
-  "net.minecraft.world.level.block.SculkVeinBlock",
-  "GuiGraphicsExtractor.blit()",
-  "BlockPos.randomInCube()",
   "Direction.allShuffled()",
   "UUIDUtil.createOfflineProfile()",
   "ServerboundMovePlayerPacket.hasPosition()",
@@ -35,6 +28,7 @@
   "PortalProcessor.getEntryPosition()",
   "PortalProcessor.isSamePortal()",
   "PositionMoveRotation.of()",
+  "MultifaceSpreadeableBlock.onDischarged()",
   "MultifaceSpreader.spreadAll()",
   "SculkSpreader.isWorldGeneration()",
   "SculkSpreader.replaceableBlocks()",
@@ -45,7 +39,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "springlotus-fabric-1.2.2+26.3.jar",
   "published": "2026-11-14"
  },
@@ -78,5 +72,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 28
+ "lacks": 22
 }

@@ -9,20 +9,15 @@
  "author": "macuguita",
  "description": "Adds spanish dishes and ingredients to Farmer's Delight on Fabric!",
  "needs": [
-  "net.minecraft.util.valueproviders.TrapezoidInt",
   "PlacementUtils.register()",
-  "Item.Properties.requiredFeatures()",
-  "Block.requiredFeatures()",
-  "BlockPredicate.matchesTag()",
-  "OffsetPlacement.of()",
-  "UniformContainerBase.Builder.when()"
+  "Item.Properties.requiredFeatures()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "spanishdelight-26.3-1.0.12.jar",
   "published": "2026-09-21"
  },
@@ -56,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 7
+ "lacks": 2
 }

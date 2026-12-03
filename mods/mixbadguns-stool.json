@@ -9,18 +9,8 @@
  "author": "MixBadGun",
  "description": "The stools which can be placed, sit, and even thrown into the air as a bomb.",
  "needs": [
-  "net.minecraft.client.renderer.entity.NoopRenderer",
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "net.minecraft.client.renderer.entity.state.ThrownItemRenderState",
-  "PoseStack.mulPose()",
-  "ModelState.transformation()",
-  "ItemStackRenderState.getModelBoundingBox()",
-  "CameraRenderState.orientation",
-  "ItemTransforms.NO_TRANSFORMS",
-  "TextureSlots.getMaterial()",
+  "ThrownItemRenderState.item",
   "TextureSlots.parseTextureMap()",
-  "ThrowableItemProjectile.addAdditionalSaveData()",
-  "ThrowableItemProjectile.canHitEntity()",
   "Level.explode()",
   "PistonBaseBlock.isPushable()",
   "PistonMovingBlockEntity.getXOff()",
@@ -32,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mbgstool-fabric-26.3-33333.0.2+26.3.jar",
   "published": "2026-11-04"
  },
@@ -66,5 +56,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 7
 }

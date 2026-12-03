@@ -12,13 +12,8 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "com.mojang.authlib.services.MinecraftServicesUserApiService",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.gui.screens.DisconnectedScreen",
-  "net.minecraft.client.gui.screens.social.PlayerSocialManager",
   "MinecraftServicesDiscoveryService.createOffline()",
-  "Minecraft.playerSocialManager",
-  "MultiLineTextWidget.setMaxWidth()",
-  "ConnectScreen.startConnecting()",
+  "PlayerFaceExtractor.extractRenderState()",
   "PlayerSkinRenderCache.lookup()",
   "IntegratedServer.setSingleplayerProfile()"
  ],
@@ -27,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "instantauth-1.0.4+26.3.jar",
   "published": "2026-11-22"
  },
@@ -59,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 10
+ "lacks": 5
 }

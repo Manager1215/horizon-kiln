@@ -9,17 +9,14 @@
  "author": "Lbjnin",
  "description": "BAD is a localized advancement tracker that automatically lists every task of every advancement, marks completed goals, and shows segmented progress in an in-game overlay and three-panel overview.",
  "needs": [
-  "Advancement.isRoot()",
-  "AdvancementProgress.getCompletedCriteria()",
-  "AdvancementProgress.hasProgress()",
-  "AdvancementProgress.update()"
+  "Advancement.isRoot()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BAD-fabric-26.3.jar",
   "published": "2026-10-09"
  },
@@ -51,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 1
 }

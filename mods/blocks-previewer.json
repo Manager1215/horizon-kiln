@@ -9,21 +9,8 @@
  "author": "tricube",
  "description": "Client-side mod to preview how blocks will be orientated when placed!",
  "needs": [
-  "Window.getAppropriateLineWidth()",
-  "QuadInstance.getColor()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "GameRenderer.mainCamera()",
   "ModelBlockRenderer.tesselateBlock()",
-  "MovingBlockRenderState.biome",
-  "MovingBlockRenderState.blockPos",
-  "MovingBlockRenderState.blockState",
-  "MovingBlockRenderState.lightEngine",
   "RenderTypes.SECONDARY_BLOCK_OUTLINE",
-  "RenderTypes.translucentMovingBlock()",
-  "BakedQuad.packedUV()",
-  "BakedQuad.position()",
-  "BlockItem.updatePlacementContext()",
   "CollisionContext.placementContext()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -31,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "blocks_previewer-2.2.0+26.3-fabric.jar",
   "published": "2026-11-06"
  },
@@ -66,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 16
+ "lacks": 3
 }

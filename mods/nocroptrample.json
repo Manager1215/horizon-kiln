@@ -10,15 +10,15 @@
  "description": "Stop players and mobs from destroying your precious crops!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState",
-  "CreateWorldScreen.getUiState()"
+  "WorldCreationUiState.getGameRules()",
+  "WorldCreationUiState.onChanged()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "nocroptrample-fabric-1.7-26.3.jar",
   "published": "2026-11-23"
  },

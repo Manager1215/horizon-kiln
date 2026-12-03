@@ -9,7 +9,6 @@
  "author": "kripesh101",
  "description": "Provides a shared inventory for all players, accessible using an Ender Chest.",
  "needs": [
-  "org.lwjgl.sdl.SDLKeyboard",
   "org.lwjgl.sdl.SDLScancode"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shareenderchest-2.0.5.jar",
   "published": "2026-09-15"
  },
@@ -50,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

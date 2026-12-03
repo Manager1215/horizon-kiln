@@ -10,15 +10,14 @@
  "description": "Accessible 2×2 bundle storage with grid-aligned hover overlay.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "Screen.getTooltipFromItem()"
+  "GuiGraphicsExtractor.setTooltipForNextFrame()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "better_bundles-1.1.1.jar",
   "published": "2026-10-29"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

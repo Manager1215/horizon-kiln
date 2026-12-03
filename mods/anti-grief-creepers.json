@@ -10,11 +10,11 @@
  "description": "Don't let creepers destroy your world!",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (11 classes, 11 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (11 classes, 11 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "anti-grief-creepers-1.0.9.6-fc.jar",
   "published": "2026-11-23"
  },

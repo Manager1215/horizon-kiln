@@ -10,21 +10,7 @@
  "description": "This mod adds more shapes for many vanilla blocks, including shapes that do not exist in vanilla Minecraft, like vertical slabs, vertical stairs or quarter pieces. Most of the blocks have vanilla behaviours, like what their base block behaves.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.renderer.block.dispatch.VariantMutator.VariantProperty",
-  "net.minecraft.util.filefix.FileFixerUpper",
-  "net.minecraft.util.filefix.FileFixerUpper.Builder",
-  "Quadrant.parseJson()",
-  "BlockSetTypeBuilder.buttonActivatedByArrows()",
-  "BlockSetTypeBuilder.buttonClickOffSound()",
-  "BlockSetTypeBuilder.buttonClickOnSound()",
-  "BlockSetTypeBuilder.openableByHand()",
-  "BlockSetTypeBuilder.openableByWindCharge()",
   "BlockSetTypeBuilder.pressurePlateActivationRule()",
-  "BlockSetTypeBuilder.pressurePlateClickOffSound()",
-  "BlockSetTypeBuilder.pressurePlateClickOnSound()",
-  "WoodTypeBuilder.build()",
-  "WoodTypeBuilder.fenceGateCloseSound()",
-  "WoodTypeBuilder.fenceGateOpenSound()",
   "ConventionalBlockTags.BLACK_DYED",
   "ConventionalBlockTags.BLUE_DYED",
   "ConventionalBlockTags.BROWN_DYED",
@@ -50,14 +36,28 @@
   "ConventionalItemTags.LIGHT_BLUE_DYED",
   "ConventionalItemTags.LIGHT_GRAY_DYED",
   "ConventionalItemTags.LIME_DYED",
-  "and 23 more"
+  "ConventionalItemTags.MAGENTA_DYED",
+  "ConventionalItemTags.ORANGE_DYED",
+  "ConventionalItemTags.PINK_DYED",
+  "ConventionalItemTags.PURPLE_DYED",
+  "ConventionalItemTags.RED_DYED",
+  "ConventionalItemTags.WHITE_DYED",
+  "ConventionalItemTags.YELLOW_DYED",
+  "TextureMapping.column()",
+  "TextureMapping.logColumn()",
+  "BlockItemIds.CONCRETE_SLAB",
+  "BlockItemIds.CONCRETE_STAIRS",
+  "BlockItemIds.WOOL_SLAB",
+  "BlockItemIds.WOOL_STAIRS",
+  "BlockItemTags.CONCRETE_SLABS",
+  "and 20 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "extshape-fabric-3.2.1+mc26.3.jar",
   "published": "2026-10-31"
  },
@@ -92,5 +92,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 92
+ "lacks": 94
 }

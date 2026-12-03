@@ -9,14 +9,9 @@
  "author": "KoSHer",
  "description": "Embed any web page — React, Vue, plain HTML — as a full-screen GUI or transparent HUD overlay inside Minecraft. Powered by Chromium (MCEF).",
  "needs": [
-  "net.minecraft.network.chat.numbers.StyledFormat",
   "Window.getPixelDensity()",
-  "Hud.getBossOverlay()",
-  "LocalPlayer.respawn()",
-  "ByteBufCodecs.byteArray()",
-  "Objective.numberFormatOrDefault()",
+  "StyledFormat.SIDEBAR_DEFAULT",
   "PlayerScoreEntry.formatValue()",
-  "PlayerScoreEntry.isHidden()",
   "TeamColor.displaySlot()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -24,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "webgui-fabric-2.6.0+mc26.3.jar",
   "published": "2026-12-02"
  },
@@ -58,5 +53,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 9
+ "lacks": 4
 }

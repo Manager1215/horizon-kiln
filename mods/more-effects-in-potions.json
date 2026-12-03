@@ -10,11 +10,11 @@
  "description": "Add more potions with vanilla effects that can't be crafted",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (10 classes, 17 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (10 classes, 17 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "more_effects_in_potions-1.2.0.jar",
   "published": "2026-11-22"
  },

@@ -11,7 +11,6 @@
  "needs": [
   "Mixin: 6 points inside the game's methods",
   "net.minecraft.util.EncoderCache.2",
-  "net.minecraft.util.context.ContextKeySet.Builder",
   "net.minecraft.world.level.storage.loot.LootContext.VisitedEntry",
   "CommandSourceStack.suggestRegistryElements()",
   "ComponentUtils.formatList()",
@@ -24,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "buildevents-0.4.0+26.3.jar",
   "published": "2026-10-11"
  },
@@ -56,5 +55,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 8
+ "lacks": 7
 }

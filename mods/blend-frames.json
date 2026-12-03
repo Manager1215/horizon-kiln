@@ -10,44 +10,17 @@
  "description": "Frame generation for Minecraft: up to 2× FPS on screen. Smoother motion with a generated frame between real frames, camera reprojection and even pacing.",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "com.mojang.blaze3d.framegraph.FrameGraphBuilder",
   "com.mojang.blaze3d.framegraph.FrameGraphBuilder.Inspector",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "com.mojang.renderpearl.api.device.SurfaceException",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putMat4f()",
-  "Std140Builder.putVec4()",
-  "Std140SizeCalculator.get()",
-  "Std140SizeCalculator.putMat4f()",
-  "Std140SizeCalculator.putVec4()",
-  "RenderTarget.width",
-  "VideoMode.getRefreshRate()",
-  "Window.findBestMonitor()",
-  "RenderSystem.getCompiledPipelineNullable()",
-  "SamplerCache.getClampToEdge()",
   "TransientMemory.allocateGpuMapped()",
-  "CommandEncoder.createRenderPass()",
-  "BindGroupLayout.builder()",
-  "ColorTargetState.DEFAULT",
   "FrontendCommandEncoder.isInRenderPass()",
-  "Minecraft.windowSurface()",
-  "OptionInstance.<init>()",
-  "OptionsList.addBig()",
-  "OptionsList.addHeader()",
-  "OptionsList.addSmall()",
-  "GameRenderState.framerateLimit",
-  "GameRenderState.levelRenderState",
-  "CameraRenderState.isPanoramicMode",
-  "CameraRenderState.viewRotationMatrix"
+  "GameRenderState.framerateLimit"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "blend-frames-fabric-26.3-1.7.2.jar",
   "published": "2026-11-28"
  },
@@ -82,5 +55,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 31
+ "lacks": 4
 }

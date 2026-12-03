@@ -10,19 +10,14 @@
  "description": "Give headpats to other players!",
  "needs": [
   "Mixin: 10 points inside the game's methods",
-  "RenderStateDataKey.create()",
-  "ArmedEntityRenderState.mainArm",
-  "EntityRenderState.getDataOrDefault()",
-  "EntityRenderState.setData()",
-  "PlayerRenderState.hasPlayer",
   "SoundEvents.CAT_PURR_BABY"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "headpats-1.0.8+26.3.jar",
   "published": "2026-11-11"
  },
@@ -57,5 +52,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 6
+ "lacks": 1
 }

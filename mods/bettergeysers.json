@@ -9,18 +9,20 @@
  "author": "SchmiemanDev",
  "description": "Customize the behavior of Geysers in a detailed way. Lava, Infinite Height, Damage, and Eruption Timing.",
  "needs": [
-  "net.minecraft.world.level.block.PotentSulfurBlock",
-  "net.minecraft.world.level.block.entity.PotentSulfurBlockEntity",
   "net.minecraft.world.level.block.state.properties.PotentSulfurState",
   "BlockTags.CAUSES_CONTINUOUS_GEYSER_ERUPTIONS",
-  "BlockTags.CAUSES_PERIODIC_GEYSER_ERUPTIONS"
+  "BlockTags.CAUSES_PERIODIC_GEYSER_ERUPTIONS",
+  "PotentSulfurBlock.STATE",
+  "PotentSulfurBlockEntity.geyserPositional()",
+  "PotentSulfurBlockEntity.resetCountdown()",
+  "PotentSulfurBlockEntity.waitingCountdown"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bettergeysers-1.3.0.jar",
   "published": "2026-11-25"
  },
@@ -53,5 +55,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes"
  },
- "lacks": 5
+ "lacks": 7
 }

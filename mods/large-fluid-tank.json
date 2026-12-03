@@ -9,48 +9,22 @@
  "author": "Kotori316",
  "description": "Add some types of tanks, which can be combined vertically.\nTanks can hold Fluids and Potions.",
  "needs": [
-  "net.fabricmc.fabric.mixin.transfer.BucketItemAccessor",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.config.Configurator",
-  "PoseStack.Pose.pose()",
   "ContainerItemContext.ofPlayerHand()",
-  "Minecraft.getBlockEntityRenderDispatcher()",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getExtentsForGui()",
-  "PartPose.ZERO",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "BlockEntityRenderDispatcher.getRenderer()",
-  "BlockEntityRenderDispatcher.submit()",
-  "BlockEntityRenderDispatcher.tryExtractRenderState()",
-  "BlockEntityRenderer.extractRenderState()",
   "BlockEntityRenderer.getViewDistance()",
   "BlockEntityRenderer.shouldRender()",
-  "BlockEntityRenderer.shouldRenderOffScreen()",
-  "RenderTypes.translucentMovingBlock()",
   "CompoundTag.forEach()",
   "ExtraCodecs.JAVA",
   "ExtraCodecs.NBT",
   "Nameable.getPlainTextName()",
-  "Item.getUseDuration()",
-  "ItemStack.getCraftingRemainder()",
-  "ItemUtils.startUsingInstantly()",
   "PotionContents.applyToLivingEntity()",
-  "TypedEntityData.contains()",
-  "EntityBlock.getListener()",
-  "LootItemConditionalFunction.commonFields()",
-  "LootItemConditionalFunction.simpleBuilder()"
+  "EntityBlock.getListener()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "largefluidtank-fabric-26.30.4.jar",
   "published": "2026-11-01"
  },
@@ -84,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 35
+ "lacks": 9
 }

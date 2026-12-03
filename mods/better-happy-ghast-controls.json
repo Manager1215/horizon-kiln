@@ -10,20 +10,14 @@
  "description": "Better controls and movement when riding Happy Ghasts, especially for building. Makes it feel more like creative flight.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "OptionInstance.<init>()",
-  "OptionsList.addBig()",
-  "OptionsList.addHeader()",
-  "OptionsList.addSmall()",
-  "OptionsList.addSmall()",
-  "AttributeInstance.addOrUpdateTransientModifier()",
-  "HappyGhast.isWearingBodyArmor()"
+  "OptionsList.addSmall()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ghastcontrols-fabric-26.3-1.0.6.jar",
   "published": "2026-09-19"
  },
@@ -57,5 +51,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 7
+ "lacks": 1
 }

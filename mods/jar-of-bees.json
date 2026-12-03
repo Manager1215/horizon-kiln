@@ -9,18 +9,14 @@
  "author": "testable09",
  "description": "A jar full of angry bees. Point it at a mob and the swarm stings it to death, then flies back home. Includes Bee Storm and Guard modes.",
  "needs": [
-  "net.minecraft.client.renderer.entity.BeeRenderer",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "DamageSources.source()",
-  "LivingEntity.damageCooldownTime",
   "Bee.createAttributes()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jar-of-bees-1.0.0+26.3.jar",
   "published": "2026-10-05"
  },
@@ -53,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 1
 }

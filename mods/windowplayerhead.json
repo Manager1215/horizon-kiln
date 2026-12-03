@@ -11,16 +11,15 @@
  "needs": [
   "org.lwjgl.sdl.SDLError",
   "org.lwjgl.sdl.SDLSurface",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_Surface",
-  "NativeImage.getPixelBytes()"
+  "SDLVideo.SDL_SetWindowIcon()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "WindowPlayerHead-SDL3-26.3-1.2.jar",
   "published": "2026-09-27"
  },
@@ -52,5 +51,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 4
 }

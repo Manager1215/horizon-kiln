@@ -10,13 +10,7 @@
  "description": "This mod adds extra layers of clouds above the vanilla cloud layer.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider.Parameters",
-  "Std140Builder.putVec3()",
-  "Std140Builder.putVec4()",
-  "Minecraft.levelRenderer",
   "CloudRenderer.endFrame()",
-  "CloudRenderer.markForRebuild()",
   "CloudRenderer.prepare()",
   "CloudRenderer.render()",
   "CloudRenderer.renderOit()"
@@ -26,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "morecloudlayers-26.3-2.2.0.jar",
   "published": "2026-11-13"
  },
@@ -60,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; has network channels"
  },
- "lacks": 10
+ "lacks": 4
 }

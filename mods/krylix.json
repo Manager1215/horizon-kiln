@@ -9,16 +9,10 @@
  "author": "eliasnvx",
  "description": "Krylix is a client-side kill feed and PvP tracking mod for Minecraft Forge. It shows every kill in real time with player and mob heads, weapon icons, and a health readout, tracks hostile-mob kills for your world, gives you a crosshair health indicator, and",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "EntityRenderState.scoreText",
-  "DamageTypeTags.IS_MACE_SMASH",
+  "PlayerFaceExtractor.extractRenderState()",
   "DamageTypes.CRAMMING",
   "DamageTypes.DRY_OUT",
   "DamageTypes.FIREWORKS",
-  "DamageTypes.MAGIC",
   "DamageTypes.OUTSIDE_BORDER",
   "OwnableEntity.getRootOwner()"
  ],
@@ -27,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "krylix-1.4.026.3-fabric.jar",
   "published": "2026-09-30"
  },
@@ -62,5 +56,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 12
+ "lacks": 6
 }

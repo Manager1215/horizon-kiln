@@ -12,16 +12,15 @@
   "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType",
   "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder",
   "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.Mob",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
   "BiomeSelectors.excludeByKey()",
-  "Monster.checkAnyLightMonsterSpawnRules()"
+  "Monster.triggerAnim()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "camarao-do-end-1_0_2.jar",
   "published": "2026-11-26"
  },
@@ -55,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 6
+ "lacks": 5
 }

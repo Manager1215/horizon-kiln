@@ -10,15 +10,14 @@
  "description": "🔎 Makes search queries remain inside the creative inventory and recipe book during tab switching and closing.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "CreativeModeInventoryScreen.ItemPickerMenu.scrollTo()",
   "RecipeBookTabButton.getCategory()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "persistentinventorysearch-26.3.0-3.0.jar",
   "published": "2026-11-30"
  },
@@ -52,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

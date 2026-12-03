@@ -11,20 +11,14 @@
  "needs": [
   "Mixin: 4 points inside the game's methods",
   "net.minecraft.client.renderer.WorldBorderRenderer",
-  "net.minecraft.client.renderer.entity.LightningBoltRenderer",
-  "net.minecraft.client.renderer.entity.state.FishingHookRenderState",
-  "net.minecraft.client.renderer.state.level.WorldBorderRenderState",
-  "Minecraft.levelExtractor",
-  "LevelExtractor.allChanged()",
-  "RenderTypes.entityCutoutCull()",
-  "RenderTypes.entityTranslucent()"
+  "net.minecraft.client.renderer.state.level.WorldBorderRenderState"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rendertweaks-2.3.0+26.3-fabric.jar",
   "published": "2026-12-02"
  },
@@ -57,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 8
+ "lacks": 2
 }

@@ -9,28 +9,14 @@
  "author": "McJty",
  "description": "Automation and logic computer addon for the RFTools mods",
  "needs": [
-  "an access widener",
-  "net.minecraft.client.model.geom.builders.UVPair",
-  "net.minecraft.client.resources.model.geometry.QuadCollection.Builder",
-  "VertexConsumer.addVertex()",
-  "ModelState.transformation()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.debugQuads()",
-  "TextureAtlasSprite.transparency()",
-  "UnbakedModel.ambientOcclusion()",
-  "UnbakedModel.guiLight()",
-  "UnbakedModel.parent()",
-  "UnbakedModel.textureSlots()",
-  "UnbakedModel.transforms()",
-  "BakedQuad.MaterialInfo.of()",
-  "MaterialBaker.resolveSlot()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rftoolscontrol-fabric-26.3-11.0.3-fabric.jar",
   "published": "2026-11-28"
  },
@@ -68,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 0
 }

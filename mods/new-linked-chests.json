@@ -10,32 +10,16 @@
  "description": "Effortless linked storage — access the same inventory from any chest, any place, any time!",
  "needs": [
   "an access widener",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.model.object.chest.ChestModel",
-  "PoseStack.mulPose()",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getChild()",
-  "ModelPart.getExtentsForGui()",
-  "PartPose.offset()",
-  "LayerDefinition.apply()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "PartDefinition.retainExactParts()",
-  "Sheets.CHEST_MAPPER",
-  "SpriteMapper.apply()",
-  "SubmitNodeCollector.submitModel()",
-  "BlockEntityRendererProvider.Context.bakeLayer()",
-  "ChestRenderer.modelTransformation()",
-  "ChestRenderState.facing",
-  "SpriteId.renderType()",
-  "ShapedRecipe.STREAM_CODEC"
+  "ChestModel.createSingleBodyLayer()",
+  "ChestModel.setupAnim()",
+  "EnderChestBlock.FACING"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "linkedchests-v26.3.0-mc26.3.x+fabric.jar",
   "published": "2026-09-26"
  },
@@ -69,5 +53,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 3
 }

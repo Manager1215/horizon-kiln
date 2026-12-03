@@ -10,13 +10,6 @@
  "description": "A MishangUC traffic expansion mod featuring standard Chinese mainland road signs, custom sign blocks with pillars, and road markings for realistic city building.",
  "needs": [
   "Window.selectCursor()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "Gui.setOverlay()",
-  "BlockModelRenderState.EMPTY_TINTS",
-  "RenderTypes.LINES",
-  "RenderTypes.cutoutMovingBlock()",
-  "ModelManager.getModel()",
   "BlockState.getBlockSupportShape()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -24,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ocelotsignmod-1.0.2-26.3-Fabric.jar",
   "published": "2026-12-01"
  },
@@ -59,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 2
 }

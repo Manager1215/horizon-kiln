@@ -9,13 +9,7 @@
  "author": "Cat4blep",
  "description": "Makes distant players visible far beyond vanilla entity tracking, Compatible with Voxy and Distant Horizons",
  "needs": [
-  "net.minecraft.client.renderer.fog.FogData",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GameRenderer.mainCamera()",
-  "Frustum.isVisible()",
-  "EntityRenderDispatcher.extractEntity()",
-  "EntityRenderDispatcher.submit()",
-  "CameraRenderState.cullFrustum",
+  "RemotePlayer.setOldPosAndRot()",
   "Entity.setOldPosAndRot()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -23,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "seeu-fabric-26.3-0.9.6.jar",
   "published": "2026-11-12"
  },
@@ -57,5 +51,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 8
+ "lacks": 2
 }

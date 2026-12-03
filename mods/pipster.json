@@ -10,32 +10,18 @@
  "description": "Smart item, fluid, gas and energy pipes for Minecraft: advanced filters, wireless tesseracts and a Network Analyzer that finds your bottlenecks.",
  "needs": [
   "net.fabricmc.fabric.api.transfer.v1.storage.base.InsertionOnlyStorage",
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
-  "PoseStack.mulPose()",
-  "Minecraft.createWorldOpenFlows()",
   "Screenshot.grab()",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "Hud.toggle()",
-  "AbstractContainerScreen.containerTick()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.cutoutMovingBlock()",
+  "WorldOpenFlows.createFreshLevel()",
   "MinecraftServer.getRespawnData()",
-  "ServerLevel.setChunkForced()",
-  "ShapedRecipe.STREAM_CODEC",
   "WorldDataConfiguration.DEFAULT",
-  "LayeredCauldronBlock.lowerFillLevel()",
-  "ChestBlockEntity.setItem()",
-  "CrafterBlockEntity.isSlotDisabled()",
-  "WorldPreset.createWorldDimensions()",
-  "WorldPresets.FLAT"
+  "LayeredCauldronBlock.lowerFillLevel()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pipster-1.5.1+mc26.3-fabric.jar",
   "published": "2026-11-25"
  },
@@ -75,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 20
+ "lacks": 6
 }

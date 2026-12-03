@@ -10,20 +10,14 @@
  "description": "A cross-platform (Fabric/NeoForge/Paper) mod and plugin that allows server operators to display full-resolution images to players through a native in-game viewer",
  "needs": [
   "org.lwjgl.stb.STBImage",
-  "org.lwjgl.system.MemoryStack",
-  "org.lwjgl.system.MemoryUtil",
-  "NativeImage.getPointer()",
-  "SamplerCache.getClampToEdge()",
-  "DeviceLimits.maxTextureSizeForFormat()",
-  "GuiGraphicsExtractor.blit()",
-  "ByteBufCodecs.byteArray()"
+  "org.lwjgl.system.MemoryUtil"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "imageviewer-fabric-0.2.1+mc26.3.jar",
   "published": "2026-09-17"
  },
@@ -55,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 8
+ "lacks": 2
 }

@@ -9,39 +9,16 @@
  "author": "Hexeption",
  "description": "Adds mini player mobs",
  "needs": [
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.TargetGoal",
-  "Minecraft.getEntityRenderDispatcher()",
-  "AbstractContainerScreen.containerTick()",
-  "ModelLayers.PLAYER_SLIM",
-  "EntityRenderDispatcher.extractEntity()",
-  "EntityRenderDispatcher.submit()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getEquipmentAssets()",
-  "EntityRendererProvider.Context.getModelSet()",
   "HumanoidMobRenderer.<init>()",
-  "HumanoidMobRenderer.extractRenderState()",
-  "AvatarRenderState.isPassenger",
-  "AvatarRenderState.nameTag",
-  "AvatarRenderState.y",
-  "EntityRenderState.shadowRadius",
-  "SkinManager.createLookup()",
   "Containers.dropContents()",
-  "TargetingConditions.DEFAULT",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_HELMET",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS",
   "CustomData.set()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "minis-fabric-2.0.0+mc26.3.jar",
   "published": "2026-10-23"
  },
@@ -74,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 26
+ "lacks": 3
 }

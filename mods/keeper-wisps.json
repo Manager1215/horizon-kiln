@@ -11,27 +11,12 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
   "net.minecraft.client.particle.BreakingItemParticle",
   "net.minecraft.client.particle.BreakingItemParticle.ItemParticleProvider",
-  "KeyframeAnimation.apply()",
-  "EntityModel.setupAnim()",
-  "ModelPart.getChild()",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "ItemModelResolver.updateForNonLiving()",
-  "ItemStackRenderState.isEmpty()",
-  "RenderTypes.entityTranslucent()",
   "ItemParticleOption.codec()",
   "ItemParticleOption.streamCodec()",
-  "ServerPlayer.gameMode",
-  "AnimationState.startIfStopped()",
   "PathfinderMob.handleDamageEvent()",
+  "LookControl.isLookingAtTarget()",
   "Player.isWithinEntityInteractionRange()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -39,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "keeper-wisps-1.0.3+26.3+fabric.jar",
   "published": "2026-11-28"
  },
@@ -72,5 +57,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 22
+ "lacks": 7
 }

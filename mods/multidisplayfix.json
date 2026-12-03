@@ -9,14 +9,14 @@
  "author": "WhatYouThing",
  "description": "Prevents your cursor from being able to escape the game window.",
  "needs": [
-  "org.lwjgl.sdl.SDLVideo"
+  "SDLVideo.SDL_SetWindowMouseGrab()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "multidisplayfix-26.3-0.4.1.jar",
   "published": "2026-12-01"
  },

@@ -9,19 +9,15 @@
  "author": "ogata-mizuki-99",
  "description": "日本語の説明があります。Dedicated elytra slot for NeoForge 26.x — equip elytra without removing your chestplate.",
  "needs": [
-  "net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents",
-  "net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents.Custom",
-  "CreativeModeInventoryScreen.isInventoryOpen()",
   "ClientPacketListener.send()",
-  "HumanoidRenderState.chestEquipment",
   "InventoryMenu.setRemoteSlot()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "elytra_slot-fabric-26.3-1.0.1.jar",
   "published": "2026-10-17"
  },
@@ -38,5 +34,5 @@
   "class": "restart",
   "why": "@modify-args and @redirect into the game's classes; has network channels"
  },
- "lacks": 6
+ "lacks": 2
 }

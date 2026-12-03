@@ -9,28 +9,15 @@
  "author": "apathee",
  "description": "Shows small contextual hints for hidden vanilla Minecraft mechanics",
  "needs": [
-  "net.minecraft.world.entity.SulfurCubeArchetype",
-  "net.minecraft.world.level.block.GlowLichenBlock",
-  "net.minecraft.world.level.block.TwistingVinesBlock",
-  "net.minecraft.world.level.block.TwistingVinesPlantBlock",
-  "net.minecraft.world.level.block.WeepingVinesBlock",
-  "net.minecraft.world.level.block.WeepingVinesPlantBlock",
-  "TooltipRenderUtil.extractTooltipBackground()",
-  "Registries.SULFUR_CUBE_ARCHETYPE",
-  "ContextIntProviders.COOKING_TIME_COAL",
-  "ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL",
-  "ContextIntProviders.COOKING_TIME_WOOL",
-  "ContextIntProviders.COOKING_TIME_WOOL_CARPETS",
-  "ContextIntProviders.COOKING_TIME_WOOL_SLABS",
   "NumberDispatcher.cases()",
   "NumberDispatcher.defaultValue()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hover-hints-fabric-1.0.3+26.3.jar",
   "published": "2026-09-21"
  },
@@ -63,5 +50,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 15
+ "lacks": 2
 }

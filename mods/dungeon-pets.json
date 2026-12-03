@@ -9,10 +9,6 @@
  "author": "downloadableduck",
  "description": "Adds all of the mobs featured in Minecraft: Dungeons into Pets Mod!",
  "needs": [
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "net.minecraft.client.renderer.feature.ItemFeatureRenderer",
-  "RenderPipelines.GLINT",
-  "RenderTypes.entityTranslucent()",
   "TextureTransform.ENTITY_GLINT_TEXTURING",
   "SoundEvents.CHICKEN_STEP"
  ],
@@ -21,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dungeon-pets-1.0.0-26.3-fabric.jar",
   "published": "2026-11-14"
  },
@@ -56,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 6
+ "lacks": 2
 }

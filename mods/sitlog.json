@@ -10,26 +10,20 @@
  "description": "Sit anywhere and make combat logging impossible",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "PlayerInfo.<init>()",
-  "HumanoidRenderState.isPassenger",
-  "FriendlyByteBuf.readNullable()",
-  "FriendlyByteBuf.writeNullable()",
   "ByteBufCodecs.GAME_PROFILE_PROPERTIES",
   "ServerLevel.addNewPlayer()",
   "ServerLevel.removePlayerImmediately()",
   "ServerPlayer.addAdditionalSaveData()",
-  "ServerPlayer.gameMode",
-  "ServerGamePacketListenerImpl.handleAcceptPlayerLoad()",
-  "ServerGamePacketListenerImpl.hasClientLoaded()",
+  "ServerPlayer.setServerLevel()",
   "PlayerDataStorage.load()",
   "PlayerDataStorage.save()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sitlog-fabric-1.1.0+26.3.jar",
   "published": "2026-11-15"
  },
@@ -64,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 13
+ "lacks": 7
 }

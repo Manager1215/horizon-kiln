@@ -9,15 +9,16 @@
  "author": "OffsetMonkey538",
  "description": "A library mod for OffsetMonkey538's mods",
  "needs": [
-  "FabricCreativeModeTabOutput.insertAfter()",
-  "FabricCreativeModeTabOutput.insertBefore()"
+  "DedicatedServerProperties.useNativeTransport",
+  "Item.Properties.requiredFeatures()",
+  "Vec3.Z_AXIS"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "monkeylib538-fabric-26.2-5.5.0+fabric+26.2.jar",
   "published": "2026-11-21"
  },
@@ -51,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 2
+ "lacks": 3
 }

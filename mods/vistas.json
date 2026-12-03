@@ -11,38 +11,12 @@
  "needs": [
   "an access widener",
   "Mixin: 5 points inside the game's methods",
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "com.mojang.renderpearl.backend.opengl.GlConst",
-  "net.minecraft.client.gui.components.LogoRenderer",
-  "net.minecraft.client.gui.components.SplashRenderer",
-  "net.minecraft.client.renderer.DynamicGpuData",
   "net.minecraft.client.renderer.Panorama",
   "net.minecraft.client.renderer.state.gui.PanoramaRenderState",
   "net.minecraft.client.renderer.texture.CubeMapTexture",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getSequentialBuffer()",
-  "BufferBuilder.buildOrThrow()",
-  "ByteBufferBuilder.exactlySized()",
-  "MeshData.vertexBuffer()",
-  "GpuBuffer.slice()",
-  "VertexFormat.getVertexSize()",
-  "GlStateManager._blendFuncSeparate()",
-  "GlStateManager._disableBlend()",
   "Options.panoramaSpeed()",
   "GameRenderer.panorama()",
-  "Projection.setupPerspective()",
-  "RenderPipelines.PANORAMA",
-  "GameRenderState.guiRenderState",
-  "WindowRenderState.height",
-  "WindowRenderState.width",
   "GuiRenderState.panoramaRenderState",
-  "AbstractTexture.getSampler()",
-  "AbstractTexture.getTextureView()",
-  "ReloadableTexture.apply()",
-  "ReloadableTexture.loadContents()",
-  "TextureManager.registerAndLoad()",
-  "TextureManager.registerForNextReload()",
   "Musics.MENU"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -50,7 +24,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "vistas-3.2.0.jar",
   "published": "2026-11-22"
  },
@@ -83,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 33
+ "lacks": 7
 }

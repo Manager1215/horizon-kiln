@@ -10,15 +10,14 @@
  "description": "💨 Adds a button to the Wandering Trader's screen which makes it disappear without violence.",
  "needs": [
   "net.minecraft.world.entity.npc.wanderingtrader.WanderingTraderSpawner",
-  "TraderLlama.removeLeash()",
-  "WanderingTrader.setDespawnDelay()"
+  "TraderLlama.removeLeash()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "wanderingtradermayleave-26.3.0-2.0.jar",
   "published": "2026-10-21"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

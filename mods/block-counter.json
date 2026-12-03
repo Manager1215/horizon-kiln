@@ -9,22 +9,7 @@
  "author": "azula",
  "description": "Block counting client-side mod.",
  "needs": [
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "ProjectionType.vertexSorting()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getModelViewMatrixCopy()",
-  "RenderSystem.getProjectionType()",
-  "GpuBuffer.slice()",
-  "CommandEncoder.createRenderPass()",
-  "BlendFunction.TRANSLUCENT",
   "LocalPlayer.raycastHitResult()",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endFrame()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()",
   "Vec3.projectedOn()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -32,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "block-counter-26.3+2.2.0.jar",
   "published": "2026-09-17"
  },
@@ -66,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 17
+ "lacks": 2
 }

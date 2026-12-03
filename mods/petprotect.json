@@ -9,10 +9,6 @@
  "author": "sylvxa",
  "description": "Protect tamed mobs from PvP.",
  "needs": [
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal",
-  "TamableAnimal.getOwnerReference()",
-  "DeathProtection.TOTEM_OF_UNDYING",
   "DeathProtection.applyEffects()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -20,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "petprotect-fabric-26.3-2.0.0.jar",
   "published": "2026-10-19"
  },
@@ -52,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 1
 }

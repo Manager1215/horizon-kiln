@@ -9,17 +9,10 @@
  "author": "FNT_1",
  "description": "Give a wolf a friend's scent band, read its behavior at trail forks, and help it pick up the trail again beyond the river.",
  "needs": [
-  "net.minecraft.client.model.animal.wolf.AdultWolfModel",
-  "net.minecraft.client.model.animal.wolf.WolfModel",
-  "net.minecraft.client.renderer.entity.WolfRenderer",
-  "net.minecraft.client.renderer.entity.state.WolfRenderState",
   "net.minecraft.world.entity.animal.wolf.WolfSoundVariants.SoundSet",
-  "PoseStack.last()",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
+  "WolfRenderState.bodyArmorItem",
+  "WolfRenderState.isSitting",
   "SoundEvents.WOLF_SOUNDS",
-  "Wolf.getOwnerReference()",
   "Wolf.setIsInterested()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -27,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "spoolhound-fabric-26.3-0.2.0.jar",
   "published": "2026-11-29"
  },
@@ -59,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 12
+ "lacks": 5
 }

@@ -9,21 +9,14 @@
  "author": "ginterloper",
  "description": "Plugin for Simple Voice Chat / Plasmo Voice which shows mouth on player model while he is talking",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "EntityModel.getChildPart()",
-  "LivingEntityRenderState.nameTag"
+  "EntityModel.getChildPart()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "voice-mouth-1.1.0-26.3.jar",
   "published": "2026-11-21"
  },
@@ -56,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 8
+ "lacks": 1
 }

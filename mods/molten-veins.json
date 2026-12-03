@@ -10,11 +10,11 @@
  "description": "Mine smarter, not harder! Auto-smelts ores into ingots and lets you vein mine entire ore clusters with a single block break. 5 Modes. Modded ores supported.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (95 classes, 213 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (95 classes, 217 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "moltenveins-0.8.6-mc26.3.jar",
   "published": "2026-12-02"
  },

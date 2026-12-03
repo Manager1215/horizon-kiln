@@ -10,11 +10,11 @@
  "description": "Client-side mod verification for Fabric servers. Reports installed Fabric mod IDs and versions to compatible servers for mod policy enforcement.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (21 classes, 25 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (21 classes, 25 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "NovaShieldClient-1.0.4.jar",
   "published": "2026-12-02"
  },

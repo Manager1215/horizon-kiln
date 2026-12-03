@@ -10,36 +10,27 @@
  "description": "Adds lots of coloured Blocks & Variants from 2 types of coloured Wood between smooth and pastel, coloured Glow Lichen & Sculk Vein",
  "needs": [
   "an access widener",
-  "net.minecraft.util.filefix.FileFixerUpper",
-  "net.minecraft.util.filefix.FileFixerUpper.Builder",
-  "net.minecraft.world.level.block.CoralBlock",
-  "net.minecraft.world.level.block.GlowLichenBlock",
-  "net.minecraft.world.level.block.SculkVeinBlock",
   "net.minecraft.world.level.levelgen.feature.HugeBrownMushroomFeature",
   "net.minecraft.world.level.levelgen.feature.HugeRedMushroomFeature",
   "DamageSourcePredicate.Builder.source()",
   "DataComponentMatchers.Builder.exact()",
   "EntityPredicate.Builder.components()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "DataComponentExactPredicate.expect()",
   "BlockTags.ICE_MELTS_WHEN_DESTROYED_ABOVE",
   "EnchantmentTags.PREVENTS_ICE_MELTING",
   "NamespacedSchema.<init>()",
   "ResultContainer.awardUsedRecipes()",
-  "Level.recipeAccess()",
   "IceBlock.meltsInto()",
-  "GameRules.WATER_SOURCE_CONVERSION",
-  "Fluid.getStateDefinition()",
-  "FluidState.getValue()",
-  "UniformContainerBase.Builder.when()",
-  "DamageSourceCondition.hasDamageSource()"
+  "TrunkPlacer.isFree()",
+  "TrunkPlacer.placeLog()",
+  "TrunkPlacer.placeLogIfFree()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "CottageCraft-2.1.2-1.26.3.jar",
   "published": "2026-09-19"
  },
@@ -73,5 +64,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 23
+ "lacks": 14
 }

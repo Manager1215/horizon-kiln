@@ -12,36 +12,23 @@
   "Mixin: 6 points inside the game's methods",
   "com.mojang.blaze3d.resource.RenderTargetDescriptor",
   "com.mojang.blaze3d.resource.RenderTargetDescriptor.TextureProperties",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.LevelTargetBundle",
   "net.minecraft.client.renderer.PostChainConfig.TargetInput",
   "net.minecraft.client.renderer.ShaderManager.CompilationException",
   "net.minecraft.client.renderer.UniformValue.FloatUniform",
   "net.minecraft.client.renderer.UniformValue.Vec2Uniform",
   "org.lwjgl.PointerBuffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.util.tinyfd.TinyFileDialogs",
-  "RenderTarget.width",
   "CrossFrameResourcePool.endFrame()",
-  "SamplerCache.getClampToEdge()",
-  "VertexConsumer.addVertexWith2DPose()",
-  "BlendFunction.TRANSLUCENT",
-  "Minecraft.getShaderManager()",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.blurBeforeThisStratum()",
-  "TextureSetup.noTexture()",
-  "GameRenderer.processBlurEffect()",
-  "PostChain.MAIN_TARGET_ID",
   "PostChain.load()",
-  "PostChain.process()",
-  "GuiRenderState.addGuiElement()"
+  "MemoryStack.UTF8()",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cleaner-ui-0.0.3.jar",
   "published": "2026-11-19"
  },
@@ -74,5 +61,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 25
+ "lacks": 12
 }

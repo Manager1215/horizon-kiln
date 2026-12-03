@@ -10,22 +10,7 @@
  "description": "Soothing pastel theme for Meteor Client and Asteroid.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData",
-  "net.minecraft.client.renderer.DynamicGpuDataStorageMapped",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putInt()",
   "Std140Builder.putVec2()",
-  "Std140Builder.putVec4()",
-  "Std140SizeCalculator.get()",
-  "Std140SizeCalculator.putInt()",
-  "Std140SizeCalculator.putVec2()",
-  "Std140SizeCalculator.putVec4()",
-  "BindGroupLayout.builder()",
-  "BlendFunction.TRANSLUCENT",
-  "GameRenderState.guiRenderState",
-  "GuiRenderState.isHudHidden",
   "SDLMouse.SDL_WarpMouseInWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
@@ -33,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "catppuccin-addon-2.4.0+mc26.3.jar",
   "published": "2026-10-24"
  },
@@ -56,5 +41,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 17
+ "lacks": 2
 }

@@ -2,23 +2,19 @@
  "id": "xp-bottle-optimizer",
  "name": "Xp Bottle Optimizer",
  "version": "26.X",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/xp-bottle-optimizer",
  "author": "cutebow",
  "description": "Optimizes XP bottle throwing client side to be instant like zero ping.",
- "needs": [
-  "ClientboundAddEntityPacket.getX()",
-  "ClientboundAddEntityPacket.getY()",
-  "ClientboundAddEntityPacket.getZ()"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (43 classes, 79 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "XPBottleOptimizer-26.X.jar",
   "published": "2026-11-29"
  },
@@ -52,5 +48,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 0
 }

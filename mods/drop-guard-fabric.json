@@ -10,8 +10,6 @@
  "description": "Prevent important items from being accidentally dropped with configurable item protection that follows them between inventory slots.",
  "needs": [
   "org.lwjgl.sdl.SDLScancode",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "SDLMouse.nSDL_GetMouseState()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -19,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "drop-guard-2.9.6+mc26.3.jar",
   "published": "2026-11-28"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 2
 }

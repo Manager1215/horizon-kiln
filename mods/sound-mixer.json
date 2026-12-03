@@ -11,28 +11,20 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.components.SpriteIconButton.CenteredIcon",
   "net.minecraft.client.gui.components.SubtitleOverlay",
-  "net.minecraft.client.gui.screens.options.SoundOptionsScreen",
-  "Channel.setVolume()",
-  "OptionInstance.<init>()",
   "OptionInstance.OptionInstanceSliderButton.extractRenderState()",
   "OptionInstance.OptionInstanceSliderButton.getRight()",
   "OptionInstance.OptionInstanceSliderButton.resetValue()",
   "OptionInstance.OptionInstanceSliderButton.setPosition()",
   "OptionInstance.OptionInstanceSliderButton.setWidth()",
-  "OptionInstance.OptionInstanceSliderButton.updateMessage()",
-  "CycleButton.Builder.withTooltip()",
-  "SoundEngine.soundDeleteTime"
+  "OptionInstance.OptionInstanceSliderButton.updateMessage()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sound-mixer-1.0.1.jar",
   "published": "2026-10-18"
  },
@@ -60,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 15
+ "lacks": 7
 }

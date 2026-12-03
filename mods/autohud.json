@@ -11,21 +11,15 @@
  "needs": [
   "an access widener",
   "Mixin: 12 points inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry",
-  "net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl",
   "net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl.RootLayer",
   "net.fabricmc.fabric.impl.client.rendering.hud.HudLayer",
   "net.minecraft.client.gui.components.SubtitleOverlay",
   "net.minecraft.client.gui.components.SubtitleOverlay.Subtitle",
-  "net.minecraft.client.gui.components.toasts.TutorialToast",
-  "net.minecraft.client.gui.components.toasts.TutorialToast.Icons",
-  "net.minecraft.client.gui.screens.InBedChatScreen",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
   "net.minecraft.client.waypoints.ClientWaypointManager",
-  "Hud.getBossOverlay()",
+  "HudElementRegistryImpl.ROOT_ELEMENTS",
   "Hud.lastToolHighlight",
   "Hud.subtitleOverlay",
-  "ChatComponent.getHeight()",
+  "TutorialToast.Icons.extractRenderState()",
   "ClientPacketListener.getWaypointManager()",
   "PlayerTeam.getScoreboard()",
   "TeamColor.displaySlot()",
@@ -36,7 +30,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "autohud-9.3+26.3-fabric.jar",
   "published": "2026-10-18"
  },
@@ -69,5 +63,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 19
+ "lacks": 13
 }

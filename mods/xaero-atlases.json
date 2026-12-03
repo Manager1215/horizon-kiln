@@ -10,8 +10,6 @@
  "description": "Adds item \"Atlas\", which you allows open World Map from Xaero's mod",
  "needs": [
   "net.minecraft.server.commands.GameRuleCommand",
-  "net.minecraft.world.item.CompassItem",
-  "CommandSourceStack.checkPermission()",
   "ItemStack.is()",
   "GameRules.REDUCED_DEBUG_INFO"
  ],
@@ -20,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "xaeroatlases-1.2+26.3.jar",
   "published": "2026-10-07"
  },
@@ -56,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 3
 }

@@ -10,40 +10,12 @@
  "description": "Beautiful clouds in touch with the vanilla style",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "com.mojang.renderpearl.api.vertex.VertexFormat.Builder",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.fog.FogData",
-  "net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider.Parameters",
-  "net.minecraft.world.timeline.Timelines",
   "org.apache.commons.codec.digest.DigestUtils",
   "org.apache.commons.compress.archivers.tar.TarArchiveEntry",
   "org.apache.commons.compress.archivers.tar.TarArchiveInputStream",
   "org.lwjgl.sdl.SDLScancode",
   "org.lwjgl.system.linux.DynamicLinkLoader",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "SamplerCache.getSampler()",
-  "GpuBuffer.slice()",
-  "BindGroupLayout.builder()",
-  "BlendFunction.TRANSLUCENT",
-  "BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA",
-  "VertexFormat.builder()",
-  "TabManager.getCurrentTab()",
-  "TabManager.setTabArea()",
-  "GameRenderer.mainCamera()",
-  "GameRenderer.nightVisionScale()",
-  "Frustum.isVisible()",
-  "Frustum.prepare()",
   "OptionsRenderState.cloudStatus",
-  "CameraRenderState.cameraEntityPartialTicks",
-  "CameraRenderState.cullFrustum",
-  "CameraRenderState.viewRotationMatrix",
-  "AbstractTexture.getTextureView()",
-  "PackResources.location()",
   "Timeline.getCurrentTicks()",
   "Timeline.periodTicks()"
  ],
@@ -52,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "better-clouds-1.15.1+26.3-fabric.jar",
   "published": "2026-11-17"
  },
@@ -87,5 +59,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 36
+ "lacks": 8
 }

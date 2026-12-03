@@ -10,17 +10,14 @@
  "description": "Rewind time when you die",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
-  "Minecraft.createWorldOpenFlows()",
-  "Minecraft.setScreen()",
-  "MinecraftServer.saveEverything()"
+  "Minecraft.setScreen()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "savestate-1.0.0+mc26.1.jar",
   "published": "2026-03-25"
  },
@@ -52,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 1
 }

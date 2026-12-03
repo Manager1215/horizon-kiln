@@ -11,16 +11,14 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.renderer.blockentity.BlockEntityWithBoundingBoxRenderer",
-  "net.minecraft.client.renderer.blockentity.state.BlockEntityWithBoundingBoxRenderState",
-  "Frustum.isVisible()",
-  "CameraRenderState.cullFrustum"
+  "net.minecraft.client.renderer.blockentity.state.BlockEntityWithBoundingBoxRenderState"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "structure_void_toggle-Fabric-4.5.6+26.3.jar",
   "published": "2026-09-15"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 2
 }

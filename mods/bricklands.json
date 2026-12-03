@@ -10,6 +10,7 @@
  "description": "Turns your world generation into staggered bricks with different biomes! Inspired by the Hexlands mod",
  "needs": [
   "an access widener",
+  "net.fabricmc.fabric.impl.biome.MultiNoiseSamplerHooks",
   "net.minecraft.class_1923",
   "net.minecraft.class_1966",
   "net.minecraft.class_2246",
@@ -49,7 +50,6 @@
   "net.minecraft.class_6350.class_6351",
   "net.minecraft.class_6350.class_6565",
   "net.minecraft.class_6544",
-  "net.minecraft.class_6544.class_6552",
   "and 20 more"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -57,7 +57,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bricklands-fabric-1.21-1.2.0.0.jar",
   "published": "2026-09-20"
  },
@@ -89,5 +89,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 63
+ "lacks": 64
 }

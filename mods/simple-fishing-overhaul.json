@@ -12,25 +12,11 @@
   "an access widener",
   "Mixin: 11 points inside the game's methods",
   "net.minecraft.client.gui.contextualbar.ContextualBar",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
   "net.minecraft.world.entity.animal.fish.AbstractFish.FishMoveControl",
-  "HumanoidModel.head",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.rightArm",
-  "AvatarRenderState.isUsingItem",
-  "AvatarRenderState.useItemHand",
-  "HumanoidRenderState.leftArmPose",
   "HumanoidRenderState.leftHandItemStack",
-  "HumanoidRenderState.rightArmPose",
   "HumanoidRenderState.rightHandItemStack",
   "HumanoidRenderState.ticksUsingItem()",
-  "FirstPersonHandsAndItemsRenderState.mainHandUseDuration",
-  "FirstPersonHandsAndItemsRenderState.offHandUseDuration",
-  "FirstPersonHandsAndItemsRenderState.useItemRemainingTicks",
-  "PlayerRenderState.avatarRenderState",
-  "PlayerRenderState.firstPersonHandsAndItems",
   "FishingHook.isOpenWaterFishing()",
-  "Item.getUseDuration()",
   "LootParams.getLuck()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -38,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simple_fishing_overhaul-fabric-1.1.0+26.3.jar",
   "published": "2026-11-20"
  },
@@ -72,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 21
+ "lacks": 7
 }

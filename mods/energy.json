@@ -14,18 +14,13 @@
   "net.minecraft.util.EncoderCache.2",
   "PacketContext.GAME_PROFILE",
   "PacketContext.SERVER_INSTANCE",
-  "Advancement.CODEC",
-  "AdvancementHolder.<init>()",
   "AdvancementNode.setLocation()",
-  "AdvancementTree.addAll()",
-  "AdvancementTree.clear()",
   "AdvancementTree.repositionNodes()",
   "PlayerAdvancements.reload()",
   "PlayerAdvancements.save()",
   "ServerAdvancementManager.tree()",
   "DamageTypes.FREEZE",
   "MobEffectInstance.withScaledDuration()",
-  "LivingEntity.getPercentFrozen()",
   "PotionContents.applyToLivingEntity()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -33,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mooshroom-energy-2.0.0+26.3.jar",
   "published": "2026-12-01"
  },
@@ -66,5 +61,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 12
 }

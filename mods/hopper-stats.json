@@ -11,19 +11,14 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "Display.TextDisplay.setBillboardConstraints()",
-  "Display.TextDisplay.setText()",
-  "Display.TextDisplay.setViewRange()",
-  "HopperBlockEntity.getBlockPos()",
-  "HopperBlockEntity.getContainerSize()",
-  "HopperBlockEntity.getItem()",
-  "HopperBlockEntity.setChanged()"
+  "Display.TextDisplay.setViewRange()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hopper_stats-26.3-1.6.1.jar",
   "published": "2026-09-16"
  },
@@ -55,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 7
+ "lacks": 2
 }

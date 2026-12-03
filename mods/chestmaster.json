@@ -11,22 +11,14 @@
  "needs": [
   "Mixin: 33 points inside the game's methods",
   "com.mojang.authlib.services.MinecraftServicesKeyInfo",
-  "com.mojang.authlib.services.MinecraftServicesSessionService",
-  "com.mojang.text2speech.Narrator",
-  "net.minecraft.client.resources.SkinManager.1",
-  "net.minecraft.world.entity.player.PlayerEquipment",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "RenderTypes.LINES",
-  "RenderTypes.textSeeThrough()"
+  "com.mojang.text2speech.Narrator"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "chestmaster-mc26.3-1.3.1+mc26.3.jar",
   "published": "2026-10-31"
  },
@@ -61,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 10
+ "lacks": 2
 }

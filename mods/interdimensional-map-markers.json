@@ -9,18 +9,14 @@
  "author": "A5b84",
  "description": "Makes maps show your location even when in other dimensions.",
  "needs": [
-  "Mixin: 3 points inside the game's methods",
-  "MapDecorationTypes.BLUE_MARKER",
-  "MapDecorationTypes.FRAME",
-  "MapDecorationTypes.PLAYER",
-  "MapDecorationTypes.RED_MARKER"
+  "Mixin: 3 points inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "interdimensional-map-markers-1.0.5.jar",
   "published": "2026-03-28"
  },
@@ -41,5 +37,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; @modify-arg Kiln doesn't guard"
  },
- "lacks": 4
+ "lacks": 0
 }

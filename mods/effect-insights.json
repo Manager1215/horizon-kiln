@@ -10,16 +10,14 @@
  "description": "Adds potion and food effect descriptions directly to tooltips. Know effects without the wiki.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.screens.inventory.BeaconScreen",
-  "net.minecraft.client.gui.screens.inventory.BeaconScreen.BeaconPowerButton",
-  "SuspiciousStewEffects.Entry.createEffectInstance()"
+  "net.minecraft.client.gui.screens.inventory.BeaconScreen.BeaconPowerButton"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "effectinsights-v26.3.1-mc26.3.x+fabric.jar",
   "published": "2026-09-26"
  },
@@ -54,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

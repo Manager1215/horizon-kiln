@@ -9,25 +9,19 @@
  "author": "peterwolfpl",
  "description": "CineWolf AutoDirector is an extension for Flashback that automatically generates professional cinematic camera movements and inserts them into the replay editor as editable keyframes.",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeGizmos",
   "org.lwjgl.system.MemoryUtil",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "LevelRenderEvents.BEFORE_GIZMOS",
-  "GameRenderer.mainCamera()",
   "RenderTypes.linesTranslucent()",
   "ClientboundAnimatePacket.getAction()",
   "ClientboundBlockDestructionPacket.getId()",
   "ClientboundBlockDestructionPacket.getPos()",
-  "ClientboundBlockDestructionPacket.getProgress()",
-  "ClientboundEntityEventPacket.getEventId()"
+  "ClientboundBlockDestructionPacket.getProgress()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cinewolf-autodirector-2.0.37.jar",
   "published": "2026-11-28"
  },
@@ -60,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 12
+ "lacks": 6
 }

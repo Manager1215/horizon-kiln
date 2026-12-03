@@ -9,11 +9,9 @@
  "author": "Serilum",
  "description": "🔒 Sets a difficulty in any world, optionally locked, or force a hardcore mode requirement.",
  "needs": [
-  "net.minecraft.client.gui.components.CycleButton.DisplayState",
-  "net.minecraft.client.gui.components.CycleButton.SpriteSupplier",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState.SelectedGameMode",
-  "CreateWorldScreen.getUiState()",
+  "WorldCreationUiState.getDifficulty()",
+  "WorldCreationUiState.getGameMode()",
+  "WorldCreationUiState.isAllowCommands()",
   "Difficulty.byName()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -21,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "difficultylock-26.3.0-5.2.jar",
   "published": "2026-10-17"
  },
@@ -56,5 +54,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 4
 }

@@ -15,9 +15,7 @@
   "net.minecraft.world.entity.animal.turtle.Turtle.TurtleGoHomeGoal",
   "net.minecraft.world.entity.animal.turtle.Turtle.TurtleLayEggGoal",
   "net.minecraft.world.entity.monster.EnderMan.EndermanTakeBlockGoal",
-  "net.minecraft.world.item.MinecartItem",
   "net.minecraft.world.level.block.RedStoneWireBlock",
-  "net.minecraft.world.level.dimension.end.EnderDragonFight",
   "net.minecraft.world.level.levelgen.feature.EndPodiumFeature",
   "SynchedEntityData.packDirty()",
   "ServerScoreboard.getStartTrackingPackets()",
@@ -26,7 +24,6 @@
   "LivingEntity.removePassenger()",
   "MoveToBlockGoal.findNearestBlock()",
   "MoveToBlockGoal.moveMobToBlock()",
-  "PathNavigation.createPath()",
   "PathNavigation.setMaxVisitedNodesMultiplier()",
   "Turtle.hasEgg()",
   "ItemContainerContents.allItemsCopyStream()",
@@ -43,7 +40,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "CarpetSLSAddition-0.25.1.jar",
   "published": "2026-10-27"
  },
@@ -77,5 +74,5 @@
   "class": "restart",
   "why": "@overwrite and @redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 26
+ "lacks": 23
 }

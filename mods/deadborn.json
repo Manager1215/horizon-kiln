@@ -11,17 +11,11 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "ServerLevel.getEntityInAnyDimension()",
-  "AreaEffectCloud.getRadius()",
   "AreaEffectCloud.setDurationOnUse()",
-  "AreaEffectCloud.setRadiusOnUse()",
-  "AreaEffectCloud.setRadiusPerTick()",
-  "AreaEffectCloud.setWaitTime()",
   "AttributeInstance.addOrReplacePermanentModifier()",
   "PathNavigation.canNavigateGround()",
   "PathNavigation.isStuck()",
-  "PrimedTnt.setFuse()",
   "Phantom.setPhantomSize()",
-  "AbstractSkeleton.reassessWeaponGoal()",
   "Zombie.canBreakDoors()",
   "Zombie.setCanBreakDoors()",
   "EnchantmentHelper.enchantItem()",
@@ -33,7 +27,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Deadborn-1.0.0-26.3.jar",
   "published": "2026-09-24"
  },
@@ -67,5 +61,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 11
 }

@@ -11,22 +11,14 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "com.mojang.realmsclient.gui.screens.RealmsLongRunningMcoConnectTaskScreen",
-  "net.minecraft.client.gui.ComponentPath.Path",
-  "net.minecraft.client.gui.components.IMEPreeditOverlay",
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
-  "net.minecraft.client.gui.screens.ProgressScreen",
-  "net.minecraft.client.gui.screens.inventory.CommandBlockEditScreen",
-  "org.lwjgl.sdl.SDLKeyboard",
-  "TextInputManager.setTextInputArea()",
-  "SamplerCache.getClampToEdge()",
-  "Screen.getCurrentFocusPath()"
+  "SDLKeyboard.SDL_GetKeyboardFocus()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "redtext-1.0.0+26.3.jar",
   "published": "2026-09-30"
  },
@@ -58,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 10
+ "lacks": 2
 }

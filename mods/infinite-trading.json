@@ -10,16 +10,14 @@
  "description": "♾ Prevents villager trades from locking up, making them always available. Trade away!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "ServerPlayer.sendMerchantOffers()",
-  "MerchantOffer.copy()",
-  "MerchantOffer.getMaxUses()"
+  "MerchantOffer.copy()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "infinitetrading-26.3.0-6.0.jar",
   "published": "2026-10-18"
  },
@@ -53,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

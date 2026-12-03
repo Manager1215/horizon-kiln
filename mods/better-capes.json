@@ -10,49 +10,18 @@
  "description": "Select your own Cape for Free! No Account Needed!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.model.object.equipment.ElytraModel",
-  "net.minecraft.client.model.player.PlayerCapeModel",
   "net.minecraft.client.model.player.PlayerEarsModel",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer",
-  "PoseStack.mulPose()",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.setCharacterLimit()",
-  "MultiLineEditBox.setValue()",
-  "MultiLineEditBox.setValueListener()",
   "HumanoidModel.getChildPart()",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.ELYTRA",
   "ModelLayers.PLAYER_CAPE",
   "ModelLayers.PLAYER_EARS",
-  "ModelPart.getChild()",
-  "ModelPart.skipDraw",
-  "ModelPart.visible",
-  "PartPose.offset()",
-  "CubeDeformation.NONE",
-  "LayerDefinition.bakeRoot()",
-  "LayerDefinition.create()",
-  "PartDefinition.addOrReplaceChild()",
-  "PlayerModel.createMesh()",
-  "AvatarRenderState.isInvisible",
-  "AvatarRenderState.nameTag",
-  "HumanoidRenderState.elytraRotX",
-  "HumanoidRenderState.elytraRotZ",
-  "RenderTypes.armorCutoutNoCull()",
-  "RenderTypes.entityTranslucent()",
-  "PictureInPictureRenderState.getBounds()"
+  "ElytraModel.setupAnim()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterCapes-1.6.2+26.3.jar",
   "published": "2026-09-21"
  },
@@ -85,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 36
+ "lacks": 5
 }

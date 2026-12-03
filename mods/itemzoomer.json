@@ -10,18 +10,14 @@
  "description": "Zoom in on hovered items in the inventory.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.item.TrackingItemStackRenderState",
-  "SamplerCache.getClampToEdge()",
-  "ItemStackRenderState.getModelBoundingBox()",
-  "ItemStackRenderState.isOversizedInGui()",
-  "PictureInPictureRenderState.getBounds()"
+  "ItemStackRenderState.isOversizedInGui()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "itemzoomer-fabric-2.3.0-26.3.jar",
   "published": "2026-10-15"
  },
@@ -58,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 5
+ "lacks": 1
 }

@@ -13,11 +13,6 @@
   "Mixin: 2 points inside the game's methods",
   "net.fabricmc.fabric.impl.resource.FabricResourceReloader",
   "net.minecraft.core.component.predicates.VillagerTypePredicate",
-  "net.minecraft.server.PlayerAdvancements.TriggerInstanceKey",
-  "net.minecraft.server.ReloadableServerRegistries.LoadResult",
-  "net.minecraft.world.item.HangingEntityItem",
-  "net.minecraft.world.item.MinecartItem",
-  "FabricRegistryBuilder.create()",
   "GameTypePredicate.ANY",
   "CubeMobPredicate.CODEC",
   "DistanceToPlayerPredicate.CODEC",
@@ -40,25 +35,30 @@
   "TargetedEntityPredicate.CODEC",
   "TeamPredicate.CODEC",
   "VehiclePredicate.CODEC",
-  "Criterion.CODEC",
-  "AbstractButton.defaultButtonNarrationText()",
-  "GuiEventListener.getRectangle()",
   "ClientPacketListener.researcher$getClientTracker()",
-  "AttributeModifiersPredicate.modifiers()",
-  "BundlePredicate.items()",
-  "ContainerPredicate.items()",
   "DataComponentPredicates.ARMOR_TRIM",
   "DataComponentPredicates.ATTRIBUTE_MODIFIERS",
   "DataComponentPredicates.BUNDLE_CONTENTS",
   "DataComponentPredicates.CONTAINER",
-  "and 26 more"
+  "DataComponentPredicates.CUSTOM_DATA",
+  "DataComponentPredicates.DAMAGE",
+  "DataComponentPredicates.FIREWORKS",
+  "DataComponentPredicates.FIREWORK_EXPLOSION",
+  "DataComponentPredicates.JUKEBOX_PLAYABLE",
+  "DataComponentPredicates.POTIONS",
+  "DataComponentPredicates.STORED_ENCHANTMENTS",
+  "DataComponentPredicates.VILLAGER_VARIANT",
+  "DataComponentPredicates.WRITABLE_BOOK",
+  "DataComponentPredicates.WRITTEN_BOOK",
+  "ByteBufCodecs.fromCodecWithRegistriesTrusted()",
+  "and 20 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "researcher-0.5.0-beta.2+26.3.jar",
   "published": "2026-09-25"
  },
@@ -94,5 +94,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 76
+ "lacks": 60
 }

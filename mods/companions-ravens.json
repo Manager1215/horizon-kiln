@@ -10,17 +10,7 @@
  "description": "The simplicity of bundle delivering ravens",
  "needs": [
   "Mixin: 10 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "net.minecraft.client.renderer.item.SpecialModelWrapper",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal",
   "LivingEntityRenderState.addGeckolibData()",
-  "ByteBufCodecs.byteArray()",
-  "Animal.checkAnimalSpawnRules()",
-  "ItemStackTemplate.get()",
-  "ItemStackTemplate.is()",
   "WalkNodeEvaluator.getPathTypeStatic()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -28,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "companions_ravens-26.3-2.0.jar",
   "published": "2026-09-18"
  },
@@ -62,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 12
+ "lacks": 2
 }

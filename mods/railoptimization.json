@@ -12,10 +12,8 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.world.level.redstone.CollectingNeighborUpdater.NeighborUpdates",
-  "FeatureFlags.REDSTONE_EXPERIMENTS",
   "Level.neighborUpdater",
   "Level.updateNeighborsAtExceptFromFacing()",
-  "Block.hasDynamicShape()",
   "NeighborUpdater.UPDATE_ORDER",
   "NeighborUpdater.executeShapeUpdate()",
   "NeighborUpdater.executeUpdate()"
@@ -25,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "railoptimization-2.5-snapshot.1+mc26.1.2-fabric.jar",
   "published": "2026-10-14"
  },
@@ -56,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 8
+ "lacks": 6
 }

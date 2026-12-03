@@ -10,38 +10,14 @@
  "description": "A smooth, ready-to-use target lock-on and combat camera with optional advanced automation, projectile assistance and shareable presets.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "net.minecraft.client.renderer.rendertype.PreparedRenderType",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "CommandEncoder.createRenderPass()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiGraphicsExtractor.entity()",
-  "MultiPlayerGameMode.releaseUsingItem()",
-  "GameRenderer.mainCamera()",
-  "GameRenderer.renderBuffers()",
-  "RenderBuffers.stagedVertexBuffer()",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endDraw()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.shadowPieces",
-  "EntityRenderState.shadowRadius",
-  "LivingEntityRenderState.boundingBoxHeight",
-  "LivingEntityRenderState.boundingBoxWidth",
-  "RenderType.format()",
-  "RenderType.prepare()",
-  "RenderType.primitiveTopology()"
+  "MultiPlayerGameMode.releaseUsingItem()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "camera-lock-on-26.3-fabric-2.0.3.jar",
   "published": "2026-11-23"
  },
@@ -73,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 25
+ "lacks": 1
 }

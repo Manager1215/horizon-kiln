@@ -9,15 +9,14 @@
  "author": "Hejko",
  "description": "Customize day length, night length, sleep behavior, and HUD clock",
  "needs": [
-  "ServerClockManager.setRate()",
-  "GameRules.PLAYERS_SLEEPING_PERCENTAGE"
+  "ServerClockManager.setRate()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "DayNight Control 3.6.jar",
   "published": "2026-10-08"
  },
@@ -34,5 +33,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

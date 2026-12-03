@@ -14,6 +14,7 @@
   "net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent",
   "Inventory.createInventoryUpdatePacket()",
   "AbstractContainerMenu.setRemoteSlot()",
+  "AbstractCraftingMenu.fillCraftSlotsStackedContents()",
   "ResultContainer.setRecipeUsed()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -21,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "craftingslots-fabric-26.3-26.3.0.1.jar",
   "published": "2026-09-16"
  },
@@ -56,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 4
+ "lacks": 5
 }

@@ -10,16 +10,14 @@
  "description": "原 FindMe 模组纯 Fabric 版本。/ This is a migration of the original FindMe mod, targeting Fabric only.",
  "needs": [
   "an access widener",
-  "PlayerInventoryStorage.offerOrDrop()",
-  "CameraRenderState.cameraEntityPartialTicks",
-  "ItemEntity.getAge()"
+  "PlayerInventoryStorage.offerOrDrop()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "findme-again-26.3-4.1.2-fabric.jar",
   "published": "2026-09-22"
  },
@@ -50,5 +48,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

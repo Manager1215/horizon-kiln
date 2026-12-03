@@ -9,18 +9,8 @@
  "author": "NeverFT",
  "description": "Singleplayer discipline for Survival: no OP, Survival enforced, difficulty and key gamerules locked, and a run log with milestones. Lock a world and it stays locked, even without the mod.",
  "needs": [
-  "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.AfterSave",
-  "ServerLifecycleEvents.AFTER_SAVE",
-  "MinecraftServer.saveEverything()",
-  "MinecraftServer.setDifficultyLocked()",
-  "ServerPlayer.gameMode",
   "GameRule.deserialize()",
-  "GameRules.DROWNING_DAMAGE",
-  "GameRules.FALL_DAMAGE",
-  "GameRules.FIRE_DAMAGE",
-  "GameRules.FREEZE_DAMAGE",
   "GameRules.IMMEDIATE_RESPAWN",
-  "GameRules.PLAYERS_SLEEPING_PERCENTAGE",
   "GameRules.SPAWN_MONSTERS"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -28,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hardgrind-noop-1.9.1+26.3.jar",
   "published": "2026-10-17"
  },
@@ -61,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 13
+ "lacks": 3
 }

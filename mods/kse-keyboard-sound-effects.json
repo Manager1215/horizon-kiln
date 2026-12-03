@@ -13,14 +13,15 @@
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.openal.AL10",
   "org.lwjgl.openal.ALC10",
-  "org.lwjgl.system.MemoryStack"
+  "MemoryStack.UTF8()",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "kse-26.3-1.1.1.jar",
   "published": "2026-11-23"
  },
@@ -53,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 6
 }

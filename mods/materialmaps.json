@@ -9,48 +9,15 @@
  "author": "RXokas",
  "description": "Normal and heights maps support for block and items in resourcepacks without needing a shader",
  "needs": [
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "com.mojang.renderpearl.api.vertex.VertexFormat.Builder",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.client.model.geom.builders.UVPair",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage",
-  "net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData",
-  "net.minecraft.client.renderer.DynamicGpuDataStorageMapped",
-  "net.minecraft.client.renderer.oit.OitPipelineSet.Builder",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putIVec4()",
-  "Std140Builder.putVec4()",
-  "RenderSystem.assertOnRenderThread()",
-  "SamplerCache.getClampToEdge()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
   "VertexConsumer.setNormal()",
-  "BindGroupLayout.builder()",
-  "BlendFunction.TRANSLUCENT",
-  "ColorTargetState.DEFAULT",
-  "DepthStencilState.DEFAULT",
-  "VertexFormat.builder()",
-  "Minecraft.levelExtractor",
-  "CycleButton.Builder.withTooltip()",
-  "OptionsList.addBig()",
-  "OptionsList.addHeader()",
-  "GameRenderer.mainCamera()",
-  "LevelExtractor.allChanged()",
-  "ItemStackRenderState.pickParticleMaterial()",
-  "OitPipelineSet.builder()",
-  "OitPipelineSet.getPipeline()",
-  "AbstractTexture.getTextureView()",
-  "TextureAtlas.missingSprite()",
-  "BakedQuad.packedUV()",
-  "BakedQuad.position()"
+  "OptionsList.addBig()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "MaterialMaps-fabric-0.5.0.jar",
   "published": "2026-11-29"
  },
@@ -84,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 35
+ "lacks": 2
 }

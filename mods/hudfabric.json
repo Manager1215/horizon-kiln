@@ -2,24 +2,19 @@
  "id": "hudfabric",
  "name": "HudFabric",
  "version": "1.0.9-9",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/hudfabric",
  "author": "ABC_Nova",
  "description": "Client-side Fabric HUD editor with movable modules, privacy-safe settings sharing, and Minecraft 1.21–26.3 support.",
- "needs": [
-  "net.minecraft.client.gui.screens.DisconnectedScreen",
-  "ConnectScreen.startConnecting()",
-  "LocalPlayer.respawn()",
-  "RenderPipelines.CROSSHAIR"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (102 classes, 232 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "HudFabric-1.0.9-9-26.3.jar",
   "published": "2026-11-13"
  },
@@ -52,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 0
 }

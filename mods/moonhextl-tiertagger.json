@@ -9,7 +9,6 @@
  "author": "helloguys98",
  "description": "Tiertagger for Moonhex Tiers",
  "needs": [
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
   "net.minecraft.client.renderer.entity.DisplayRenderer.TextDisplayRenderer",
   "net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState"
  ],
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Moonhex-Tiertagger-mc26.3-fabric.jar",
   "published": "2026-11-02"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 3
+ "lacks": 2
 }

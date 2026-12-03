@@ -9,8 +9,6 @@
  "author": "Tomeko",
  "description": "Minecraft mod for Hypixel adding height overlay for The Bridge",
  "needs": [
-  "PoseStack.Pose.pose()",
-  "GameRenderer.mainCamera()",
   "RenderTypes.debugFilledBox()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -18,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "HyBridge-1.0.2-26.3+_fabric.jar",
   "published": "2026-12-02"
  },
@@ -53,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

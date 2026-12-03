@@ -10,23 +10,20 @@
  "description": "Shoot TNT from bows and crossbows! Hold TNT in your offhand, draw your weapon, and watch things go boom!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
   "Inventory.contains()",
-  "AbstractArrow.canHitEntity()",
-  "ChargedProjectiles.EMPTY",
+  "AbstractArrow.setNoPhysics()",
   "ChargedProjectiles.contains()",
   "ChargedProjectiles.isEmpty()",
   "ChargedProjectiles.itemCopies()",
   "ChargedProjectiles.ofNonEmpty()",
   "Level.explode()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "boombowmod-1.1.1.jar",
   "published": "2026-08-25"
  },
@@ -60,5 +57,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 10
+ "lacks": 7
 }

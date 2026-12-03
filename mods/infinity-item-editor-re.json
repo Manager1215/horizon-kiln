@@ -9,11 +9,6 @@
  "author": "Seraphina-DC",
  "description": "Customized GUIs for nearly all items. Usable on any Creative Server!",
  "needs": [
-  "io.netty.channel.Channel",
-  "io.netty.channel.ChannelDuplexHandler",
-  "io.netty.channel.ChannelPipeline",
-  "net.minecraft.client.gui.screens.inventory.PageButton",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
   "BookViewScreen.BOOK_LOCATION",
   "MultiPlayerGameMode.handleCreativeModeItemDrop()",
   "ListTag.getIntArray()",
@@ -21,16 +16,14 @@
   "ArmorStand.setNoBasePlate()",
   "ArmorStand.setShowArms()",
   "Inventory.getDisplayName()",
-  "CreativeModeTabs.getDefaultTab()",
-  "TrimPattern.copyWithStyle()",
-  "BannerBlockEntity.getItem()"
+  "TrimPattern.copyWithStyle()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "infinity_item_editor_re-26.3-1.5.0-B-F.jar",
   "published": "2026-11-14"
  },
@@ -62,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own"
  },
- "lacks": 15
+ "lacks": 8
 }

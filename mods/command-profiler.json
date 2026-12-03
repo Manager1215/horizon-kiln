@@ -44,8 +44,6 @@
   "MinecraftServer.cmdprof$addDirtyObjectiveScoreHolder()",
   "ServerFunctionManager.cmdprof$cancelBenchmark()",
   "ServerFunctionManager.cmdprof$queueBenchmark()",
-  "ServerFunctionManager.getGameLoopSender()",
-  "ServerScoreboard.getObjectives()",
   "ServerScoreboard.getTrackedPlayers()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -53,7 +51,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "command-profiler-1.4.2+26.3-fabric.jar",
   "published": "2026-11-28"
  },
@@ -84,5 +82,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 36
+ "lacks": 34
 }

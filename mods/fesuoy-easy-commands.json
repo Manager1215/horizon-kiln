@@ -10,10 +10,6 @@
  "description": "Adds new commands like /repair, /knockbackstick, etc.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.DoubleRuleBuilder",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
-  "GameRuleBuilder.forDouble()",
-  "GameRuleBuilder.forInteger()",
   "ServerLevel.explode()",
   "EnchantmentHelper.updateEnchantments()"
  ],
@@ -22,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "easy_commands-2.4.1-26.3+fabric.jar",
   "published": "2026-09-16"
  },
@@ -55,5 +51,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 6
+ "lacks": 2
 }

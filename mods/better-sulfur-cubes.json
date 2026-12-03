@@ -10,10 +10,7 @@
  "description": "More Sulfur Cube archetypes for a better experience! Musical, Solid, Adhesive and more",
  "needs": [
   "net.minecraft.client.renderer.entity.SulfurCubeRenderer",
-  "net.minecraft.client.renderer.entity.state.SulfurCubeRenderState",
-  "RenderTypes.solidMovingBlock()",
   "AbstractCubeMob.setSize()",
-  "AbstractCubeMob.verticalCollision",
   "NoteBlockInstrument.getSoundEvent()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -21,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "better-sulfur-cubes-1.0.5-26.3.jar",
   "published": "2026-09-16"
  },
@@ -54,5 +51,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 3
 }

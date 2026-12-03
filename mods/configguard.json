@@ -10,11 +10,11 @@
  "description": "Automatic snapshots of your config folder with a line-by-line diff and one-click restore. Undo any config change, on the client or on a server.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (67 classes, 118 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (68 classes, 138 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "configguard-fabric-26.3-1.3.0.jar",
   "published": "2026-11-29"
  },

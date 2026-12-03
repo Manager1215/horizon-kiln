@@ -11,37 +11,17 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.object.equipment.ElytraModel",
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.renderer.entity.ArmorStandRenderer",
-  "net.minecraft.client.renderer.entity.ArrowRenderer",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.renderer.entity.state.TippableArrowRenderState",
-  "net.minecraft.client.resources.model.EquipmentClientInfo",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.Builder",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.Layer",
-  "net.minecraft.client.resources.model.EquipmentClientInfo.LayerType",
-  "net.minecraft.world.damagesource.CombatRules",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.ELYTRA",
   "ModelLayers.ELYTRA_BABY",
-  "AgeableMobRenderer.<init>()",
-  "EntityRendererProvider.Context.getEquipmentRenderer()",
-  "EntityRendererProvider.Context.getModelSet()",
-  "EquipmentLayerRenderer.renderLayers()",
-  "AvatarRenderState.chestEquipment",
-  "HumanoidRenderState.chestEquipment",
+  "ElytraModel.setupAnim()",
   "BlockPos.betweenClosedStream()",
   "BlockTransformer.transformBlock()",
-  "Projectile.shootFromRotation()",
+  "Entity.isFree()",
   "AbstractArrow.doPostHurtEffects()",
-  "AbstractArrow.pickup",
-  "AbstractArrow.setBaseDamage()",
   "AbstractArrow.setCritArrow()",
   "AbstractArrow.setPickupItemStack()",
   "ArrowItem.createArrow()",
+  "BowItem.getDurabilityUse()",
   "Item.mineBlock()",
   "EnchantmentHelper.processProjectileSpread()"
  ],
@@ -50,7 +30,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "YeeteriteExtras-2.1.2-1.26.3.jar",
   "published": "2026-09-22"
  },
@@ -84,5 +64,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 33
+ "lacks": 13
 }

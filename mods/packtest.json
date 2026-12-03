@@ -17,7 +17,6 @@
   "net.minecraft.commands.arguments.SlotSourceArgument",
   "net.minecraft.commands.arguments.SlotSourceArgument.Result",
   "net.minecraft.commands.arguments.item.FunctionArgument",
-  "net.minecraft.commands.arguments.item.ItemPredicateArgument.Result",
   "net.minecraft.commands.execution.ChainModifiers",
   "net.minecraft.commands.execution.CustomCommandExecutor",
   "net.minecraft.commands.execution.CustomCommandExecutor.CommandAdapter",
@@ -31,14 +30,12 @@
   "net.minecraft.commands.execution.tasks.IsolatedCall",
   "net.minecraft.commands.synchronization.ArgumentUtils",
   "net.minecraft.gametest.framework.FunctionGameTestInstance",
-  "net.minecraft.gametest.framework.GameTestAssertException",
   "net.minecraft.gametest.framework.GameTestEnvironments",
   "net.minecraft.gametest.framework.GameTestRunner.1",
   "net.minecraft.gametest.framework.GameTestServer",
   "net.minecraft.gametest.framework.LogTestReporter",
   "net.minecraft.gametest.framework.MultipleTestTracker",
   "net.minecraft.gametest.framework.StructureUtils",
-  "net.minecraft.server.ReloadableServerRegistries.LoadResult",
   "net.minecraft.server.commands.ExecuteCommand",
   "net.minecraft.server.commands.ForceLoadCommand",
   "net.minecraft.server.commands.FunctionCommand",
@@ -51,14 +48,17 @@
   "AnyBlockInteractionTrigger.trigger()",
   "PlayerInteractTrigger.trigger()",
   "CommandResultCallback.EMPTY",
-  "and 34 more"
+  "CommandResultCallback.chain()",
+  "CommandResultCallback.onFailure()",
+  "CommandSourceStack.callback()",
+  "and 28 more"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "packtest-2.8.0.jar",
   "published": "2026-10-17"
  },
@@ -90,5 +90,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; generates in the world"
  },
- "lacks": 74
+ "lacks": 68
 }

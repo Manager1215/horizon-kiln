@@ -16,15 +16,14 @@
   "OrePlacements.ORE_GOLD_NETHER",
   "OrePlacements.ORE_LAPIS",
   "OrePlacements.ORE_LAPIS_BURIED",
-  "VerticalAnchor.TOP",
-  "BlockReplacement.replace()"
+  "VerticalAnchor.TOP"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enhanced_ore_variety-26.3-fabric-3.0.0.jar",
   "published": "2026-12-01"
  },
@@ -58,5 +57,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 9
+ "lacks": 8
 }

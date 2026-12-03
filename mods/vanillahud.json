@@ -10,29 +10,22 @@
  "description": "A mod that modifies various vanilla HUD elements, such as the bossbar, action bar, sidebar / scoreboard, hotbar, title / subtitle, and more. By Polyfrost, best with OneClient.",
  "needs": [
   "Mixin: 20 points inside the game's methods",
-  "com.mojang.blaze3d.audio.ListenerTransform",
   "net.minecraft.client.gui.components.SubtitleOverlay",
   "net.minecraft.client.gui.components.SubtitleOverlay.Subtitle",
   "net.minecraft.client.gui.contextualbar.ContextualBar",
   "net.minecraft.client.gui.contextualbar.ExperienceBar",
   "net.minecraft.client.gui.contextualbar.LocatorBar",
   "net.minecraft.client.waypoints.ClientWaypointManager",
-  "net.minecraft.network.chat.numbers.BlankFormat",
-  "net.minecraft.network.chat.numbers.StyledFormat",
-  "Hud.getBossOverlay()",
-  "Hud.getTabList()",
+  "ListenerTransform.right()",
   "ClientPacketListener.getWaypointManager()",
-  "PlayerInfo.<init>()",
-  "RenderPipelines.GUI",
-  "SoundManager.getListenerTransform()",
-  "PlayerScoreEntry.isHidden()"
+  "SoundManager.getListenerTransform()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "vanillahud-3.5.22+26.3.jar",
   "published": "2026-12-02"
  },
@@ -65,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 16
+ "lacks": 9
 }

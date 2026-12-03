@@ -2,22 +2,19 @@
  "id": "shikarus-crystal-optimizer",
  "name": "Shikaru's Crystal Optimizer",
  "version": "1.0.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/shikarus-crystal-optimizer",
  "author": "Shikaru",
  "description": "Optimizes client-sided packets related to Crystal PvP",
- "needs": [
-  "net.minecraft.world.item.EndCrystalItem",
-  "Entity.setRemoved()"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (60 classes, 98 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "crystal-optimizer-1.0.0.jar",
   "published": "2026-11-06"
  },
@@ -51,5 +48,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 2
+ "lacks": 0
 }

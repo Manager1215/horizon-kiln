@@ -9,17 +9,15 @@
  "author": "leappyleap",
  "description": "Have you ever gotten tired of the boredom in your inventory? Now you can give it some animations",
  "needs": [
-  "net.minecraft.client.renderer.item.TrackingItemStackRenderState",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "GuiGraphicsExtractor.blit()",
-  "GuiGraphicsExtractor.scissorStack"
+  "GuiItemRenderState.pose()",
+  "GuiItemRenderState.scissorArea()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "now-spinning-2.1.jar",
   "published": "2026-10-05"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 2
 }

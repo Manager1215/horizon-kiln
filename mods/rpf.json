@@ -11,38 +11,12 @@
  "needs": [
   "an access widener",
   "Mixin: 6 points inside the game's methods",
-  "net.minecraft.client.renderer.item.BundleSelectedItemSpecialRenderer",
-  "net.minecraft.client.renderer.item.BundleSelectedItemSpecialRenderer.Unbaked",
-  "net.minecraft.client.renderer.item.CompositeModel",
-  "net.minecraft.client.renderer.item.CompositeModel.Unbaked",
-  "net.minecraft.client.renderer.item.ConditionalItemModel",
-  "net.minecraft.client.renderer.item.ConditionalItemModel.Unbaked",
-  "net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked",
-  "net.minecraft.client.renderer.item.EmptyModel",
-  "net.minecraft.client.renderer.item.EmptyModel.Unbaked",
-  "net.minecraft.client.renderer.item.RangeSelectItemModel.Unbaked",
-  "net.minecraft.client.renderer.item.SelectItemModel.Unbaked",
-  "net.minecraft.client.renderer.item.SpecialModelWrapper",
-  "net.minecraft.client.renderer.item.SpecialModelWrapper.Unbaked",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
-  "net.minecraft.client.resources.model.ClientItemInfoLoader",
-  "net.minecraft.client.resources.model.ClientItemInfoLoader.LoadedClientInfos",
-  "net.minecraft.client.resources.model.cuboid.MissingCuboidModel",
   "net.minecraft.util.profiling.Zone",
   "net.minecraft.util.thread.ParallelMapTransform",
-  "ClientItem.CODEC",
-  "ClientItem.withRegistrySwapper()",
-  "ClientItem.Properties.DEFAULT",
   "ItemStackRenderState.setOversizedInGui()",
   "RangeSelectItemModel.lastIndexLessOrEqual()",
   "SelectItemModel.models",
   "SelectItemModel.property",
-  "ModelDiscovery.addRoot()",
-  "ModelDiscovery.addSpecialModel()",
-  "ModelDiscovery.missingModel()",
-  "ModelDiscovery.resolve()",
-  "ItemModelGenerator.GENERATED_ITEM_MODEL_ID",
-  "PackResources.location()",
   "ProfilerFiller.zone()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -50,7 +24,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RPF-1.4.10-beta-26.3-universal.jar",
   "published": "2026-10-23"
  },
@@ -81,5 +55,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 33
+ "lacks": 7
 }

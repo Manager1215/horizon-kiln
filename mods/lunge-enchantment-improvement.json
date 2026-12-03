@@ -10,11 +10,11 @@
  "description": "Overhauls the Lunge enchantment for the new spear weapon to be more versatile and fun while keeping it vanilla friendly",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (19 classes, 42 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (19 classes, 44 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Lunge Improvement 26.3.jar",
   "published": "2026-09-16"
  },

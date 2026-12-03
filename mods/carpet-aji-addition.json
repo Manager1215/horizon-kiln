@@ -13,9 +13,7 @@
   "net.minecraft.server.commands.ReloadCommand",
   "net.minecraft.world.inventory.GrindstoneMenu.3",
   "net.minecraft.world.inventory.GrindstoneMenu.4",
-  "net.minecraft.world.level.block.MagmaBlock",
   "net.minecraft.world.level.block.entity.vault.VaultServerData",
-  "ServerScoreboard.removePlayerFromTeam()",
   "ServerRecipeBook.contains()",
   "EnchantmentHelper.hasAnyEnchantments()",
   "EnchantmentHelper.updateEnchantments()"
@@ -25,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "carpetajiaddition-v2.3.1-mc26.3.jar",
   "published": "2026-11-30"
  },
@@ -56,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 9
+ "lacks": 7
 }

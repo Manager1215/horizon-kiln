@@ -10,38 +10,14 @@
  "description": "Provides free capes and exclusive perks for creators. Visible for anyone using the mod.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
-  "net.minecraft.client.renderer.entity.layers.WingsLayer",
-  "org.apache.commons.codec.binary.Base64",
-  "NativeImage.getPixels()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "Minecraft.getMapRenderer()",
-  "GuiGraphicsExtractor.entity()",
-  "ModelLayers.PLAYER",
-  "ModelPart.visible",
-  "PlayerModel.allParts()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getEquipmentAssets()",
-  "EntityRendererProvider.Context.getEquipmentRenderer()",
-  "EntityRendererProvider.Context.getModelSet()",
-  "EntityRendererProvider.Context.getPlayerSkinRenderCache()",
-  "AvatarRenderState.chestEquipment",
-  "AvatarRenderState.elytraRotX",
-  "AvatarRenderState.elytraRotZ",
-  "AvatarRenderState.leftArmPose",
-  "AvatarRenderState.rightArmPose",
-  "RenderTypes.armorCutoutNoCull()"
+  "org.apache.commons.codec.binary.Base64"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "capemod-2.1.0+26.3.jar",
   "published": "2026-10-15"
  },
@@ -74,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 25
+ "lacks": 1
 }

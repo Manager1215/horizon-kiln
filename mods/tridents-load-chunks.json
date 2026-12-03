@@ -14,6 +14,8 @@
   "net.minecraft.world.level.storage.loot.predicates.WeatherCheck.Builder",
   "ServerLevel.getEntityInAnyDimension()",
   "SoundEvents.TRIDENT_THUNDER",
+  "AbstractArrow.owner",
+  "AbstractArrow.tryPickup()",
   "ChunkPos.distanceSquared()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -21,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "TridentsLoadChunks-1.3.0+mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -52,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 5
+ "lacks": 7
 }

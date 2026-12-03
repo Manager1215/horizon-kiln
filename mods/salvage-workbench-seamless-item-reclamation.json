@@ -10,15 +10,15 @@
  "description": "Recover materials and enchantments from crafted items using an in-world workbench, with durability-scaled returns and hopper automation.",
  "needs": [
   "an access widener",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.clear()"
+  "BlockEntity.getItem()",
+  "BlockEntity.getMaxStackSize()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "seamless-deconstructing-workbench-2.1.1+mc26.3-fabric.jar",
   "published": "2026-10-05"
  },

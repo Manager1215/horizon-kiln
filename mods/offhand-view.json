@@ -9,17 +9,14 @@
  "author": "Windows6502",
  "description": "(New 26.3 update!) This mod can let you see your of hand when your not holding anything it also work's for left hand usersers too.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "AvatarRenderState.isInvisible",
-  "AvatarRenderState.mainArm",
-  "PlayerRenderState.avatarRenderState"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "offhand-view-mc26.3-1.0.0.jar",
   "published": "2026-09-21"
  },
@@ -51,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 0
 }

@@ -11,22 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 16 points inside the game's methods",
-  "DataComponentExactPredicate.allOf()",
-  "DamageTypes.GENERIC_KILL",
-  "Villager.setOffers()",
-  "Villager.updateTrades()",
-  "VillagerData.withType()",
-  "HopperBlockEntity.getContainerSize()",
-  "HopperBlockEntity.getItem()",
-  "HopperBlockEntity.setChanged()",
-  "HopperBlockEntity.setItem()"
+  "Villager.setOffers()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ClickVillagers-1.6.7+26.3-fabric.jar",
   "published": "2026-09-20"
  },
@@ -58,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 9
+ "lacks": 1
 }

@@ -9,32 +9,14 @@
  "author": "Zerw",
  "description": "Tired of your villagers dying the second a zombie shows up? Now you can armor them up and keep them alive.",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.minecraft.client.model.npc.VillagerModel",
-  "net.minecraft.client.renderer.entity.VillagerRenderer",
-  "net.minecraft.client.renderer.entity.state.VillagerRenderState",
-  "HumanoidModel.hat",
-  "HumanoidModel.head",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.PLAYER_ARMOR",
-  "ModelPart.getChild()",
-  "ModelPart.hasChild()",
-  "ModelPart.setRotation()",
-  "ModelPart.visible",
-  "OrderedSubmitNodeCollector.submitModelPart()",
-  "EntityRendererProvider.Context.getModelSet()",
-  "RenderTypes.armorCutoutNoCull()",
-  "RenderTypes.armorCutoutNoCullGlint()",
-  "RenderTypes.trimmedArmorGlint()",
-  "ItemStack.canBeHurtBy()"
+  "VillagerModel.translateToHead()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "VillagerWearArmor-26.3.jar",
   "published": "2026-09-24"
  },
@@ -67,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 19
+ "lacks": 1
 }

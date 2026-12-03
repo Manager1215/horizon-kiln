@@ -9,31 +9,18 @@
  "author": "Tenneb22",
  "description": "Adds an (un)friendly Tater into your world :>",
  "needs": [
-  "net.minecraft.client.model.geom.PartNames",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
   "net.minecraft.world.entity.EntityEvent.Value",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
-  "KeyframeAnimation.apply()",
-  "EntityModel.setupAnim()",
-  "EntityModelSet.bakeLayer()",
-  "PartPose.offset()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getModelSet()",
+  "TamableAnimal.feed()",
+  "TamableAnimal.playEatingSound()",
   "TamableAnimal.swingForAttack()",
-  "Item.Properties.equippableUnswappable()",
-  "Item.Properties.requiredFeatures()",
-  "Block.requiredFeatures()"
+  "Item.Properties.requiredFeatures()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tater-0.8.0+26.3.jar",
   "published": "2026-11-23"
  },
@@ -67,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 5
 }

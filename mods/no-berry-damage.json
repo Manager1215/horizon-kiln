@@ -10,11 +10,11 @@
  "description": "This lightweight mod completely prevents all damage from sweet berry bushes while preserving normal gameplay. Walk through berry patches with confidence and harvest berries without getting hurt.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (12 classes, 10 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (12 classes, 10 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "no-berry-damage-fabric-2.2.0.jar",
   "published": "2026-09-21"
  },

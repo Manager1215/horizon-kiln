@@ -11,29 +11,19 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.advancements.TreeNodePosition",
-  "AdvancementTree.addAll()",
-  "CycleButton.Builder.withTooltip()",
-  "OptionsList.addHeader()",
   "OptionsList.addSmall()",
-  "OptionsList.addSmall()",
-  "GameRenderer.mainCamera()",
   "ClientboundSetPassengersPacket.STREAM_CODEC",
-  "EntityDataSerializers.FLOAT",
   "SynchedEntityData.packDirty()",
   "SynchedEntityData.DataValue.create()",
   "PlayerAdvancements.reload()",
   "PlayerAdvancements.save()",
   "ServerAdvancementManager.tree()",
   "ServerChunkCache.isPositionTicking()",
-  "ServerLevel.sendParticles()",
-  "ServerPlayer.gameMode",
   "SoundEvents.NOTE_BLOCK_FLUTE",
-  "SoundEvents.WIND_CHARGE_BURST",
   "ServerClockManager.createFullSyncPacket()",
   "DamageSources.explosion()",
   "DamageSources.fallingBlock()",
   "DamageSources.flyIntoWall()",
-  "DamageSources.freeze()",
   "DamageSources.inWall()",
   "DamageSources.lightningBolt()",
   "DamageSources.onFire()",
@@ -45,19 +35,18 @@
   "Display.TextDisplay.setBillboardConstraints()",
   "Display.TextDisplay.setBrightnessOverride()",
   "Display.TextDisplay.setFlags()",
-  "Display.TextDisplay.setText()",
-  "Entity.getRemovalReason()",
-  "EntityType.create()",
-  "LivingEntity.canBreatheUnderwater()",
-  "PoiManager.findClosest()",
-  "and 7 more"
+  "FallingBlockEntity.setHurtsEntities()",
+  "SculkSensorBlock.activate()",
+  "SculkSensorBlock.canActivate()",
+  "LevelChunkSection.copy()",
+  "GameRules.setAll()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "disasterpiece-fabric-26.3-1.1.4.jar",
   "published": "2026-11-29"
  },
@@ -90,5 +79,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 47
+ "lacks": 30
 }

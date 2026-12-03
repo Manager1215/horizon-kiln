@@ -49,14 +49,14 @@
   "net.minecraft.class_4185.class_4241",
   "net.minecraft.class_4185.class_5316",
   "net.minecraft.class_4185.class_7840",
-  "and 28 more"
+  "and 21 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "controlsplus-1.0.3-fabric-1.16.5-26.3.jar",
   "published": "2026-11-28"
  },
@@ -78,5 +78,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 68
+ "lacks": 61
 }

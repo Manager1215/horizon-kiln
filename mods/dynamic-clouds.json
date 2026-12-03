@@ -10,13 +10,6 @@
  "description": "Minecrafty, performant, stylish voxel clouds made with inspiration from real clouds",
  "needs": [
   "Mixin: 17 points inside the game's methods",
-  "com.mojang.blaze3d.framegraph.FrameGraphBuilder",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "com.mojang.renderpearl.api.vertex.VertexFormat.Builder",
-  "com.mojang.renderpearl.backend.vulkan.VulkanGpuTexture",
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider.Parameters",
   "net.minecraft.server.commands.WeatherCommand",
   "net.minecraft.world.entity.animal.fox.Fox.SeekShelterGoal",
   "org.lwjgl.BufferUtils",
@@ -33,7 +26,6 @@
   "org.lwjgl.opengl.GL42",
   "org.lwjgl.opengl.GL43",
   "org.lwjgl.opengl.GLCapabilities",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.util.shaderc.Shaderc",
   "org.lwjgl.util.vma.Vma",
@@ -50,14 +42,22 @@
   "org.lwjgl.vulkan.VkCommandPoolCreateInfo",
   "org.lwjgl.vulkan.VkComputePipelineCreateInfo",
   "org.lwjgl.vulkan.VkComputePipelineCreateInfo.Buffer",
-  "and 62 more"
+  "org.lwjgl.vulkan.VkCopyDescriptorSet",
+  "org.lwjgl.vulkan.VkCopyDescriptorSet.Buffer",
+  "org.lwjgl.vulkan.VkDescriptorBufferInfo",
+  "org.lwjgl.vulkan.VkDescriptorBufferInfo.Buffer",
+  "org.lwjgl.vulkan.VkDescriptorImageInfo",
+  "org.lwjgl.vulkan.VkDescriptorImageInfo.Buffer",
+  "org.lwjgl.vulkan.VkDescriptorPoolCreateInfo",
+  "org.lwjgl.vulkan.VkDescriptorPoolSize",
+  "and 28 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dynamic-clouds-0.4.0-fabric-mc26.3.jar",
   "published": "2026-10-06"
  },
@@ -91,5 +91,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 121
+ "lacks": 79
 }

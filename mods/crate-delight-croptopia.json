@@ -10,11 +10,11 @@
  "description": "Useful crates and bags for Croptopia that will save you storage and look great.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (24 classes, 30 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (24 classes, 30 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cratedelightcroptopia-26.11.11-26.3-fabric.jar",
   "published": "2026-11-11"
  },

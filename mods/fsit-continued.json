@@ -15,30 +15,19 @@
   "net.minecraft.server.players.SleepStatus",
   "net.minecraft.world.entity.animal.feline.Cat.CatRelaxOnOwnerGoal",
   "StartRidingTrigger.trigger()",
-  "OptionInstance.<init>()",
   "Options.genericValueOrOffLabel()",
-  "LivingEntityRenderState.displayFireAnimation",
-  "LivingEntityRenderState.nameTag",
-  "LivingEntityRenderState.scoreText",
-  "LivingEntityRenderState.x",
-  "LivingEntityRenderState.y",
-  "LivingEntityRenderState.z",
   "BlockPosArgument.ERROR_OUT_OF_BOUNDS",
   "BlockPosArgument.ERROR_OUT_OF_WORLD",
   "ServerLevel.updateSleepingPlayerList()",
   "ServerPlayer.clearSleepingPos()",
-  "ServerPlayer.gameMode",
-  "ServerPlayer.getSleepingPos()",
   "ServerPlayer.hasContainerOpen()",
   "ExtraCodecs.TAG_OR_ELEMENT_ID",
-  "AreaEffectCloud.getRadius()",
   "Entity.getDismountLocationForPassenger()",
-  "Entity.getIndirectPassengers()",
-  "LivingEntity.getSleepingPos()",
   "AttributeInstance.<init>()",
-  "AttributeInstance.addOrUpdateTransientModifier()",
   "AttributeInstance.replaceFrom()",
   "ArmorStand.removePassenger()",
+  "Shulker.DATA_ATTACH_FACE_ID",
+  "Shulker.DATA_PEEK_ID",
   "Player.isWithinEntityInteractionRange()",
   "DismountHelper.canDismountTo()",
   "Level.noBlockCollision()",
@@ -49,7 +38,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fsit-4.0.0-alpha.1+mc26.3.jar",
   "published": "2026-09-30"
  },
@@ -86,5 +75,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 32
+ "lacks": 21
 }

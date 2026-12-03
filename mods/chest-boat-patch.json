@@ -2,19 +2,21 @@
  "id": "chest-boat-patch",
  "name": "Chest Boat Patch",
  "version": "1.0.8-26.3",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/chest-boat-patch",
  "author": "Y2K4",
  "description": "Right-click to open the chest boat inventory, not ride it.",
- "needs": [],
- "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (18 classes, 12 members). Not run yet.",
+ "needs": [
+  "AbstractBoat.interactWithContainerVehicle()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cbp-1.0.8-26.3.jar",
   "published": "2026-11-17"
  },
@@ -45,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 0
+ "lacks": 1
 }

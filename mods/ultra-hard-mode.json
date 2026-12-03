@@ -9,16 +9,14 @@
  "author": "bo_bo",
  "description": "A mod that makes Minecraft way too difficult",
  "needs": [
-  "Inventory.clearOrCountMatchingItems()",
-  "InventoryMenu.getCraftSlots()",
   "EnchantmentHelper.updateEnchantments()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ultra-hard-mode-26.3-1.13.jar",
   "published": "2026-10-23"
  },
@@ -50,5 +48,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 3
+ "lacks": 1
 }

@@ -9,28 +9,15 @@
  "author": "spunkyinsaan",
  "description": "A Fabric Motion blur mod with configurable frame blending.",
  "needs": [
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putFloat()",
-  "Std140Builder.putInt()",
-  "Std140Builder.putMat4f()",
-  "Std140Builder.putVec2()",
-  "Std140Builder.putVec3()",
-  "RenderTarget.width",
-  "VideoMode.getRefreshRate()",
   "Window.getActiveVideoMode()",
-  "Minecraft.getShaderManager()",
-  "PostChain.process()",
-  "ShaderManager.getPostChain()",
-  "CameraRenderState.projectionMatrix",
-  "CameraRenderState.viewRotationMatrix"
+  "LevelTargetBundle.MAIN_TARGET_ID"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "motionblurplus-1.11.26+mc26.3.jar",
   "published": "2026-11-20"
  },
@@ -62,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 15
+ "lacks": 2
 }

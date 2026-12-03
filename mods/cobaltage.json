@@ -10,26 +10,29 @@
  "description": "The first lagless redstone alternative, finally waterloggable and optimized, independent and incompatible with redstone, comes with cobalt sets and decorative blocks",
  "needs": [
   "Mixin: 14 points inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
-  "net.minecraft.client.gui.screens.inventory.BeaconScreen",
   "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
-  "net.minecraft.world.level.block.PoweredBlock",
   "net.minecraft.world.level.block.RailState",
   "net.minecraft.world.level.block.entity.CalibratedSculkSensorBlockEntity.VibrationUser",
   "net.minecraft.world.level.redstone.Orientation.SideBias",
   "ItemFrame.getAnalogOutput()",
-  "FeatureFlags.REDSTONE_EXPERIMENTS",
-  "SmithingTemplateItem.createArmorTrimTemplate()",
   "Level.neighborChanged()",
   "Level.updateNeighborsAtExceptFromFacing()",
+  "EntityBlock.FACING",
+  "EntityBlock.registerDefaultState()",
+  "EntityBlock.stateDefinition",
   "LeverBlock.POWERED",
+  "PoweredRailBlock.WATERLOGGED",
+  "PoweredRailBlock.findPoweredRailSignal()",
+  "SimpleWaterloggedBlock.FACING",
+  "SimpleWaterloggedBlock.defaultBlockState()",
+  "SimpleWaterloggedBlock.dropResources()",
+  "SimpleWaterloggedBlock.registerDefaultState()",
+  "SimpleWaterloggedBlock.stateDefinition",
   "WallTorchBlock.canSurvive()",
   "WallTorchBlock.getShape()",
   "BlockState.getAnalogOutputSignal()",
   "RedstoneSide.isConnected()",
-  "GameRuleCategory.register()",
   "GameRules.MAX_MINECART_SPEED",
-  "BlockReplacement.replace()",
   "ExperimentalRedstoneUtils.withFront()",
   "Orientation.fromIndex()",
   "Orientation.getHorizontalDirections()",
@@ -45,7 +48,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cobaltage-1.2.2.jar",
   "published": "2026-11-09"
  },
@@ -79,5 +82,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 29
+ "lacks": 32
 }

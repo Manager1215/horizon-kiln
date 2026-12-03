@@ -12,20 +12,15 @@
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.world.item.crafting.display.SlotDisplay.OnlyWithComponent",
   "ConventionalItemTags.DUSTS",
-  "ConventionalItemTags.GEMS",
   "ConventionalItemTags.IGNITER_TOOLS",
-  "ConventionalItemTags.INGOTS",
-  "ConventionalItemTags.NUGGETS",
-  "ConventionalItemTags.RAW_MATERIALS",
-  "ConventionalItemTags.WRENCH_TOOLS",
-  "LevelRenderState.worldPartialTicks"
+  "ConventionalItemTags.WRENCH_TOOLS"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "inventory_assist-1.0.0+26.3.jar",
   "published": "2026-10-09"
  },
@@ -58,5 +53,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 4
 }

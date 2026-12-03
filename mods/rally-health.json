@@ -10,8 +10,7 @@
  "description": "Adding Bloodborne's Rally system to Minecraft.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.damagesource.CombatRules",
-  "DamageTypeTags.BYPASSES_ARMOR",
+  "CombatRules.getDamageAfterMagicAbsorb()",
   "EnchantmentHelper.getDamageProtection()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -19,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RallyHealth-fabric-26.3-3.1.0.jar",
   "published": "2026-11-14"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

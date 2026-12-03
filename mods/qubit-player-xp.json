@@ -9,8 +9,6 @@
  "author": "mesosopic",
  "description": "A tiny, configurable mod intended for use in modpacks. Allows for configuration of the XP leveling and XP drop on death formulas.",
  "needs": [
-  "net.minecraft.util.context.ContextKeySet.Builder",
-  "Registries.CONTEXT_KEY_SET",
   "IntRangePredicate.range()",
   "IntValueCheck.hasValue()",
   "ContextIntProvider.getIntUnsafe()",
@@ -21,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "qubit-player-xp-2.0.0.jar",
   "published": "2026-09-17"
  },
@@ -53,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 6
+ "lacks": 4
 }

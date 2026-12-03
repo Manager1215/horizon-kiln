@@ -9,7 +9,6 @@
  "author": "TOBYNSN",
  "description": "Adds a reroll button to villager trades before the first trade.",
  "needs": [
-  "ServerPlayer.sendMerchantOffers()",
   "Villager.setOffers()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "villager_reroll-1.0.1.jar",
   "published": "2026-10-28"
  },
@@ -50,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

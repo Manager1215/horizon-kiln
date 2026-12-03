@@ -11,15 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 9 points inside the game's methods",
-  "net.fabricmc.fabric.api.biome.v1.TheEndBiomes",
   "net.fabricmc.fabric.impl.biome.TheEndBiomeData",
   "net.fabricmc.fabric.impl.biome.TheEndBiomeData.Overrides",
-  "MinecraftServer.registries()",
   "BiomeManager.getFiddledDistance()",
   "BiomeSource.biolith$getBiomeEntries()",
+  "BiomeSource.biolith$getDimensionType()",
   "BiomeSource.biolith$setBypass()",
   "BiomeSource.biolith$setDimensionType()",
-  "Climate.parameters()",
+  "BiomeSource.collectPossibleBiomes()",
   "Climate.target()",
   "Climate.RTree.biolith$searchTreeGet()",
   "Climate.RTree.Leaf.<init>()",
@@ -33,7 +32,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "biolith-fabric-3.8.0-beta.2.jar",
   "published": "2026-10-24"
  },
@@ -65,5 +64,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 16
+ "lacks": 15
 }

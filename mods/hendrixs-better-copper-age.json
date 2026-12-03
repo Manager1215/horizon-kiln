@@ -15,10 +15,7 @@
   "net.minecraft.world.entity.animal.golem.CopperGolemAi",
   "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior.TrackIteration",
   "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
-  "net.minecraft.world.item.InstrumentItem",
   "net.minecraft.world.item.Instruments",
-  "OxidizableBlocksRegistry.registerWeatheringCopperBlocks()",
-  "BlockItemId.create()",
   "Util.findNextInIterable()",
   "Util.findPreviousInIterable()",
   "TransportItemsBetweenContainers.getHorizontalSearchDistance()",
@@ -34,24 +31,24 @@
   "AbstractMinecart.getCurrentBlockPosOrRailBelow()",
   "AbstractMinecart.getRedstoneDirection()",
   "AbstractMinecart.isRedstoneConductor()",
-  "NewMinecartBehavior.minecart",
-  "Item.Properties.useCooldown()",
-  "Blocks.COPPER_GOLEM_STATUE",
-  "Blocks.COPPER_GRATE",
+  "BaseRailBlock.WATERLOGGED",
+  "BaseRailBlock.mirror()",
+  "BaseRailBlock.rotate()",
+  "ButtonBlock.press()",
   "WeatheringCopperCollection.registerBlocks()",
+  "WeightedPressurePlateBlock.POWER",
   "CampfireBlockEntity.cookTick()",
   "CampfireBlockEntity.cooldownTick()",
   "CampfireBlockEntity.particleTick()",
   "ShelfBlockEntity.alignItemsToBottom",
-  "GameEvent.INSTRUMENT_PLAY",
-  "GameEvent.Context.of()"
+  "GameEvent.INSTRUMENT_PLAY"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterCopperAge-1.5-Fabric.jar",
   "published": "2026-09-30"
  },
@@ -84,5 +81,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 35
+ "lacks": 32
 }

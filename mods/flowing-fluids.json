@@ -11,29 +11,24 @@
  "needs": [
   "an access widener",
   "Mixin: 13 points inside the game's methods",
-  "net.minecraft.world.level.block.ConcretePowderBlock",
   "Direction.allShuffled()",
   "CauldronInteraction.Dispatcher.items",
   "CauldronInteractions.POWDER_SNOW",
   "BiomeTags.HAS_VILLAGE_DESERT",
   "LayeredCauldronBlock.lowerFillLevel()",
-  "StateHolder.<init>()",
-  "LevelChunk.findBlocks()",
   "LevelChunk.getFluidTicks()",
-  "FlowingFluid.LEVEL",
   "FlowingFluid.beforeDestroyingBlock()",
   "FlowingFluid.canHoldFluid()",
   "FlowingFluid.randomTick()",
   "Fluid.isRandomlyTicking()",
-  "Fluid.randomTick()",
-  "FluidState.trySetValue()"
+  "Fluid.randomTick()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "flowing_fluids-1.0.8-26.3-fabric.jar",
   "published": "2026-11-06"
  },
@@ -65,5 +60,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 16
+ "lacks": 11
 }

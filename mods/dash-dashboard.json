@@ -10,29 +10,19 @@
  "description": "A self-hosted Minecraft dashboard for Paper, Fabric and NeoForge. Track tick times, diagnose plugin failures, manage mods and test your backups. Add NeoDash to manage multiple servers.",
  "needs": [
   "net.fabricmc.fabric.api.message.v1.ServerMessageEvents.AllowCommandMessage",
-  "org.apache.logging.log4j.core.LogEvent",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.appender.AbstractAppender",
-  "org.apache.logging.log4j.core.config.Property",
   "ServerMessageEvents.ALLOW_COMMAND_MESSAGE",
-  "ServerPlayer.gameMode",
   "ServerPlayer.getIpAddress()",
   "NameAndId.createOffline()",
   "UserBanList.remove()",
-  "UserBanListEntry.<init>()",
-  "UserBanListEntry.getCreated()",
-  "UserBanListEntry.getExpires()",
-  "UserBanListEntry.getReason()",
-  "UserBanListEntry.getSource()",
   "UserWhiteList.isWhiteListed()",
   "UserWhiteList.remove()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fabricdash-mc26.3-5.0.0.jar",
   "published": "2026-10-25"
  },
@@ -56,5 +46,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 17
+ "lacks": 7
 }

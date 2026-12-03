@@ -13,20 +13,13 @@
   "Mixin: 3 points inside the game's methods",
   "net.minecraft.client.multiplayer.PingDebugMonitor",
   "net.minecraft.network.PacketProcessor.ListenerAndPacket",
-  "net.minecraft.world.item.EndCrystalItem",
-  "net.minecraft.world.item.MinecartItem",
   "Connection.genericsFtw()",
-  "ClientboundAddEntityPacket.getX()",
-  "ClientboundAddEntityPacket.getXRot()",
-  "ClientboundAddEntityPacket.getY()",
-  "ClientboundAddEntityPacket.getYHeadRot()",
-  "ClientboundAddEntityPacket.getYRot()",
-  "ClientboundAddEntityPacket.getZ()",
   "Entity.removalReason",
   "Entity.updateDataBeforeSync()",
   "EndCrystal.setShowBottom()",
   "EndCrystal.time",
   "AbstractMinecart.createMinecart()",
+  "MinecartItem.type",
   "Block.isEnabled()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -34,7 +27,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "eslium-4.9.0-alpha+26.3.jar",
   "published": "2026-10-19"
  },
@@ -55,5 +48,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 17
+ "lacks": 10
 }

@@ -9,40 +9,18 @@
  "author": "Azi_",
  "description": "Adds a female model to minecraft",
  "needs": [
-  "PoseStack.mulPose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "ModelPart.getInitialPose()",
-  "PlayerModel.body",
-  "PlayerModel.head",
-  "PlayerModel.leftArm",
-  "PlayerModel.leftLeg",
-  "PlayerModel.rightArm",
-  "PlayerModel.rightLeg",
   "PlayerModel.setupAnim()",
   "RenderLayer.submit()",
-  "AvatarRenderState.ageInTicks",
-  "AvatarRenderState.boundingBoxHeight",
-  "AvatarRenderState.chestEquipment",
-  "AvatarRenderState.eyeHeight",
   "AvatarRenderState.fallFlyingScale()",
   "AvatarRenderState.flyingYRot",
-  "AvatarRenderState.isFallFlying",
-  "AvatarRenderState.isVisuallySwimming",
-  "AvatarRenderState.legsEquipment",
-  "AvatarRenderState.shouldApplyFlyingYRot",
-  "AvatarRenderState.swimAmount",
-  "AvatarRenderState.y",
-  "RenderTypes.armorCutoutNoCull()"
+  "AvatarRenderState.shouldApplyFlyingYRot"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "azis-fem-model-1.1+26.3-fabric.jar",
   "published": "2026-09-30"
  },
@@ -74,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 27
+ "lacks": 5
 }

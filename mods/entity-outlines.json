@@ -10,12 +10,10 @@
  "description": "Adds an outline when targeting certain entities including item frames, cushions, paintings, leash knots, armour stands, and end crystals. Client side and configurable!",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "EntityTypeIds.ARMOR_STAND",
   "EntityTypeIds.BREEZE_WIND_CHARGE",
   "EntityTypeIds.CUSHION",
   "EntityTypeIds.END_CRYSTAL",
   "EntityTypeIds.FALLING_BLOCK",
-  "EntityTypeIds.FIREBALL",
   "EntityTypeIds.GLOW_ITEM_FRAME",
   "EntityTypeIds.INTERACTION",
   "EntityTypeIds.PAINTING",
@@ -26,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "eg_entity_outlines-1.1.0+26.3-fabric.jar",
   "published": "2026-10-01"
  },
@@ -58,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 10
+ "lacks": 8
 }

@@ -9,25 +9,14 @@
  "author": "snoozyhotdog123",
  "description": "Make containers like dispensers, furnaces, hoppers, crafters and more infinite, with customized textures to easily tell them apart.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType",
-  "net.minecraft.world.level.block.DropperBlock",
-  "BlockEntityTypes.BLAST_FURNACE",
-  "BlockEntityTypes.CRAFTER",
-  "BlockEntityTypes.DISPENSER",
-  "BlockEntityTypes.DROPPER",
-  "BlockEntityTypes.FURNACE",
-  "BlockEntityTypes.HOPPER",
-  "BlockEntityTypes.SMOKER",
-  "CrafterBlockEntity.getItems()",
-  "HopperBlockEntity.getBlockState()"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "infinitecontainers-1.0-fabric-mc26.3.jar",
   "published": "2026-10-29"
  },
@@ -59,5 +48,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 11
+ "lacks": 0
 }

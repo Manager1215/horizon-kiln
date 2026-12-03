@@ -2,24 +2,19 @@
  "id": "better-party-x-simple-voice",
  "name": "Better Party X Simple Voice",
  "version": "1.0.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/better-party-x-simple-voice",
  "author": "MrStilu2k6",
  "description": "Synchronizes Better Party with Simple Voice Chat, including automatic groups, password-protected parties, voice modes, speaking indicators, and HUD integration.",
- "needs": [
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setMaxRows()",
-  "MultiLineTextWidget.setMaxWidth()",
-  "MultiLineTextWidget.setMessage()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (34 classes, 75 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Better Party X Simple Voice - Fabric - 26.3 - 1.0.3.jar",
   "published": "2026-11-05"
  },
@@ -55,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 0
 }

@@ -2,31 +2,19 @@
  "id": "theritual",
  "name": "The Ritual",
  "version": "1.0.0-26.3.x",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/theritual",
  "author": "TOP_G2026",
  "description": "Ritual horror Fabric mod: build rune-circle altars, offer sacrifices, and summon the Moder and its watching, stalking, and roaring aspects.",
- "needs": [
-  "net.minecraft.client.particle.FlameParticle",
-  "net.minecraft.client.particle.FlameParticle.Provider",
-  "net.minecraft.client.renderer.entity.layers.EyesLayer",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "ModelPart.setRotation()",
-  "RenderTypes.eyes()",
-  "ServerPlayer.stopSleepInBed()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (142 classes, 306 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "the-ritual-1.0.0-26.3.x.jar",
   "published": "2026-10-28"
  },
@@ -59,5 +47,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 0
 }

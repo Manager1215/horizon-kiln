@@ -10,31 +10,23 @@
  "description": "Play note block songs in the .nbs file format in-game! Works on servers and in singleplayer with vanilla compatibility. Optimizes song playback and extends Minecraft's note octave range.",
  "needs": [
   "Mixin: 102 points inside the game's methods",
-  "com.mojang.blaze3d.audio.Library.Pool",
-  "com.mojang.blaze3d.audio.SoundBuffer",
   "net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents.Disconnect",
   "net.minecraft.server.waypoints.ServerWaypointManager",
   "net.minecraft.world.entity.ConversionTracker",
   "net.minecraft.world.entity.ItemBasedSteering",
   "net.minecraft.world.entity.animal.dolphin.Dolphin.ItemGoal",
   "net.minecraft.world.entity.animal.feline.Cat.CatRelaxOnOwnerGoal",
-  "net.minecraft.world.level.block.CoralBlock",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.openal.AL10",
   "org.lwjgl.openal.AL11",
   "Channel.attachBufferStream()",
   "Channel.linearAttenuation()",
-  "Channel.play()",
-  "Channel.setRelative()",
-  "Channel.setSelfPosition()",
-  "Channel.stop()",
   "Channel.stopped()",
   "ServerLoginConnectionEvents.DISCONNECT",
+  "AbstractSoundInstance.soundEvent",
   "Sound.SOUND_LISTER",
   "Sound.getPitch()",
   "Sound.getVolume()",
-  "ChannelAccess.createHandle()",
-  "WeighedSoundEvents.addSound()",
   "SoundEvents.NOTE_BLOCK_BANJO",
   "SoundEvents.NOTE_BLOCK_BIT",
   "SoundEvents.NOTE_BLOCK_COW_BELL",
@@ -56,7 +48,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "notica-2.1.0+26.3.jar",
   "published": "2026-09-15"
  },
@@ -97,5 +89,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 40
+ "lacks": 32
 }

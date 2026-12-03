@@ -14,7 +14,6 @@
   "net.fabricmc.fabric.impl.networking.context.PacketContextImpl",
   "net.minecraft.server.commands.KickCommand",
   "PacketContext.GAME_PROFILE",
-  "PacketContextProvider.getPacketContext()",
   "Connection.getPacketContext()",
   "Component.servermessages$getOriginal()",
   "ComponentContents.servermessages$canParse()",
@@ -29,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "servermessages-1.1.1-26.2.jar",
   "published": "2026-06-27"
  },
@@ -60,5 +59,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 12
+ "lacks": 11
 }

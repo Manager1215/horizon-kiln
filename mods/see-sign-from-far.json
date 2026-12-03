@@ -9,7 +9,6 @@
  "author": "dangerisreallygood",
  "description": "The project allows text on different types of signs to remain visible and readable from much greater distances without disappearing as you move further away.",
  "needs": [
-  "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
   "BlockEntityRenderer.getViewDistance()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "seesignsfromfar-1.0.2+26.1.jar",
   "published": "2026-10-16"
  },
@@ -49,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

@@ -9,19 +9,16 @@
  "author": "Pasi",
  "description": "Limits FPS to the monitors refresh rate without V-Sync.\nAdds the option to limit framerate up to 1000 FPS.",
  "needs": [
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_DisplayMode",
-  "FramerateLimitTracker.setFramerateLimit()",
-  "Minecraft.getFramerateLimitTracker()",
-  "OptionInstance.<init>()",
-  "OptionInstance.IntRange.xmap()"
+  "SDLVideo.SDL_GetCurrentDisplayMode()",
+  "SDLVideo.SDL_GetDisplayForWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fps-sync-1.0.0+26.3.jar",
   "published": "2026-09-28"
  },
@@ -53,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 3
 }

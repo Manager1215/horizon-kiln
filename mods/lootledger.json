@@ -9,8 +9,7 @@
  "author": "SoughtDestiny",
  "description": "Track who added or removed items from shared storage and see when chests were broken or replaced. Open a supported container and press H to view its history.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "StreamCodec.composite()",
+  "PlayerFaceExtractor.extractRenderState()",
   "CompoundContainer.contains()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -18,7 +17,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lootledger-1.2.0+26.3.jar",
   "published": "2026-11-18"
  },
@@ -52,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; has network channels"
  },
- "lacks": 3
+ "lacks": 2
 }

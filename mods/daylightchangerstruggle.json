@@ -11,24 +11,22 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.CycleButton.DisplayState",
-  "net.minecraft.client.gui.components.CycleButton.SpriteSupplier",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "net.minecraft.client.renderer.SkyRenderer",
   "net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState",
   "net.minecraft.world.attribute.EnvironmentAttributeProbe.ValueProbe",
   "ClientClockManager.handleUpdates()",
   "ClientClockManager.tick()",
-  "Font.prepareText()",
-  "GuiGraphicsExtractor.scissorStack",
   "GuiGraphicsExtractor.setTooltipForNextFrame()",
+  "Button.updateTooltip()",
   "CycleButton.<init>()",
-  "TextureSetup.noTexture()",
+  "GuiEventListener.extractRenderState()",
   "ClientPacketListener.clockManager()",
-  "GameRenderer.mainCamera()",
-  "RenderPipelines.GUI",
-  "GuiRenderState.addGuiElement()",
-  "GuiRenderState.addText()",
+  "EnvironmentAttributeProbe.biomeInterpolator",
+  "EnvironmentAttributeProbe.level",
+  "EnvironmentAttributeProbe.position",
+  "EnvironmentAttributeProbe.reset()",
+  "EnvironmentAttributeProbe.tick()",
+  "EnvironmentAttributeProbe.valueProbes",
   "EnvironmentAttributeSystem.getValueSampler()",
   "EnvironmentAttributeSystem.ValueSampler.cacheTickId",
   "EnvironmentAttributeSystem.ValueSampler.getDimensionValue()",
@@ -42,7 +40,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "DaylightChangerStruggle-0.0.5+26.3+hotfix.jar",
   "published": "2026-09-15"
  },
@@ -75,5 +73,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes"
  },
- "lacks": 25
+ "lacks": 23
 }

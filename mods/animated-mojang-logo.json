@@ -9,16 +9,14 @@
  "author": "BouncingElf10",
  "description": "Replaced the old (boring) Minecraft loading screen!",
  "needs": [
-  "Options.darkMojangStudiosBackground()",
-  "Gui.setOverlay()",
-  "Hud.extractDeferredSubtitles()"
+  "Options.darkMojangStudiosBackground()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "animated-mojang-logo-2.7.jar",
   "published": "2026-10-20"
  },
@@ -54,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 3
+ "lacks": 1
 }

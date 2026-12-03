@@ -10,20 +10,16 @@
  "description": "Multiblock bank vault with a searchable, tabbed GUI: mass storage, NBT-exact stacking, groups, upgrades to 20M items.",
  "needs": [
   "an access widener",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "AbstractContainerScreen.containerTick()",
-  "CraftingMenu.slotChangedCraftingGrid()",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_HELMET",
-  "InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS"
+  "AbstractContainerScreen.getTooltipFromContainerItem()",
+  "AbstractContainerScreen.quickCraftSlots",
+  "CraftingMenu.slotChangedCraftingGrid()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bank-vault-1.5.5+26.3-fabric.jar",
   "published": "2026-10-29"
  },
@@ -55,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 3
 }

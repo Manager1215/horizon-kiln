@@ -9,8 +9,6 @@
  "author": "P1es3n",
  "description": "Designed for luxury structures and high-value themed builds.",
  "needs": [
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.shouldDropExperience()",
   "LivingEntity.wasExperienceConsumed()",
   "Inventory.removeFromSelected()",
@@ -23,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "luxury_building_pack-1.10.1-fabric-26.3.jar",
   "published": "2026-10-09"
  },
@@ -56,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 8
+ "lacks": 6
 }

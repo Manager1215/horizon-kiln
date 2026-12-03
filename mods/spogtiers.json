@@ -11,36 +11,18 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.gui.components.PlayerSkinWidget",
-  "net.minecraft.client.model.Model.Simple",
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
   "net.minecraft.client.renderer.entity.DisplayRenderer.TextDisplayRenderer",
   "net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState",
   "net.minecraft.world.entity.Display.IntInterpolator",
   "net.minecraft.world.entity.Display.TextDisplay.TextRenderState",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "GuiGraphicsExtractor.skin()",
-  "Model.root()",
-  "ModelPart.getChild()",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.boundingBoxWidth",
-  "EntityRenderState.eyeHeight",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "EntityRenderState.scoreText",
-  "GameRenderState.optionsRenderState",
-  "OptionsRenderState.getBackgroundOpacity()",
-  "CameraRenderState.orientation",
-  "SkinTextureDownloader.downloadAndRegisterSkin()",
-  "SkinManager.createLookup()"
+  "GuiGraphicsExtractor.skin()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "spogtiers-0.4.0+26.3.jar",
   "published": "2026-12-01"
  },
@@ -73,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 24
+ "lacks": 6
 }

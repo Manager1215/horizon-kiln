@@ -10,8 +10,6 @@
  "description": "Compatibility patch between Burning and Alloy Forgery",
  "needs": [
   "net.fabricmc.fabric.api.transfer.v1.storage.base.InsertionOnlyStorage",
-  "Vec3i.above()",
-  "Vec3i.below()",
   "Vec3i.relative()",
   "Vec3i.relative()"
  ],
@@ -20,7 +18,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "burning-x-alloy-forgery-1.0+26.1.2.jar",
   "published": "2026-10-10"
  },
@@ -55,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 3
 }

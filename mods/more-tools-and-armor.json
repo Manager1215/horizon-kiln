@@ -11,7 +11,6 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.level.block.HoneyBlock",
   "ConventionalItemTags.OBSIDIANS",
   "BlockTransformer.BlockTransformData.builder()",
   "BlockTransformer.BlockTransformData.Builder.dropStrategy()",
@@ -19,11 +18,9 @@
   "BlockItemIds.BEDROCK",
   "BlockItemIds.END_PORTAL_FRAME",
   "BlockTags.TURNS_INTO_FARMLAND",
-  "EntityTypes.BAT",
+  "Item.mineBlock()",
   "BlockTransformers.axe()",
   "Consumables.HONEY_BOTTLE",
-  "BlockBehaviour.Properties.blockId()",
-  "BlockBehaviour.Properties.mapColor()",
   "RuleBasedStateProvider.Builder.ifTrueThenProvide()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -31,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "More Tools and Armor-11.3+26.3.jar",
   "published": "2026-09-16"
  },
@@ -66,5 +63,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 14
+ "lacks": 11
 }

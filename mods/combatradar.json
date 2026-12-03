@@ -9,20 +9,14 @@
  "author": "MrJeremyFisher",
  "description": "Radar that helps you to find mobs and players.",
  "needs": [
-  "an access widener",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "VertexConsumer.addVertexWith2DPose()",
-  "BlendFunction.TRANSLUCENT",
-  "GuiGraphicsExtractor.scissorStack",
-  "TextureSetup.noTexture()",
-  "GuiRenderState.addGuiElement()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "combatradar-1.7.11-mc26.3-fabric.jar",
   "published": "2026-10-31"
  },
@@ -54,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 0
 }

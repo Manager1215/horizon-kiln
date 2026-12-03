@@ -10,30 +10,14 @@
  "description": "An all-new enchanting table for choosing your enchantments at fair prices without the randomness.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.components.StringWidget.TextOverflow",
-  "net.minecraft.client.gui.screens.inventory.EnchantmentNames",
-  "net.minecraft.client.model.object.book.BookModel",
-  "net.minecraft.client.model.object.book.BookModel.State",
-  "net.minecraft.client.renderer.blockentity.EnchantTableRenderer",
-  "net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState",
-  "InputConstants.Key.getNumericKeyValue()",
-  "EditBox.setInvertHighlightedTextColor()",
-  "WidgetTooltipHolder.get()",
-  "ModelLayers.BOOK",
-  "Sheets.BLOCK_ENTITIES_MAPPER",
-  "SpriteMapper.apply()",
-  "SubmitNodeCollector.submitModel()",
-  "BlockEntityRendererProvider.Context.bakeLayer()",
-  "ItemStackRenderState.clear()",
-  "ItemStackRenderState.getModelBoundingBox()",
-  "SpriteId.renderType()"
+  "EnchantingTableBlockEntity.getItem()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enchantinginfuser-v26.3.1-mc26.3.x+fabric.jar",
   "published": "2026-11-12"
  },
@@ -67,5 +51,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 1
 }

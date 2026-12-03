@@ -10,11 +10,11 @@
  "description": "Make Totem Of Undying auto use",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (28 classes, 46 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (28 classes, 46 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "auto-use-totem-1.5.0.jar",
   "published": "2026-10-16"
  },

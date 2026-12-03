@@ -10,11 +10,11 @@
  "description": "Craft invisible item frames in survival, no commands needed. And find them again anytime.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (10 classes, 10 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (10 classes, 10 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "invisible-frames-revealed-1.0.0+mc26.3.jar",
   "published": "2026-12-02"
  },

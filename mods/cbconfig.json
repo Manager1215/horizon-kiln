@@ -10,11 +10,11 @@
  "description": "One place to configure every Cassetu's Better mod, built on a shared settings screen. (Open with \"]\")",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (19 classes, 19 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (19 classes, 19 members). Not run yet.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cbc-1.2.1+26.3.jar",
   "published": "2026-12-01"
  },

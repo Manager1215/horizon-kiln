@@ -10,7 +10,6 @@
  "description": "Adds a way for you to tell the wandering trader to go away.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "WanderingTrader.setDespawnDelay()",
   "WanderingTrader.setWanderTarget()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "not_interested--1.0.2--fabric--26.3.jar",
   "published": "2026-09-19"
  },
@@ -51,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

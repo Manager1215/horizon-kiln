@@ -12,31 +12,16 @@
   "an access widener",
   "Mixin: 3 points inside the game's methods",
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.renderer.fog.FogData",
-  "RenderTarget.resize()",
-  "Window.setHeight()",
-  "Window.setWidth()",
   "Camera.detached",
-  "Minecraft.levelRenderer",
   "Screenshot.grab()",
-  "Hud.toggle()",
-  "CloudRenderer.markForRebuild()",
-  "GameRenderer.extract()",
-  "GameRenderer.mainCamera()",
-  "GameRenderer.renderLevel()",
-  "GameRenderer.setRenderBlockOutline()",
-  "GameRenderer.update()",
-  "LevelRenderer.cloudRenderer()",
-  "LevelRenderer.sectionOcclusionGraph()",
-  "SectionOcclusionGraph.invalidate()",
-  "CameraRenderState.isPanoramicMode"
+  "GameRenderer.setRenderBlockOutline()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pixelshot-v26.3.0-mc26.3.x+Fabric.jar",
   "published": "2026-09-20"
  },
@@ -70,5 +55,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 19
+ "lacks": 4
 }

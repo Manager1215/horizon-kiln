@@ -9,7 +9,6 @@
  "author": "metrovoc",
  "description": "Listen together in Minecraft. Play your music through speakers and boomboxes, in sync for every player.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.openal.AL10",
@@ -17,22 +16,15 @@
   "org.lwjgl.openal.EXTEfx",
   "org.lwjgl.stb.STBVorbis",
   "org.lwjgl.stb.STBVorbisInfo",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
-  "Channel.setRelative()",
-  "Hud.setNowPlaying()",
-  "AbstractTickableSoundInstance.stop()",
-  "ByteBufCodecs.byteArray()",
-  "LivingEntity.setRecordPlayingNearby()",
-  "ItemEntity.setUnlimitedLifetime()",
-  "Level.hasSignal()"
+  "MemoryStack.mallocPointer()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "phonon-fabric-26.3-0.4.0+mc26.3.jar",
   "published": "2026-11-13"
  },
@@ -66,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 9
 }

@@ -9,24 +9,14 @@
  "author": "Miha1ych",
  "description": "A talking mouth addon for the mod Plasmo Voice",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "org.lwjgl.glfw.GLFW",
-  "NativeImage.copyFrom()",
-  "PoseStack.last()",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "PlayerModel.head",
-  "RenderTypes.entityTranslucent()"
+  "org.lwjgl.glfw.GLFW"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "thismouth-2.3.1+26.3.jar",
   "published": "2026-11-03"
  },
@@ -60,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 11
+ "lacks": 1
 }

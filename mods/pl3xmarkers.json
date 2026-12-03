@@ -10,9 +10,6 @@
  "description": "A massive collection of markers for Pl3xMap. Including support for mods like Shopkeepers and Open Parties & Claims",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.AfterSave",
-  "net.minecraft.world.item.EnderEyeItem",
-  "ServerLifecycleEvents.AFTER_SAVE",
   "Component.toFlatList()",
   "Player.applyInput()",
   "PortalShape.findAnyShape()"
@@ -22,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Pl3xMarkers-0.8.6+26.3.jar",
   "published": "2026-10-14"
  },
@@ -46,5 +43,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 6
+ "lacks": 3
 }

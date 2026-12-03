@@ -9,15 +9,14 @@
  "author": "jamalam",
  "description": "The platform-agnostic, Architectury based library used in all of JamCoreModding's mods",
  "needs": [
-  "Mixin: 7 points inside the game's methods",
-  "net.minecraft.client.gui.components.ImageWidget.Sprite"
+  "Mixin: 7 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jamlib-fabric-2.3.3-26.3.x.jar",
   "published": "2026-11-15"
  },
@@ -49,5 +48,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 1
+ "lacks": 0
 }

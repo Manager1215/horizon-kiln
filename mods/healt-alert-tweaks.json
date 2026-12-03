@@ -9,18 +9,14 @@
  "author": "zymery_dria",
  "description": "PvP alerts for what the screen does not tell you at a glance: no totem in offhand, enemy totem pops, armour breaking, lethal falls, server lag. Plus a low-health heartbeat and arrows pointing at whoever hit you.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "PlayerSkinRenderCache.getOrDefault()",
-  "PlayerSkinRenderCache.RenderInfo.playerSkin()",
-  "ClientboundEntityEventPacket.getEventId()",
   "SoundEvents.NOTE_BLOCK_BIT"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "alert-tweaks-2.0.0+mc26.3.jar",
   "published": "2026-10-21"
  },
@@ -54,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 5
+ "lacks": 1
 }

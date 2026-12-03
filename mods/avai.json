@@ -12,21 +12,16 @@
   "an access widener",
   "net.minecraft.world.entity.ai.goal.SwellGoal",
   "net.minecraft.world.level.pathfinder.PathFinder",
-  "Hud.getDebugOverlay()",
-  "Goal.getFlags()",
+  "PathNavigation.nodeEvaluator",
   "Creeper.getSwellDir()",
-  "Creeper.setSwellDir()",
-  "Activity.REST",
-  "MerchantOffer.resetUses()",
-  "MobSpawnSettings.getMobsToSpawn()",
   "WalkNodeEvaluator.getPathType()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "avai-0.1+26.3.jar",
   "published": "2026-12-02"
  },
@@ -60,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 10
+ "lacks": 5
 }

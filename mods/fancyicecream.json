@@ -10,24 +10,23 @@
  "description": "🍨 A Minecraft mod to add ice cream recipes",
  "needs": [
   "an access widener",
-  "BlockModelRenderState.clear()",
-  "BlockModelRenderState.submitWithZOffset()",
   "EntityType.updateCustomEntityTag()",
   "HangingEntity.addAdditionalSaveData()",
   "HangingEntity.defineSynchedData()",
-  "HangingEntity.getSlot()",
-  "HangingEntity.onSyncedDataUpdated()",
+  "HangingEntity.getPopBox()",
+  "HangingEntity.getViewScale()",
+  "HangingEntity.hasLevelCollision()",
   "HangingEntity.playPlacementSound()",
+  "HangingEntity.recalculateBoundingBox()",
   "HangingEntity.setDirectionRaw()",
-  "HangingEntity.survives()",
-  "BlockState.<init>()"
+  "HangingEntity.survives()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fancyicecream-0.3.0+26.3-fabric.jar",
   "published": "2026-10-13"
  },
@@ -58,5 +57,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 10
 }

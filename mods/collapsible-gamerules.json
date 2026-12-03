@@ -9,21 +9,19 @@
  "author": "dasikigaijin",
  "description": "Makes the GameRules UI screen collapsible by category. Tired of scrolling? Clean up your world settings.",
  "needs": [
-  "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.BooleanRuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.CategoryRuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.GameRuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.IntegerRuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.RuleEntry",
-  "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.RuleList",
-  "GameRule.getIdentifierWithFallback()"
+  "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.RuleList"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "collapsible-game-rules-1.0.49+26.3.jar",
   "published": "2026-11-30"
  },
@@ -57,5 +55,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 6
 }

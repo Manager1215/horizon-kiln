@@ -9,27 +9,14 @@
  "author": "bo_bo",
  "description": "An animation that plays when an Iron Golem or Snow Golem is spawning",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "KeyframeAnimation.apply()",
-  "EntityModel.renderType()",
-  "EntityModel.setupAnim()",
-  "ModelPart.getChild()",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "IronGolem.setPlayerCreated()",
-  "BlockPattern.BlockPatternMatch.getHeight()",
-  "BlockPattern.BlockPatternMatch.getWidth()"
+  "IronGolem.setPlayerCreated()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "golem-spawn-animation-FABRIC-26.3-1.0.0.jar",
   "published": "2026-09-17"
  },
@@ -62,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 14
+ "lacks": 1
 }

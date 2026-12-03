@@ -11,17 +11,17 @@
  "needs": [
   "org.lwjgl.sdl.SDLDialog",
   "org.lwjgl.sdl.SDLError",
-  "org.lwjgl.sdl.SDLKeyboard",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
-  "org.lwjgl.system.MemoryUtil"
+  "org.lwjgl.system.MemoryUtil",
+  "SDLKeyboard.SDL_GetScancodeName()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "soundboardplus-26.3-1.0.4.jar",
   "published": "2026-09-27"
  },

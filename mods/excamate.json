@@ -9,17 +9,14 @@
  "author": "SkellyX",
  "description": "Enhanced mining with vein mining, excavation, auto-pickup, XP collection, and more.",
  "needs": [
-  "BlockTags.SHEARS_EXTREME_BREAKING_SPEED",
-  "BlockTags.SHEARS_MAJOR_BREAKING_SPEED",
-  "BlockTags.SHEARS_MINOR_BREAKING_SPEED",
-  "Blocks.CUT_COPPER"
+  "BlockTags.SHEARS_EXTREME_BREAKING_SPEED"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "excamate-1.4.1.jar",
   "published": "2026-09-16"
  },
@@ -53,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 4
+ "lacks": 1
 }

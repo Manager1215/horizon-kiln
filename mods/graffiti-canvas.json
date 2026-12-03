@@ -2,27 +2,19 @@
  "id": "graffiti-canvas",
  "name": "Graffiti Canvas",
  "version": "1.0.2-26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/graffiti-canvas",
  "author": "sea-sky-coder",
  "description": "Add the Canvas Block. You can paint on it or load image.",
- "needs": [
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "GameRenderer.mainCamera()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.LINES",
-  "RenderTypes.entitySolidZOffsetForward()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (132 classes, 217 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "graffiti-canvas-1.0.2-26.3.jar",
   "published": "2026-10-17"
  },
@@ -56,5 +48,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 0
 }

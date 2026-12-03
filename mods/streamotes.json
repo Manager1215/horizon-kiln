@@ -11,18 +11,10 @@
  "needs": [
   "an access widener",
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.components.ComponentRenderUtils",
   "net.minecraft.client.gui.font.glyphs.EmptyGlyph",
-  "net.minecraft.client.renderer.rendertype.PreparedRenderType",
-  "net.minecraft.client.renderer.rendertype.PreparedRenderType.Texture",
-  "SamplerCache.getSampler()",
-  "VertexConsumer.setLight()",
   "ComponentCollector.getResultOrEmpty()",
   "Options.chatLineSpacing()",
-  "RenderPipelines.TEXT",
-  "LayeringTransform.NO_LAYERING",
   "RenderSetup.<init>()",
-  "TextureTransform.DEFAULT_TEXTURING",
   "FontDescription.DEFAULT"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -30,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "streamotes-FABRIC-1.2.16+26.3.jar",
   "published": "2026-10-02"
  },
@@ -64,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 13
+ "lacks": 5
 }

@@ -18,9 +18,7 @@
   "net.minecraft.world.level.NaturalSpawner.ChunkGetter",
   "net.minecraft.world.level.SimpleExplosionDamageCalculator",
   "net.minecraft.world.level.chunk.status.ChunkStatusTasks",
-  "net.minecraft.world.level.entity.LevelEntityGetterAdapter",
   "ChunkHolder.getChunkIfPresent()",
-  "ServerChunkCache.addTicket()",
   "ServerLevel.canSpreadFireAround()",
   "ServerLevel.tickPrecipitation()",
   "ServerPlayer.placeEnderPearlTicket()",
@@ -28,16 +26,11 @@
   "BlockTags.PREVENT_MOB_SPAWNING_INSIDE",
   "TimeUtil.MILLISECONDS_PER_SECOND",
   "WeightedList.contains()",
-  "Entity.getRemovalReason()",
-  "Entity.is()",
   "EntityType.canSpawnFarFromPlayer()",
-  "EntityType.getSpawnAABB()",
   "EntityType.isBlockDangerous()",
-  "Mob.getPortalCooldown()",
   "Mob.isMaxGroupSizeReached()",
-  "ItemEntity.getAge()",
-  "ItemStack.inventoryTick()",
   "EnchantmentEffectComponents.EQUIPMENT_DROPS",
+  "CollisionGetter.noBlockCollision()",
   "Explosion.getDefaultDamageSource()",
   "LocalMobCapCalculator.addMob()",
   "NaturalSpawner.canSpawnMobAt()",
@@ -46,19 +39,24 @@
   "NaturalSpawner.isValidPositionForMob()",
   "NaturalSpawner.SpawnState.afterSpawn()",
   "NaturalSpawner.SpawnState.canSpawn()",
-  "NaturalSpawner.SpawnState.canSpawnForCategoryLocal()",
   "TicketStorage.getTickets()",
   "BiomeManager.withDifferentSource()",
-  "MobSpawnSettings.getMobsToSpawn()",
   "PersistentEntitySectionManager.areEntitiesLoaded()",
-  "and 8 more"
+  "PersistentEntitySectionManager.canPositionTick()",
+  "PersistentEntitySectionManager.isTicking()",
+  "PersistentEntitySectionManager.processPendingLoads()",
+  "PersistentEntitySectionManager.updateChunkStatus()",
+  "PersistentEntitySectionManager.updateChunkStatus()",
+  "Visibility.fromFullChunkStatus()",
+  "GameRules.TNT_EXPLODES",
+  "BuiltinStructures.FORTRESS"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "carpet-rof-addition-26.3-1.6.4.1.jar",
   "published": "2026-11-24"
  },
@@ -90,5 +88,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 48
+ "lacks": 39
 }

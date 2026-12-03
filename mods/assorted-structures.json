@@ -11,16 +11,18 @@
  "needs": [
   "BiomeTags.HAS_OCEAN_RUIN_WARM",
   "WeightedRandom.getRandomItem()",
-  "ChestBlockEntity.setLootTable()",
   "ScatteredFeaturePiece.addAdditionalSaveData()",
-  "Structure.getLowestY()"
+  "ScatteredFeaturePiece.getLocatorPosition()",
+  "ScatteredFeaturePiece.getRandomHorizontalDirection()",
+  "Structure.getLowestY()",
+  "Structure.onTopOfChunkCenter()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedstructures-fabric-26.3-2.0.2.jar",
   "published": "2026-11-26"
  },
@@ -53,5 +55,5 @@
   "class": "partial",
   "why": "generates in the world"
  },
- "lacks": 5
+ "lacks": 7
 }

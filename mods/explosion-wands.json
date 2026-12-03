@@ -9,10 +9,8 @@
  "author": "Potat_",
  "description": "A fun mod that adds a variety of explosion wands to the game. Use at your own discretion!",
  "needs": [
-  "net.minecraft.client.renderer.entity.EntityRenderers",
   "net.minecraft.client.renderer.entity.TntRenderer",
-  "EntityTypes.BAT",
-  "EntityTypes.BREEZE",
+  "PrimedTnt.moveOrInterpolateTo()",
   "Player.getUpVector()",
   "ProjectileUtil.getEntityHitResult()",
   "LargeFireball.moveOrInterpolateTo()"
@@ -22,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "explosion_wands-1.0.7.jar",
   "published": "2026-09-16"
  },
@@ -55,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 7
+ "lacks": 5
 }

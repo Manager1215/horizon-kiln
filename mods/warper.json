@@ -10,11 +10,11 @@
  "description": "Warper tool allows players to move certain amount further the way they're facing.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (47 classes, 78 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (47 classes, 78 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "warper-1.0.0+26.3-fabric.jar",
   "published": "2026-09-15"
  },

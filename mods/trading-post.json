@@ -10,20 +10,14 @@
  "description": "Rule the village! Trade with every villager at once!",
  "needs": [
   "an access widener",
-  "MerchantScreen.<init>()",
-  "MerchantScreen.TradeOfferButton.extractToolTip()",
-  "MerchantScreen.TradeOfferButton.getIndex()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.clear()",
-  "FullTextSearchTree.<init>()",
-  "Entity.is()"
+  "BlockEntity.getDisplayName()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tradingpost-v26.3.0-mc26.3.x+fabric.jar",
   "published": "2026-09-24"
  },
@@ -57,5 +51,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 1
 }

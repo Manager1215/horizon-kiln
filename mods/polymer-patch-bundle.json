@@ -10,26 +10,19 @@
  "description": "Polymer Patch for blockus, terrestria, cinderscapes, traverse and woods_and_mires allowing them to work fully server side!",
  "needs": [
   "Mixin: 7 points inside the game's methods",
-  "net.minecraft.resources.ResourceManagerRegistryLoadTask",
   "net.minecraft.server.packs.VanillaPackResourcesBuilder",
-  "net.minecraft.world.level.block.WeatheringCopperFullBlock",
   "PathPackResources.listPath()",
   "KnownPack.vanilla()",
-  "EntityTypes.BIRCH_BOAT",
   "FoliageColor.init()",
   "GrassColor.init()",
-  "Biome.getDryFoliageColor()",
-  "Biome.getGrassColor()",
-  "Blocks.LIGHTNING_ROD",
-  "LightningRodBlock.WATERLOGGED",
-  "Vec3.subtract()"
+  "LightningRodBlock.WATERLOGGED"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "polymer-patch-bundle-1.1.8+26.3.jar",
   "published": "2026-11-22"
  },
@@ -60,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 13
+ "lacks": 6
 }

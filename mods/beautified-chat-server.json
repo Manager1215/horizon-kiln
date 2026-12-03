@@ -9,11 +9,7 @@
  "author": "Serilum",
  "description": "💬 A highly configurable mod to change the style and colour of chat messages with optional ranks server-wide.",
  "needs": [
-  "ChatType.CHAT",
-  "ChatType.bind()",
   "FilterMask.isEmpty()",
-  "OutgoingChatMessage.create()",
-  "PlayerChatMessage.withUnsignedContent()",
   "ServerPlayer.getChatVisibility()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -21,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "beautifiedchatserver-26.3.0-4.1.jar",
   "published": "2026-11-30"
  },
@@ -55,5 +51,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 2
 }

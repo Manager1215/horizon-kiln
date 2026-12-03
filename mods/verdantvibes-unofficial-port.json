@@ -12,14 +12,23 @@
   "ConventionalBiomeTags.IS_DESERT",
   "ConventionalBiomeTags.IS_SWAMP",
   "BiomeTags.IS_SAVANNA",
-  "DoublePlantBlock.copyWaterloggedFrom()"
+  "BonemealableBlock.HALF",
+  "BonemealableBlock.defaultBlockState()",
+  "BonemealableBlock.popResource()",
+  "BonemealableBlock.registerDefaultState()",
+  "DoublePlantBlock.copyWaterloggedFrom()",
+  "FlowerBedBlock.canBeReplaced()",
+  "LiquidBlockContainer.HALF",
+  "LiquidBlockContainer.defaultBlockState()",
+  "LiquidBlockContainer.registerDefaultState()",
+  "TrunkPlacer.placeLog()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "verdantvibes-1.1.0-26.3.jar",
   "published": "2026-10-22"
  },
@@ -52,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 4
+ "lacks": 13
 }

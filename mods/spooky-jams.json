@@ -10,11 +10,11 @@
  "description": "🫙 SpookyJam 2025: Adds various craftable \"Spooky Jams\", which give effects when consumed.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (55 classes, 118 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (55 classes, 120 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "spookyjams-26.3.0-2.0.jar",
   "published": "2026-10-22"
  },

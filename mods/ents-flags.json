@@ -9,36 +9,10 @@
  "author": "TheFlyingEnt",
  "description": "Ever wanted more Banner Types into Minecraft?\nThis mod add that feature Horizontal (Flag) & Hanging Banners",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.model.geom.builders.MeshTransformer",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
   "FabricCreativeModeTabOutput.insertAfter()",
-  "HumanoidModel.leftArm",
-  "HumanoidModel.rightArm",
-  "Model.setupAnim()",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getChild()",
-  "ModelPart.getExtentsForGui()",
-  "ModelPart.visible",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "PartPose.translated()",
-  "LayerDefinition.apply()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
   "MeshDefinition.transformed()",
-  "PartDefinition.addOrReplaceChild()",
-  "Sheets.BANNER_BASE",
   "Sheets.BANNER_PATTERN_BASE",
-  "Sheets.getBannerSprite()",
-  "SubmitNodeCollector.submitModel()",
-  "SubmitNodeCollector.submitModel()",
-  "BlockEntityRenderer.extractRenderState()",
-  "HumanoidRenderState.ageInTicks",
-  "HumanoidRenderState.mainArm",
   "RenderTypes.bannerPattern()",
-  "SpriteId.renderType()",
   "BlockTags.ALL_HANGING_SIGNS",
   "BannerItem.canPlace()",
   "BannerPatternLayers.CODEC",
@@ -49,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "entflags-fabric-26.3-1.2.0.jar",
   "published": "2026-10-03"
  },
@@ -82,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 34
+ "lacks": 8
 }

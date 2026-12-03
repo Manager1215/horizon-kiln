@@ -10,11 +10,11 @@
  "description": "If you have a very specific nitpick about the handswing duration being slightly too slow, this mod (and datapack equivalent) changes the duration from 6 to 5 to make it faster.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (2 classes, 2 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (2 classes, 2 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fivedurationswing-1.0.1.jar",
   "published": "2026-05-05"
  },

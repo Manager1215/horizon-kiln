@@ -9,18 +9,18 @@
  "author": "TMShader",
  "description": "Adds a customisable server list to Minecraft and enables you to configure every aspect of your servers.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "ConnectScreen.startConnecting()",
-  "FaviconTexture.forServer()",
-  "FaviconTexture.textureLocation()",
-  "FaviconTexture.upload()"
+  "ObjectSelectionList.Entry.mouseOverBottomLeftQuarter()",
+  "ObjectSelectionList.Entry.mouseOverRightHalf()",
+  "ObjectSelectionList.Entry.mouseOverTopLeftQuarter()",
+  "PlayerFaceExtractor.extractRenderState()",
+  "FaviconTexture.forServer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "servarium-1.0.jar",
   "published": "2026-11-03"
  },

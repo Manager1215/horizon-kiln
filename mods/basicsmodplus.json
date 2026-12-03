@@ -12,9 +12,7 @@
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.server.players.SleepStatus",
   "ResolutionContext.create()",
-  "ServerPlayer.resetStat()",
   "ServerPlayer.spawnAtLocation()",
-  "Inventory.clearOrCountMatchingItems()",
   "SignBlockEntity.getPlayerWhoMayEdit()",
   "SignBlockEntity.playerIsTooFarAwayToEdit()",
   "SignBlockEntity.setAllowedPlayerEditor()",
@@ -25,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BasicsModPlus-2.0.0.jar",
   "published": "2026-11-21"
  },
@@ -57,5 +55,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 9
+ "lacks": 7
 }

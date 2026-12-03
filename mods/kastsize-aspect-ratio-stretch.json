@@ -9,34 +9,21 @@
  "author": "kast1ent",
  "description": "Aspect ratio stretch presets + custom mode for a “stretched” competitive look.  (растяг экрана)",
  "needs": [
-  "com.mojang.renderpearl.api.vertex.VertexFormat.Builder",
-  "net.minecraft.client.renderer.BindGroupLayouts",
   "org.lwjgl.PointerBuffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.util.freetype.FT_Bitmap",
   "org.lwjgl.util.freetype.FT_Face",
   "org.lwjgl.util.freetype.FT_GlyphSlot",
   "org.lwjgl.util.freetype.FT_Vector",
   "org.lwjgl.util.freetype.FreeType",
-  "NativeImage.getPixelBytes()",
-  "SamplerCache.getClampToEdge()",
-  "VertexConsumer.addVertexWith2DPose()",
-  "VertexFormat.builder()",
-  "GuiGraphicsExtractor.scissorStack",
-  "GuiGraphicsExtractor.ScissorStack.push()",
-  "TextureSetup.noTexture()",
-  "RenderPipelines.GUI",
-  "GuiRenderState.addGuiElement()",
-  "AbstractTexture.getSampler()",
-  "AbstractTexture.getTextureView()"
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "kastsize-2.0.0-26.3.jar",
   "published": "2026-10-26"
  },
@@ -68,5 +55,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 21
+ "lacks": 8
 }

@@ -9,15 +9,14 @@
  "author": "PrincParshia",
  "description": "The Loading Animation Minecraft Actually Deserves!",
  "needs": [
-  "Mixin: 4 points inside the game's methods",
-  "TextureManager.registerAndLoad()"
+  "Mixin: 4 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "animated-loading-overlay-1.0.3+26.3-fabric.jar",
   "published": "2026-11-11"
  },
@@ -49,5 +48,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 1
+ "lacks": 0
 }

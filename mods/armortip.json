@@ -11,28 +11,17 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.model.object.banner.BannerFlagModel",
-  "net.minecraft.world.item.HangingEntityItem",
-  "Minecraft.getEntityRenderDispatcher()",
   "OptionInstance.createBoolean()",
   "GuiGraphicsExtractor.bannerPattern()",
-  "GuiGraphicsExtractor.entity()",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.STANDING_BANNER_FLAG",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderState.shadowPieces",
-  "LivingEntityRenderState.boundingBoxHeight",
-  "LivingEntityRenderState.boundingBoxWidth",
   "ItemStack.addAttributeTooltips()",
-  "RecipePropertySet.SMITHING_BASE",
-  "Level.recipeAccess()"
+  "RecipePropertySet.SMITHING_BASE"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "armortip-26.3.jar",
   "published": "2026-10-13"
  },
@@ -65,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 15
+ "lacks": 4
 }

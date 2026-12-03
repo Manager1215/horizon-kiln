@@ -14,15 +14,14 @@
   "net.fabricmc.fabric.impl.registry.sync.RegistrySyncManager",
   "net.fabricmc.fabric.impl.registry.sync.SyncCompletePayload",
   "GuiGraphicsExtractor.blit()",
-  "RenderPipelines.GUI_TEXTURED",
-  "ServerConfigurationPacketListenerImpl.addTask()"
+  "RenderPipelines.GUI_TEXTURED"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "easymodsync-1.26.6.1.jar",
   "published": "2026-06-23"
  },
@@ -56,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 6
+ "lacks": 5
 }

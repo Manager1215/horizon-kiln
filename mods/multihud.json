@@ -10,20 +10,16 @@
  "description": "MultiHUD is a modular Minecraft Fabric client.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "net.minecraft.client.renderer.fog.FogData",
-  "net.minecraft.client.renderer.state.LightmapRenderState",
   "Options.invertMouseX()",
-  "GuiGraphicsExtractor.item()"
+  "LightmapRenderState.brightness"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "multihud-3.0.2.jar",
   "published": "2026-10-20"
  },
@@ -56,5 +52,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 7
+ "lacks": 3
 }

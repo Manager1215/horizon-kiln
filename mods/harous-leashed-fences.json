@@ -12,23 +12,16 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.renderer.feature.LeashFeatureRenderer",
-  "VertexConsumer.setLight()",
-  "Frustum.isVisible()",
-  "EntityRenderState.leashStates",
-  "EntityRenderState.LeashState.end",
-  "EntityRenderState.LeashState.endBlockLight",
-  "EntityRenderState.LeashState.endSkyLight",
   "EntityRenderState.LeashState.offset",
-  "EntityRenderState.LeashState.slack",
-  "EntityRenderState.LeashState.start",
-  "EntityRenderState.LeashState.startBlockLight",
-  "EntityRenderState.LeashState.startSkyLight",
   "ListTag.getIntArray()",
   "Leashable.leashDistanceTo()",
   "Leashable.leashSnapDistance()",
   "Leashable.onLeashRemoved()",
   "Leashable.removeLeash()",
   "Leashable.tickLeash()",
+  "BlockAttachedEntity.isLeashed()",
+  "BlockAttachedEntity.readLeashData()",
+  "BlockAttachedEntity.writeLeashData()",
   "LeashFenceKnotEntity.dropItem()",
   "LeashFenceKnotEntity.notifyLeasheeRemoved()",
   "LeashFenceKnotEntity.playPlacementSound()",
@@ -40,7 +33,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "harous-leashed-fences-1.1.0+26.3.X.jar",
   "published": "2026-10-23"
  },
@@ -73,5 +66,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes; has network channels"
  },
- "lacks": 23
+ "lacks": 16
 }

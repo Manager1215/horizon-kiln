@@ -11,14 +11,15 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.world.entity.animal.feline.Cat.CatRelaxOnOwnerGoal",
-  "net.minecraft.world.level.levelgen.feature.MonsterRoomFeature"
+  "net.minecraft.world.level.levelgen.feature.MonsterRoomFeature",
+  "Feature.safeSetBlock()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "OhMySherd-fabric-MC26.3-26.3.0.2.jar",
   "published": "2026-09-30"
  },
@@ -52,5 +53,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 3
 }

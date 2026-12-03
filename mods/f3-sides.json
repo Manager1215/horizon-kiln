@@ -12,7 +12,6 @@
   "an access widener",
   "Mixin: 5 points inside the game's methods",
   "net.minecraft.client.gui.components.DebugScreenOverlay.1",
-  "net.minecraft.client.gui.components.debug.DebugEntryNoop",
   "DebugScreenEntries.getEntry()",
   "DebugScreenEntryList.LOGGER",
   "DebugOptionsScreen.OptionEntry.children",
@@ -25,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "f3-sides-1.1+26.3.jar",
   "published": "2026-09-15"
  },
@@ -46,5 +45,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 8
+ "lacks": 7
 }

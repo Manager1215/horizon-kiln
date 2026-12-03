@@ -10,9 +10,6 @@
  "description": "Based on a video by PhoenixSC, Stringer Things extends their idea to a full set of stringy things.",
  "needs": [
   "an access widener",
-  "net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback",
-  "net.fabricmc.fabric.api.event.registry.DynamicRegistryView",
-  "net.minecraft.world.level.block.WebBlock",
   "HolderOwner.canSerialize()",
   "MaceItem.createToolProperties()"
  ],
@@ -21,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "stringerthings-1.6.1+26.3.jar",
   "published": "2026-09-17"
  },
@@ -53,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 2
 }

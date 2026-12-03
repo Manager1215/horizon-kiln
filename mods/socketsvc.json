@@ -10,41 +10,19 @@
  "description": "A client mod (Fabric, Quilt, NeoForge, Forge) plus a Paper plugin or server mod that brings real-time, 3D positional voice chat to Minecraft. Unlike other mods, SocketSVC completely drops UDP for WebSockets.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "io.netty.channel.Channel",
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
   "net.minecraft.client.renderer.entity.DisplayRenderer.TextDisplayRenderer",
   "net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState",
   "net.minecraft.world.entity.Display.IntInterpolator",
   "net.minecraft.world.entity.Display.TextDisplay.TextRenderState",
-  "org.apache.logging.log4j.core.LogEvent",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.appender.AbstractAppender",
-  "org.apache.logging.log4j.core.config.Configurator",
-  "org.apache.logging.log4j.core.config.Property",
   "org.lwjgl.openal.AL10",
-  "org.lwjgl.system.MemoryStack",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.normal()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "ServerSelectionList.OnlineServerEntry.getServerData()",
-  "EntityRenderDispatcher.distanceToSqr()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderState.isDiscrete",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.nameTagAttachment",
-  "RenderTypes.text()",
-  "CameraRenderState.orientation"
+  "Screen.fadeWidgets()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "socketsvc-client-fabric-0.2.7+mc26.3.jar",
   "published": "2026-11-08"
  },
@@ -77,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 28
+ "lacks": 6
 }

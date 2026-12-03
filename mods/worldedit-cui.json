@@ -10,45 +10,15 @@
  "description": "WorldEdit CUI is a graphical user interface for WorldEdit, designed to assist in using WorldEdit and prevent accidental errors.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.renderer.fog.FogRenderer.FogMode",
-  "net.minecraft.client.renderer.oit.OitPipelineSet.Builder",
-  "org.apache.logging.log4j.core.Appender",
-  "org.apache.logging.log4j.core.Filter",
-  "org.apache.logging.log4j.core.Filter.Result",
-  "org.apache.logging.log4j.core.Layout",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.appender.AbstractAppender",
-  "org.apache.logging.log4j.core.appender.AbstractAppender.Builder",
-  "org.apache.logging.log4j.core.appender.FileAppender",
-  "org.apache.logging.log4j.core.appender.FileAppender.Builder",
-  "org.apache.logging.log4j.core.appender.RandomAccessFileAppender",
-  "org.apache.logging.log4j.core.appender.RollingFileAppender",
-  "org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender",
-  "org.apache.logging.log4j.core.config.Configuration",
-  "org.apache.logging.log4j.core.filter.AbstractFilter",
-  "org.apache.logging.log4j.core.filter.AbstractFilterable",
-  "org.apache.logging.log4j.core.filter.AbstractFilterable.Builder",
-  "RenderSystem.getShaderFog()",
-  "RenderSystem.setShaderFog()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "BlendFunction.TRANSLUCENT",
-  "DepthStencilState.DEFAULT",
-  "VertexFormat.contains()",
-  "GameRenderer.mainCamera()",
   "RenderPipelines.DEBUG_QUADS",
-  "RenderPipelines.LINES",
-  "RenderPipelines.OIT_DEBUG_FILLED_SNIPPET",
-  "FogRenderer.getBuffer()",
-  "OitPipelineSet.builder()"
+  "RenderPipelines.OIT_DEBUG_FILLED_SNIPPET"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "WorldEditCUI-26.3+01.jar",
   "published": "2026-09-26"
  },
@@ -85,7 +55,7 @@
  ],
  "softOff": {
   "class": "partial",
-  "why": "runs threads of its own; has network channels"
+  "why": "has network channels"
  },
- "lacks": 32
+ "lacks": 2
 }

@@ -11,40 +11,28 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.ItemFrameRenderer",
-  "net.minecraft.client.renderer.entity.state.ItemFrameRenderState",
-  "net.minecraft.world.item.HangingEntityItem",
-  "net.minecraft.world.item.ItemFrameItem",
-  "Minecraft.getEntityRenderDispatcher()",
-  "Minecraft.getMapRenderer()",
-  "MapRenderer.extractRenderState()",
-  "BlockModelRenderState.tintLayers()",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderer.createRenderState()",
-  "ItemStackRenderState.isEmpty()",
-  "Entity.is()",
   "EntityTypeIds.GLOW_ITEM_FRAME",
-  "HangingEntity.is()",
   "ItemFrame.dropChance",
   "ItemFrame.getFrameItemStack()",
-  "ItemFrame.getRotateItemSound()",
   "ItemFrame.setDirection()",
   "Projectile.mayBreak()",
   "Projectile.mayInteract()",
+  "HangingEntityItem.type",
   "DyedItemColor.STREAM_CODEC",
+  "BlockEntity.getItem()",
+  "BlockEntity.setItem()",
   "BlockStateProperties.MAP",
   "MapItemSavedData.getUpdatePacket()",
   "MapItemSavedData.isTrackedCountOverLimit()",
   "MapItemSavedData.removedFromFrame()",
   "MapItemSavedData.tickCarriedBy()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fastitemframes-v26.3.0-mc26.3.x+fabric.jar",
   "published": "2026-09-21"
  },
@@ -78,5 +66,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 27
+ "lacks": 15
 }

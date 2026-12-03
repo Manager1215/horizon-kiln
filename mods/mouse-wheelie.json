@@ -10,18 +10,14 @@
  "description": "A \"small\" clientside mod featuring item scrolling, inventory sorting, item refilling and more!",
  "needs": [
   "Mixin: 11 points inside the game's methods",
-  "net.minecraft.client.gui.ItemSlotMouseAction",
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent",
-  "CreativeModeInventoryScreen.isInventoryOpen()",
-  "RecipeBookPage.getLastClickedRecipe()",
-  "RecipeBookPage.getLastClickedRecipeCollection()",
+  "AbstractContainerScreen.mouseWheelie_getSlotAt()",
   "RecipeBookPage.mouseClicked()",
   "RecipeBookTabButton.select()",
   "RecipeBookTabButton.unselect()",
   "RecipeButton.getCollection()",
   "RecipeButton.getCurrentRecipe()",
   "RecipeButton.isOnlyOption()",
-  "RecipeCollection.getRecipes()",
   "RecipeCollection.isCraftable()",
   "ByteBufCodecs.readCount()",
   "ByteBufCodecs.writeCount()",
@@ -29,7 +25,6 @@
   "Inventory.createInventoryUpdatePacket()",
   "StackedContents.tryPickAll()",
   "AbstractCraftingMenu.getResultSlot()",
-  "EnchantmentEffectComponents.TRIDENT_RETURN_ACCELERATION",
   "SDLMouse.nSDL_GetMouseState()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -37,7 +32,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mouse-wheelie-1.16.4+mc26.3.jar",
   "published": "2026-11-22"
  },
@@ -81,5 +76,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 21
+ "lacks": 16
 }

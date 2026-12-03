@@ -9,31 +9,19 @@
  "author": "JCS",
  "description": "Magic Mod is a Mod that adds magic items and blocks to Minecraft.",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "EntityModel.renderType()",
-  "ModelPart.getChild()",
-  "ModelPart.render()",
-  "PartPose.offsetAndRotation()",
-  "PartPose.rotation()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "LivingEntity.defineSynchedData()",
+  "EntityRenderer.getPackedLightCoords()",
   "LivingEntity.getDismountLocationForPassenger()",
+  "LivingEntity.getMotionDirection()",
   "LivingEntity.handleDamageEvent()",
   "DismountHelper.offsetsForDirection()",
-  "Item.hurtEnemy()",
-  "AbstractCauldronBlock.SHAPE",
-  "FluidState.getValue()"
+  "Item.hurtEnemy()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "magicmod-1.1.0+26.3.jar",
   "published": "2026-11-12"
  },
@@ -67,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 6
 }

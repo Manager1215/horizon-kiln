@@ -14,12 +14,9 @@
   "net.minecraft.client.renderer.LevelEventHandler",
   "net.minecraft.client.sounds.MusicManager.MusicFrequency",
   "net.minecraft.client.sounds.SoundManager.Preparations",
-  "Channel.pause()",
-  "Channel.unpause()",
   "Sound.getType()",
   "Musics.CREATIVE",
   "Musics.GAME",
-  "Musics.createGameMusic()",
   "SoundEvents.MUSIC_BIOME_BADLANDS",
   "SoundEvents.MUSIC_BIOME_BAMBOO_JUNGLE",
   "SoundEvents.MUSIC_BIOME_DEEP_DARK",
@@ -37,7 +34,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simple_music_control-fabric-1.5.7+26.3.jar",
   "published": "2026-11-24"
  },
@@ -71,5 +68,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 21
+ "lacks": 18
 }

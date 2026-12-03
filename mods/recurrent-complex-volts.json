@@ -10,29 +10,20 @@
  "description": "Continuation of Recurrent Complex - tons of structures, fully customizable",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.minecraft.world.level.block.TripWireHookBlock",
   "net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction.Sampler",
   "net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction",
   "net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction.ConstAddSampler",
   "net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction",
   "net.minecraft.world.level.levelgen.densityfunction.op.LerpFunction.Sampler",
   "net.minecraft.world.level.levelgen.synth.BlendedNoise.FbmSet",
-  "PoseStack.mulPose()",
-  "PoseStack.Pose.pose()",
   "RenderTypes.debugFilledBox()",
-  "CameraRenderState.orientation",
-  "LevelRenderState.getDataOrDefault()",
-  "LevelRenderState.setData()",
   "ServerLevel.isCommandBlockEnabled()",
   "BiomeTags.HAS_VILLAGE_DESERT",
   "BiomeTags.HAS_VILLAGE_PLAINS",
   "BiomeTags.HAS_VILLAGE_SAVANNA",
   "BiomeTags.HAS_VILLAGE_TAIGA",
   "BiomeTags.IS_SAVANNA",
-  "BlockTags.BLOCKS_MOTION",
-  "BlockTags.SAPLINGS",
   "ProblemReporter.Collector.forEach()",
-  "EntityType.loadEntityRecursive()",
   "AttachedStemBlock.FACING",
   "FireBlock.EAST",
   "FireBlock.NORTH",
@@ -43,6 +34,8 @@
   "TripWireBlock.ATTACHED",
   "TripWireBlock.DISARMED",
   "TripWireBlock.POWERED",
+  "TripWireHookBlock.ATTACHED",
+  "TripWireHookBlock.POWERED",
   "PistonHeadBlock.TYPE",
   "BlockState.getBlockSupportShape()",
   "ProtoChunk.getBlockEntityNbts()",
@@ -53,7 +46,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RecurrentComplexVolts-Fabric-26.3-0.7.3.0.jar",
   "published": "2026-09-26"
  },
@@ -86,5 +79,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
  },
- "lacks": 37
+ "lacks": 30
 }

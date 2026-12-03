@@ -15,20 +15,6 @@
   "AvatarRenderState.rightHandItemStack",
   "HumanoidRenderState.leftHandItemStack",
   "HumanoidRenderState.rightHandItemStack",
-  "ItemModelResolver.updateForLiving()",
-  "ItemStackRenderState.clear()",
-  "FirstPersonHandsAndItemsRenderState.mainHandChargeDuration",
-  "FirstPersonHandsAndItemsRenderState.mainHandHeight",
-  "FirstPersonHandsAndItemsRenderState.mainHandSwapScale",
-  "FirstPersonHandsAndItemsRenderState.mainHandUseDuration",
-  "FirstPersonHandsAndItemsRenderState.offHandChargeDuration",
-  "FirstPersonHandsAndItemsRenderState.offHandHeight",
-  "FirstPersonHandsAndItemsRenderState.offHandItem",
-  "FirstPersonHandsAndItemsRenderState.offHandRenderState",
-  "FirstPersonHandsAndItemsRenderState.offHandSwapScale",
-  "FirstPersonHandsAndItemsRenderState.offHandUseDuration",
-  "FirstPersonHandsAndItemsRenderState.oldMainHandHeight",
-  "FirstPersonHandsAndItemsRenderState.oldOffHandHeight",
   "ServerboundPunchPacket.INSTANCE"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -36,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dagger-1.2.3.jar",
   "published": "2026-11-28"
  },
@@ -69,5 +55,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 20
+ "lacks": 6
 }

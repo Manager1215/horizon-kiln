@@ -10,26 +10,22 @@
  "description": "It's definitely harder than hard.",
  "needs": [
   "Mixin: 27 points inside the game's methods",
-  "net.minecraft.world.effect.PoisonMobEffect",
   "net.minecraft.world.entity.ai.goal.BreakDoorGoal",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
   "net.minecraft.world.entity.monster.hoglin.HoglinAi",
   "net.minecraft.world.entity.monster.piglin.PiglinBruteAi",
   "net.minecraft.world.item.ServerItemCooldowns",
-  "DamageSources.badRespawnPointExplosion()",
   "DamageSources.explosion()",
-  "EntityTypes.GIANT",
   "AttributeInstance.addOrReplacePermanentModifier()",
   "ProjectileUtil.getHitEntitiesAlong()",
   "AttackRange.defaultFor()",
-  "Level.explode()"
+  "NodeEvaluator.mob"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "harder-than-hard-2.1+mc26.3.jar",
   "published": "2026-11-22"
  },
@@ -60,5 +56,5 @@
   "class": "restart",
   "why": "@modify-args and @redirect into the game's classes"
  },
- "lacks": 13
+ "lacks": 9
 }

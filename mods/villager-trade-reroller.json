@@ -10,10 +10,7 @@
  "description": "Quickly reroll villager trades instantly using a hotkey or button without breaking workstations.",
  "needs": [
   "an access widener",
-  "MerchantScreen.TradeOfferButton.getIndex()",
-  "ServerPlayer.sendMerchantOffers()",
   "Villager.setOffers()",
-  "Villager.updateTrades()",
   "MerchantMenu.canRestock()",
   "MerchantMenu.getTraderXp()"
  ],
@@ -22,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "villager-trade-reroller-1.0.3.jar",
   "published": "2026-09-17"
  },
@@ -55,5 +52,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 6
+ "lacks": 3
 }

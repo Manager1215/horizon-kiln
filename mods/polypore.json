@@ -10,13 +10,6 @@
  "description": "Display your favorite items and blocks on Shelf Mushrooms",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.level.block.ConduitBlock",
-  "net.minecraft.world.level.block.DaylightDetectorBlock",
-  "net.minecraft.world.level.block.DragonEggBlock",
-  "net.minecraft.world.level.block.DriedGhastBlock",
-  "net.minecraft.world.level.block.HeavyCoreBlock",
-  "net.minecraft.world.level.block.MossyCarpetBlock",
-  "PoseStack.rotate()",
   "OctahedralGroup.BLOCK_ROT_X_180",
   "OctahedralGroup.BLOCK_ROT_X_270",
   "OctahedralGroup.BLOCK_ROT_Y_270",
@@ -24,18 +17,16 @@
   "OctahedralGroup.BLOCK_ROT_Z_180",
   "OctahedralGroup.BLOCK_ROT_Z_270",
   "OctahedralGroup.BLOCK_ROT_Z_90",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.getModelBoundingBox()",
-  "ShelfBlock.FACING",
-  "SoundType.SHELF_MUSHROOM",
+  "BlockEntity.getItem()",
+  "BlockEntity.setItem()",
   "Shapes.rotate()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "polypore-fabric-26.3-1.0.0.jar",
   "published": "2026-11-16"
  },
@@ -69,5 +60,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 19
+ "lacks": 10
 }

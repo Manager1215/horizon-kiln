@@ -9,7 +9,6 @@
  "author": "BlueSheep2804",
  "description": "Visualize sprint and sneak toggling.",
  "needs": [
-  "net.minecraft.client.gui.components.ImageWidget",
   "Options.toggleAttack()",
   "Options.toggleUse()"
  ],
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "togglevisualize-2.2.2+26.3-fabric.jar",
   "published": "2026-09-17"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

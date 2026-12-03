@@ -11,45 +11,27 @@
  "needs": [
   "an access widener",
   "Mixin: 4 points inside the game's methods",
-  "com.mojang.renderpearl.api.buffers.GpuBuffer.Usage",
-  "com.mojang.renderpearl.api.device.BackendCreationException",
-  "com.mojang.renderpearl.api.device.SurfaceException",
-  "com.mojang.renderpearl.api.textures.GpuTexture.Usage",
-  "com.mojang.renderpearl.backend.common.BaseGpuTextureView",
   "com.mojang.renderpearl.backend.util.TransientBlockAllocator",
   "com.mojang.renderpearl.backend.util.TransientBlockAllocator.Allocation",
   "com.mojang.renderpearl.backend.util.TransientBlockAllocator.Allocator",
   "com.mojang.renderpearl.backend.util.TransientBlockAllocator.Allocator.CpuBlock",
-  "com.mojang.renderpearl.util.TextureViewAndSampler",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
   "org.lwjgl.sdl.SDLError",
   "org.lwjgl.sdl.SDLPixels",
   "org.lwjgl.sdl.SDLRender",
   "org.lwjgl.sdl.SDLSurface",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_Rect",
   "org.lwjgl.system.MemoryUtil",
-  "GpuBufferSlice.map()",
-  "BlendFunction.ADDITIVE",
-  "BlendFunction.GLINT",
-  "BlendFunction.INVERT",
-  "BlendFunction.OVERLAY",
-  "BlendFunction.TRANSLUCENT",
-  "BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA",
-  "IndexType.bytes",
-  "VertexFormat.getElements()",
-  "OptionInstance.IntRange.<init>()",
-  "RenderPipelines.VIGNETTE",
   "RenderPipelines.optionalPipelines()",
   "RenderPipelines.requiredPipelines()",
-  "ARGB.setBrightness()"
+  "ARGB.setBrightness()",
+  "SDLVideo.SDL_CreateWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "potato3d-1.2.0+26.3.jar",
   "published": "2026-09-12"
  },
@@ -80,5 +62,5 @@
   "class": "restart",
   "why": "@modify-args into the game's classes"
  },
- "lacks": 32
+ "lacks": 14
 }

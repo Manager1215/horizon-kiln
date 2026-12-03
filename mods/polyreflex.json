@@ -12,7 +12,6 @@
   "com.mojang.renderpearl.backend.vulkan.VulkanQueue.Submission",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.system.JNI",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.vulkan.GOOGLEDisplayTiming",
   "org.lwjgl.vulkan.KHRPresentWait",
@@ -44,14 +43,18 @@
   "org.lwjgl.vulkan.VkSubmitInfo2.Buffer",
   "org.lwjgl.vulkan.VkSurfaceCapabilitiesKHR",
   "org.lwjgl.vulkan.VkSwapchainCreateInfoKHR",
-  "FramerateLimitTracker.getFramerateLimit()"
+  "MemoryStack.UTF8()",
+  "MemoryStack.ints()",
+  "MemoryStack.longs()",
+  "MemoryStack.mallocPointer()",
+  "MemoryStack.ncalloc()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "polyreflex-0.2.1+26.3.jar",
   "published": "2026-11-16"
  },
@@ -71,5 +74,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 36
+ "lacks": 39
 }

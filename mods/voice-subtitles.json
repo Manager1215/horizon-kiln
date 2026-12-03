@@ -9,19 +9,16 @@
  "author": "Glam_Ardor",
  "description": "Live subtitles for Simple Voice Chat: offline speech recognition turns what people say into captions, and translates them when they are speaking another language. All of it on your own machine.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
   "org.apache.commons.compress.archivers.tar.TarArchiveEntry",
   "org.apache.commons.compress.archivers.tar.TarArchiveInputStream",
-  "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream",
-  "CameraRenderState.cameraEntityPartialTicks",
-  "CameraRenderState.orientation"
+  "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "voice-subtitles-1.2.4+26.3.jar",
   "published": "2026-11-24"
  },
@@ -56,5 +53,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 6
+ "lacks": 3
 }

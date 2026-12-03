@@ -14,19 +14,24 @@
   "net.fabricmc.frozenblock.datafixer.api.FabricDataFixerBuilder",
   "net.fabricmc.frozenblock.datafixer.api.FabricDataFixes",
   "net.fabricmc.frozenblock.datafixer.api.SimpleFixes",
-  "net.minecraft.world.flag.FeatureFlagRegistry.Builder",
   "net.minecraft.world.item.ProjectileItem.DispenseConfig",
-  "net.minecraft.world.level.block.CoralBlock",
-  "net.minecraft.world.level.gameevent.BlockPositionSource",
-  "net.minecraft.world.level.gameevent.vibrations.VibrationSystem.Ticker",
   "ParticleUtils.spawnParticlesAlongAxis()",
   "NamespacedSchema.<init>()",
-  "Items.COPPER_BULB",
+  "FeatureFlagRegistry.Builder.create()",
   "ProjectileItem.createDispenseConfig()",
   "WeatheringCopper.getPrevious()",
   "BlockState.getBlockSupportShape()",
   "NoteBlockInstrument.getSoundEvent()",
   "GameEvent.NOTE_BLOCK_PLAY",
+  "GameEventListener.Provider.getBlockPos()",
+  "GameEventListener.Provider.getBlockState()",
+  "GameEventListener.Provider.getItem()",
+  "GameEventListener.Provider.getMaxStackSize()",
+  "GameEventListener.Provider.level",
+  "GameEventListener.Provider.setChanged()",
+  "GameEventListener.Provider.setChanged()",
+  "GameEventListener.Provider.unpackLootTable()",
+  "VibrationSystem.Ticker.tick()",
   "Shapes.rotateAllAxis()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -34,7 +39,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SimpleCopperPipes-2.2-mc26.3-fabric.jar",
   "published": "2026-09-21"
  },
@@ -70,5 +75,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; generates in the world"
  },
- "lacks": 17
+ "lacks": 22
 }

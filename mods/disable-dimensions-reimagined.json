@@ -2,21 +2,19 @@
  "id": "disable-dimensions-reimagined",
  "name": "Disable Dimensions Reimagined",
  "version": "0.1.1+26.2-fabric",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/disable-dimensions-reimagined",
  "author": "nwrenger",
  "description": "A seamless, grief-resistant solution for preventing players from entering The Nether, The End, and any further custom dimensions, with optional per-dimension conditions.",
- "needs": [
-  "net.minecraft.commands.arguments.item.ItemPredicateArgument.Result"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.5.0 (72 classes, 126 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "disable-dimensions-reimagined-0.1.1+26.2-fabric.jar",
   "published": "2026-09-07"
  },
@@ -48,5 +46,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 1
+ "lacks": 0
 }

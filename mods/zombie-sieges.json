@@ -1,0 +1,55 @@
+{
+ "id": "zombie-sieges",
+ "name": "Zombie Sieges",
+ "version": "1.0.1+mc26.3-fabric",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/zombie-sieges",
+ "author": "LithiumPlus",
+ "description": "Turns a vanilla zombie siege into a real event, with a ringing bell, a boss bar and two waves of zombies.",
+ "needs": [
+  "net.minecraft.world.entity.ai.village.VillageSiege",
+  "ServerLevel.isVillage()",
+  "Zombie.getSpawnAsBabyOdds()",
+  "BellBlock.attemptToRing()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "file": "zombie_sieges-fabric-1.0.1+mc26.3.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 4
+}

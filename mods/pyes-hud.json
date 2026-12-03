@@ -9,15 +9,14 @@
  "author": "PYES_KING",
  "description": "A lightweight HUD mod that adds food cooldown indicators, armor HUD, ping display, customizable crosshair size, and hotbar customization.",
  "needs": [
-  "net.minecraft.client.gui.contextualbar.ExperienceBar",
-  "GuiGraphicsExtractor.item()"
+  "net.minecraft.client.gui.contextualbar.ExperienceBar"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "PYES-HUD-1.1.0+26.3.jar",
   "published": "2026-10-02"
  },
@@ -50,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

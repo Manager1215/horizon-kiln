@@ -11,11 +11,6 @@
  "needs": [
   "FlammableBlockRegistry.add()",
   "Item.Properties.requiredFeatures()",
-  "Block.requiredFeatures()",
-  "ColorCollection.create()",
-  "ColorCollection.map()",
-  "ColorCollection.prefixWithColor()",
-  "ColorCollection.zipMap()",
   "WeatheringCopperCollection.registerBlocks()",
   "WeatheringCopperCollection.registerItems()"
  ],
@@ -24,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "nemos_vertical_slabs-Fabric-26.3-2.4.jar",
   "published": "2026-10-24"
  },
@@ -57,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 4
 }

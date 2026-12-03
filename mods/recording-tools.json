@@ -14,33 +14,12 @@
   "net.minecraft.client.gui.screens.dialog.DialogConnectionAccess",
   "net.minecraft.client.gui.screens.dialog.DialogScreens",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.renderer.fog.FogData",
-  "net.minecraft.client.renderer.state.LightmapRenderState",
-  "net.minecraft.client.renderer.state.level.SkyRenderState",
-  "net.minecraft.client.resources.model.cuboid.UnbakedCuboidGeometry",
   "net.minecraft.network.chat.FontDescription.AtlasSprite",
-  "net.minecraft.server.dialog.ActionButton",
-  "net.minecraft.server.dialog.CommonButtonData",
-  "net.minecraft.server.dialog.MultiActionDialog",
-  "net.minecraft.server.dialog.action.CustomAll",
-  "net.minecraft.server.dialog.body.PlainMessage",
-  "net.minecraft.server.dialog.input.BooleanInput",
-  "net.minecraft.server.dialog.input.NumberRangeInput",
-  "net.minecraft.server.dialog.input.NumberRangeInput.RangeInfo",
-  "net.minecraft.server.dialog.input.SingleOptionInput",
-  "net.minecraft.server.dialog.input.SingleOptionInput.Entry",
-  "net.minecraft.server.dialog.input.TextInput",
-  "Minecraft.levelExtractor",
-  "Minecraft.levelRenderer",
-  "Hud.getTabList()",
-  "ChatComponent.clearMessages()",
   "ClientLevel.setSectionRangeDirty()",
-  "PlayerInfo.<init>()",
-  "LocalPlayer.getSkin()",
-  "GameRenderer.mainCamera()",
-  "LevelRenderer.invalidateCompiledGeometry()",
-  "LevelExtractor.allChanged()",
+  "LightmapRenderState.blockFactor",
+  "LightmapRenderState.brightness",
+  "LightmapRenderState.skyFactor",
+  "SkyRenderState.skybox",
   "ServerLinks.EMPTY"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -48,7 +27,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Recording-Tools-1.1.2.jar",
   "published": "2026-11-22"
  },
@@ -81,5 +60,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 32
+ "lacks": 11
 }

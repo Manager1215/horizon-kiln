@@ -11,14 +11,8 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.client.model.object.cushion.CushionModel",
-  "net.minecraft.client.renderer.entity.EntityRenderers",
   "net.minecraft.client.renderer.entity.state.CushionRenderState",
-  "net.minecraft.world.item.CushionItem",
   "ModelLayers.CUSHION",
-  "Frustum.isVisible()",
-  "EntityRenderer.shouldRender()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "RenderTypes.entityTranslucentCull()",
   "EntityType.Builder.dontTrackDeltas()",
   "Items.CUSHION"
  ],
@@ -27,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "phantomcushion-1.1.0+26.3.jar",
   "published": "2026-09-15"
  },
@@ -60,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 5
 }

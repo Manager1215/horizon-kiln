@@ -10,26 +10,20 @@
  "description": "Radial menu, 'nuff said",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.components.FocusableTextWidget.BackgroundFill",
-  "net.minecraft.client.gui.components.FocusableTextWidget.Builder",
-  "org.lwjgl.sdl.SDLKeyboard",
-  "VertexConsumer.addVertexWith2DPose()",
-  "GuiGraphicsExtractor.fill()",
-  "FocusableTextWidget.builder()",
-  "FocusableTextWidget.extractRenderState()",
-  "FocusableTextWidget.getWidth()",
-  "FocusableTextWidget.setPosition()",
+  "net.minecraft.core.RegistrySetBuilder.RegistryBootstrap",
   "OptionsList.applyUnsavedChanges()",
-  "TextureSetup.noTexture()",
-  "RenderPipelines.GUI",
-  "GuiRenderState.addGuiElement()"
+  "DefaultedMappedRegistry.<init>()",
+  "RegistrySetBuilder.add()",
+  "RegistrySetBuilder.build()",
+  "RegistryDataLoader.WORLDGEN_REGISTRIES",
+  "SDLKeyboard.SDL_GetKeyFromScancode()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "MineMenu-fabric-26.3-1.18.1.jar",
   "published": "2026-11-23"
  },
@@ -63,5 +57,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 13
+ "lacks": 7
 }

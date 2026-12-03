@@ -9,15 +9,14 @@
  "author": "koutsie",
  "description": "This mod adds over 40 types of horse armour/saddle combos - make your horses prettier!",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.resources.model.EquipmentClientInfo"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "prettier_horse_stuff-1.0.0.jar",
   "published": "2026-11-19"
  },
@@ -49,5 +48,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 1
+ "lacks": 0
 }

@@ -12,36 +12,15 @@
   "an access widener",
   "net.minecraft.client.renderer.block.model.SpecialBlockModelWrapper",
   "net.minecraft.client.renderer.block.model.SpecialBlockModelWrapper.Unbaked",
-  "net.minecraft.client.renderer.blockentity.state.ShulkerBoxRenderState",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer",
-  "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer.Unbaked",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "net.minecraft.world.level.storage.loot.LootParams.DynamicDrop",
-  "PoseStack.mulPose()",
-  "Model.setupAnim()",
-  "EntityModelSet.bakeLayer()",
-  "ModelLayers.SHULKER_BOX",
-  "ModelPart.getChild()",
-  "ModelPart.getExtentsForGui()",
-  "Sheets.SHULKER_SHEET",
-  "SpriteMapper.apply()",
-  "SubmitNodeCollector.submitModel()",
-  "BlockEntityRenderer.extractRenderState()",
-  "SpriteId.renderType()",
-  "ColorCollection.create()",
-  "ColorCollection.map()",
-  "ColorCollection.prefixWithColor()",
-  "ColorCollection.registerBlockItems()",
-  "ColorCollection.registerBlocks()",
-  "ShulkerBoxBlockEntity.isClosed()",
-  "LootParams.Builder.withDynamicDrop()"
+  "ShulkerBoxBlock.color",
+  "ShulkerBoxBlockEntity.isClosed()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "harous-netherite-shulkers-1.1.0+26.3.X.jar",
   "published": "2026-10-23"
  },
@@ -76,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 25
+ "lacks": 4
 }

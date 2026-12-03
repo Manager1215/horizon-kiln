@@ -9,21 +9,15 @@
  "author": "Thomilist",
  "description": "Keep separate inventories across pools of dimensions.",
  "needs": [
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AfterEntityChange",
-  "ServerEntityLevelChangeEvents.AFTER_ENTITY_CHANGE_LEVEL",
-  "CompoundTag.values()",
   "NbtUtils.snbtToStructure()",
-  "NbtUtils.structureToSnbt()",
-  "ServerPlayer.getShoulderEntityLeft()",
-  "ServerPlayer.getShoulderEntityRight()",
-  "ServerGamePacketListenerImpl.<init>()"
+  "NbtUtils.structureToSnbt()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dimensional-inventories-2.2.2+26.3.jar",
   "published": "2026-09-16"
  },
@@ -56,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 2
 }

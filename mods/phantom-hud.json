@@ -11,12 +11,7 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "PoseStack.mulPose()",
   "SectionRenderDispatcher.RenderSection.getBoundingBox()",
-  "Frustum.isVisible()",
-  "AvatarRenderState.mainArm",
-  "PlayerRenderState.avatarRenderState",
-  "EnvironmentAttributes.AMBIENT_LIGHT_COLOR",
   "Entity.getViewScale()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -24,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "phantom-hud-1.1.14.jar",
   "published": "2026-10-24"
  },
@@ -58,5 +53,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 8
+ "lacks": 3
 }

@@ -9,8 +9,6 @@
  "author": "zhuravelllll",
  "description": "Adds trails to arrows, tridents, and ender pearls",
  "needs": [
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
   "RenderTypes.linesTranslucent()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -18,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Arrow-Trident-Pearl-Trails26.3.jar",
   "published": "2026-11-19"
  },
@@ -50,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

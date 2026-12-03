@@ -10,7 +10,6 @@
  "description": "A mod to secure servers using a password-based login system.",
  "needs": [
   "MinecraftServer.getRespawnData()",
-  "ServerPlayer.gameMode",
   "ServerGamePacketListenerImpl.getRemoteAddress()",
   "PlayerList.deop()",
   "ServerOpListEntry.getBypassesPlayerLimit()"
@@ -20,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "safeserver-2.3.0+mc26.3.jar",
   "published": "2026-11-22"
  },
@@ -54,5 +53,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 5
+ "lacks": 4
 }

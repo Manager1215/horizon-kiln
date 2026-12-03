@@ -10,35 +10,20 @@
  "description": "Allows you to stop rendering particles,overlays,world  and entity good for pvp and fps",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.particle.FireworkParticles.Starter",
-  "net.minecraft.client.particle.TerrainParticle",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.renderer.WeatherEffectRenderer",
-  "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
-  "net.minecraft.client.renderer.blockentity.BeaconRenderer",
   "net.minecraft.client.renderer.blockentity.ConduitRenderer",
-  "net.minecraft.client.renderer.fog.FogData",
   "net.minecraft.client.renderer.fog.environment.LavaFogEnvironment",
   "net.minecraft.client.renderer.fog.environment.MobEffectFogEnvironment",
   "net.minecraft.client.renderer.fog.environment.PowderedSnowFogEnvironment",
-  "net.minecraft.client.renderer.fog.environment.WaterFogEnvironment",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider",
-  "net.minecraft.client.renderer.oit.OitRenderPassProvider.Parameters",
-  "net.minecraft.client.renderer.state.LightmapRenderState",
-  "net.minecraft.client.renderer.state.level.CameraEntityRenderState",
-  "net.minecraft.client.renderer.state.level.PlayerRenderState.WaterOverlay",
-  "Minecraft.levelExtractor",
-  "LevelExtractor.allChanged()",
-  "CameraRenderState.entityRenderState",
-  "PlayerRenderState.nauseaEffectIntensity"
+  "net.minecraft.client.renderer.fog.environment.WaterFogEnvironment"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "NoRender-1.0.8,26.3.jar",
   "published": "2026-11-28"
  },
@@ -68,5 +53,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 22
+ "lacks": 7
 }

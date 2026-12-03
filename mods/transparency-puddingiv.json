@@ -10,31 +10,15 @@
  "description": "Customise the transparency of all individual held items, with support for custom states such as shield blocking.",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer",
-  "net.minecraft.client.renderer.oit.OitPipelineSet.Builder",
-  "BlendFunction.TRANSLUCENT",
-  "AvatarRenderState.isUsingItem",
-  "AvatarRenderState.useItemHand",
-  "OitPipelineSet.builder()",
-  "RenderType.affectsCrumbling()",
-  "RenderType.forceSolidModelPhase()",
-  "RenderType.hasBlending()",
-  "RenderType.pipeline()",
-  "RenderType.sortOnUpload()",
-  "RenderTypes.entityTranslucent()",
-  "RenderTypes.itemTranslucent()",
   "RenderTypes.itemTranslucentGlint()",
-  "RenderTypes.itemTranslucentGlintSpecial()",
-  "FirstPersonHandsAndItemsRenderState.useItemRemainingTicks",
-  "PlayerRenderState.avatarRenderState"
+  "RenderTypes.itemTranslucentGlintSpecial()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "transparent-item-model-1.3.2+26.3.jar",
   "published": "2026-11-28"
  },
@@ -66,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 18
+ "lacks": 2
 }

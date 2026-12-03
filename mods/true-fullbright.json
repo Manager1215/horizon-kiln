@@ -10,11 +10,11 @@
  "description": "A simple, toggleable, and configurable full brightness mod for Fabric.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (42 classes, 65 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (42 classes, 65 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "truefullbright-2.0.3.jar",
   "published": "2026-10-02"
  },

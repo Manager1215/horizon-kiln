@@ -2,27 +2,19 @@
  "id": "opengl-error-log-prevent",
  "name": "OpenGL Error log prevent",
  "version": "1.4.1",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/opengl-error-log-prevent",
  "author": "MINGYUNTIANS",
  "description": "Blocked a large number of repeated OpenGL errors that may occur in each version log from 1.13.2 to 26.3, equivalent to preventing MC-148346 from flooding the screen log",
- "needs": [
-  "org.apache.logging.log4j.core.Filter",
-  "org.apache.logging.log4j.core.Filter.Result",
-  "org.apache.logging.log4j.core.LogEvent",
-  "org.apache.logging.log4j.core.LoggerContext",
-  "org.apache.logging.log4j.core.config.Configuration",
-  "org.apache.logging.log4j.core.config.LoggerConfig",
-  "org.apache.logging.log4j.core.filter.AbstractFilter"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (11 classes, 14 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "OpenGL_Error_log_prevent-1.4.1_fabric_forge_neoforge.jar",
   "published": "2026-09-25"
  },
@@ -53,5 +45,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 7
+ "lacks": 0
 }

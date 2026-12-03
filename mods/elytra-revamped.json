@@ -9,16 +9,14 @@
  "author": ".niuhi",
  "description": "Making Horses and Minecarts relevant again in the Late game",
  "needs": [
-  "ServerPlayer.getLastClientInput()",
-  "ItemCooldowns.getCooldownGroup()",
-  "ItemCooldowns.removeCooldown()"
+  "ServerPlayer.getLastClientInput()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "elytra-revamped-rerewritten+26.x-1.0.35.jar",
   "published": "2026-10-13"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

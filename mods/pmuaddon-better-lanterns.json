@@ -9,16 +9,14 @@
  "author": "Mattelo01",
  "description": "Add-on for Punchy Moves: places held 3D lanterns correctly in third person, adds pendulum physics, and includes an in-game editor to tune lantern positions, one by one or in groups.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "AvatarRenderState.x",
-  "AvatarRenderState.z"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "better_lanterns-1_0_0-mc26_3.jar",
   "published": "2026-11-28"
  },
@@ -52,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 0
 }

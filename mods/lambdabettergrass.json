@@ -11,22 +11,9 @@
  "needs": [
   "an access widener",
   "Mixin: 12 points inside the game's methods",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.world.level.block.MossyCarpetBlock",
-  "NativeImage.getLuminanceOrAlpha()",
   "MutableQuadView.pos()",
-  "Minecraft.levelExtractor",
-  "OptionInstance.<init>()",
-  "BiomeColors.getAverageDryFoliageColor()",
-  "BlockStateModel.emitQuads()",
-  "BlockStateModelDispatcher.CODEC",
   "BlockStateModelDispatcher.instantiate()",
-  "LevelExtractor.allChanged()",
   "SpriteContents.<init>()",
-  "Material.CODEC",
-  "MaterialBaker.reportMissingReference()",
-  "DataProvider.KEY_COMPARATOR",
-  "DataProvider.LOGGER",
   "Property.value()",
   "Property.valueCodec()"
  ],
@@ -35,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lambdabettergrass-2.9.0+26.3.jar",
   "published": "2026-09-16"
  },
@@ -66,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 18
+ "lacks": 5
 }

@@ -10,26 +10,14 @@
  "description": "Reimplements the retro look & sounds from Minecraft 3D Shareware v1.34 (2019 April Fools Update)",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "com.mojang.blaze3d.framegraph.FrameGraphBuilder",
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "net.minecraft.client.renderer.PostChain.TargetBundle",
-  "net.minecraft.client.sounds.ChunkedSampleByteBuf",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "Minecraft.getShaderManager()",
-  "GameRenderer.mainCamera()",
-  "PostChain.MAIN_TARGET_ID",
-  "PostChain.addToFrame()",
-  "ShaderManager.getPostChain()",
-  "AvatarRenderState.isFallFlying",
-  "AvatarRenderState.swimAmount"
+  "net.minecraft.client.sounds.ChunkedSampleByteBuf"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shareware-fabric_26.3-1.0.jar",
   "published": "2026-10-23"
  },
@@ -59,5 +47,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 13
+ "lacks": 1
 }

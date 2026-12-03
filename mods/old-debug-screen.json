@@ -13,16 +13,14 @@
   "net.minecraft.client.gui.components.debugchart.FpsDebugChart",
   "net.minecraft.client.gui.components.debugchart.PingDebugChart",
   "net.minecraft.client.gui.components.debugchart.ProfilerPieChart",
-  "net.minecraft.client.gui.components.debugchart.TpsDebugChart",
-  "Minecraft.levelRenderer",
-  "LevelRenderer.visibleSections()"
+  "net.minecraft.client.gui.components.debugchart.TpsDebugChart"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Old Debug Screen-1.0.2+26.3.jar",
   "published": "2026-09-20"
  },
@@ -53,5 +51,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 7
+ "lacks": 5
 }

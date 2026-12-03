@@ -11,21 +11,15 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.gui.screens.options.controls.ControlsScreen",
   "org.lwjgl.sdl.SDLScancode",
-  "RenderSystem.queueFencedTask()",
-  "GuiGraphicsExtractor.blurBeforeThisStratum()",
-  "GuiGraphicsExtractor.scissorStack",
-  "EditBox.preeditUpdated()",
-  "OptionsList.addSmall()",
-  "Screen.preeditUpdated()"
+  "RenderSystem.queueFencedTask()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "KeybindAtlas-v3.0.0-mc26.3-fabric.jar",
   "published": "2026-11-11"
  },
@@ -57,5 +51,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 8
+ "lacks": 2
 }

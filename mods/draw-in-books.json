@@ -9,18 +9,14 @@
  "author": "zZzZOBRA",
  "description": "Book & Quill has a new option. You can DRAW!",
  "needs": [
-  "Window.calculateScale()",
-  "Window.setGuiScale()",
-  "GuiGraphicsExtractor.blit()",
-  "ByteBufCodecs.byteArray()",
   "LecternMenu.getBook()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "drawinbooks-1.4.0.jar",
   "published": "2026-09-15"
  },
@@ -53,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 5
+ "lacks": 1
 }

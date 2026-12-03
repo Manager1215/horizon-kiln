@@ -9,33 +9,16 @@
  "author": "duzzl",
  "description": "This mod is an extension to Xaero's World Map. When giving it the world seed, it shows you biomes and structures in the World Map",
  "needs": [
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "FramerateLimitTracker.setFramerateLimit()",
-  "NativeImage.getPixelBytes()",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "BindGroupLayout.builder()",
-  "ColorTargetState.DEFAULT",
-  "DepthStencilState.DEFAULT",
-  "Minecraft.getFramerateLimitTracker()",
-  "AbstractTexture.getTextureView()",
-  "DynamicTexture.getTextureView()",
-  "Registries.NOISE_SETTINGS",
   "LevelHeightAccessor.create()",
   "Biome.NETWORK_CODEC",
-  "Biome.getGrassColor()",
-  "MultiNoiseBiomeSource.createFromPreset()",
-  "NoiseGeneratorSettings.LARGE_BIOMES",
-  "NoiseGeneratorSettings.NETHER",
-  "NoiseGeneratorSettings.OVERWORLD",
   "WorldOptions.parseSeed()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "seedatlas-xaero-2.0.1-mc26.3-fabric.jar",
   "published": "2026-11-12"
  },
@@ -68,5 +51,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 20
+ "lacks": 3
 }

@@ -9,9 +9,7 @@
  "author": "joshi1999",
  "description": "A Modification for Minecraft which adds some QoL Features, e.g. a break safe for tools.",
  "needs": [
-  "net.minecraft.client.renderer.blockentity.BeaconRenderer",
   "org.lwjgl.sdl.SDLScancode",
-  "OptionInstance.<init>()",
   "OptionInstance.UnitDouble.xmap()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -19,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "More-QoL-1.4.0-26.3.jar",
   "published": "2026-11-14"
  },
@@ -52,5 +50,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 4
+ "lacks": 2
 }

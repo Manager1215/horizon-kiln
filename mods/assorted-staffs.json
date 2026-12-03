@@ -9,22 +9,14 @@
  "author": "grim3212",
  "description": "Adds the Neptune, Phoenix and power staffs that freeze mobs, thaw them and move blocks.",
  "needs": [
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "LivingEntityRenderState.getDataOrDefault()",
-  "LivingEntityRenderState.setData()",
-  "EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES",
-  "Entity.is()",
-  "BucketItem.emptyContents()",
   "PistonBaseBlock.isPushable()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedstaffs-fabric-26.3-2.0.0.jar",
   "published": "2026-10-24"
  },
@@ -58,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 1
 }

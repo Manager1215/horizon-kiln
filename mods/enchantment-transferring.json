@@ -9,21 +9,9 @@
  "author": "Dillon8775",
  "description": "A Fabric mod that lets you transfer enchantments from one item to another.",
  "needs": [
-  "net.minecraft.client.gui.screens.inventory.CyclingSlotBackground",
-  "net.minecraft.client.gui.screens.inventory.ItemCombinerScreen",
-  "net.minecraft.client.model.object.book.BookModel",
-  "net.minecraft.client.model.object.book.BookModel.State",
   "net.minecraft.world.inventory.ItemCombinerMenuSlotDefinition.Builder",
   "org.lwjgl.sdl.SDLKeycode",
-  "PoseStack.rotate()",
-  "ConventionalItemTags.ENCHANTABLES",
-  "ModelLayers.BOOK",
-  "Sheets.BLOCK_ENTITIES_MAPPER",
   "SpriteMapper.defaultNamespaceApply()",
-  "SubmitNodeCollector.submitModel()",
-  "BlockEntityRenderer.extractRenderState()",
-  "BlockEntityRendererProvider.Context.bakeLayer()",
-  "SpriteId.renderType()",
   "ItemCombinerMenuSlotDefinition.create()",
   "EnchantmentHelper.updateEnchantments()"
  ],
@@ -32,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enchantmenttransferring-1.1.2_fabric-mc26.3.jar",
   "published": "2026-10-16"
  },
@@ -67,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 5
 }

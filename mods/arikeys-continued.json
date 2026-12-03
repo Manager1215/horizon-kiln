@@ -2,21 +2,19 @@
  "id": "arikeys-continued",
  "name": "AriKeys Continued",
  "version": "2.6",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/arikeys-continued",
  "author": "darwinian",
  "description": "Fork of AriKeys for moden versions. AriKeys is a client-side mod for Minecraft, which allows your client to receive and send keypresses between servers using the AriKeys plugin.",
- "needs": [
-  "net.minecraft.client.gui.screens.options.controls.ControlsScreen"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (59 classes, 126 members). Not run yet.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "arikeys-fabric-2.6.jar",
   "published": "2026-10-27"
  },
@@ -48,5 +46,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 1
+ "lacks": 0
 }

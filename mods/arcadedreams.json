@@ -9,9 +9,6 @@
  "author": "zeesea",
  "description": "A bed screen that shows who’s still awake, plus dozens of retro minigames for the wait",
  "needs": [
-  "net.minecraft.client.gui.components.ChatComponent.ChatMethod",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.gui.screens.InBedChatScreen",
   "net.minecraft.server.players.SleepStatus",
   "Gui.openChatScreen()",
   "MultiPlayerGameMode.attack()",
@@ -25,15 +22,14 @@
   "SoundEvents.NOTE_BLOCK_GUITAR",
   "SoundEvents.NOTE_BLOCK_HARP",
   "SoundEvents.NOTE_BLOCK_IRON_XYLOPHONE",
-  "SoundEvents.NOTE_BLOCK_XYLOPHONE",
-  "Player.isSleepingLongEnough()"
+  "SoundEvents.NOTE_BLOCK_XYLOPHONE"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "arcadedreams-fabric-1.1.1+26.3.jar",
   "published": "2026-11-22"
  },
@@ -66,5 +62,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 18
+ "lacks": 14
 }

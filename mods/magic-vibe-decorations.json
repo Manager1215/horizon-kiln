@@ -10,11 +10,11 @@
  "description": "A collection of witchy decorations and crystals. Some crystals provide protective effects.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (84 classes, 168 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (84 classes, 172 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "magic_vibe_decorations-4.0.0-fabric-26.3.jar",
   "published": "2026-10-18"
  },

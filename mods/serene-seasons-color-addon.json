@@ -9,16 +9,14 @@
  "author": "CapiWasTaken",
  "description": "Serene Seasons add-on: editable season colors, absolute seasonal colors, tinted water, smooth transitions, coastlines that follow the land, and a year counter.",
  "needs": [
-  "an access widener",
-  "Minecraft.levelExtractor",
-  "LevelExtractor.allChanged()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sereneseasonswatercolor-0.3.0+fabric-26.3.jar",
   "published": "2026-11-26"
  },
@@ -52,5 +50,5 @@
   "class": "partial",
   "why": "has network channels; generates in the world"
  },
- "lacks": 2
+ "lacks": 0
 }

@@ -17,14 +17,9 @@
   "net.minecraft.util.datafix.fixes.ChunkDeleteLightFix",
   "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
   "net.minecraft.world.inventory.ShulkerBoxSlot",
-  "DefaultDispenseItemBehavior.playAnimation()",
   "DefaultDispenseItemBehavior.playSound()",
-  "ServerGamePacketListenerImpl.<init>()",
-  "EntityType.getSpawnAABB()",
   "AbstractMinecart.getCurrentBlockPosOrRailBelow()",
-  "MerchantOffer.getMaxUses()",
-  "MerchantOffer.getPriceMultiplier()",
-  "MerchantOffer.getXp()",
+  "MinecartBehavior.level()",
   "BaseRailBlock.isRail()",
   "Block.dropFromExplosion()",
   "SculkSensorBlock.PHASE"
@@ -34,7 +29,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "carpet_edtp_addition-1.11 (1).jar",
   "published": "2026-10-23"
  },
@@ -66,5 +61,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes"
  },
- "lacks": 18
+ "lacks": 13
 }

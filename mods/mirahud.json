@@ -10,17 +10,17 @@
  "description": "With this mod you can watch videos in your minecraft without any browser open. directly in game. photos are also possible to look at in game. easy command widgets in your inventory.",
  "needs": [
   "org.lwjgl.PointerBuffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.util.tinyfd.TinyFileDialogs",
-  "NativeImage.getPointer()"
+  "MemoryStack.UTF8()",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mirahud-2.2.0.jar",
   "published": "2026-10-10"
  },

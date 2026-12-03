@@ -9,23 +9,15 @@
  "author": "Cattail",
  "description": "A simple client-side mod that allows you to easily capture and create custom main menu panoramas directly from the game.",
  "needs": [
-  "RenderTarget.resize()",
-  "Window.setHeight()",
-  "Window.setWidth()",
   "Screenshot.takeScreenshot()",
-  "GameRenderer.extract()",
-  "GameRenderer.mainCamera()",
-  "GameRenderer.renderLevel()",
-  "GameRenderer.setRenderBlockOutline()",
-  "GameRenderer.update()",
-  "EntityRenderState.nameTag"
+  "GameRenderer.setRenderBlockOutline()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "panoramacreator-2.0.0+26.3.jar",
   "published": "2026-10-23"
  },
@@ -58,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 10
+ "lacks": 2
 }

@@ -10,8 +10,6 @@
  "description": "Adds a border that expands as your level increases. Playable with friends!",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.AfterSave",
-  "ServerLifecycleEvents.AFTER_SAVE",
   "ServerLevel.noCollision()",
   "DamageSources.outOfBorder()",
   "WorldBorder.getDamagePerBlock()",
@@ -26,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "level--border-revamped-1.0.0.jar",
   "published": "2026-11-24"
  },
@@ -58,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 10
+ "lacks": 8
 }

@@ -12,25 +12,15 @@
   "an access widener",
   "net.minecraft.client.renderer.block.model.SpecialBlockModelWrapper",
   "net.minecraft.client.renderer.block.model.SpecialBlockModelWrapper.Unbaked",
-  "PoseStack.rotate()",
   "ConventionalItemTags.GLOWSTONE_DUSTS",
-  "ConventionalItemTags.STORAGE_BLOCKS_REDSTONE",
-  "Minecraft.getBlockEntityRenderDispatcher()",
-  "BlockAndTintGetter.EMPTY",
-  "BlockModelRenderState.setupMesh()",
-  "BlockModelRenderState.tintLayers()",
-  "BlockStateModel.emitQuads()",
-  "BlockStateModel.hasMaterialFlag()",
-  "BlockEntityRenderDispatcher.getRenderer()",
-  "BlockEntityRenderDispatcher.submit()",
-  "BlockEntityRenderer.extractRenderState()"
+  "ConventionalItemTags.STORAGE_BLOCKS_REDSTONE"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "wirelesschargers-1.0.10-fabric-mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -65,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 4
 }

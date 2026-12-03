@@ -13,9 +13,6 @@
   "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents",
   "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents.After",
   "net.minecraft.client.gui.contextualbar.ExperienceBar",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState",
-  "GuiGraphicsExtractor.item()",
   "GuiGraphicsExtractor.textWithBackdrop()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -23,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "immersive-hotbar-1.4.0.alpha.1-26.3.jar",
   "published": "2026-12-01"
  },
@@ -59,5 +56,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 7
+ "lacks": 4
 }

@@ -10,15 +10,14 @@
  "description": "💰 Simple Eco - The Ultimate Lightweight SMP Economy Mod\n\nTurn your server into a full economy: shops, player trading, auctions, orders, homes, teleport menus and more!\n\n🐞 Bug reports & benchmarks: simpleeco.82-70-209-101.sslip.io",
  "needs": [
   "an access widener",
-  "ServerPlayer.getIpAddress()",
-  "AnvilMenu.<init>()"
+  "ServerPlayer.getIpAddress()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SimpleEco-Fabric-3.2-Enhanced+26.3.jar",
   "published": "2026-11-28"
  },
@@ -50,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 2
+ "lacks": 1
 }

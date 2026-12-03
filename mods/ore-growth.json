@@ -11,37 +11,22 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
-  "BlockStateModel.createGeometryKey()",
-  "BlockStateModel.emitQuads()",
-  "BlockStateModel.hasMaterialFlag()",
-  "BlockStateModel.materialFlags()",
-  "BlockStateModel.particleMaterial()",
   "CuboidItemModelWrapper.extents",
   "CuboidItemModelWrapper.tints",
   "CuboidItemModelWrapper.transformation",
-  "ItemStackRenderState.setAnimated()",
-  "ItemStackRenderState.LayerRenderState.emitter()",
-  "ItemStackRenderState.LayerRenderState.setFoilType()",
-  "ItemStackRenderState.LayerRenderState.setLocalTransform()",
-  "TextureAtlas.spriteFinder()",
   "DataComponentExactPredicate.asPatch()",
-  "EnchantmentsPredicate.Enchantments.enchantments",
   "BlockDestructionProgress.getPos()",
   "BlockDestructionProgress.getUpdatedRenderTick()",
   "BlockDestructionProgress.setProgress()",
   "BlockDestructionProgress.updateTick()",
-  "BlockTags.INCORRECT_FOR_GOLD_TOOL",
-  "LootPool.rolls",
-  "LootTable.getRandomItems()",
-  "LootItem.item"
+  "LootTable.getRandomItems()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "oregrowth-1.2.0-fabric-mc26.3.jar",
   "published": "2026-09-15"
  },
@@ -79,5 +64,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 24
+ "lacks": 9
 }

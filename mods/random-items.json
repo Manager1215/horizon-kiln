@@ -11,13 +11,10 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.util.FastBufferedInputStream",
-  "net.minecraft.world.item.GameMasterBlockItem",
-  "net.minecraft.world.item.TippedArrowItem",
   "TimeArgument.time()",
-  "NbtUtils.addCurrentDataVersion()",
-  "Identifier.resolveAgainst()",
-  "SoundEvents.AMBIENT_CAVE",
   "EnchantmentHelper.enchantItem()",
+  "Level.randomItems$readSpecialItems()",
+  "Level.randomItems$writeSpecialItems()",
   "Block.isEnabled()",
   "SuspiciousEffectHolder.getAllEffectHolders()",
   "BlockEntityTypes.COMMAND_BLOCK"
@@ -27,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RandomItem-2.0.0-fabric-26.3.jar",
   "published": "2026-09-26"
  },
@@ -47,5 +44,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 11
+ "lacks": 8
 }

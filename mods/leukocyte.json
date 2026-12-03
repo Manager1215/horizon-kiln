@@ -11,12 +11,6 @@
  "needs": [
   "Mixin: 37 points inside the game's methods",
   "net.fabricmc.fabric.api.permission.v1.PermissionPredicates",
-  "net.minecraft.core.dispenser.ShearsDispenseItemBehavior",
-  "net.minecraft.world.item.EnderEyeItem",
-  "net.minecraft.world.level.block.CoralBlock",
-  "net.minecraft.world.level.block.DropperBlock",
-  "net.minecraft.world.level.block.FrostedIceBlock",
-  "ServerPlayer.checkPermission()",
   "TntBlock.prime()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -24,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "leukocyte-0.4.1+26.3.jar",
   "published": "2026-10-10"
  },
@@ -57,5 +51,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 8
+ "lacks": 2
 }

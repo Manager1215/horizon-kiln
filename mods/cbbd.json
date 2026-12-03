@@ -9,7 +9,6 @@
  "author": "CassetuYT",
  "description": "A client-side mod for accessibility, helping players who find Blindness and Darkness effects harmful due to photosensitivity or motion sickness reduce them or lock them to their mildest setting.",
  "needs": [
-  "net.minecraft.client.renderer.fog.FogData",
   "net.minecraft.client.renderer.fog.environment.BlindnessFogEnvironment",
   "net.minecraft.client.renderer.fog.environment.DarknessFogEnvironment"
  ],
@@ -18,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cbbd-1.2.1+26.3.jar",
   "published": "2026-12-01"
  },
@@ -51,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 2
 }

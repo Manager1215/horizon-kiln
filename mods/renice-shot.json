@@ -12,19 +12,14 @@
   "Mixin: 3 points inside the game's methods",
   "org.lwjgl.stb.STBIWriteCallback",
   "org.lwjgl.stb.STBImageWrite",
-  "NativeImage.getPointer()",
-  "NativeImage.Format.components()",
-  "Window.setHeight()",
-  "Window.setWidth()",
-  "Screenshot.takeScreenshot()",
-  "Hud.toggle()"
+  "Screenshot.takeScreenshot()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "renice-shot-1.2.1+mc26.3.jar",
   "published": "2026-09-30"
  },
@@ -57,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 8
+ "lacks": 3
 }

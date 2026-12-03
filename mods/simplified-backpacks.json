@@ -9,31 +9,19 @@
  "author": "flngus",
  "description": "Simple Backpacks with nifty addons!",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.entity.layers.CapeLayer",
   "net.minecraft.world.inventory.ShulkerBoxSlot",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getChild()",
-  "PartPose.ZERO",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "CubeDeformation.NONE",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
   "SubmitNodeCollector.submitModelPart()",
-  "BlockEntityRenderer.extractRenderState()",
-  "BlockEntityRenderState.lightCoords",
-  "HumanoidRenderState.chestEquipment",
-  "ServerPlayer.awardStat()",
-  "Player.awardStat()"
+  "Item.getInventory()",
+  "BlockEntity.clearContent()",
+  "BlockEntity.getContainerSize()",
+  "BlockEntity.getItem()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simplified-backpacks-26.3-r1.jar",
   "published": "2026-09-16"
  },
@@ -68,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 6
 }

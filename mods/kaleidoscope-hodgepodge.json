@@ -9,40 +9,12 @@
  "author": "NightEpiphany0401",
  "description": "Let's mix up all the dishes!  An expansion mod made for Kaleidoscope Cookery.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.renderer.item.CuboidItemModelWrapper.Unbaked",
-  "net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "QuadInstance.setColor()",
-  "QuadInstance.setLightCoords()",
-  "QuadInstance.setOverlayCoords()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.putBakedQuad()",
   "VertexConsumer.setNormal()",
-  "GuiGraphicsExtractor.fill()",
   "PlayerSkinRenderCache.lookup()",
-  "PlayerSkinRenderCache.RenderInfo.gameProfile()",
-  "PlayerSkinRenderCache.RenderInfo.playerSkin()",
-  "RenderPipelines.GUI",
-  "Sheets.BLOCKS_MAPPER",
-  "Sheets.translucentBlockItemSheet()",
-  "Sheets.translucentItemSheet()",
-  "BlockEntityRenderer.extractRenderState()",
   "HumanoidRenderState.leftHandItemStack",
   "HumanoidRenderState.rightHandItemStack",
-  "ItemStackRenderState.clear()",
-  "ItemStackRenderState.getModelBoundingBox()",
-  "ItemStackRenderState.isEmpty()",
-  "CameraRenderState.viewRotationMatrix",
-  "BakedQuad.position()",
-  "BakedQuad.MaterialInfo.isTinted()",
-  "StreamCodec.composite()",
   "InteractionHand.STREAM_CODEC",
   "FoodData.eat()",
-  "Consumable.emitParticlesAndSounds()",
-  "Consumable.shouldEmitParticlesAndSounds()",
   "GameEvent.DRINK"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -50,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "kaleidoscope_hodgepodge-1.1.0.3-fabric+mc26.3.jar",
   "published": "2026-10-10"
  },
@@ -86,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 35
+ "lacks": 7
 }

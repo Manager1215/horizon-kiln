@@ -10,14 +10,15 @@
  "description": "Let the server rest while there are no players online",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "MinecraftServer.<init>()"
+  "MinecraftServer.<init>()",
+  "Settings.getMutable()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Slumber-2.0.0.jar",
   "published": "2026-06-16"
  },
@@ -37,5 +38,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 1
+ "lacks": 2
 }

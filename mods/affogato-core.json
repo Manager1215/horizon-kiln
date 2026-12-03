@@ -11,44 +11,32 @@
  "needs": [
   "an access widener",
   "Mixin: 63 points inside the game's methods",
-  "com.mojang.renderpearl.api.device.SurfaceException",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents.AfterKilledOtherEntity",
-  "net.minecraft.client.gui.components.toasts.TutorialToast",
-  "net.minecraft.client.gui.components.toasts.TutorialToast.Icons",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState",
   "net.minecraft.client.tutorial.CraftPlanksTutorialStep",
   "net.minecraft.client.tutorial.FindTreeTutorialStepInstance",
   "net.minecraft.client.tutorial.PunchTreeTutorialStepInstance",
   "net.minecraft.world.effect.HungerMobEffect",
   "net.minecraft.world.entity.ai.behavior.ResetProfession",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.TargetGoal",
   "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior",
   "net.minecraft.world.level.block.entity.vault.VaultServerData",
-  "net.minecraft.world.level.dimension.end.EnderDragonFight",
   "net.minecraft.world.level.levelgen.feature.ScatteredOreFeature",
-  "DataComponentMap.Builder.contains()",
   "DataComponentMap.Builder.get()",
   "DataComponentMap.Builder.getOrDefault()",
   "Resource.<init>()",
   "InterpolationHandler.NO_OP",
-  "LivingEntity.getExperienceReward()",
+  "AbstractVillager.addOffersFromTradeSet()",
   "Inventory.contains()",
   "Player.onEnchantmentPerformed()",
   "AbstractMinecart.getBehavior()",
   "EnchantmentHelper.updateEnchantments()",
   "VaultBlockEntity.getServerData()",
-  "ContextIntProviders.COOKING_TIME_WOOL",
-  "ContextIntProviders.COOKING_TIME_WOOL_CARPETS",
-  "ContextIntProviders.COOKING_TIME_WOOL_SLABS"
+  "EnderDragonFight.hasPreviouslyKilledDragon()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "affogatocore-26.3.17.jar",
   "published": "2026-12-01"
  },
@@ -82,5 +70,5 @@
   "class": "restart",
   "why": "@modify-args and @wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 31
+ "lacks": 19
 }

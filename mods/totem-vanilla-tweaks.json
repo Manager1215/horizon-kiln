@@ -10,10 +10,7 @@
  "description": "Sort inventory, fill bookshelves, recover furnace XP through hoppers, and observe supported player interfaces with read-only administrator tools.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
   "DifficultyInstance.getDifficulty()",
-  "AbstractSkeleton.reassessWeaponGoal()",
-  "AbstractArrow.pickup",
   "AbstractFurnaceBlockEntity.getRecipesToAwardAndPopExperience()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -21,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "totem-vanilla-tweaks-0.1.32.jar",
   "published": "2026-10-17"
  },
@@ -55,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 2
 }

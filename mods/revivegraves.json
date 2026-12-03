@@ -10,36 +10,22 @@
  "description": "adds cooperative rescue mechanics to your Minecraft server — when you die, you don't just spectate. You become a ghost chicken.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.renderer.entity.ChickenRenderer",
-  "net.minecraft.client.renderer.entity.state.ChickenRenderState",
-  "net.minecraft.world.entity.animal.chicken.ChickenSoundVariants",
-  "net.minecraft.world.entity.animal.chicken.ChickenSoundVariants.SoundSet",
   "Advancement.name()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "BlockEntityRenderer.extractRenderState()",
-  "SkullBlockRenderer.createModel()",
-  "SkullBlockRenderer.getSkullRenderType()",
-  "SkullBlockRenderer.submitSkull()",
-  "LivingEntityRenderState.ageInTicks",
-  "LivingEntityRenderState.distanceToCameraSq",
-  "LivingEntityRenderState.x",
-  "LivingEntityRenderState.y",
-  "LivingEntityRenderState.z",
+  "ChickenRenderer.submit()",
+  "ChickenRenderState.flap",
+  "ChickenRenderState.flapSpeed",
   "SynchedEntityData.packDirty()",
   "ServerChunkCache.addEntity()",
   "ServerChunkCache.removeEntity()",
-  "ServerPlayer.gameMode",
-  "SoundEvents.CHICKEN_SOUNDS",
   "EntityProcessor.NOP",
-  "AttributeMap.getAttributesToSync()",
-  "ChickenVariants.TEMPERATE"
+  "AttributeMap.getAttributesToSync()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "revivegraves-1.7.1-26.3.jar",
   "published": "2026-11-25"
  },
@@ -73,5 +59,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 23
+ "lacks": 9
 }

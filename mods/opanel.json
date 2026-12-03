@@ -9,37 +9,27 @@
  "author": "Norcleeh",
  "description": "A Minecraft server management panel for Paper / Folia / Fabric / Forge / Neoforge servers",
  "needs": [
-  "org.apache.logging.log4j.core.LogEvent",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.appender.AbstractAppender",
-  "org.apache.logging.log4j.core.layout.PatternLayout",
-  "MinecraftServer.saveEverything()",
   "MinecraftServer.setDefaultGameType()",
-  "MinecraftServer.setDifficultyLocked()",
   "DedicatedServerProperties.fromFile()",
   "DedicatedServerSettings.update()",
   "ServerPlayer.getIpAddress()",
   "IpBanList.getEntries()",
   "IpBanList.remove()",
-  "IpBanListEntry.<init>()",
   "PlayerList.deop()",
   "PlayerList.op()",
   "UserBanList.remove()",
-  "UserBanListEntry.<init>()",
-  "UserBanListEntry.getReason()",
   "UserWhiteList.getFile()",
   "UserWhiteList.remove()",
   "UserWhiteList.save()",
   "Difficulty.byName()",
-  "GameRule.getIdentifier()",
   "GameRuleTypeVisitor.visit()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "opanel-fabric-26.1-build-2.2.12.jar",
   "published": "2026-11-29"
  },
@@ -63,5 +53,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 24
+ "lacks": 14
 }

@@ -12,19 +12,15 @@
   "Mixin: 13 points inside the game's methods",
   "net.fabricmc.fabric.impl.transfer.item.ItemVariantImpl",
   "net.minecraft.client.gui.screens.inventory.CreativeInventoryListener",
-  "net.minecraft.world.item.MinecartItem",
   "org.lwjgl.sdl.SDLDialog",
   "org.lwjgl.sdl.SDLProperties",
   "org.lwjgl.sdl.SDL_DialogFileCallback",
   "org.lwjgl.sdl.SDL_DialogFileFilter",
   "org.lwjgl.sdl.SDL_DialogFileFilter.Buffer",
   "org.lwjgl.system.MemoryUtil",
-  "Font.prepareText()",
   "FontDescription.DEFAULT",
   "ServerboundSetCreativeModeSlotPacket.STREAM_CODEC",
-  "ExtraCodecs.UNSIGNED_BYTE",
   "ExtraCodecs.optionalAlwaysPresentFieldOf()",
-  "EquipmentSlot.CODEC",
   "Item.CODEC_WITH_BOUND_COMPONENTS"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -32,7 +28,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "stackplus-26.3-3.1.3.jar",
   "published": "2026-09-17"
  },
@@ -67,5 +63,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 16
+ "lacks": 12
 }

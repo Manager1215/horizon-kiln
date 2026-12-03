@@ -10,15 +10,9 @@
  "description": "Adds various accessories, relics, spellbooks, etc.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder",
-  "net.minecraft.world.level.lighting.BlockLightEngine",
-  "SoundEvents.ARMOR_EQUIP_CHAIN",
-  "DamageSources.source()",
   "DamageTypes.FREEZE",
-  "DamageTypes.GENERIC_KILL",
   "AttributeInstance.<init>()",
   "AttributeInstance.addOrReplacePermanentModifier()",
-  "AttributeInstance.getModifiers()",
   "AttributeInstance.getPermanentModifiers()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
@@ -26,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "yo_relics-fabric-0.5.0+26.3.jar",
   "published": "2026-11-01"
  },
@@ -62,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 4
 }

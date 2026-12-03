@@ -11,12 +11,8 @@
  "needs": [
   "net.fabricmc.fabric.api.message.v1.ServerMessageEvents.GameMessage",
   "ServerMessageEvents.GAME_MESSAGE",
-  "AdvancementProgress.getCompletedCriteria()",
-  "ServerPlayer.gameMode",
-  "GameRules.FIRE_DAMAGE",
   "GameRules.IMMEDIATE_RESPAWN",
   "GameRules.LOG_ADMIN_COMMANDS",
-  "GameRules.PLAYERS_SLEEPING_PERCENTAGE",
   "GameRules.SEND_COMMAND_FEEDBACK",
   "GameRules.TNT_EXPLODES"
  ],
@@ -25,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mcai-26.3-1.7.1.jar",
   "published": "2026-09-19"
  },
@@ -58,5 +54,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 10
+ "lacks": 6
 }

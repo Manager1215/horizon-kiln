@@ -2,21 +2,19 @@
  "id": "cit-list",
  "name": "CIT List",
  "version": "1.6.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/cit-list",
  "author": "LostIntelligence",
  "description": "Adds a list of all name based CIT (Custom Item Textures) that were added by your resource pack.",
- "needs": [
-  "PackResources.location()"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (50 classes, 118 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cit-list-1.6.0_26.3.jar",
   "published": "2026-09-15"
  },
@@ -49,5 +47,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 1
+ "lacks": 0
 }

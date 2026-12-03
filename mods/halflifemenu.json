@@ -9,20 +9,15 @@
  "author": "rabiesland",
  "description": "Changes the title screen to the pre-25th Half-Life title screen",
  "needs": [
-  "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen",
   "net.minecraft.client.renderer.Panorama",
-  "Minecraft.allowsMultiplayer()",
-  "Gui.setOverlay()",
-  "Screen.extractPanorama()",
-  "CreateWorldScreen.openFresh()",
-  "TextureManager.registerAndLoad()"
+  "Minecraft.allowsMultiplayer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "HalfLifeMenu3-mc26.3-3.3.0.jar",
   "published": "2026-09-16"
  },
@@ -41,5 +36,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 7
+ "lacks": 2
 }

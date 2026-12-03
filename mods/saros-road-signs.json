@@ -9,27 +9,16 @@
  "author": "Sarocesch",
  "description": "Adds functional traffic lights, speed signs, stop signs, and custom sign packs with 3D models and sounds. Pairs with Saro's Road Blocks for complete road infrastructure.",
  "needs": [
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
-  "Minecraft.createWorldOpenFlows()",
   "Screenshot.grab()",
-  "AbstractContainerScreen.containerTick()",
-  "MovingBlockRenderState.blockPos",
-  "MovingBlockRenderState.blockState",
-  "MovingBlockRenderState.lightEngine",
   "BlockEntityRenderer.getViewDistance()",
-  "BlockEntityRenderer.shouldRender()",
-  "ByteBufCodecs.byteArray()",
-  "ValueInput.contains()"
+  "BlockEntityRenderer.shouldRender()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Saros-Road-Signs-Fabric-26.3-4.22.jar",
   "published": "2026-12-02"
  },
@@ -62,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 14
+ "lacks": 3
 }

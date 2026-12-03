@@ -10,11 +10,9 @@
  "description": "New variants of copper golems!",
  "needs": [
   "net.minecraft.client.model.object.statue.CopperGolemStatueModel",
-  "net.minecraft.client.renderer.blockentity.CopperGolemStatueBlockRenderer",
-  "net.minecraft.client.renderer.blockentity.state.CopperGolemStatueRenderState",
   "net.minecraft.client.renderer.entity.CopperGolemRenderer",
-  "net.minecraft.client.renderer.entity.state.CopperGolemRenderState",
-  "PoseStack.mulPose()",
+  "CopperGolemStatueRenderState.direction",
+  "CopperGolemStatueRenderState.pose",
   "CopperGolem.createAttributes()",
   "CopperGolem.dropPreservedEquipment()",
   "CopperGolem.removeLeash()",
@@ -28,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "copper_golem-1.4.0-26.3.jar",
   "published": "2026-09-15"
  },
@@ -61,5 +59,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 13
+ "lacks": 11
 }

@@ -1,45 +1,34 @@
 {
  "id": "whostoppedthemusic",
  "name": "Who Stopped The Music",
- "version": "1.2.0",
+ "version": "1.3.0",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/whostoppedthemusic",
  "author": "OGMoo-cow",
- "description": "Who Stopped The Music is a full soundtrack editor for Minecraft 26.3. Choose what music plays and when, using the game's soundtrack, music discs, or your own MP3 and OGG files.",
+ "description": "Who Stopped The Music is a full soundtrack editor for Minecraft 26.1 through 26.3 on Fabric and NeoForge. Choose what music plays and when, using the game's soundtrack, music discs, or your own MP3 and OGG files.",
  "needs": [
-  "Mixin: 4 points inside the game's methods",
+  "Mixin: 6 points inside the game's methods",
   "net.minecraft.client.gui.components.toasts.NowPlayingToast",
-  "net.minecraft.client.gui.screens.AlertScreen",
-  "net.minecraft.client.gui.screens.WinScreen",
   "net.minecraft.client.renderer.LevelEventHandler",
   "net.minecraft.client.sounds.MusicManager.MusicFrequency",
   "net.minecraft.client.sounds.SoundManager.Preparations.1",
   "net.minecraft.util.valueproviders.MultipliedFloats",
   "Channel.destroy()",
-  "Channel.pause()",
-  "Channel.playing()",
-  "Channel.stop()",
-  "Channel.unpause()",
   "Minecraft.getMusicVolume()",
   "Options.musicFrequency()",
-  "Hud.getBossOverlay()",
-  "BossHealthOverlay.shouldPlayMusic()",
-  "GameRenderer.mainCamera()",
   "SimpleSoundInstance.forMusic()",
   "Sound.getPitch()",
   "Sound.getType()",
   "Sound.getVolume()",
   "Sound.shouldPreload()",
   "SoundBufferLibrary.getStream()",
-  "WeighedSoundEvents.addSound()",
   "Musics.CREATIVE",
   "Musics.CREDITS",
   "Musics.GAME",
   "Musics.MENU",
   "Musics.UNDER_WATER",
-  "WorldDimensions.get()",
   "WorldPresets.createNormalWorldDimensions()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -47,9 +36,9 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
-  "file": "whostoppedthemusic-1.2.0.jar",
-  "published": "2026-11-07"
+  "kiln": "0.5.0",
+  "file": "whostoppedthemusic-1.3.0.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,
@@ -59,8 +48,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-08",
-  "kiln": "0.4.0",
+  "date": "2026-12-03",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -79,5 +68,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 31
+ "lacks": 20
 }

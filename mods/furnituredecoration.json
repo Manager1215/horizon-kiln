@@ -11,20 +11,15 @@
  "needs": [
   "an access widener",
   "Mixin: 1 point inside the game's methods",
-  "TickTask.getTick()",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.shouldDropExperience()",
-  "LivingEntity.wasExperienceConsumed()",
-  "Items.registerItem()",
-  "Items.registerItem()"
+  "LivingEntity.wasExperienceConsumed()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "forniture-1.0.0-fabric-26.3.jar",
   "published": "2026-10-12"
  },
@@ -57,5 +52,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 2
 }

@@ -9,15 +9,14 @@
  "author": "cech12",
  "description": "Adds a Brick Hopper to the game.",
  "needs": [
-  "AbstractContainerMenu.checkContainerSize()",
-  "HopperBlockEntity.getItemsAtAndAbove()"
+  "RandomizableContainerBlockEntity.getSuckAabb()"
  ],
  "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "brickhopper-fabric-26.3-4.2.1.0.jar",
   "published": "2026-10-01"
  },
@@ -52,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 1
 }

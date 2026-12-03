@@ -11,24 +11,17 @@
  "needs": [
   "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents",
   "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents.After",
-  "VertexConsumer.addVertex()",
-  "RenderTypes.debugQuads()",
   "SoundEvents.NOTE_BLOCK_BIT",
   "SoundEvents.NOTE_BLOCK_HARP",
   "SoundEvents.NOTE_BLOCK_XYLOPHONE",
-  "Entity.getRemovalReason()",
-  "ItemEntity.getRemovalReason()",
-  "CrafterMenu.isSlotDisabled()",
-  "Hopper.SUCK_AABB",
-  "Hopper.getSuckAabb()",
-  "HopperBlockEntity.getContainerAt()"
+  "CrafterMenu.isSlotDisabled()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "crafter-presets-4.6.0+26.3.jar",
   "published": "2026-11-25"
  },
@@ -62,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 13
+ "lacks": 6
 }

@@ -10,16 +10,12 @@
  "description": "Litematica Easy Place Fix is a small Fabric client-side addon for Litematica that corrects block orientation when using Easy Place mode on multiplayer servers",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.world.level.block.BeaconBlock",
-  "net.minecraft.world.level.block.DaylightDetectorBlock",
-  "net.minecraft.world.level.block.TripWireHookBlock",
   "net.minecraft.world.phys.BlockHitResult.1",
   "MultiPlayerGameMode.startDestroyBlock()",
   "LocalPlayer.getLastSentInput()",
   "LocalPlayer.getMotionDirection()",
   "HashedStack.EMPTY",
   "ItemTags.NOTE_BLOCK_TOP_INSTRUMENTS",
-  "CrafterBlockEntity.isSlotDisabled()",
   "DecoratedPotBlockEntity.createDecoratedPotInstance()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -27,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "EasyPlaceFix-0.6.7.jar",
   "published": "2026-10-05"
  },
@@ -61,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 11
+ "lacks": 7
 }

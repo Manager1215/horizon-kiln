@@ -10,24 +10,17 @@
  "description": "Make your world feel more immersive by adding a gradual erosion system to the terrain you walk on.",
  "needs": [
   "Mixin: 11 points inside the game's methods",
-  "net.minecraft.client.gui.screens.DisconnectedScreen",
-  "net.minecraft.client.renderer.texture.atlas.SpriteSourceList",
-  "net.minecraft.client.renderer.texture.atlas.sources.SingleFile",
   "BlockTransformerHelper.registerHoe()",
   "BlockTransformerHelper.registerShovel()",
-  "BiomeColors.getAverageGrassColor()",
-  "BakedQuad.MaterialInfo.isTinted()",
   "BlockTransformer.BlockTransformData.builder()",
-  "BlockTransformer.BlockTransformData.Builder.updateFromNeighbors()",
-  "NbtUtils.addCurrentDataVersion()",
-  "BlockPredicate.matchesTag()"
+  "BlockTransformer.BlockTransformData.Builder.updateFromNeighbors()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "trmt-0.6-26.3-fabric.jar",
   "published": "2026-11-23"
  },
@@ -60,5 +53,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 4
 }

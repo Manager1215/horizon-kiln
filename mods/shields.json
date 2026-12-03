@@ -10,22 +10,10 @@
  "description": "A vanilla+ expansion to shields. Adds various new shields inline with the vanilla armor system and shield plating upgrades. Includes new and improved enchantment support.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.model.object.equipment.ShieldModel",
-  "net.minecraft.client.renderer.blockentity.BannerRenderer",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getExtentsForGui()",
+  "ShieldModel.createLayer()",
   "Sheets.SHIELD_MAPPER",
-  "SpriteMapper.apply()",
-  "SubmitNodeCollector.submitModel()",
   "RenderTypes.entitySolidGlint()",
-  "RenderTypes.patternedShieldGlint()",
-  "SoundEvents.SHIELD_BREAK",
-  "DamageTypeTags.BYPASSES_SHIELD",
-  "DamageTypes.MAGIC",
   "LivingEntity.getSecondsToDisableBlocking()",
-  "LivingEntity.setLastHurtByPlayer()",
-  "Item.Properties.equippableUnswappable()",
   "ItemStack.immutableComponents()",
   "BlocksAttacks.disable()"
  ],
@@ -34,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shields-1.4.4+26.3-fabric.jar",
   "published": "2026-10-17"
  },
@@ -69,5 +57,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 6
 }

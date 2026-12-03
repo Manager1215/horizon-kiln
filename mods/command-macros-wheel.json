@@ -2,24 +2,19 @@
  "id": "command-macros-wheel",
  "name": "Command Macros Wheel",
  "version": "v1.0.0-26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/command-macros-wheel",
  "author": "PrimityArtur",
  "description": "Customizable radial macro wheel.   Quick command execution, multi-layered wheel HUD, and built-in macro manager.",
- "needs": [
-  "VertexConsumer.addVertexWith2DPose()",
-  "TextureSetup.noTexture()",
-  "RenderPipelines.GUI",
-  "GuiRenderState.addGuiElement()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (67 classes, 130 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "command-macros-wheel-1.0.0+26.3.jar",
   "published": "2026-10-24"
  },
@@ -52,5 +47,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 4
+ "lacks": 0
 }

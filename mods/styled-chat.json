@@ -17,19 +17,12 @@
   "net.minecraft.server.commands.TeamMsgCommand",
   "net.minecraft.util.filefix.fixes.PlayerStorageFileFix",
   "PermissionNode.ofString()",
-  "CommandSourceStack.checkPermission()",
-  "CommandSourceStack.checkPermission()",
   "CommandSourceStack.sendChatMessage()",
-  "ChatType.CHAT",
   "ChatType.EMOTE_COMMAND",
   "ChatType.MSG_COMMAND_INCOMING",
   "ChatType.MSG_COMMAND_OUTGOING",
   "ChatType.SAY_COMMAND",
-  "ChatType.TEAM_MSG_COMMAND_INCOMING",
-  "ChatType.TEAM_MSG_COMMAND_OUTGOING",
   "ChatType.bind()",
-  "ChatType.Bound.withTargetName()",
-  "ChatTypeDecoration.decorate()",
   "PlayerChatMessage.<init>()",
   "PlayerChatMessage.filter()",
   "PlayerChatMessage.isFullyFiltered()",
@@ -38,15 +31,14 @@
   "MinecraftServer.logChatMessage()",
   "ServerPlayer.canChatInColor()",
   "ServerGamePacketListenerImpl.sendDisguisedChatMessage()",
-  "ServerGamePacketListenerImpl.sendPlayerChatMessage()",
-  "Player.checkPermission()"
+  "ServerGamePacketListenerImpl.sendPlayerChatMessage()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "styled-chat-2.14.0+26.3.jar",
   "published": "2026-09-11"
  },
@@ -77,5 +69,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; @modify-arg Kiln doesn't guard; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 29
+ "lacks": 21
 }

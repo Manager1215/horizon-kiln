@@ -9,22 +9,14 @@
  "author": "TheHighTide",
  "description": "A mod for Hypixel Skyblock that adds a bunch of useful clientside commands to the game.",
  "needs": [
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants",
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants.SoundSet",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setValue()",
-  "ConfirmLinkScreen.confirmLink()",
-  "SoundEvents.CAT_SOUNDS",
   "SoundEvents.NOTE_BLOCK_HARP"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "htsbcmd-1.4.2+26.3.jar",
   "published": "2026-12-02"
  },
@@ -57,5 +49,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 9
+ "lacks": 1
 }

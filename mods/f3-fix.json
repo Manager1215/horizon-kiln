@@ -10,25 +10,13 @@
  "description": "F3 toggles like hitboxes and chunk borders stay on after closing the debug screen, F3 lines keep a fixed layout you can edit with F3+F6, extra F3 shortcuts, and no telemetry.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.components.FocusableTextWidget.BackgroundFill",
-  "net.minecraft.client.gui.components.FocusableTextWidget.Builder",
-  "net.minecraft.client.gui.components.debug.DebugEntryCategory",
   "net.minecraft.client.telemetry.ClientTelemetryManager",
-  "net.minecraft.world.timeline.Timelines",
-  "Minecraft.levelExtractor",
   "Options.debugGuiScale()",
-  "EditBox.SEARCH_HINT_STYLE",
-  "FocusableTextWidget.builder()",
-  "FocusableTextWidget.extractRenderState()",
-  "FocusableTextWidget.getHeight()",
-  "FocusableTextWidget.getWidth()",
-  "FocusableTextWidget.setPosition()",
-  "MultiLineTextWidget.setCentered()",
-  "MultiLineTextWidget.setMaxWidth()",
+  "DebugEntryCategory.RENDERER",
+  "DebugEntryCategory.SCREEN_TEXT",
   "DebugScreenEntries.allEntries()",
   "DebugScreenEntries.getEntry()",
   "DebugScreenEntry.category()",
-  "DebugScreenEntry.isAllowed()",
   "LevelExtractor.entityStatistics()",
   "Timeline.getPeriodCount()"
  ],
@@ -37,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "f3-fix-1.0.jar",
   "published": "2026-09-29"
  },
@@ -68,5 +56,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 21
+ "lacks": 9
 }

@@ -19,16 +19,12 @@
   "net.minecraft.world.effect.RaidOmenMobEffect",
   "net.minecraft.world.entity.ai.goal.LandOnOwnersShoulderGoal",
   "net.minecraft.world.entity.ai.village.VillageSiege",
-  "net.minecraft.world.entity.raid.Raids",
   "net.minecraft.world.level.levelgen.PatrolSpawner",
   "net.minecraft.world.level.levelgen.PhantomSpawner",
   "net.minecraft.world.waypoints.WaypointTransmitter.EntityAzimuthConnection",
   "net.minecraft.world.waypoints.WaypointTransmitter.EntityBlockConnection",
   "net.minecraft.world.waypoints.WaypointTransmitter.EntityChunkConnection",
-  "CameraRenderState.smartCull",
-  "PlayerRenderState.avatarRenderState",
-  "ServerPlayer.gameMode",
-  "GameType.updatePlayerAbilities()",
+  "ClientModInitializer.LOGGER",
   "GameRules.SEND_COMMAND_FEEDBACK"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -36,7 +32,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "noclip-1.5.0+26.3.jar",
   "published": "2026-10-04"
  },
@@ -69,5 +65,5 @@
   "class": "restart",
   "why": "@modify-args and @wrap-method and @wrap-operation into the game's classes; has network channels"
  },
- "lacks": 20
+ "lacks": 16
 }

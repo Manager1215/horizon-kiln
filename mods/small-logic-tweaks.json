@@ -10,18 +10,14 @@
  "description": "Minecraft logic is weird. We’re making it make sense—one block at a time.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.level.levelgen.PhantomSpawner",
-  "ServerPlayer.gameMode",
-  "ServerPlayer.resetStat()",
-  "Compostable.<init>()",
-  "Level.recipeAccess()"
+  "net.minecraft.world.level.levelgen.PhantomSpawner"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "small-logic-tweaks-fabric-1.6.1-mc26.3.jar",
   "published": "2026-11-24"
  },
@@ -56,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 1
 }

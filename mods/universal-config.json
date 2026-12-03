@@ -10,9 +10,6 @@
  "description": "Sync Minecraft configs across instances and versions",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.gui.screens.DirectJoinServerScreen",
-  "net.minecraft.client.gui.screens.ManageServerScreen",
-  "net.minecraft.client.gui.screens.options.OnlineOptionsScreen",
   "Options.isRestartRequiredToApplyVideoSettings()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
@@ -20,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "universal-config-1.2.0-mc26.3.jar",
   "published": "2026-11-28"
  },
@@ -54,5 +51,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 4
+ "lacks": 1
 }

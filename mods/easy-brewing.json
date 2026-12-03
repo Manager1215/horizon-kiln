@@ -10,20 +10,17 @@
  "description": "Easy Brewing is a highly configurable Minecraft mod that introduces an advanced Brewing Station with full Cobblemon brewing support (alongside vanilla), featuring upgradeable speed and output, potion stacking, and flexible brewing configuration.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.screens.inventory.CyclingSlotBackground",
   "net.minecraft.util.ExtraCodecs.StrictUnboundedMapCodec",
-  "net.minecraft.world.item.LingeringPotionItem",
-  "net.minecraft.world.item.SplashPotionItem",
-  "AbstractContainerScreen.containerTick()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ExtraCodecs.strictUnboundedMap()"
+  "ExtraCodecs.strictUnboundedMap()",
+  "PotionIngredient.isPotionInput()",
+  "ItemLike.get()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "easybrewing-fabric-26.3-26.3.0.1.jar",
   "published": "2026-12-02"
  },
@@ -56,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 4
 }

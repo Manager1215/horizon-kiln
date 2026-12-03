@@ -9,8 +9,6 @@
  "author": "JustErikSK",
  "description": "Mine faster and wider with Simple Hammers that break 3x3 areas of blocks at once.",
  "needs": [
-  "ServerPlayer.gameMode",
-  "BlockTags.INCORRECT_FOR_GOLD_TOOL",
   "Item.mineBlock()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -18,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simplehammers-fabric-26.3-1.0.6.jar",
   "published": "2026-11-19"
  },
@@ -50,5 +48,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 3
+ "lacks": 1
 }

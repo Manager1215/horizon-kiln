@@ -11,25 +11,19 @@
  "needs": [
   "Mixin: 4 points inside the game's methods",
   "net.fabricmc.fabric.impl.recipe.sync.ClientboundRecipeSyncPayload.Entry",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "org.lwjgl.sdl.SDLVideo",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setCharacterLimit()",
-  "MultiLineEditBox.setValue()",
-  "MultiLineTextWidget.setMaxRows()",
-  "MultiLineTextWidget.setMaxWidth()",
   "ServerRecipeBook.add()",
   "ServerRecipeBook.contains()",
   "CraftingRecipe.group()",
-  "CraftingRecipe.showNotification()"
+  "CraftingRecipe.showNotification()",
+  "SDLVideo.SDL_RaiseWindow()",
+  "SDLVideo.SDL_ShowWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "customrecipe-1.5.4+26.3.jar",
   "published": "2026-12-01"
  },
@@ -63,5 +57,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 13
+ "lacks": 7
 }

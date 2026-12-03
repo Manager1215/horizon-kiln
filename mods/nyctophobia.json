@@ -9,11 +9,9 @@
  "author": "LithiumPlus",
  "description": "Nyctophobia adds dark, foggy and unsettling biomes to the Overworld to make your adventure more thrilling and challenging.",
  "needs": [
-  "net.minecraft.client.renderer.fog.FogData",
   "net.minecraft.world.level.levelgen.feature.featuresize.ThreeLayersFeatureSize",
   "net.minecraft.world.level.levelgen.feature.foliageplacers.DarkOakFoliagePlacer",
   "net.minecraft.world.level.levelgen.feature.stateproviders.DualNoiseProvider",
-  "net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement",
   "BiomeDefaultFeatures.addFerns()",
   "BiomeDefaultFeatures.addGiantTaigaVegetation()",
   "BiomeDefaultFeatures.oceanSpawns()",
@@ -22,24 +20,18 @@
   "AquaticPlacements.WARM_OCEAN_VEGETATION",
   "VegetationPlacements.BROWN_MUSHROOM_SWAMP",
   "VegetationPlacements.FLOWER_SWAMP",
-  "VegetationPlacements.PATCH_DEAD_BUSH",
   "VegetationPlacements.PATCH_GRASS_NORMAL",
   "VegetationPlacements.PATCH_LARGE_FERN",
   "VegetationPlacements.PATCH_TALL_GRASS_2",
-  "VegetationPlacements.PATCH_WATERLILY",
   "VegetationPlacements.RED_MUSHROOM_SWAMP",
-  "Musics.GAME",
-  "EntityTypes.BAT",
-  "BiomeGenerationSettings.Builder.addFeature()",
-  "MaterialRules.steep()",
-  "NormalNoise.createParity()"
+  "Musics.GAME"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "nyctophobia-fabric-mc26.3-2.0.0.jar",
   "published": "2026-11-22"
  },
@@ -75,5 +67,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 24
+ "lacks": 16
 }

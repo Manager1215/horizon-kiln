@@ -11,16 +11,12 @@
  "needs": [
   "net.minecraft.world.entity.animal.cow.CowSoundVariants",
   "net.minecraft.world.entity.animal.cow.CowSoundVariants.SoundSet",
-  "net.minecraft.world.level.block.CoralBlock",
   "SoundEvents.COW_SOUNDS",
   "BiomeTags.HAS_VILLAGE_DESERT",
   "BiomeTags.HAS_VILLAGE_PLAINS",
   "BiomeTags.IS_SAVANNA",
   "PoiTypeTags.VILLAGE",
   "DamageSources.inWall()",
-  "MemoryModuleType.MEETING_POINT",
-  "PoiManager.findClosest()",
-  "PoiTypes.MEETING",
   "Villager.getPlayerReputation()",
   "Level.containsAnyLiquid()",
   "MushroomBlock.growMushroom()"
@@ -30,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "regrowth-revamped-fabric-1.3.0+26.3.jar",
   "published": "2026-11-23"
  },
@@ -62,5 +58,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 15
+ "lacks": 11
 }

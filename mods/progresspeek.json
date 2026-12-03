@@ -10,21 +10,15 @@
  "description": "Display game loading progress on the taskbar",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
-  "net.minecraft.client.gui.screens.worldselection.WorldSelectionList.WorldListEntry",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.glfw.GLFW",
   "org.lwjgl.sdl.SDLHints",
-  "org.lwjgl.sdl.SDLInit",
   "org.lwjgl.sdl.SDLProperties",
   "org.lwjgl.sdl.SDLTimer",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.system.APIUtil",
   "org.lwjgl.system.Checks",
   "org.lwjgl.system.JNI",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.system.NativeResource",
   "org.lwjgl.system.Platform",
@@ -33,14 +27,24 @@
   "org.lwjgl.system.Struct.Layout",
   "org.lwjgl.system.Struct.Member",
   "org.lwjgl.system.StructBuffer",
-  "org.lwjgl.system.libc.LibCStdlib"
+  "org.lwjgl.system.libc.LibCStdlib",
+  "SDLInit.SDL_GetAppMetadataProperty()",
+  "SDLVideo.SDL_FlashWindow()",
+  "SDLVideo.SDL_GetWindowProperties()",
+  "MemoryStack.getPointer()",
+  "MemoryStack.getPointerAddress()",
+  "MemoryStack.nUTF16()",
+  "MemoryStack.ncalloc()",
+  "MemoryStack.nmalloc()",
+  "MemoryStack.pointers()",
+  "MemoryStack.setPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "progresspeek-1.2.2+26.3-fabric.jar",
   "published": "2026-11-07"
  },
@@ -71,5 +75,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; runs threads of its own"
  },
- "lacks": 24
+ "lacks": 28
 }

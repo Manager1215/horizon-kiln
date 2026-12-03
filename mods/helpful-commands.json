@@ -10,14 +10,10 @@
  "description": "Feature-rich Minecraft mod that adds many useful commands. Interactive, supports permissions, easy to configure.",
  "needs": [
   "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.BeforeSave",
-  "net.minecraft.commands.arguments.item.ItemPredicateArgument.Result",
   "ServerLifecycleEvents.BEFORE_SAVE",
   "ItemPredicateArgument.getItemPredicate()",
   "MinecraftServer.forceGameTimeSynchronization()",
-  "ServerPlayer.getLastDeathLocation()",
   "Entity.asLivingEntity()",
-  "Entity.getWeaponItem()",
-  "Relative.DELTA",
   "GameRules.SEND_COMMAND_FEEDBACK"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -25,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "helpfulcommands-fabric-26.3-4.2.3.jar",
   "published": "2026-09-16"
  },
@@ -57,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 10
+ "lacks": 6
 }

@@ -11,30 +11,17 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.model.object.projectile.ArrowModel",
-  "net.minecraft.client.renderer.entity.ArrowRenderer",
-  "net.minecraft.client.renderer.entity.ItemEntityRenderer",
-  "net.minecraft.client.renderer.entity.state.ArrowRenderState",
-  "net.minecraft.client.renderer.entity.state.ItemEntityRenderState",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "VertexConsumer.addVertex()",
   "ModelLayers.ARROW",
-  "GameRenderer.mainCamera()",
   "RenderPipelines.DEBUG_QUADS",
-  "SubmitNodeCollector.submitModel()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "Direction.getUnitVec3()",
-  "EntityDataSerializers.FLOAT",
-  "SoundEvents.WIND_CHARGE_BURST",
+  "ItemEntityRenderer.submitMultipleFromCount()",
   "DamageSources.sonicBoom()",
-  "LivingEntity.getExperienceReward()",
-  "ProjectileUtil.rotateTowardsMovement()",
-  "AbstractArrow.addAdditionalSaveData()",
-  "AbstractArrow.canHitEntity()",
-  "AbstractArrow.defineSynchedData()",
   "AbstractArrow.getWaterInertia()",
   "AbstractArrow.isCritArrow()",
   "AbstractArrow.isNoPhysics()",
+  "AbstractArrow.setCritArrow()",
+  "AbstractArrow.setInGround()",
+  "AbstractArrow.setNoPhysics()",
+  "AbstractArrow.setPickupItemStack()",
   "EnchantmentHelper.updateEnchantments()",
   "MultifaceBlock.getStateForPlacement()"
  ],
@@ -43,7 +30,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "archery-revamped-26.3-1.6.6.jar",
   "published": "2026-10-18"
  },
@@ -77,5 +64,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 27
+ "lacks": 14
 }

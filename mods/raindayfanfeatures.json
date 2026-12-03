@@ -9,19 +9,14 @@
  "author": "EdvinNGU",
  "description": "Displays timer cooldowns for Rainyday Skyblock server using info taken from chat!",
  "needs": [
-  "VertexConsumer.addVertex()",
-  "Hud.getBossOverlay()",
-  "RenderTypes.debugQuads()",
-  "RenderTypes.linesTranslucent()",
-  "Display.TextDisplay.getText()",
-  "ItemStackTemplate.get()"
+  "RenderTypes.linesTranslucent()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "RainydayFanFeatures-1.5.0-26.3.jar",
   "published": "2026-12-02"
  },
@@ -53,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 1
 }

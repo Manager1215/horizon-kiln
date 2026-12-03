@@ -10,8 +10,8 @@
  "description": "An index for collecting every single block and item in the game. Adventurers behold!",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.screens.achievement.StatsScreen",
   "ScreenRectangle.of()",
+  "StatsScreen.lastScreen",
   "BlockItemIds.BARRIER",
   "BlockItemIds.BEDROCK",
   "BlockItemIds.BUDDING_AMETHYST",
@@ -19,7 +19,6 @@
   "BlockItemIds.DIRT_PATH",
   "BlockItemIds.END_PORTAL_FRAME",
   "BlockItemIds.FARMLAND",
-  "BlockItemIds.FROGSPAWN",
   "BlockItemIds.INFESTED_CHISELED_STONE_BRICKS",
   "BlockItemIds.INFESTED_COBBLESTONE",
   "BlockItemIds.INFESTED_CRACKED_STONE_BRICKS",
@@ -30,17 +29,14 @@
   "BlockItemIds.PETRIFIED_OAK_SLAB",
   "BlockItemIds.PLAYER_HEAD",
   "BlockItemIds.REINFORCED_DEEPSLATE",
-  "BlockItemIds.SPAWNER",
-  "BlockItemIds.TRIAL_SPAWNER",
-  "ItemIds.COMMAND_BLOCK_MINECART",
-  "ServerPlayer.resetStat()"
+  "ItemIds.COMMAND_BLOCK_MINECART"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "completionistsindex-v26.3.0-mc26.3.x+fabric.jar",
   "published": "2026-09-24"
  },
@@ -74,5 +70,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 24
+ "lacks": 20
 }

@@ -11,21 +11,16 @@
  "needs": [
   "Mixin: 17 points inside the game's methods",
   "net.fabricmc.fabric.impl.base.event.ArrayBackedEvent",
-  "net.minecraft.world.damagesource.CombatRules",
   "DamageTypes.CRAMMING",
   "DamageTypes.DRY_OUT",
-  "DamageTypes.MACE_SMASH",
-  "DamageTypes.MAGIC",
-  "DamageTypes.OUTSIDE_BORDER",
-  "DamageTypes.SPIT",
-  "DamageTypes.THORNS"
+  "DamageTypes.OUTSIDE_BORDER"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ouch-1.10.0+26.3-rc-1.jar",
   "published": "2026-09-12"
  },
@@ -58,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 9
+ "lacks": 4
 }

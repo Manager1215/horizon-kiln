@@ -10,36 +10,14 @@
  "description": "This is the Unofficial Fabric version of Create Bits 'n' Bobs. For Create Fly",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.model.geom.builders.UVPair",
-  "net.minecraft.util.datafix.fixes.AddNewChoices",
-  "net.minecraft.util.filefix.FileFixerUpper",
-  "net.minecraft.util.filefix.FileFixerUpper.Builder",
-  "net.minecraft.world.item.GlowInkSacItem",
-  "GlyphInfo.getAdvance()",
-  "Window.getAppropriateLineWidth()",
-  "PoseStack.last()",
-  "PoseStack.rotateAround()",
-  "PoseStack.Pose.copy()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "FabricRegistryBuilder.create()",
-  "GameRenderer.useImprovedTransparency()",
-  "RenderTypes.cutoutMovingBlock()",
   "RenderTypes.linesTranslucent()",
   "RenderTypes.linesTranslucentNoDepthWrite()",
-  "BakedQuad.packedUV()",
-  "BakedQuad.MaterialInfo.flags()",
-  "Direction.Axis.getPositive()",
   "Vec3i.cross()",
-  "ProblemReporter.Collector.getReport()",
+  "AddNewChoices.<init>()",
   "NamespacedSchema.<init>()",
   "NamespacedSchema.registerBlockEntities()",
   "NamespacedSchema.registerEntities()",
-  "BlockItem.placeBlock()",
-  "BlockBehaviour.Properties.mapColor()",
-  "ValueInput.contains()",
+  "HorizontalDirectionalBlock.withBlockEntityDo()",
   "SDLMouse.SDL_HideCursor()",
   "SDLMouse.SDL_ShowCursor()",
   "SDLMouse.SDL_WarpMouseInWindow()"
@@ -49,7 +27,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "CreateBitsnBobs-2.3.5.3+fly-mc26.3.jar",
   "published": "2026-11-09"
  },
@@ -85,5 +63,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 33
+ "lacks": 11
 }

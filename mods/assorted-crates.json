@@ -9,20 +9,14 @@
  "author": "grim3212",
  "description": "Adds crates that hold lots of one item, crate controllers and bridges, compacting crates, crate upgrades and the rotator majig.",
  "needs": [
-  "net.minecraft.client.resources.model.SimpleModelWrapper",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
-  "PoseStack.last()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.isEmpty()",
-  "RenderTypes.text()",
-  "Block.triggerEvent()"
+  "AbstractContainerScreen.getTooltipFromContainerItem()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "assortedcrates-fabric-26.3-2.0.3.jar",
   "published": "2026-11-29"
  },
@@ -56,5 +50,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 1
 }

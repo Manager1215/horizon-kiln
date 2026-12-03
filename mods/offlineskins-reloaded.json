@@ -2,26 +2,19 @@
  "id": "offlineskins-reloaded",
  "name": "OfflineSkins Reloaded",
  "version": "1.3.0-pre1",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/offlineskins-reloaded",
  "author": "VoreZ",
  "description": "This is an unofficial continuation of OfflineSkins originally created by zlainsama (LainMI), ported and maintained by VoreZ",
- "needs": [
-  "NativeImage.copyFrom()",
-  "NativeImage.copyRect()",
-  "NativeImage.read()",
-  "PlayerSkinRenderCache.RenderInfo.gameProfile()",
-  "PlayerSkinRenderCache.RenderInfo.playerSkin()",
-  "RenderTypes.entityTranslucent()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (111 classes, 201 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "offlineskins-reloaded-26.3-Fabric-1.3.0-pre1.jar",
   "published": "2026-11-29"
  },
@@ -38,5 +31,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 6
+ "lacks": 0
 }

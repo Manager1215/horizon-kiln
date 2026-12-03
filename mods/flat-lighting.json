@@ -9,18 +9,14 @@
  "author": "Aeltumn",
  "description": "Adds a video setting to make block lighting flatter.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.client.renderer.block.BlockModelLighter",
-  "Minecraft.levelExtractor",
-  "LevelExtractor.allChanged()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "flat-lighting-1.4.2.jar",
   "published": "2026-10-01"
  },
@@ -42,5 +38,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 4
+ "lacks": 0
 }

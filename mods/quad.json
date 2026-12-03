@@ -11,18 +11,15 @@
  "needs": [
   "Mixin: 5 points inside the game's methods",
   "net.minecraft.world.entity.animal.golem.CopperGolemAi",
-  "net.minecraft.world.level.block.MagmaBlock",
-  "ItemEntity.setUnlimitedLifetime()",
   "GameRules.TNT_EXPLODES",
-  "LootContextParamSets.ENTITY_INTERACT",
-  "Vec3.horizontal()"
+  "LootContextParamSets.ENTITY_INTERACT"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "quad-1.2.18+26.3-fabric.jar",
   "published": "2026-11-17"
  },
@@ -54,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 3
 }

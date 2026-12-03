@@ -9,7 +9,6 @@
  "author": ".fuery",
  "description": "Add pretty scythes in a relatively faithul fashion, bridging the gap between Swords and Axes.",
  "needs": [
-  "BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE",
   "Enchantment.Builder.withEffect()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mercyscythes-1.1.2-26.3.jar",
   "published": "2026-09-24"
  },
@@ -34,5 +33,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 2
+ "lacks": 1
 }

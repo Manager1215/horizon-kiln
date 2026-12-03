@@ -9,7 +9,6 @@
  "author": "TheMCBrothers",
  "description": "Share advancements with your team or with all players with this server-side mod!",
  "needs": [
-  "AdvancementProgress.getCompletedCriteria()",
   "Team.getPlayers()"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sharedadvancements-fabric-26.3-6.1.0.jar",
   "published": "2026-09-21"
  },
@@ -48,5 +47,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

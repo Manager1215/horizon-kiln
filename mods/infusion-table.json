@@ -9,17 +9,9 @@
  "author": "jptrzy",
  "description": "Infusion Table give player possibility to rip enchantment from item into book.",
  "needs": [
-  "net.minecraft.client.model.object.book.BookModel",
-  "net.minecraft.client.model.object.book.BookModel.State",
-  "PoseStack.rotate()",
-  "ModelLayers.BOOK",
-  "Sheets.BLOCK_ENTITIES_MAPPER",
   "SpriteMapper.defaultNamespaceApply()",
-  "BlockEntityRenderer.extractRenderState()",
-  "BlockEntityRendererProvider.Context.bakeLayer()",
   "ItemModelResolver.appendItemLayers()",
   "RenderTypes.entitySolidGlint()",
-  "SpriteId.renderType()",
   "Item.Properties.arch$tab()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -27,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "infusion_table-fabric-1.2.3+26.3.jar",
   "published": "2026-09-16"
  },
@@ -61,5 +53,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 12
+ "lacks": 4
 }

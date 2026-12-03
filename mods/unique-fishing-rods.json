@@ -9,16 +9,14 @@
  "author": "okipiak",
  "description": "Every rod gets its own bobber, so each one can act as a remote redstone trigger.",
  "needs": [
-  "net.minecraft.client.renderer.entity.state.FishingHookRenderState",
   "net.minecraft.client.renderer.item.properties.conditional.FishingRodCast",
+  "FishingHookRenderState.lineOriginOffset",
   "FishingHook.<init>()",
   "FishingHook.retrieve()",
-  "Projectile.addAdditionalSaveData()",
+  "Projectile.owner",
   "Projectile.spawnProjectile()",
-  "ItemStack.causeUseVibration()",
   "EnchantmentHelper.getFishingLuckBonus()",
   "EnchantmentHelper.getFishingTimeReduction()",
-  "GameEvent.ITEM_INTERACT_FINISH",
   "GameEvent.ITEM_INTERACT_START"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
@@ -26,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "unique_fishing_rods-1.7-26.3.jar",
   "published": "2026-11-10"
  },
@@ -59,5 +57,5 @@
   "class": "restart",
   "why": "@overwrite into the game's classes"
  },
- "lacks": 11
+ "lacks": 9
 }

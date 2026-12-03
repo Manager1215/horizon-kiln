@@ -10,16 +10,14 @@
  "description": "Saves item cooldowns with player data",
  "needs": [
   "an access widener",
-  "net.minecraft.world.item.ItemCooldowns.CooldownInstance",
-  "ItemCooldowns.cooldowns",
-  "ItemCooldowns.tickCount"
+  "Player.cooldowns"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "save_my_cooldowns-0.2.0+latest-fabric.jar",
   "published": "2026-12-03"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

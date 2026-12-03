@@ -11,25 +11,18 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.fabricmc.fabric.api.message.v1.ServerMessageEvents.AllowCommandMessage",
-  "net.minecraft.client.gui.components.ComponentRenderUtils",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
   "net.minecraft.server.commands.MsgCommand",
   "net.minecraft.server.commands.TeamMsgCommand",
   "ClientConfigurationNetworking.getSender()",
   "ServerMessageEvents.ALLOW_COMMAND_MESSAGE",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "Screen.getRectangle()",
-  "UUIDUtil.createOfflineProfile()",
-  "ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC",
-  "ServerConfigurationPacketListenerImpl.addTask()",
-  "ServerConfigurationPacketListenerImpl.completeTask()"
+  "UUIDUtil.createOfflineProfile()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "modtools-fabric-26.3-3.0.jar",
   "published": "2026-10-30"
  },
@@ -64,5 +57,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 13
+ "lacks": 6
 }

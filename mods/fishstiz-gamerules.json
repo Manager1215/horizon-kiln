@@ -12,18 +12,29 @@
   "an access widener",
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.client.gui.components.LoadingDotsWidget",
-  "net.minecraft.client.gui.components.MultiLineLabel",
-  "net.minecraft.client.gui.screens.options.InWorldGameRulesScreen",
-  "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.CategoryRuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.EntryFactory",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.GameRuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.RuleEntry",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.RuleList",
   "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen.RuleList.1",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationGameRulesScreen",
-  "AbstractWidget.getCurrentFocusPath()",
-  "FocusableTextWidget.getMessage()",
+  "InWorldGameRulesScreen.doneButton",
+  "InWorldGameRulesScreen.fidgetz$captureEventForDialogs()",
+  "InWorldGameRulesScreen.fidgetz$collectContextEntries()",
+  "InWorldGameRulesScreen.fidgetz$updateHovered()",
+  "InWorldGameRulesScreen.fzgamerules$createLayout()",
+  "InWorldGameRulesScreen.gameRules",
+  "InWorldGameRulesScreen.initContent()",
+  "InWorldGameRulesScreen.ruleList",
+  "InWorldGameRulesScreen.searchBox",
+  "WorldCreationGameRulesScreen.doneButton",
+  "WorldCreationGameRulesScreen.fidgetz$captureEventForDialogs()",
+  "WorldCreationGameRulesScreen.fidgetz$collectContextEntries()",
+  "WorldCreationGameRulesScreen.fidgetz$updateHovered()",
+  "WorldCreationGameRulesScreen.fzgamerules$createLayout()",
+  "WorldCreationGameRulesScreen.gameRules",
+  "WorldCreationGameRulesScreen.ruleList",
+  "WorldCreationGameRulesScreen.searchBox",
   "GameRule.category()",
   "GameRule.deserialize()"
  ],
@@ -32,7 +43,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fishstizgamerules-fabric-1.1.0+26.3.jar",
   "published": "2026-11-07"
  },
@@ -54,5 +65,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 15
+ "lacks": 26
 }

@@ -10,12 +10,6 @@
  "description": "A mod of aabb collision optimization.",
  "needs": [
   "Mixin: 8 points inside the game's methods",
-  "net.minecraft.world.level.BlockCollisions",
-  "net.minecraft.world.level.entity.LevelEntityGetterAdapter",
-  "Entity.isPassengerOfSameVehicle()",
-  "LivingEntity.isPassengerOfSameVehicle()",
-  "Block.hasDynamicShape()",
-  "LadderBlock.FACING",
   "DiscreteVoxelShape.getXSize()",
   "DiscreteVoxelShape.getYSize()",
   "DiscreteVoxelShape.getZSize()"
@@ -25,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "acceleratedrecoiling-2.1.0-alpha+mc26.3-fabric.jar",
   "published": "2026-11-10"
  },
@@ -57,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 9
+ "lacks": 3
 }

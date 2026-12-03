@@ -9,10 +9,6 @@
  "author": "rollercobester1",
  "description": "Switches tools while mining and refills your hotbar",
  "needs": [
-  "net.minecraft.world.item.ArmorStandItem",
-  "net.minecraft.world.item.EndCrystalItem",
-  "net.minecraft.world.item.HangingEntityItem",
-  "net.minecraft.world.item.MinecartItem",
   "HashedStack.EMPTY"
  ],
  "roadmap": "Code next to data (0.3)",
@@ -20,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hotbar-helper-(26.3)-1.0.1.jar",
   "published": "2026-11-03"
  },
@@ -54,5 +50,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 5
+ "lacks": 1
 }

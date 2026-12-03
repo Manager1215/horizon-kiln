@@ -10,17 +10,16 @@
  "description": "See Better Under da Water!",
  "needs": [
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
-  "net.minecraft.client.renderer.fog.FogData",
   "net.minecraft.client.renderer.fog.environment.LavaFogEnvironment",
   "net.minecraft.client.renderer.fog.environment.WaterFogEnvironment",
-  "net.minecraft.client.renderer.state.LightmapRenderState"
+  "LightmapRenderState.nightVisionColor"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "water_vision-1.7.0+26.x.jar",
   "published": "2026-10-30"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 4
 }

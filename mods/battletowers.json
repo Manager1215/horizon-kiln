@@ -9,29 +9,14 @@
  "author": "Gr1mly4Memes",
  "description": "The classic battle towers mod ported",
  "needs": [
-  "net.minecraft.client.renderer.entity.ThrownItemRenderer",
-  "net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal",
-  "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal",
-  "HumanoidModel.createMesh()",
-  "CubeDeformation.NONE",
-  "LayerDefinition.create()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "HumanoidMobRenderer.<init>()",
-  "HumanoidMobRenderer.extractRenderState()",
-  "EntityDataSerializers.BLOCK_POS",
-  "Goal.canContinueToUse()",
-  "Goal.canUse()",
-  "Goal.getFlags()",
-  "Goal.isInterruptable()",
-  "Goal.requiresUpdateEveryTick()",
-  "Goal.setFlags()"
+  "HumanoidMobRenderer.<init>()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "battletowers-fabric-26.3-1.2.1.jar",
   "published": "2026-11-28"
  },
@@ -64,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 16
+ "lacks": 1
 }

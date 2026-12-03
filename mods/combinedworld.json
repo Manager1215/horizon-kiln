@@ -12,28 +12,19 @@
   "an access widener",
   "Mixin: 14 points inside the game's methods",
   "net.minecraft.world.level.levelgen.feature.EndPlatformFeature",
-  "CompoundTag.values()",
-  "NbtUtils.addCurrentDataVersion()",
   "NbtUtils.addDataVersion()",
-  "Identifier.resolveAgainst()",
   "RegistryOps.injectRegistryContext()",
   "MinecraftServer.getRespawnData()",
-  "MinecraftServer.playerDataStorage",
   "MinecraftServer.setRespawnData()",
   "ServerLevel.resetWeatherCycle()",
   "ServerPlayer.SPAWN_SET_MESSAGE",
   "ServerPlayer.adjustSpawnLocation()",
-  "ServerPlayer.gameMode",
   "ServerPlayer.respawnConfig",
-  "ServerPlayer.setExperiencePoints()",
   "ServerPlayer.setServerLevel()",
   "ServerPlayer.RespawnConfig.CODEC",
   "Entity.adjustSpawnLocation()",
   "WorldGenSettings.CODEC",
-  "WorldGenSettings.dimensions()",
-  "TeleportTransition.PLACE_PORTAL_TICKET",
   "TeleportTransition.findAdjustedSharedSpawnPos()",
-  "LevelData.RespawnData.CODEC",
   "LevelStorageSource.writeWorldGenSettings()",
   "PlayerDataStorage.save()"
  ],
@@ -42,7 +33,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "combinedworld-1.38.jar",
   "published": "2026-09-22"
  },
@@ -74,5 +65,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 25
+ "lacks": 16
 }

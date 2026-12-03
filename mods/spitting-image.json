@@ -9,24 +9,16 @@
  "author": "PaleMannie",
  "description": "Spit on anything you don't like with a press of a button",
  "needs": [
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
   "net.minecraft.client.renderer.entity.state.LlamaSpitRenderState",
-  "ModelPart.getChild()",
-  "PartPose.ZERO",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "SubmitNodeCollector.submitModel()",
-  "EntityRendererProvider.Context.bakeLayer()",
-  "ClientboundAddEntityPacket.getMovement()",
-  "DamageSources.source()"
+  "Projectile.hitTargetOrDeflectSelf()",
+  "Projectile.updateRotation()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "spitting-image-5-26.3-fabric.jar",
   "published": "2026-09-18"
  },
@@ -59,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 3
 }

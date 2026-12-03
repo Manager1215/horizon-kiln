@@ -9,39 +9,16 @@
  "author": "AsgarraRu",
  "description": "Build, configure, and simulate realistic IP Networks, Devices and Protocols in-game.",
  "needs": [
-  "com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer",
-  "com.mojang.blaze3d.vertex.MeshData.SortState",
-  "net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback",
-  "net.minecraft.client.renderer.DynamicGpuData",
   "org.lwjgl.system.MemoryUtil",
-  "ProjectionType.vertexSorting()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getModelViewMatrixCopy()",
-  "RenderSystem.getProjectionType()",
-  "RenderSystem.getSequentialBuffer()",
-  "BufferBuilder.buildOrThrow()",
-  "MeshData.drawState()",
-  "MeshData.indexBuffer()",
-  "MeshData.sortQuads()",
-  "MeshData.vertexBuffer()",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setNormal()",
-  "GpuBuffer.slice()",
-  "GpuBufferSlice.map()",
-  "VertexFormat.getVertexSize()",
-  "ConfirmLinkScreen.confirmLink()",
-  "MappableRingBuffer.currentBuffer()",
-  "MappableRingBuffer.rotate()",
-  "MappableRingBuffer.size()"
+  "MappableRingBuffer.size()",
+  "BlockEntity.getDeviceLayer()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mc-networking-1.2.0.jar",
   "published": "2026-11-04"
  },
@@ -75,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 26
+ "lacks": 3
 }

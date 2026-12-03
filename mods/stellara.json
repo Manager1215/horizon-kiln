@@ -10,38 +10,14 @@
  "description": "Custom skyboxes for different biomes",
  "needs": [
   "an access widener",
-  "Mixin: 1 point inside the game's methods",
-  "com.mojang.blaze3d.framegraph.FrameGraphBuilder",
-  "net.minecraft.client.renderer.BindGroupLayouts",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getModelViewMatrixCopy()",
-  "SamplerCache.getClampToEdge()",
-  "PoseStack.last()",
-  "PoseStack.Pose.pose()",
-  "GpuBuffer.slice()",
-  "BlendFunction.TRANSLUCENT",
-  "VertexFormat.getVertexSize()",
-  "GameRenderer.mainCamera()",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endDraw()",
-  "StagedVertexBuffer.endFrame()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()",
-  "AbstractTexture.getSampler()",
-  "AbstractTexture.getTextureView()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "stellara-fabric-26.3-0.1.5.jar",
   "published": "2026-11-28"
  },
@@ -74,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 24
+ "lacks": 0
 }

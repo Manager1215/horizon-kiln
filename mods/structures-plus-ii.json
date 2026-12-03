@@ -9,14 +9,16 @@
  "author": "Qrange",
  "description": "This mod improves the Vanilla experience without adding a single item, Includes 40+ structures all around the world (including The Nether and The End), from simple structures to Mansions, Villages, and Dungeons",
  "needs": [
-  "Registries.STRUCTURE_PLACEMENT"
+  "Registries.STRUCTURE_PLACEMENT",
+  "RandomSpreadStructurePlacement.placementCodec()",
+  "RandomSpreadStructurePlacement.spreadType()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "StructuresPlusII-2.0.0-Fabric-26.3.jar",
   "published": "2026-11-30"
  },
@@ -48,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 1
+ "lacks": 3
 }

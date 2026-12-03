@@ -10,22 +10,9 @@
  "description": "An in-game workspace for browsing, editing, measuring and assembling Minecraft structures, with undo/redo, shape tools, multi-part workspaces and direct editing of mod and datapack structure files.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
   "net.minecraft.gametest.framework.GameTestServer",
-  "NativeImage.copyFrom()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "Minecraft.createWorldOpenFlows()",
-  "Minecraft.levelExtractor",
-  "GameRenderer.featureRenderDispatcher()",
-  "GameRenderer.mainCamera()",
-  "LevelExtractor.allChanged()",
+  "WorldOpenFlows.createFreshLevel()",
   "RenderTypes.debugFilledBox()",
-  "RenderTypes.text()",
-  "RenderTypes.textSeeThrough()",
   "Vec3i.offset()",
   "Vec3i.subtract()",
   "NbtUtils.addDataVersion()",
@@ -35,15 +22,14 @@
   "JigsawBlockEntity.getName()",
   "JigsawBlockEntity.getTarget()",
   "WorldOptions.defaultWithRandomSeed()",
-  "WorldPresets.createNormalWorldDimensions()",
-  "StructureTemplate.JigsawBlockInfo.parse()"
+  "WorldPresets.createNormalWorldDimensions()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "modular_structure_workspace-fabric-26.3-1.1.0.jar",
   "published": "2026-10-17"
  },
@@ -76,5 +62,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 27
+ "lacks": 13
 }

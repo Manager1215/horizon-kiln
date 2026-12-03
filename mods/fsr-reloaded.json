@@ -9,10 +9,6 @@
  "author": "cdefpigger",
  "description": "A mod that adds support for AMDs FidelityFX Super Resolution.",
  "needs": [
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "com.mojang.renderpearl.backend.opengl.GlTextureView",
-  "com.mojang.renderpearl.backend.vulkan.VulkanGpuTexture",
-  "com.mojang.renderpearl.backend.vulkan.VulkanGpuTextureView",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.PointerBuffer",
   "org.lwjgl.opengl.EXTMemoryObject",
@@ -27,8 +23,6 @@
   "org.lwjgl.opengl.GL44C",
   "org.lwjgl.opengl.GL45",
   "org.lwjgl.opengl.GLCapabilities",
-  "org.lwjgl.sdl.SDLVideo",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.util.vma.Vma",
   "org.lwjgl.util.vma.VmaAllocationCreateInfo",
   "org.lwjgl.vulkan.VK10",
@@ -49,14 +43,20 @@
   "org.lwjgl.vulkan.VkDescriptorSetAllocateInfo",
   "org.lwjgl.vulkan.VkDescriptorSetLayoutBinding",
   "org.lwjgl.vulkan.VkDescriptorSetLayoutBinding.Buffer",
-  "and 36 more"
+  "org.lwjgl.vulkan.VkDescriptorSetLayoutCreateInfo",
+  "org.lwjgl.vulkan.VkDevice",
+  "org.lwjgl.vulkan.VkExtent3D",
+  "org.lwjgl.vulkan.VkImageBlit",
+  "org.lwjgl.vulkan.VkImageBlit.Buffer",
+  "org.lwjgl.vulkan.VkImageCreateInfo",
+  "and 28 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fsr-reloaded-2.2.1.jar",
   "published": "2026-11-28"
  },
@@ -86,5 +86,5 @@
   "java",
   "minecraft"
  ],
- "lacks": 79
+ "lacks": 68
 }

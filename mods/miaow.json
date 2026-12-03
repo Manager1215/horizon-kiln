@@ -9,14 +9,14 @@
  "author": "koteeq",
  "description": "New keybinds let you miaow (meow), hiss or purr. Crouch and miaow to sound like a stray cat.",
  "needs": [
-  "net.minecraft.world.entity.animal.feline.CatSoundVariants"
+  "CatSoundVariants.CLASSIC"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "miaow-1.1.1-fabric-26.3.jar",
   "published": "2026-09-18"
  },

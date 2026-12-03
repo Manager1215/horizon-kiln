@@ -13,15 +13,14 @@
   "ServerLevel.explode()",
   "MinecartCommandBlock.getCommandBlock()",
   "StructurePlaceSettings.setKnownShape()",
-  "LootTable.getRandomItems()",
-  "LootContextParamSets.COMMAND"
+  "LootTable.getRandomItems()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "myluckyblock-fabric-26.3-2.9.0.jar",
   "published": "2026-09-16"
  },
@@ -53,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 6
+ "lacks": 5
 }

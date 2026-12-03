@@ -10,7 +10,6 @@
  "description": "Custom names (prefixes, suffixes and nicknames) for Fabric servers",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.util.filefix.FileFixerUpper",
   "CommonComponents.joinLines()",
   "SynchedEntityData.DataValue.create()",
   "ServerLevel.getNextEntityId()"
@@ -20,7 +19,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "customname-fabric-0.5.0-26.3.jar",
   "published": "2026-10-02"
  },
@@ -54,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 4
+ "lacks": 3
 }

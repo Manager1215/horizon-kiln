@@ -12,14 +12,27 @@
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent",
   "GuiGraphicsExtractor.textWithBackdrop()",
-  "ConfirmLinkScreen.confirmLink()"
+  "AbstractButton.darkBG",
+  "AbstractWidget.getFGColor()",
+  "AbstractWidget.setFGColor()",
+  "Screen.anchorList",
+  "Screen.brightBG",
+  "Screen.darkBG",
+  "Screen.forbiddenSounds",
+  "Screen.goldBG",
+  "Screen.modsList",
+  "Screen.muffledBlocks",
+  "Screen.muffledSounds",
+  "Screen.recentSoundsList",
+  "Screen.setFGColor()",
+  "Screen.soundsList"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ExtremeSoundMuffler-4.06_Fabric-26.3.jar",
   "published": "2026-11-21"
  },
@@ -51,5 +64,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 16
 }

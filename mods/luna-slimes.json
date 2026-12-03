@@ -11,22 +11,16 @@
  "needs": [
   "an access widener",
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.renderer.entity.AbstractCubeMobRenderer",
   "net.minecraft.client.renderer.entity.MagmaCubeRenderer",
   "net.minecraft.client.renderer.entity.SulfurCubeRenderer",
-  "net.minecraft.client.renderer.entity.state.SlimeRenderState",
-  "net.minecraft.client.renderer.entity.state.SulfurCubeRenderState",
   "net.minecraft.world.effect.OozingMobEffect",
   "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob.CubeMobMoveControl",
-  "RenderTypes.eyes()",
-  "DamageTypes.GENERIC_KILL",
-  "Mob.is()",
+  "SlimeRenderState.frozenLib$getDataOrDefault()",
+  "SlimeRenderState.frozenLib$setData()",
   "AbstractCubeMob.frozenLib$getAttachedOrCreate()",
   "AbstractCubeMob.frozenLib$setAttached()",
   "AbstractCubeMob.getParticleType()",
-  "AbstractCubeMob.getSoundVolume()",
   "AbstractCubeMob.getSquishSound()",
-  "AbstractCubeMob.is()",
   "AbstractCubeMob.lastHurtByPlayerMemoryTime",
   "AbstractCubeMob.setSize()",
   "AbstractCubeMob.targetSquish"
@@ -36,7 +30,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "LunaSlimes-1.10-mc26.3-fabric.jar",
   "published": "2026-09-22"
  },
@@ -71,5 +65,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 13
 }

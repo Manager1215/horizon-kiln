@@ -2,19 +2,22 @@
  "id": "macaws-lights-and-lamps",
  "name": "Macaw's Lights and Lamps",
  "version": "1.1.5",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/macaws-lights-and-lamps",
  "author": "sketchmacaw",
  "description": "Adds vanilla styled lamps, torches, street lamps, paper lamps, wall lamps, slabs... Make your world brighter!",
- "needs": [],
- "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (67 classes, 120 members). Not run yet.",
+ "needs": [
+  "FaceAttachedHorizontalDirectionalBlock.canAttach()",
+  "FaceAttachedHorizontalDirectionalBlock.getConnectedDirection()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mcw-lights-1.1.5-mc26.3fabric.jar",
   "published": "2026-09-29"
  },
@@ -48,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 0
+ "lacks": 2
 }

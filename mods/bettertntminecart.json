@@ -2,26 +2,19 @@
  "id": "bettertntminecart",
  "name": "better tnt minecart",
  "version": "1.0.1",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/bettertntminecart",
  "author": "solanaflipper",
  "description": "Recolor your cart hitbox like u want. You can also add a label :)",
- "needs": [
-  "net.minecraft.client.renderer.entity.state.MinecartTntRenderState",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setNormal()",
-  "MinecartRenderState.boundingBoxHeight",
-  "MinecartRenderState.boundingBoxWidth",
-  "RenderTypes.LINES"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (32 classes, 39 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bettertntminecart-1.0.1.jar",
   "published": "2026-10-20"
  },
@@ -56,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 6
+ "lacks": 0
 }

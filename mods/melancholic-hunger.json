@@ -16,8 +16,6 @@
   "net.minecraft.client.gui.contextualbar.ContextualBar",
   "net.minecraft.client.gui.contextualbar.ExperienceBar",
   "net.minecraft.client.gui.contextualbar.LocatorBar",
-  "GuiGraphicsExtractor.<init>()",
-  "GuiGraphicsExtractor.blit()",
   "LocalPlayer.experienceDisplayStartTick",
   "FoodData.hasEnoughFood()"
  ],
@@ -26,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "melancholic_hunger-2.0.7-26.3-fabric.jar",
   "published": "2026-09-22"
  },
@@ -60,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 7
 }

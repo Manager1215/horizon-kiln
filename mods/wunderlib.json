@@ -2,30 +2,19 @@
  "id": "wunderlib",
  "name": "WunderLib",
  "version": "26.302.0",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/wunderlib",
  "author": "quiqueck",
  "description": "A Support lib to simplify Configs with an automated UI, Grid-Based UI-Layouts, Simplified Network management and other usefull utilities.",
- "needs": [
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "net.minecraft.client.gui.components.MultiLineLabel",
-  "net.minecraft.client.renderer.item.TrackingItemStackRenderState",
-  "RenderTarget.destroyBuffers()",
-  "RenderTarget.width",
-  "NativeImage.writeToFile()",
-  "GuiGraphicsExtractor.fill()",
-  "GameRenderer.featureRenderDispatcher()",
-  "RenderPipelines.GUI",
-  "SubmitNodeStorage.submitText()"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (146 classes, 388 members). Not run yet.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "wunderlib-26.302.0.jar",
   "published": "2026-11-19"
  },
@@ -42,5 +31,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 10
+ "lacks": 0
 }

@@ -9,25 +9,20 @@
  "author": "Droper1133",
  "description": "ServerPress is a multiplayer news mod for roleplay servers with a newsroom GUI, reporter accounts, article publishing, search, follows, bookmarks, reactions, image uploads, and admin moderation.",
  "needs": [
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
   "org.lwjgl.PointerBuffer",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.util.tinyfd.TinyFileDialogs",
-  "Font.bidirectionalShaping()",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setCharacterLimit()",
-  "MultiLineEditBox.setValue()",
+  "PlayerFaceExtractor.extractRenderState()",
   "Tag.asIntArray()",
-  "Tag.asLong()"
+  "Tag.asLong()",
+  "MemoryStack.UTF8()",
+  "MemoryStack.mallocPointer()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "serverpress-Fabric-26.3.jar",
   "published": "2026-10-13"
  },
@@ -60,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 12
+ "lacks": 7
 }

@@ -2,28 +2,19 @@
  "id": "flashback-settings",
  "name": "Flashback Settings",
  "version": "1.6.0+26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/flashback-settings",
  "author": "ayden100",
  "description": "A mod that adds more Flashback settings starting with changing the replay folder location and adding subfolders.",
- "needs": [
-  "net.minecraft.client.gui.components.tabs.MenuTabBar.Builder",
-  "EditBox.setTextShadow()",
-  "MenuTabBar.arrangeElements()",
-  "MenuTabBar.builder()",
-  "MenuTabBar.selectTab()",
-  "MenuTabBar.setTabTooltip()",
-  "TabManager.getCurrentTab()",
-  "Screen.INWORLD_FOOTER_SEPARATOR"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (55 classes, 158 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "flashback-settings-1.6.0+26.3.jar",
   "published": "2026-11-16"
  },
@@ -57,5 +48,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 8
+ "lacks": 0
 }

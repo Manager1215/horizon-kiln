@@ -9,40 +9,15 @@
  "author": "Awesomeshot5051",
  "description": "Set up automated farms for mobs, crops, and resources without building huge contraptions.",
  "needs": [
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "FabricRegistryBuilder.create()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "AbstractContainerScreen.containerTick()",
-  "BiomeColors.getAverageGrassColor()",
-  "MovingBlockRenderState.biome",
-  "MovingBlockRenderState.blockPos",
-  "MovingBlockRenderState.blockState",
-  "MovingBlockRenderState.cardinalLighting",
-  "MovingBlockRenderState.lightEngine",
-  "MovingBlockRenderState.randomSeedPos",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityRenderDispatcher.extractEntity()",
-  "EntityRenderDispatcher.submit()",
-  "EntityRenderState.displayFireAnimation",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.shadowPieces",
-  "EntityRenderState.shadowRadius",
-  "ItemStackRenderState.clear()",
-  "ItemStackRenderState.isEmpty()",
-  "RenderTypes.translucentMovingBlock()",
   "DataComponentExactPredicate.asPatch()",
-  "ServerLevel.setChunkForced()",
   "LootTable.getRandomItems()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "EasyFarms-fabric-26.3-3.2.0.jar",
   "published": "2026-11-11"
  },
@@ -78,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 27
+ "lacks": 2
 }

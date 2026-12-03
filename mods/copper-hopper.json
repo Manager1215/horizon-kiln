@@ -10,29 +10,17 @@
  "description": "Hopper that acts as a simple item filter.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.gui.screens.inventory.HopperScreen",
-  "net.minecraft.client.renderer.entity.MinecartRenderer",
-  "net.minecraft.world.item.MinecartItem",
-  "org.apache.logging.log4j.core.config.Configurator",
-  "ModelLayers.HOPPER_MINECART",
-  "EntityTypes.HOPPER_MINECART",
+  "HopperScreen.<init>()",
   "AbstractMinecart.createMinecart()",
-  "MinecartHopper.<init>()",
-  "MinecartHopper.setPos()",
-  "MinecartHopper.xo",
-  "MinecartHopper.yo",
-  "MinecartHopper.zo",
-  "HopperBlock.getAnalogOutputSignal()",
-  "HopperBlockEntity.<init>()",
-  "HopperBlockEntity.getItem()",
+  "HopperBlock.changeOverTime()",
   "HopperBlockEntity.pushItemsTick()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "copperhopper-fabric-0.25.2+26.3.jar",
   "published": "2026-09-24"
  },
@@ -64,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 16
+ "lacks": 4
 }

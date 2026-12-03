@@ -9,16 +9,14 @@
  "author": "Fayber",
  "description": "Lets you trade infinitely without Trades locking up with per player configuration",
  "needs": [
-  "Player.sendMerchantOffers()",
-  "MerchantOffer.resetUses()",
-  "MerchantOffer.setSpecialPriceDiff()"
+  "Player.sendMerchantOffers()"
  ],
  "roadmap": "Code next to data (0.3)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "infinitetrading-1.1.8.jar",
   "published": "2026-10-21"
  },
@@ -50,5 +48,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 3
+ "lacks": 1
 }

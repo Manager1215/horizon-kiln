@@ -11,17 +11,13 @@
  "needs": [
   "an access widener",
   "Mixin: 24 points inside the game's methods",
-  "net.minecraft.world.entity.raid.Raids",
-  "net.minecraft.world.level.block.SulfurSpikeBlock",
   "net.minecraft.world.level.block.entity.vault.VaultServerData",
   "net.minecraft.world.level.chunk.LevelChunk.BoundTickingBlockEntity",
-  "net.minecraft.world.level.dimension.end.EnderDragonFight",
   "net.minecraft.world.level.levelgen.feature.GeodeFeature",
   "net.minecraft.world.level.levelgen.feature.MonsterRoomFeature",
   "net.minecraft.world.level.redstone.CollectingNeighborUpdater.NeighborUpdates",
   "HangingEntity.dropItem()",
   "HangingEntity.survives()",
-  "Projectile.setOwner()",
   "ScaffoldingBlock.WATERLOGGED",
   "NeighborUpdater.UPDATE_ORDER"
  ],
@@ -30,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "carpet_cuo_addition-v1.12.3-mc26.3.jar",
   "published": "2026-11-14"
  },
@@ -62,5 +58,5 @@
   "class": "restart",
   "why": "@modify-args and @redirect and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 13
+ "lacks": 9
 }

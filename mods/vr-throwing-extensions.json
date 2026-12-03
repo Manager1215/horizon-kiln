@@ -10,28 +10,18 @@
  "description": "Minecraft mod allowing Vivecraft players to throw and catch any item!",
  "needs": [
   "an access widener",
-  "net.minecraft.world.item.HangingEntityItem",
-  "org.apache.logging.log4j.core.config.Configurator",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ItemModelResolver.updateForNonLiving()",
-  "ItemStackRenderState.isEmpty()",
-  "EntityDataSerializers.FLOAT",
   "ServerChunkCache.addEntity()",
   "ServerChunkCache.removeEntity()",
-  "SoundEvents.TRIDENT_THROW",
   "PrimedTnt.defineSynchedData()",
-  "ThrowableItemProjectile.defineSynchedData()",
-  "ThrowableItemProjectile.onSyncedDataUpdated()",
-  "EnchantmentHelper.modifyDamage()",
   "Explosion.getDefaultDamageSource()",
   "GameRules.TNT_EXPLODES"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "vte-fabric-26.3-1.4.2.jar",
   "published": "2026-09-21"
  },
@@ -66,5 +56,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 15
+ "lacks": 5
 }

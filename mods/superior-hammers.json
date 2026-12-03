@@ -10,24 +10,15 @@
  "description": "Crack stone in 3×3 like a wrecking god — 14 hammers, a live area preview and 7 hammer enchantments.",
  "needs": [
   "an access widener",
-  "PoseStack.Pose.pose()",
   "LevelRenderEvents.AFTER_BLOCK_OUTLINE_EXTRACTION",
-  "RenderTypes.debugQuads()",
-  "RenderTypes.lightning()",
-  "EntityDataSerializers.FLOAT",
-  "TickTask.getTick()",
-  "ServerPlayer.gameMode",
-  "DamageSources.source()",
-  "AttributeInstance.addOrUpdateTransientModifier()",
-  "Item.mineBlock()",
-  "Items.registerItem()"
+  "Item.mineBlock()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hammers-2.2-26.3-fabric.jar",
   "published": "2026-10-30"
  },
@@ -60,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 2
 }

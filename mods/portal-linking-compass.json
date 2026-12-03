@@ -9,19 +9,15 @@
  "author": "Maxoduke",
  "description": "Introduces a compass that displays precise coordinates for constructing a corresponding portal in the other dimension.",
  "needs": [
-  "net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper",
-  "net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper.Wobbler",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties",
-  "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty",
-  "PoiManager.existsAtPosition()",
-  "PoiTypes.NETHER_PORTAL"
+  "NeedleDirectionHelper.wobble()",
+  "PoiManager.existsAtPosition()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "portal-linking-compass-fabric-1.0.3+mc26.3.jar",
   "published": "2026-10-01"
  },
@@ -53,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 2
 }

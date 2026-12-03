@@ -9,18 +9,22 @@
  "author": "PrincParshia",
  "description": "Pills for your window to shape itself!",
  "needs": [
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_Rect",
-  "org.lwjgl.system.MemoryStack",
-  "Window.getX()",
-  "Window.getY()"
+  "SDLVideo.SDL_GetDisplayBounds()",
+  "SDLVideo.SDL_GetDisplayForWindow()",
+  "SDLVideo.SDL_MaximizeWindow()",
+  "SDLVideo.SDL_RestoreWindow()",
+  "SDLVideo.SDL_SetWindowBordered()",
+  "SDLVideo.SDL_SetWindowPosition()",
+  "SDLVideo.SDL_SetWindowSize()",
+  "SDLVideo.SDL_SyncWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "windowutils-2.0.1+26.3-fabric.jar",
   "published": "2026-12-02"
  },
@@ -53,5 +57,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 9
 }

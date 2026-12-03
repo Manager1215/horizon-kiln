@@ -12,27 +12,14 @@
   "an access widener",
   "Mixin: 1 point inside the game's methods",
   "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.BeforeRenderPass",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "ProjectionType.vertexSorting()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getModelViewMatrixCopy()",
-  "RenderSystem.getProjectionType()",
-  "GpuBuffer.slice()",
-  "LevelRenderEvents.BEFORE_RENDER_PASS",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endFrame()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()"
+  "LevelRenderEvents.BEFORE_RENDER_PASS"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "misc-mining-1.11.jar",
   "published": "2026-11-30"
  },
@@ -65,5 +52,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 15
+ "lacks": 2
 }

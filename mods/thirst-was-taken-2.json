@@ -11,24 +11,29 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry",
   "FabricIngredient.requiresTesting()",
   "CauldronInteraction.DEFAULT",
   "CauldronInteraction.Dispatcher.get()",
   "Style.withoutShadow()",
   "BiomeTags.IS_SAVANNA",
-  "DamageSources.damageTypes",
+  "WorldlyContainer.getBlockPos()",
+  "WorldlyContainer.getBlockState()",
+  "WorldlyContainer.getLevel()",
+  "WorldlyContainer.isRemoved()",
   "DamageSources.onFire()",
   "EnchantmentHelper.getDamageProtection()",
-  "LayeredCauldronBlock.lowerFillLevel()",
-  "GameRules.WATER_SOURCE_CONVERSION"
+  "EntityBlock.canSupportCenter()",
+  "EntityBlock.defaultBlockState()",
+  "EntityBlock.registerDefaultState()",
+  "EntityBlock.stateDefinition",
+  "LayeredCauldronBlock.lowerFillLevel()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ThirstWasTaken2-1.12.0+26.3.jar",
   "published": "2026-11-19"
  },
@@ -65,5 +70,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; @modify-arg Kiln doesn't guard; registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 11
+ "lacks": 16
 }

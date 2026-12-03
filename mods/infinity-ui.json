@@ -13,13 +13,8 @@
   "Mixin: 7 points inside the game's methods",
   "net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBakedItemModel",
   "net.minecraft.client.data.models.blockstates.MultiVariantGenerator.Entry",
-  "net.minecraft.client.particle.TerrainParticle",
   "net.minecraft.client.renderer.block.dispatch.BlockStateModel.SimpleCachedUnbakedRoot",
-  "net.minecraft.client.renderer.texture.atlas.SpriteSourceList",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
-  "net.minecraft.client.resources.model.geometry.QuadCollection.Builder",
   "net.minecraft.server.level.ServerPlayer.1",
-  "NativeImage.copyRect()",
   "ModelModifier.OVERRIDE_PHASE",
   "QuadEmitter.normal()",
   "QuadEmitter.normal()",
@@ -30,10 +25,8 @@
   "QuadEmitter.uv()",
   "QuadEmitter.uv()",
   "QuadEmitter.uvUnitSquare()",
-  "BlockAndTintGetter.EMPTY",
   "SpriteContents.<init>()",
   "SpriteContents.<init>()",
-  "SpriteContents.isAnimated()",
   "HashedPatchMap.STREAM_CODEC",
   "HashedPatchMap.create()",
   "HashedPatchMap.matches()",
@@ -41,15 +34,14 @@
   "MetadataSectionType.WithValue.unwrapToType()",
   "ContainerSynchronizer.infinity_ui$createRemoteFluidSlot()",
   "ContainerSynchronizer.infinity_ui$sendInitialFluidData()",
-  "ContainerSynchronizer.infinity_ui$sendSlotChange()",
-  "BlockState.getAppearance()"
+  "ContainerSynchronizer.infinity_ui$sendSlotChange()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "infinity-ui-1.1.0+pre.1+26.3.jar",
   "published": "2026-11-12"
  },
@@ -84,5 +76,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 32
+ "lacks": 24
 }

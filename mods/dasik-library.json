@@ -10,18 +10,14 @@
  "description": "The core library and API for all Dasik mods, including the Vanilla Outsider collection. You only need this if another mod requires it.",
  "needs": [
   "Gui.getChat()",
-  "ConfirmLinkScreen.confirmLinkNow()",
-  "CompoundTag.store()",
-  "RandomSource.triangle()",
-  "GameRule.valueClass()",
-  "GameRuleCategory.register()"
+  "CompoundTag.store()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "dasik-library-1.13.1+26.1.2-fabric.jar",
   "published": "2026-11-27"
  },
@@ -54,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 6
+ "lacks": 2
 }

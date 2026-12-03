@@ -9,22 +9,14 @@
  "author": "wlzhuang",
  "description": "A mod adds features from the April Fools' version 3D Shareware v1.34 to modern versions.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
-  "com.mojang.blaze3d.audio.SoundBuffer",
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "Minecraft.getShaderManager()",
-  "GuiGraphicsExtractor.item()",
-  "PostChain.process()",
-  "ShaderManager.getPostChain()",
-  "LivingEntityRenderState.x",
-  "LivingEntityRenderState.z"
+  "Mixin: 2 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "shareware-filter-1.0.0+mc26.3.jar",
   "published": "2026-09-24"
  },
@@ -56,5 +48,5 @@
   "class": "restart",
   "why": "@modify-args into the game's classes"
  },
- "lacks": 8
+ "lacks": 0
 }

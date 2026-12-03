@@ -9,32 +9,14 @@
  "author": "NebSpacefarer",
  "description": "Stendhal is a client-side Fabric mod offering new and enhanced visual utilities for books, signs, anvil and the in-game chat.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.MultiLineEditBox.Builder",
-  "net.minecraft.client.gui.screens.inventory.ItemCombinerScreen",
-  "net.minecraft.client.gui.screens.inventory.LecternScreen",
-  "net.minecraft.client.gui.screens.inventory.PageButton",
-  "MultiLineEditBox.builder()",
-  "MultiLineEditBox.getValue()",
-  "MultiLineEditBox.setCharacterLimit()",
-  "MultiLineEditBox.setLineLimit()",
-  "MultiLineEditBox.setValue()",
-  "MultiLineEditBox.setValueListener()",
-  "MultilineTextField.cursor()",
-  "MultilineTextField.getSelectedText()",
-  "MultilineTextField.hasSelection()",
-  "MultilineTextField.insertText()",
-  "MultilineTextField.setValue()",
-  "MultilineTextField.value()",
-  "TextFieldHelper.insertText()",
-  "BookViewScreen.BookAccess.getPage()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "stendhal-1.4.9-26.3.jar",
   "published": "2026-09-20"
  },
@@ -64,5 +46,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 18
+ "lacks": 0
 }

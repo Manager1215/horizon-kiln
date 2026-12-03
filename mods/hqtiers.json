@@ -10,21 +10,10 @@
  "description": "Display PvPHQ tiers on nametags, in the tablist and in chat",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.renderer.entity.DisplayRenderer",
   "net.minecraft.client.renderer.entity.DisplayRenderer.TextDisplayRenderer",
   "net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState",
   "net.minecraft.world.entity.Display.TextDisplay.LineSplitter",
   "net.minecraft.world.entity.Display.TextDisplay.TextRenderState",
-  "RenderStateDataKey.create()",
-  "TabManager.getCurrentTab()",
-  "AvatarRenderState.isDiscrete",
-  "AvatarRenderState.nameTag",
-  "AvatarRenderState.nameTagAttachment",
-  "AvatarRenderState.scoreText",
-  "AvatarRenderState.showExtraEars",
-  "PackRepository.addPack()",
-  "Display.TextDisplay.getText()",
   "Display.TextDisplay.textRenderState()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -32,7 +21,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hqtiers-5.6-26.3.jar",
   "published": "2026-11-26"
  },
@@ -67,5 +56,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 16
+ "lacks": 5
 }

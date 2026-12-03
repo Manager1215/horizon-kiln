@@ -9,23 +9,7 @@
  "author": "rasmus123d",
  "description": "Rare tropical fish glow, real fish models in bucket tooltips, and a collection screen to catch them all. Optional Xaero map filters.",
  "needs": [
-  "net.minecraft.client.gui.screens.advancements.AdvancementTab",
-  "net.minecraft.client.gui.screens.advancements.AdvancementsScreen",
-  "net.minecraft.client.model.animal.fish.TropicalFishLargeModel",
-  "net.minecraft.client.model.animal.fish.TropicalFishSmallModel",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "AdvancementHolder.<init>()",
-  "AdvancementRequirements.allOf()",
-  "AdvancementRewards.EMPTY",
-  "Minecraft.getEntityRenderDispatcher()",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "CubeDeformation.NONE",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "EntityRenderDispatcher.getRenderer()",
-  "EntityRenderState.shadowPieces",
+  "AdvancementTab.isMouseOver()",
   "TropicalFish.COMMON_VARIANTS",
   "TropicalFish.Variant.getPackedId()"
  ],
@@ -34,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rarefishfinder-2.12.0+26.3.jar",
   "published": "2026-11-23"
  },
@@ -69,5 +53,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 19
+ "lacks": 3
 }

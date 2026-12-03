@@ -10,11 +10,11 @@
  "description": "Re-adds Blocks for Builders' Paper Lantern to the game.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (28 classes, 36 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (28 classes, 36 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "paper-lanterns-1.0.0-26.3.jar",
   "published": "2026-11-06"
  },

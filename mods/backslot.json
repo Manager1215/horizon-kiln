@@ -10,24 +10,16 @@
  "description": "Keep your weapon always ready",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.world.item.FoodOnAStickItem",
-  "GuiGraphicsExtractor.item()",
-  "PlayerModel.body",
-  "BlockModelRenderState.clear()",
-  "AvatarRenderState.chestEquipment",
-  "ItemModelResolver.updateForLiving()",
-  "ItemStackRenderState.clear()",
-  "ItemStackRenderState.isEmpty()",
   "ServerLevel.playSeededSound()",
   "AbstractContainerMenu.findSlot()",
   "AbstractContainerMenu.setRemoteSlot()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "backslot-fabric-1.4.1+26.3.jar",
   "published": "2026-11-23"
  },
@@ -62,5 +54,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 11
+ "lacks": 3
 }

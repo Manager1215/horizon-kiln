@@ -10,36 +10,28 @@
  "description": "Client side QoL mod that allows crafting directly from reachable chests, chain crafting long dependency items, bulk crafting tedious recipes, and other QoL tweaks. All while staying vanilla-compatible and server friendly",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager",
-  "net.minecraft.client.gui.components.PopupScreen.Builder",
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent",
   "net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent.OverlayRecipeButton",
   "net.minecraft.client.gui.screens.recipebook.RecipeCollection.CraftableStatus",
-  "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory",
   "org.lwjgl.sdl.SDLHints",
-  "org.lwjgl.sdl.SDLKeyboard",
   "org.lwjgl.sdl.SDLKeycode",
-  "VertexConsumer.addVertex()",
-  "ClientRecipeBook.isFiltering()",
   "ClientRecipeBook.rebuildCollections()",
   "Screenshot.grab()",
-  "ChatComponent.resetChatScroll()",
-  "RecipeBookComponent.charTyped()",
-  "RecipeBookComponent.recipesUpdated()",
-  "RecipeBookComponent.toggleVisibility()",
+  "PopupScreen.Builder.onClose()",
+  "PopupScreen.Builder.setWidth()",
   "RecipeBookTabButton.getCategory()",
   "RecipeButton.getCollection()",
   "RecipeButton.getCurrentRecipe()",
   "RecipeButton.getDisplayStack()",
-  "RecipeCollection.getRecipes()",
   "RecipeCollection.getSelectedRecipes()",
   "RecipeCollection.hasCraftable()",
   "RecipeCollection.isCraftable()",
-  "RecipeCollection.selectRecipes()",
+  "SearchRecipeBookCategory.includedCategories()",
   "SessionSearchTrees.updateRecipes()",
-  "GameRenderer.mainCamera()",
   "Recipe.group()",
   "Recipe.recipeBookCategory()",
+  "SDLKeyboard.SDL_GetKeyFromScancode()",
+  "SDLKeyboard.SDL_TextInputActive()",
   "SDLMouse.SDL_WarpMouseInWindow()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -47,7 +39,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "effortless-crafting-fabric-26.3.X-v1.8.0.jar",
   "published": "2026-11-19"
  },
@@ -81,5 +73,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 31
+ "lacks": 23
 }

@@ -14,14 +14,15 @@
   "net.minecraft.world.entity.animal.frog.FrogAi",
   "net.minecraft.world.entity.animal.goat.GoatAi",
   "net.minecraft.world.entity.animal.golem.CopperGolemAi",
-  "AxolotlAi.getSpeedModifier()"
+  "AxolotlAi.getSpeedModifier()",
+  "BlockEntity.getItem()"
  ],
- "roadmap": "Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "animal_feeding_trough-1.2.1+26.3.jar",
   "published": "2026-10-11"
  },
@@ -54,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 6
+ "lacks": 7
 }

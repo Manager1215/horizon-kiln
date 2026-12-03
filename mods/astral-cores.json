@@ -10,21 +10,12 @@
  "description": "This serverside mod adds 12 custom items with powerful abilities.",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents",
-  "net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents.AfterKilledOtherEntity",
   "net.minecraft.world.inventory.ShulkerBoxSlot",
-  "net.minecraft.world.item.CompassItem",
   "ServerLevel.explode()",
-  "ServerLevel.sendParticles()",
-  "SoundEvents.WIND_CHARGE_BURST",
   "CombatTracker.recheckStatus()",
-  "DamageTypes.MACE_SMASH",
-  "AreaEffectCloud.getRadius()",
-  "AreaEffectCloud.setWaitTime()",
   "Mannequin.create()",
   "Mannequin.setComponent()",
   "Inventory.removeItem()",
-  "ItemStackTemplate.get()",
   "StructurePlaceSettings.setKnownShape()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -32,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "astralcores-s1-2.6+26.3-release.jar",
   "published": "2026-10-31"
  },
@@ -66,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 16
+ "lacks": 7
 }

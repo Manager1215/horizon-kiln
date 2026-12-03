@@ -2,21 +2,19 @@
  "id": "stable-foundation",
  "name": "Stable Foundation",
  "version": "26.3-0.0.1",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/stable-foundation",
  "author": "Double_Pi",
  "description": "Protect your blocks with custom items, making them require multiple breaks until finally broken!",
- "needs": [
-  "ChunkAccess.getAttachedOrElse()"
- ],
- "roadmap": "Code next to data (0.3)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (37 classes, 51 members). Not run yet.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "strong_foundations-26.3-0.0.1.jar",
   "published": "2026-09-16"
  },
@@ -48,5 +46,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 0
 }

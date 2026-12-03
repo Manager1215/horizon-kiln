@@ -10,35 +10,26 @@
  "description": "Yet another Backpack's Mod",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback",
-  "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
-  "net.minecraft.client.renderer.entity.ArmorStandRenderer",
-  "net.minecraft.client.renderer.entity.CreeperRenderer",
-  "net.minecraft.client.renderer.entity.ZombieRenderer",
-  "net.minecraft.client.renderer.entity.state.ArmorStandRenderState",
-  "net.minecraft.client.renderer.entity.state.CreeperRenderState",
-  "GuiGraphicsExtractor.fill()",
-  "EntityModelSet.bakeLayer()",
-  "ModelPart.getChild()",
-  "PartPose.offset()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
-  "PlayerModel.body",
-  "RenderPipelines.GUI",
-  "EntityRendererProvider.Context.getModelSet()",
   "Pack.openMetadata()",
+  "Entity.dropBackpack()",
+  "Entity.readBackpackFromValueInput()",
+  "Entity.saveBackpackToValueOutput()",
+  "LivingEntity.dropBackpack()",
+  "LivingEntity.getBackpack()",
+  "LivingEntity.setBackpack()",
+  "Player.dropBackpack()",
   "ItemStack.hashStackList()",
   "ItemStack.listMatches()",
-  "ScheduledTickAccess.createTick()"
+  "ScheduledTickAccess.createTick()",
+  "BlockEntity.clearContent()",
+  "BlockEntity.getContainerSize()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "resource_backpacks-fabric-26.3-2.2.1.jar",
   "published": "2026-10-30"
  },
@@ -71,5 +62,5 @@
   "class": "partial",
   "why": "has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 22
+ "lacks": 13
 }

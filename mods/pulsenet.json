@@ -11,20 +11,15 @@
  "needs": [
   "an access widener",
   "Mixin: 4 points inside the game's methods",
-  "io.netty.channel.Channel",
-  "io.netty.channel.Channel.Unsafe",
-  "io.netty.channel.ChannelOutboundBuffer",
-  "io.netty.channel.EventLoop",
   "net.minecraft.util.EncoderCache.2",
-  "Packet.isTerminal()",
-  "Mth.createInsecureUUID()"
+  "Packet.isTerminal()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "pulsenet-1.1.0+26.2.jar",
   "published": "2026-09-16"
  },
@@ -56,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 7
+ "lacks": 2
 }

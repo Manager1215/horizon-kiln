@@ -10,7 +10,6 @@
  "description": "Add modified biome sources that can be configured.",
  "needs": [
   "an access widener",
-  "Climate.parameters()",
   "Climate.target()",
   "MultiNoiseBiomeSourceParameterList.CODEC",
   "DensitySampler.Bound.sampleVolume()"
@@ -20,7 +19,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "modifiedbiomesource-fabric-0.0.5+26.3.jar",
   "published": "2026-11-23"
  },
@@ -52,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 4
+ "lacks": 3
 }

@@ -9,16 +9,14 @@
  "author": "spicato-spicato",
  "description": "No more villager trade re-rolling.\nAllows players to choose the first villager trade offer from a per-profession fixed set of trades.",
  "needs": [
-  "Villager.setOffers()",
-  "MerchantMenu.broadcastFullState()",
-  "MerchantOffers.copy()"
+  "Villager.setOffers()"
  ],
- "roadmap": "Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "locked_villager_trades-1.0.5.jar",
   "published": "2026-10-29"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

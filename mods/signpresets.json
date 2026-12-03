@@ -10,20 +10,14 @@
  "description": "client side mod that allows you to save + load signs",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.LogoRenderer",
-  "net.minecraft.client.gui.screens.inventory.SignEditScreen",
-  "Toast.occcupiedSlotCount()",
-  "Toast.onFinishedRendering()",
-  "Toast.xPos()",
-  "Toast.yPos()",
-  "TitleScreen.<init>()"
+  "Toast.onFinishedRendering()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "signpresetsv2-1.0.0+26.3.jar",
   "published": "2026-10-23"
  },
@@ -56,5 +50,5 @@
   "class": "partial",
   "why": "runs threads of its own; has network channels"
  },
- "lacks": 7
+ "lacks": 1
 }

@@ -9,7 +9,7 @@
  "author": "ZAKHARYCH",
  "description": "Adds a Woodcutter block to craft stairs, slabs, fences, doors and other wooden items easily, just like a stonecutter!",
  "needs": [
-  "net.minecraft.client.gui.screens.inventory.StonecutterScreen",
+  "StonecutterScreen.<init>()",
   "RecipeBookCategories.STONECUTTER"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
@@ -17,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "the_woodcutter-1.5+mc26.3+.jar",
   "published": "2026-11-07"
  },

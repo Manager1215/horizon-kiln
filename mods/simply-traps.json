@@ -9,14 +9,18 @@
  "author": "talhakayaadam",
  "description": "Lightweight, vanilla-style mod with 7 unique traps",
  "needs": [
-  "Mixin: 1 point inside the game's methods"
+  "Mixin: 1 point inside the game's methods",
+  "SimpleWaterloggedBlock.box()",
+  "SimpleWaterloggedBlock.defaultBlockState()",
+  "SimpleWaterloggedBlock.registerDefaultState()",
+  "SimpleWaterloggedBlock.stateDefinition"
  ],
- "roadmap": "Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simply_traps-1.9-fabric-26.3.jar",
   "published": "2026-11-13"
  },
@@ -48,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 0
+ "lacks": 4
 }

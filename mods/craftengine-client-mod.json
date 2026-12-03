@@ -10,28 +10,18 @@
  "description": "An optional companion client mod for the CraftEngine plugin, designed to enhance the client-side experience",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.level.block.BonemealableBlock.Type",
-  "org.apache.logging.log4j.core.Filter",
-  "org.apache.logging.log4j.core.Filter.Result",
-  "org.apache.logging.log4j.core.LogEvent",
-  "org.apache.logging.log4j.core.Logger",
-  "org.apache.logging.log4j.core.filter.AbstractFilter",
-  "Gui.setOverlay()",
-  "CreativeModeTabs.getDefaultTab()",
   "Block.getEntityInsideCollisionShape()",
-  "Block.getInteractionShape()",
   "Block.getVisualShape()",
   "BonemealableBlock.getType()",
-  "BlockState.<init>()",
   "BlockState.getBlockSupportShape()",
   "BlockState.getEntityInsideCollisionShape()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "craft-engine-fabric-mod-26.9+mc26.3.jar",
   "published": "2026-09-18"
  },
@@ -64,5 +54,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 15
+ "lacks": 5
 }

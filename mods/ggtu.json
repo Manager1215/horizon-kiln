@@ -10,15 +10,8 @@
  "description": "Top pick for upscaling and frame generation with shaders! Boosts FPS even on low-end PCs.",
  "needs": [
   "Mixin: 5 points inside the game's methods",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
-  "com.mojang.renderpearl.api.device.SurfaceException",
-  "com.mojang.renderpearl.api.pipeline.BindGroupLayout.Builder",
-  "com.mojang.renderpearl.backend.opengl.GlSampler",
   "com.mojang.renderpearl.frontend.FrontendGpuSurface",
   "net.minecraft.client.gui.components.debug.DebugEntryFps",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup",
   "org.lwjgl.BufferUtils",
   "org.lwjgl.opengl.GL",
   "org.lwjgl.opengl.GL11",
@@ -34,30 +27,20 @@
   "org.lwjgl.opengl.GL33C",
   "org.lwjgl.opengl.GL45C",
   "org.lwjgl.opengl.GLCapabilities",
-  "org.lwjgl.sdl.SDLVideo",
   "org.lwjgl.sdl.SDL_DisplayMode",
   "org.lwjgl.system.JNI",
-  "org.lwjgl.system.MemoryStack",
   "org.lwjgl.system.MemoryUtil",
   "org.lwjgl.system.Platform",
   "org.lwjgl.system.windows.WindowsLibrary",
-  "Std140Builder.intoBuffer()",
-  "Std140Builder.putMat4f()",
-  "Std140Builder.putVec2()",
-  "Std140Builder.putVec4()",
-  "RenderTarget.resize()",
-  "RenderTarget.width",
-  "Window.isExclusiveFullscreen()",
-  "Window.isIconified()",
-  "RenderSystem.getCompiledPipeline()",
-  "and 20 more"
+  "SDLVideo.SDL_GetCurrentDisplayMode()",
+  "SDLVideo.SDL_GetPrimaryDisplay()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "NeoGGTU-1.2.3+mc26.3.jar",
   "published": "2026-11-21"
  },
@@ -92,5 +75,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 60
+ "lacks": 24
 }

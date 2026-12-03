@@ -9,18 +9,15 @@
  "author": "shdy",
  "description": "Recipe and item intelligence mod for Minecraft. Modern, maintained alternative to JEI, REI, EMI etc. - Search, browse, and understand every recipe, crafting path, and acquisition source in the game.",
  "needs": [
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
-  "ConfirmLinkScreen.confirmLinkNow()",
   "ServerRecipeBook.contains()",
-  "CraftingMenu.getInputGridSlots()",
   "GameRules.LIMITED_CRAFTING"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "atlas-fabric-0.3.1+26.3.jar",
   "published": "2026-11-26"
  },
@@ -52,5 +49,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 2
 }

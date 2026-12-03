@@ -9,14 +9,6 @@
  "author": "Daniel3032",
  "description": "Client-side physics: vanilla hanging signs swing when you walk into them.",
  "needs": [
-  "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
-  "net.minecraft.client.renderer.blockentity.state.SignRenderState",
-  "PoseStack.rotateAround()",
-  "OptionInstance.<init>()",
-  "OptionInstance.IntRange.<init>()",
-  "OptionsList.addBig()",
-  "OptionsList.addHeader()",
-  "OptionsList.addSmall()",
   "OptionsList.addSmall()",
   "WallHangingSignBlock.FACING"
  ],
@@ -25,7 +17,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "swinging-signs-1.1.0.jar",
   "published": "2026-10-16"
  },
@@ -58,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 10
+ "lacks": 2
 }

@@ -10,9 +10,6 @@
  "description": "Tweak underwater, lava fogs, disable status effect fogs (Blindness & Darkness), and remove Overworld, Nether, End environmental fogs as well as border fog. In short: no fog!",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.fog.FogData",
-  "OptionInstance.<init>()",
-  "OptionsList.addSmall()",
   "OptionsList.addSmall()",
   "FogEnvironment.isApplicable()"
  ],
@@ -21,7 +18,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fogbegone-1.2.0+26.3.jar",
   "published": "2026-09-15"
  },
@@ -54,5 +51,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 5
+ "lacks": 2
 }

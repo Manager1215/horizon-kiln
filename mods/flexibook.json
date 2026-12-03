@@ -9,22 +9,17 @@
  "author": "Coishi-C261",
  "description": "simplely create a custom book with a web editor. supported inject image, auto layout, custom background, register book by resourcespack, i18n, inject click link",
  "needs": [
-  "net.minecraft.client.gui.screens.LevelLoadingScreen",
-  "net.minecraft.client.gui.screens.ProgressScreen",
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
-  "RenderTarget.width",
-  "Minecraft.createWorldOpenFlows()",
+  "WorldOpenFlows.createFreshLevel()",
   "WorldDataConfiguration.DEFAULT",
   "WorldOptions.testWorldWithRandomSeed()",
-  "WorldPresets.createTestWorldDimensions()",
-  "LevelStorageSource.LevelStorageAccess.deleteLevel()"
+  "WorldPresets.createTestWorldDimensions()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "flexibook-1.0.1+26.3-fabric.jar",
   "published": "2026-11-27"
  },
@@ -57,5 +52,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 9
+ "lacks": 4
 }

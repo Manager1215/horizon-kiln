@@ -11,22 +11,16 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.world.entity.ai.goal.FollowMobGoal",
-  "net.minecraft.world.entity.ai.goal.MoveThroughVillageGoal",
   "net.minecraft.world.entity.ai.goal.OcelotAttackGoal",
   "net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal",
-  "net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal",
   "net.minecraft.world.entity.monster.Ghast.GhastShootFireballGoal",
   "ServerLevel.onReputationEvent()",
   "DamageSources.onFire()",
   "EntityTypeIds.AXOLOTL",
-  "EntityTypeIds.BAT",
   "EntityTypeIds.BEE",
-  "EntityTypeIds.CHICKEN",
   "EntityTypeIds.COD",
   "EntityTypeIds.GLOW_SQUID",
-  "EntityTypeIds.PIG",
   "EntityTypeIds.SALMON",
-  "EntityTypeIds.SHEEP",
   "EntityTypeIds.SQUID",
   "EntityTypeIds.TADPOLE",
   "EntityTypeIds.TROPICAL_FISH",
@@ -34,9 +28,8 @@
   "TransportItemsBetweenContainers.TransportItemTarget.tryCreatePossibleTarget()",
   "MemoryModuleType.VISITED_BLOCK_POSITIONS",
   "ReputationEventType.TRADE",
+  "AbstractVillager.stopTrading()",
   "Villager.isPanicking()",
-  "Villager.isTrading()",
-  "Level.shouldTickDeath()",
   "BaseContainerBlockEntity.isLocked()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
@@ -44,7 +37,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lazy-ai-1.7.2.jar",
   "published": "2026-11-01"
  },
@@ -77,5 +70,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 28
+ "lacks": 21
 }

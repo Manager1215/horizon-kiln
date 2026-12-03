@@ -10,21 +10,13 @@
  "description": "Store and interact with Sulfur Cubes inside cauldrons",
  "needs": [
   "net.minecraft.client.renderer.entity.TntRenderer",
-  "net.minecraft.client.renderer.entity.state.SulfurCubeRenderState",
-  "net.minecraft.world.entity.SulfurCubeArchetype",
-  "net.minecraft.world.entity.SulfurCubeArchetype.ContactDamage",
-  "net.minecraft.world.entity.SulfurCubeArchetype.ExplosionData",
-  "BlockEntityRenderer.extractRenderState()",
-  "EntityRenderDispatcher.extractEntity()",
-  "EntityRenderDispatcher.submit()",
+  "SulfurCubeRenderState.fuseRemainingTicks",
   "PrimedTnt.USED_PORTAL_DAMAGE_CALCULATOR",
   "PrimedTnt.getRandomShortFuse()",
   "SulfurCube.matchingArchetypes()",
-  "BucketItem.getEmptySuccessItem()",
   "TypedEntityData.codec()",
   "TypedEntityData.loadInto()",
   "Explosion.getDefaultDamageSource()",
-  "Block.column()",
   "GameEvent.PRIME_FUSE",
   "GameRules.TNT_EXPLODES"
  ],
@@ -33,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "cauldroncubes-fabric-26.3-1.0.01.jar",
   "published": "2026-09-16"
  },
@@ -66,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 10
 }

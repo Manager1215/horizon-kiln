@@ -10,19 +10,14 @@
  "description": "Key combinations for any keybind, a searchable Key Binds menu, and each mod's keybinds in its own settings.",
  "needs": [
   "an access widener",
-  "Mixin: 6 points inside the game's methods",
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "KeyBindsList.refreshEntries()",
-  "KeyBindsList.KeyEntry.<init>()",
-  "KeyBindsList.KeyEntry.refreshEntry()"
+  "Mixin: 6 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "keybindery-1.5.0+26.3.jar",
   "published": "2026-10-25"
  },
@@ -58,5 +53,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 5
+ "lacks": 0
 }

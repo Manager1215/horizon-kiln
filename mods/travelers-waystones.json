@@ -12,39 +12,23 @@
   "an access widener",
   "Mixin: 10 points inside the game's methods",
   "net.fabricmc.fabric.api.client.renderer.v1.model.ModelStateHelper",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.item.CompositeModel",
-  "net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags",
-  "RenderSystem.getDynamicUniforms()",
-  "PoseStack.rotate()",
   "ConventionalItemTags.NETHER_STARS",
-  "Minecraft.levelRenderer",
-  "LevelRenderer.isSectionCompiledAndVisible()",
-  "RenderPipelines.ITEM_TRANSLUCENT",
+  "DynamicGpuData.NO_OFFSET",
   "RenderPipelines.OIT_ITEM",
-  "BlockAndTintGetter.EMPTY",
-  "BlockModelRenderState.clear()",
   "BlockModelRenderState.renderType",
-  "BlockModelRenderState.setupMesh()",
-  "BlockModelRenderState.tintLayers()",
-  "BlockStateModel.createGeometryKey()",
-  "BlockStateModel.emitQuads()",
-  "BlockStateModel.hasMaterialFlag()",
-  "BlockStateModel.materialFlags()",
-  "BlockStateModel.particleMaterial()",
   "CuboidItemModelWrapper.validateAtlasUsage()",
-  "TextureTransform.createMatrix()",
   "FriendlyByteBuf.readVarIntArray()",
   "ServerPlayer.mayInteract()",
   "Inventory.contains()",
-  "Mirror.mirror()"
+  "SimpleWaterloggedBlock.defaultBlockState()",
+  "SimpleWaterloggedBlock.registerDefaultState()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "travelerswaystones-1.0.0-fabric-mc26.3.jar",
   "published": "2026-11-20"
  },
@@ -78,5 +62,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 27
+ "lacks": 11
 }

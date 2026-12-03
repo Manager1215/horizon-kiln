@@ -10,18 +10,15 @@
  "description": "This Mod makes your Schematic Placements look like real Blocks, it's perfect for fake Bases.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.WeatherEffectRenderer",
   "net.minecraft.client.renderer.state.level.WeatherRenderState",
-  "Minecraft.levelRenderer",
-  "CommandSuggestions.showSuggestions()",
-  "GameRenderer.mainCamera()"
+  "CommandSuggestions.showSuggestions()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "L4gLegend's Solid Schematic-1.0.14+mc26.3.jar",
   "published": "2026-11-16"
  },
@@ -55,5 +52,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 5
+ "lacks": 2
 }

@@ -9,32 +9,23 @@
  "author": "craisinlord",
  "description": "Faithful see-through Portal Guns from the Portal games for modern Minecraft",
  "needs": [
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
-  "net.minecraft.world.level.block.TintedGlassBlock",
-  "BufferBuilder.build()",
-  "PoseStack.Pose.pose()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "RenderTypes.entityTranslucentEmissive()",
-  "RenderTypes.lightning()",
-  "CameraRenderState.orientation",
-  "AbstractTexture.getSampler()",
-  "AbstractTexture.getTextureView()",
-  "EntityDataSerializers.FLOAT",
   "InsideBlockEffectApplier.NOOP",
-  "ThrowableItemProjectile.addAdditionalSaveData()",
-  "ThrowableItemProjectile.defineSynchedData()",
+  "ThrowableItemProjectile.applyEffectsFromBlocks()",
+  "Item.triggerAnim()",
   "ShapelessRecipe.MAP_CODEC",
-  "ShapelessRecipe.STREAM_CODEC",
+  "BlockEntity.portalGun$getFaceRecord()",
+  "BlockEntity.portalGun$loadFaceRecords()",
+  "BlockEntity.portalGun$putFaceRecord()",
+  "BlockEntity.portalGun$restoreMasterFaces()",
+  "BlockEntity.portalGun$saveFaceRecords()",
   "BlockState.entityInside()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "portal_gun-fabric-26.3-1.0.2.jar",
   "published": "2026-10-20"
  },
@@ -69,5 +60,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 10
 }

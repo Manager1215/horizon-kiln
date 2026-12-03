@@ -9,17 +9,14 @@
  "author": "fzzyhmstrs",
  "description": "Particle optimizations: Culling, rendering optimizations, configurable particle-type-specific spawn reduction, and potion particle disabling. Compatible with Sodium, improves performance over Sodium alone.",
  "needs": [
-  "Mixin: 11 points inside the game's methods",
-  "net.minecraft.client.particle.FireworkParticles.Starter",
-  "net.minecraft.client.particle.QuadParticleGroup",
-  "Frustum.isVisible()"
+  "Mixin: 11 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "particle_core-0.3.3+fix1+26.2.jar",
   "published": "2026-10-10"
  },
@@ -51,5 +48,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
- "lacks": 3
+ "lacks": 0
 }

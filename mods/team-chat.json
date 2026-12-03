@@ -9,15 +9,14 @@
  "author": "mobilelize",
  "description": "Team Chat lets you create and join teams and chat with your teammates in-game. It connects to the Team Chat server to keep everything synced. More features will be added over time.",
  "needs": [
-  "InputConstants.isKeyDown()",
-  "ChatComponent.addRecentChat()"
+  "InputConstants.isKeyDown()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "teamchatmod-26.2+0.6.1-beta.jar",
   "published": "2026-09-12"
  },
@@ -51,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own"
  },
- "lacks": 2
+ "lacks": 1
 }

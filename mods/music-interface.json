@@ -9,16 +9,14 @@
  "author": "LevelsFR",
  "description": "A modern in-game music player for Minecraft with playlists, favorites, album covers and full control over custom music libraries.",
  "needs": [
-  "net.minecraft.client.gui.components.PlayerFaceWidget",
-  "Channel.pause()",
-  "Channel.unpause()"
+  "net.minecraft.client.gui.components.PlayerFaceWidget"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "musicinterface-fabric-26.3-2.1.jar",
   "published": "2026-11-22"
  },
@@ -51,5 +49,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 3
+ "lacks": 1
 }

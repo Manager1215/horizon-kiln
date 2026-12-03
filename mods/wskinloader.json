@@ -10,45 +10,21 @@
  "description": "An offline skin patch for Minecraft that allows offline players to load custom skins and capes while maintaining compatibility with the official skin system for premium players./一个用于 Minecraft 的离线皮肤补丁，允许离线玩家加载自定义皮肤和披风，同时保持对正版玩家官方皮肤系统的兼容。",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.PlayerFaceExtractor",
-  "net.minecraft.client.model.HumanoidModel.ArmPose",
-  "NativeImage.copyFrom()",
-  "NativeImage.copyRect()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiGraphicsExtractor.entity()",
   "GlyphRenderTypes.createForColorTexture()",
   "SkullBlockRenderer.getPlayerSkinRenderType()",
-  "EntityRenderDispatcher.getRenderer()",
-  "ArmedEntityRenderState.leftArmPose",
   "ArmedEntityRenderState.leftHandItemStack",
-  "ArmedEntityRenderState.rightArmPose",
   "ArmedEntityRenderState.rightHandItemStack",
   "AvatarRenderState.arrowCount",
   "AvatarRenderState.parrotOnLeftShoulder",
   "AvatarRenderState.parrotOnRightShoulder",
-  "AvatarRenderState.stingerCount",
-  "EntityRenderState.boundingBoxHeight",
-  "EntityRenderState.nameTag",
-  "EntityRenderState.shadowPieces",
-  "HumanoidRenderState.chestEquipment",
-  "HumanoidRenderState.feetEquipment",
-  "HumanoidRenderState.headEquipment",
-  "HumanoidRenderState.isCrouching",
-  "HumanoidRenderState.isFallFlying",
-  "HumanoidRenderState.isPassenger",
-  "HumanoidRenderState.isUsingItem",
-  "HumanoidRenderState.isVisuallySwimming",
-  "HumanoidRenderState.legsEquipment",
-  "LivingEntityRenderState.boundingBoxHeight",
-  "LivingEntityRenderState.boundingBoxWidth",
-  "AbstractTexture.getTextureView()"
+  "AvatarRenderState.stingerCount"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "wskinloader-1.7.0.jar",
   "published": "2026-12-03"
  },
@@ -81,5 +57,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own"
  },
- "lacks": 32
+ "lacks": 8
 }

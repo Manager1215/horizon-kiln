@@ -12,7 +12,6 @@
   "Mixin: 29 points inside the game's methods",
   "net.minecraft.world.item.enchantment.providers.EnchantmentsByCost",
   "net.minecraft.world.item.enchantment.providers.EnchantmentsByCostWithDifficulty",
-  "ItemStackTemplate.is()",
   "EnchantmentHelper.getAvailableEnchantmentResults()",
   "EnchantmentHelper.hasAnyEnchantments()"
  ],
@@ -21,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "enchantmentdisabler-fabric-3.4.11+26.3.jar",
   "published": "2026-11-26"
  },
@@ -57,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; @modify-arg Kiln doesn't guard"
  },
- "lacks": 5
+ "lacks": 4
 }

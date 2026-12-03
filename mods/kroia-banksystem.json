@@ -10,32 +10,17 @@
  "description": "BankSystem is a Minecraft mod that brings money in to the game. Players can have a bankacount that can not only hold money but items too.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.client.gui.screens.AlertScreen",
-  "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen",
-  "net.minecraft.client.gui.screens.worldselection.WorldOpenFlows",
-  "net.minecraft.client.renderer.special.SpecialModelRenderers",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setNormal()",
-  "VertexConsumer.setOverlay()",
-  "Minecraft.createWorldOpenFlows()",
-  "ConfirmScreen.addButtons()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.isEmpty()",
-  "ItemStackRenderState.pickParticleMaterial()",
-  "SpriteContents.isTransparent()",
   "ByteBufCodecs.TRUSTED_COMPOUND_TAG",
-  "ServerPlayer.gameMode",
   "ResultContainer.awardUsedRecipes()",
   "Item.Properties.arch$tab()",
   "RecipeHolder.STREAM_CODEC"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "banksystem-fabric-26.3-2.2.1.jar",
   "published": "2026-11-25"
  },
@@ -69,5 +54,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 19
+ "lacks": 4
 }

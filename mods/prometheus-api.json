@@ -11,20 +11,19 @@
  "needs": [
   "an access widener",
   "Mixin: 12 points inside the game's methods",
-  "net.minecraft.client.particle.FlameParticle",
-  "net.minecraft.client.particle.FlameParticle.Provider",
   "net.minecraft.client.renderer.ScreenEffectRenderer",
   "net.minecraft.client.renderer.blockentity.CampfireRenderer",
-  "net.minecraft.client.renderer.feature.FlameFeatureRenderer",
-  "net.minecraft.client.renderer.feature.FlameFeatureRenderer.Submit",
   "ModelBakery.FIRE_0",
   "ModelBakery.FIRE_1",
   "Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE",
   "ServerLevel.canSpreadFireAround()",
   "DamageSources.campfire()",
   "DamageSources.onFire()",
+  "Entity.getFireType()",
   "LivingEntity.isInvertedHealAndHarm()",
   "FireBlock.AGE",
+  "TorchBlock.flameParticle",
+  "WallTorchBlock.flameParticle",
   "CampfireBlockEntity.cooldownTick()",
   "CampfireBlockEntity.particleTick()",
   "DimensionType.infiniburn()"
@@ -34,7 +33,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "prometheus-fabric-26.3-1.2.5.jar",
   "published": "2026-11-19"
  },
@@ -68,5 +67,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 17
+ "lacks": 16
 }

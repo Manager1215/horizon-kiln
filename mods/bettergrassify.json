@@ -9,10 +9,6 @@
  "author": "UltimatChamp",
  "description": "Gamers can finally touch grass!?\n\nOptiFine's Fancy and Fast better grass implemented on Fabric and NeoForge!",
  "needs": [
-  "net.minecraft.client.renderer.chunk.SectionCompiler.Results",
-  "OptionInstance.<init>()",
-  "OptionsList.addBig()",
-  "ModelBlockRenderer.forceOpaque()",
   "ModelBlockRenderer.tesselateBlock()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -20,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "BetterGrassify-1.8.8+fabric.26.3.jar",
   "published": "2026-09-16"
  },
@@ -37,5 +33,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 1
 }

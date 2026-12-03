@@ -9,14 +9,19 @@
  "author": "NotTouchedGrass",
  "description": "Adds storages, which are your inventory",
  "needs": [
-  "AbstractContainerScreen.containerTick()"
+  "MenuProvider.getBlockPos()",
+  "MenuProvider.getBlockState()",
+  "MenuProvider.getLevel()",
+  "MenuProvider.level",
+  "MenuProvider.remove",
+  "MenuProvider.worldPosition"
  ],
- "roadmap": "Machines (0.4)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "inventorystorages-fabric-26.3-1.0.3.jar",
   "published": "2026-10-08"
  },
@@ -48,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 6
 }

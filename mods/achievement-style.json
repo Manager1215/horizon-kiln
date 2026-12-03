@@ -10,11 +10,11 @@
  "description": "This mod redesigns the look of achievements!",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (35 classes, 55 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (35 classes, 55 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "achievementstyle-1.4.5.jar",
   "published": "2026-09-19"
  },

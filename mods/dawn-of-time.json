@@ -10,31 +10,30 @@
  "description": "Adds more than 400 new blocks to easily construct beautiful buildings from all around the world.(Japanese, German, French, Roman, etc.).",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.TabInfo",
-  "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory",
-  "net.minecraft.world.item.SnowballItem",
-  "net.minecraft.world.item.SplashPotionItem",
   "AbstractFurnaceScreen.<init>()",
-  "CreativeModeInventoryScreen.ItemPickerMenu.items",
-  "CreativeModeInventoryScreen.ItemPickerMenu.scrollTo()",
-  "BlockEntityRenderer.extractRenderState()",
-  "ItemStackRenderState.clear()",
-  "ItemStackRenderState.isEmpty()",
   "AbstractFurnaceMenu.<init>()",
-  "RecipeBookCategories.FURNACE_BLOCKS",
-  "RecipeBookCategories.FURNACE_FOOD",
-  "RecipeBookCategories.FURNACE_MISC",
-  "RecipePropertySet.FURNACE_INPUT",
-  "AbstractFurnaceBlock.isPathfindable()",
-  "Block.isPathfindable()",
-  "Mirror.mirror()"
+  "EntityBlock.defaultBlockState()",
+  "EntityBlock.playerWillDestroy()",
+  "EntityBlock.registerDefaultState()",
+  "EntityBlock.rotate()",
+  "SimpleWaterloggedBlock.asItem()",
+  "SimpleWaterloggedBlock.defaultBlockState()",
+  "SimpleWaterloggedBlock.entityInside()",
+  "SimpleWaterloggedBlock.mirror()",
+  "SimpleWaterloggedBlock.neighborChanged()",
+  "SimpleWaterloggedBlock.playerWillDestroy()",
+  "SimpleWaterloggedBlock.randomTick()",
+  "SimpleWaterloggedBlock.registerDefaultState()",
+  "SimpleWaterloggedBlock.rotate()",
+  "SimpleWaterloggedBlock.soundType",
+  "SimpleWaterloggedBlock.useWithoutItem()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Dawn Of Time-fabric-26.3-1.11.0.jar",
   "published": "2026-10-20"
  },
@@ -67,5 +66,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 18
+ "lacks": 17
 }

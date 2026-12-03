@@ -11,9 +11,6 @@
  "needs": [
   "an access widener",
   "MinecraftServer.getRespawnData()",
-  "TickTask.getTick()",
-  "LivingEntity.getExperienceReward()",
-  "LivingEntity.getLastHurtByPlayer()",
   "LivingEntity.shouldDropExperience()",
   "LivingEntity.wasExperienceConsumed()",
   "Inventory.removeFromSelected()",
@@ -25,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "relics_artifacts-fabric-1.0.6+mc26.3.jar",
   "published": "2026-10-03"
  },
@@ -58,5 +55,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 9
+ "lacks": 6
 }

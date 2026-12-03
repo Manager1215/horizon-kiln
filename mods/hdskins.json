@@ -2,32 +2,19 @@
  "id": "hdskins",
  "name": "HDSkins",
  "version": "2.0.1+26.3",
- "status": "planned",
- "statusLabel": "Planned",
- "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/hdskins",
  "author": "Lvkas_",
  "description": "Wear a high resolution HD skin up to 2048x2048 instead of 64x64 and see the HD skins of other players on any server. Client side only, no server plugin needed.",
- "needs": [
-  "net.minecraft.client.gui.components.SpriteIconButton",
-  "net.minecraft.client.gui.components.SpriteIconButton.Builder",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "OptionsList.addSmall()",
-  "ConfirmLinkScreen.confirmLink()",
-  "AvatarRenderState.getData()",
-  "AvatarRenderState.nameTag",
-  "AvatarRenderState.nameTagAttachment",
-  "AvatarRenderState.scoreText",
-  "AvatarRenderState.setData()",
-  "AvatarRenderState.showExtraEars",
-  "EntityRenderState.isDiscrete"
- ],
- "roadmap": "Minecraft's libraries and client API (0.2)",
- "evidence": "Not run: Java did not start.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (96 classes, 189 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "hdskins-fabric-2.0.1+26.3.jar",
   "published": "2026-11-28"
  },
@@ -60,5 +47,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 12
+ "lacks": 0
 }

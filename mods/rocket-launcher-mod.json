@@ -9,22 +9,14 @@
  "author": "rcatlab",
  "description": "Adds a rocket launcher that fires unguided rockets. The explosion is stronger than TNT and breaks blocks.",
  "needs": [
-  "net.minecraft.client.renderer.entity.state.ThrownItemRenderState",
-  "PoseStack.mulPose()",
-  "Frustum.isVisible()",
-  "EntityRenderer.shouldRender()",
-  "EntityRendererProvider.Context.getItemModelResolver()",
-  "ItemModelResolver.updateForNonLiving()",
-  "Direction.getUnitVec3()",
-  "ServerLevel.sendParticles()",
-  "Projectile.addAdditionalSaveData()"
+  "ThrownItemRenderState.item"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Minecraft's libraries and client API (0.2)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "rocket-launcher-2.0.0+mc26.1-26.3-fabric.jar",
   "published": "2026-11-07"
  },
@@ -57,5 +49,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 9
+ "lacks": 1
 }

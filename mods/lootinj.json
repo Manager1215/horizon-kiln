@@ -10,9 +10,8 @@
  "description": "Simple data-driven loot table modification library",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder",
+  "FabricLootTableBuilder.copyOf()",
   "ExtraCodecs.compactListCodec()",
-  "LootPool.CODEC",
   "LootPool.Builder.add()",
   "LootItemFunctions.CODEC"
  ],
@@ -21,7 +20,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "lootinj-1.0.5+mc26.3.jar",
   "published": "2026-11-06"
  },
@@ -53,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 5
+ "lacks": 4
 }

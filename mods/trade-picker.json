@@ -10,23 +10,12 @@
  "description": "Skip the RNG of breaking lecterns. Directly select exact vanilla villager trades (like Mending) from a GUI picker every time they level up. Get the lowest base prices instantly without trade cycling.",
  "needs": [
   "ServerPlayer.isWithinEntityInteractionRange()",
-  "EnchantmentTags.ON_TRADED_EQUIPMENT",
-  "Villager.openTradingScreen()",
   "Villager.setOffers()",
-  "Villager.setVillagerXp()",
-  "VillagerData.canLevelUp()",
-  "VillagerData.getMaxXpPerLevel()",
-  "VillagerData.withLevel()",
   "VillagerProfession.getTrades()",
   "EnchantmentHelper.enchantItem()",
   "EnchantmentHelper.getAvailableEnchantmentResults()",
-  "MerchantOffer.CODEC",
   "MerchantOffer.STREAM_CODEC",
-  "MerchantOffer.getMaxUses()",
-  "MerchantOffer.getPriceMultiplier()",
-  "MerchantOffer.getXp()",
   "MerchantOffer.resetSpecialPriceDiff()",
-  "LootContext.Builder.withOptionalRandomSource()",
   "LootContextParamSets.VILLAGER_TRADE",
   "LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED"
  ],
@@ -35,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tradeoptimizer-fabric-1.7.2.jar",
   "published": "2026-10-11"
  },
@@ -69,5 +58,5 @@
   "class": "partial",
   "why": "has network channels"
  },
- "lacks": 20
+ "lacks": 9
 }

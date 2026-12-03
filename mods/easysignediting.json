@@ -11,10 +11,6 @@
  "needs": [
   "Mixin: 1 point inside the game's methods",
   "net.minecraft.client.gui.font.TextFieldHelper.CursorStep",
-  "Font.bidirectionalShaping()",
-  "GuiGraphicsExtractor.textHighlight()",
-  "TextFieldHelper.getClipboardContents()",
-  "TextFieldHelper.getCursorPos()",
   "TextFieldHelper.getSelectionPos()",
   "TextFieldHelper.moveBy()",
   "TextFieldHelper.setClipboardContents()",
@@ -26,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "easysignediting-1.0.1-fabric-mc26.3.jar",
   "published": "2026-11-06"
  },
@@ -57,5 +53,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 10
+ "lacks": 6
 }

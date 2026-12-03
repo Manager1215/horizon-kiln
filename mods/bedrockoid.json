@@ -10,12 +10,10 @@
  "description": "Bedrock Edition's exclusive features for Java Edition!",
  "needs": [
   "Mixin: 10 points inside the game's methods",
-  "net.minecraft.world.level.block.FrostedIceBlock",
   "ServerLevel.shouldTickBlocksAt()",
   "Shulker.setComponent()",
   "MinecartTNT.isPrimed()",
   "MinecartTNT.primeFuse()",
-  "Compostable.<init>()",
   "TntBlock.prime()",
   "GameRules.LAVA_SOURCE_CONVERSION"
  ],
@@ -24,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "bedrockoid-0.2.jar",
   "published": "2026-11-24"
  },
@@ -58,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 8
+ "lacks": 6
 }

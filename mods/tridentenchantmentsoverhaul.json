@@ -10,23 +10,18 @@
  "description": "Some improvements to trident enchantments",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup",
-  "SoundEvents.TRIDENT_THROW",
   "DamageSources.trident()",
   "Inventory.removeItem()",
-  "ThrownTrident.pickup",
-  "ThrownTrident.shootFromRotation()",
-  "EnchantmentEffectComponents.TRIDENT_SOUND",
-  "EnchantmentHelper.doPostAttackEffectsWithItemSourceOnBreak()",
-  "EnchantmentHelper.modifyDamage()",
-  "EnchantmentHelper.pickHighestLevel()"
+  "AbstractArrow.doKnockback()",
+  "AbstractArrow.doPostHurtEffects()",
+  "EnchantmentHelper.doPostAttackEffectsWithItemSourceOnBreak()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "tridentenchantmentsoverhaul-fabric-26.3-1.0.jar",
   "published": "2026-11-16"
  },
@@ -58,5 +53,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 10
+ "lacks": 5
 }

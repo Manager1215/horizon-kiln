@@ -10,21 +10,14 @@
  "description": "A simple lightweight Fabric mod that brings the sky rendering closer to Notch's original vision.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.LevelTargetBundle",
-  "net.minecraft.client.renderer.SkyRenderer",
-  "net.minecraft.client.renderer.fog.FogData",
-  "net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment",
-  "net.minecraft.client.renderer.state.level.SkyRenderState",
-  "Minecraft.getShaderManager()",
-  "PostChain.process()",
-  "ShaderManager.getPostChain()"
+  "SkyRenderState.starBrightness"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "alphastic-skies-1.0.1.jar",
   "published": "2026-10-16"
  },
@@ -57,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 1
 }

@@ -10,14 +10,15 @@
  "description": "A Minecraft mod that adds quality-of-life tools for Creative-mode builders.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "Window.getAppropriateLineWidth()"
+  "AttackBlockCallback.getPartialTick()",
+  "AttackBlockCallback.pressTime"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "LotTweaks-mc26.3-fabric-2.4.6.jar",
   "published": "2026-10-26"
  },
@@ -50,5 +51,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; has network channels"
  },
- "lacks": 1
+ "lacks": 2
 }

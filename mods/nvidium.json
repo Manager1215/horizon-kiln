@@ -11,11 +11,6 @@
  "needs": [
   "an access widener",
   "Mixin: 4 points inside the game's methods",
-  "com.mojang.renderpearl.api.vertex.VertexFormat.Builder",
-  "com.mojang.renderpearl.backend.opengl.GlConst",
-  "com.mojang.renderpearl.backend.opengl.GlSampler",
-  "com.mojang.renderpearl.util.TextureViewAndSampler",
-  "net.minecraft.client.renderer.ShaderDefines.Builder",
   "org.lwjgl.opengl.ARBDirectStateAccess",
   "org.lwjgl.opengl.ARBSparseBuffer",
   "org.lwjgl.opengl.GL",
@@ -44,21 +39,14 @@
   "org.lwjgl.opengl.NVUniformBufferUnifiedMemory",
   "org.lwjgl.opengl.NVVertexBufferUnifiedMemory",
   "org.lwjgl.opengl.NVXGPUMemoryInfo",
-  "org.lwjgl.system.MemoryUtil",
-  "SamplerCache.getClampToEdge()",
-  "VertexFormat.builder()",
-  "VertexFormat.getVertexSize()",
-  "GlStateManager._activeTexture()",
-  "GlStateManager._bindTexture()",
-  "GlStateManager._blendEquationSeparate()",
-  "and 18 more"
+  "org.lwjgl.system.MemoryUtil"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "nvidium-0.4.4-beta8-26.3.jar",
   "published": "2026-11-22"
  },
@@ -81,5 +69,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 58
+ "lacks": 29
 }

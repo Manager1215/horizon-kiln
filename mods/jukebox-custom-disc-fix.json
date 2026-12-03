@@ -10,15 +10,14 @@
  "description": "This mod fixes bug MC-260346, which causes custom music discs, when played in a jukebox, to be cut off when the vanilla disc would normally end.",
  "needs": [
   "Mixin: 2 points inside the game's methods",
-  "net.minecraft.client.renderer.LevelEventHandler",
-  "net.minecraft.world.item.JukeboxSongPlayer"
+  "net.minecraft.client.renderer.LevelEventHandler"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jukeboxcustomdiscfix-fabric-0.2.0-26.3.jar",
   "published": "2026-09-16"
  },
@@ -38,5 +37,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 2
+ "lacks": 1
 }

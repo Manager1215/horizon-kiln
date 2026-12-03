@@ -11,24 +11,14 @@
  "needs": [
   "an access widener",
   "Mixin: 5 points inside the game's methods",
-  "net.minecraft.client.gui.components.ScrollableLayout",
-  "net.minecraft.client.gui.screens.worldselection.SwitchGrid.Builder",
-  "net.minecraft.client.gui.screens.worldselection.SwitchGrid.SwitchBuilder",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationContext",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationContext.DimensionsUpdater",
-  "net.minecraft.client.gui.screens.worldselection.WorldCreationUiState",
   "net.minecraft.world.level.chunk.ChunkGenerators",
   "net.minecraft.world.level.chunk.status.ChunkStatusTasks",
-  "FabricRegistryBuilder.create()",
-  "CycleButton.Builder.withTooltip()",
-  "CreateWorldScreen.getUiState()",
-  "SwitchGrid.builder()",
-  "SwitchGrid.layout()",
   "SwitchGrid.refreshStates()",
+  "WorldCreationUiState.onChanged()",
   "BlockItemIds.BEDROCK",
-  "ChunkPos.getChessboardDistance()",
+  "CollisionGetter.getBlockCollisionsFromContext()",
+  "Level.LEVEL_STEM",
   "Level.getBlockCollisionsFromContext()",
-  "BuiltinStructures.STRONGHOLD",
   "StructurePieceType.STRONGHOLD_PORTAL_ROOM"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -36,7 +26,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mazeworld-26.3-1.5.2.jar",
   "published": "2026-09-16"
  },
@@ -68,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 19
+ "lacks": 9
 }

@@ -9,15 +9,14 @@
  "author": "pajic",
  "description": "Change and uncap stack sizes for any item, with sensible defaults",
  "needs": [
-  "Mixin: 15 points inside the game's methods",
-  "net.minecraft.world.item.MinecartItem"
+  "Mixin: 15 points inside the game's methods"
  ],
- "roadmap": "Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "sensible_stackables-fabric-3.1.2+26.3.jar",
   "published": "2026-10-24"
  },
@@ -51,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; has network channels; data pack files (recipes, loot, tags) stay"
  },
- "lacks": 1
+ "lacks": 0
 }

@@ -10,20 +10,14 @@
  "description": "A Fabric/(Neo)Forge mod that adds simple(r) keybinds to Minecraft.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.components.debug.DebugEntryCategory",
-  "net.minecraft.client.renderer.fog.FogData",
-  "Window.calculateScale()",
-  "Minecraft.levelExtractor",
-  "Options.debugGuiScale()",
-  "ChatComponent.clearMessages()",
-  "LevelExtractor.allChanged()"
+  "Options.debugGuiScale()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "simplekeybinds-1.4.9_fabric-mc26.3.jar",
   "published": "2026-10-25"
  },
@@ -58,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 7
+ "lacks": 1
 }

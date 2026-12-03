@@ -10,47 +10,19 @@
  "description": "Continue playing with your container's GUI in-world for easy access!",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "com.mojang.blaze3d.pipeline.TextureTarget",
   "net.minecraft.client.gui.render.pip.GuiBannerResultRenderer",
   "net.minecraft.client.gui.render.pip.GuiBookModelRenderer",
   "net.minecraft.client.gui.render.pip.GuiEntityRenderer",
   "net.minecraft.client.gui.render.pip.GuiProfilerChartRenderer",
   "net.minecraft.client.gui.render.pip.GuiSkinRenderer",
-  "net.minecraft.client.renderer.DynamicGpuData",
-  "net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo",
-  "net.minecraft.client.renderer.fog.FogRenderer.FogMode",
-  "net.minecraft.client.renderer.state.gui.GuiItemRenderState",
-  "net.minecraft.client.renderer.state.gui.GuiRenderState.TraverseRange",
-  "ProjectionType.vertexSorting()",
-  "RenderTarget.width",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "RenderSystem.getProjectionMatrixBuffer()",
-  "RenderSystem.getProjectionType()",
-  "RenderSystem.setShaderFog()",
-  "SamplerCache.getSampler()",
-  "GpuBuffer.slice()",
-  "Minecraft.getEntityRenderDispatcher()",
-  "GuiRenderer.endFrame()",
-  "GuiRenderer.render()",
-  "GameRenderer.featureRenderDispatcher()",
-  "GameRenderer.mainCamera()",
-  "StagedVertexBuffer.appendDraw()",
-  "StagedVertexBuffer.endFrame()",
-  "StagedVertexBuffer.getExecuteInfo()",
-  "StagedVertexBuffer.getVertexBuilder()",
-  "StagedVertexBuffer.upload()",
-  "FogRenderer.getBuffer()",
-  "GuiRenderState.forEachElement()",
-  "GuiRenderState.forEachItem()",
-  "GuiRenderState.forEachText()"
+  "GuiRenderer.endFrame()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "jons_anchored_inventories-0.4.0-26.3.jar",
   "published": "2026-10-05"
  },
@@ -71,5 +43,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes"
  },
- "lacks": 34
+ "lacks": 6
 }

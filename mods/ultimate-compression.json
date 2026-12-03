@@ -9,18 +9,15 @@
  "author": "VoidCallerZ",
  "description": "Getting tired of the constant chest monsters and overflowing storage systems? Ultimate Compression is a mod created to reduce storage requirements by compressing almost all vanilla Minecraft blocks & items! The mod also includes custom tools and armor created with the compressed variants of ingots and their respective ores, with increased durability and effects.",
  "needs": [
-  "BiomeColors.getAverageFoliageColor()",
   "SoundEvents.ARMOR_EQUIP_COPPER",
-  "BlockTags.INCORRECT_FOR_COPPER_TOOL",
-  "BlockTags.INCORRECT_FOR_GOLD_TOOL",
   "SoundType.RESIN"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "roadmap": "Code next to data (0.3)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ultimatecompression-26.3-3.5.0_fabric.jar",
   "published": "2026-09-15"
  },
@@ -53,5 +50,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 5
+ "lacks": 2
 }

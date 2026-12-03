@@ -13,10 +13,7 @@
   "net.minecraft.client.gui.font.FontManager.BuilderId",
   "net.minecraft.client.gui.font.glyphs.SpecialGlyphs",
   "net.minecraft.client.gui.font.providers.BitmapProvider.Definition",
-  "net.minecraft.client.gui.font.providers.GlyphProviderDefinition",
-  "net.minecraft.client.gui.font.providers.GlyphProviderDefinition.Loader",
   "net.minecraft.nbt.TextComponentTagVisitor",
-  "GlyphProvider.getGlyph()",
   "FontDescription.DEFAULT",
   "ClientboundContainerClosePacket.getContainerId()",
   "ClientboundContainerSetDataPacket.getContainerId()",
@@ -30,7 +27,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mc-traffic-control-1.4.0.jar",
   "published": "2026-10-20"
  },
@@ -64,5 +61,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 14
+ "lacks": 11
 }

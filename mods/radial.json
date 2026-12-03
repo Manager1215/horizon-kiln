@@ -10,18 +10,9 @@
  "description": "A simple and opinionated Minecraft radial menu mod that works flawlessly out of the box.",
  "needs": [
   "an access widener",
-  "net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen",
-  "net.minecraft.client.gui.screens.options.ChatOptionsScreen",
-  "net.minecraft.client.gui.screens.options.MouseSettingsScreen",
-  "net.minecraft.client.gui.screens.options.OnlineOptionsScreen",
-  "net.minecraft.client.gui.screens.options.SkinCustomizationScreen",
-  "net.minecraft.client.gui.screens.options.SoundOptionsScreen",
-  "net.minecraft.client.gui.screens.options.VideoSettingsScreen",
-  "net.minecraft.client.gui.screens.options.controls.ControlsScreen",
-  "org.lwjgl.sdl.SDLKeyboard",
   "KeyboardHandler.handleDebugKeys()",
   "Screenshot.grab()",
-  "GuiGraphicsExtractor.setTooltipForNextFrame()",
+  "SDLKeyboard.SDL_GetKeyFromScancode()",
   "SDLMouse.SDL_HideCursor()",
   "SDLMouse.SDL_ShowCursor()",
   "SDLMouse.SDL_WarpMouseInWindow()"
@@ -31,7 +22,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "radial-3.2.2+26.3.jar",
   "published": "2026-10-05"
  },
@@ -64,5 +55,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 15
+ "lacks": 6
 }

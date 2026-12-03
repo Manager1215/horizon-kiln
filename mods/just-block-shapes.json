@@ -10,15 +10,14 @@
  "description": "Completes the vanilla building palette with 365+ missing block shape variants.",
  "needs": [
   "an access widener",
-  "PackMetadataSection.CLIENT_TYPE",
-  "InclusiveRange.<init>()"
+  "PackMetadataSection.CLIENT_TYPE"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "justblockshapes-0.5.0+26.3-fabric.jar",
   "published": "2026-12-02"
  },
@@ -52,5 +51,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 2
+ "lacks": 1
 }

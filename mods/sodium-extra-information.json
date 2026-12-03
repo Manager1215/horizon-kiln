@@ -9,7 +9,6 @@
  "author": "anvian",
  "description": "A Sodium Extra addon that adds more in-game information.",
  "needs": [
-  "Minecraft.levelRenderer",
   "LevelRenderState.lastEntityRenderStateCount"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2)",
@@ -17,7 +16,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "SodiumExtraInformation-fabric-2.9.1.jar",
   "published": "2026-10-05"
  },
@@ -51,5 +50,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 2
+ "lacks": 1
 }

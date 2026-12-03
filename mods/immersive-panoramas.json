@@ -10,36 +10,14 @@
  "description": "Replaces the static vanilla main menu with a panoramic view of your actual in-game locations.",
  "needs": [
   "Mixin: 6 points inside the game's methods",
-  "net.minecraft.client.gui.screens.ProgressScreen",
   "net.minecraft.client.renderer.CubeMap",
-  "net.minecraft.client.renderer.DynamicGpuData",
   "net.minecraft.client.renderer.Panorama",
   "net.minecraft.client.renderer.state.gui.PanoramaRenderState",
-  "RenderTarget.width",
-  "NativeImage.copyRect()",
-  "NativeImage.getPixelBytes()",
-  "Window.setHeight()",
-  "Window.setWidth()",
-  "RenderSystem.getCompiledPipeline()",
-  "RenderSystem.getDynamicUniforms()",
-  "SamplerCache.getClampToEdge()",
-  "GpuBuffer.slice()",
-  "GpuBufferSlice.slice()",
-  "TransientMemory.uploadStaging()",
-  "CommandEncoder.createRenderPass()",
-  "Minecraft.levelExtractor",
-  "GameRenderer.extract()",
-  "GameRenderer.mainCamera()",
   "GameRenderer.panorama()",
-  "GameRenderer.renderLevel()",
   "GameRenderer.resize()",
   "GameRenderer.setRenderBlockOutline()",
-  "GameRenderer.update()",
   "RenderPipelines.TRACY_BLIT",
-  "EntityRenderState.shadowPieces",
   "LevelExtractor.collectPerFrameMainThreadGizmos()",
-  "GameRenderState.guiRenderState",
-  "GameRenderState.shouldRenderLevel",
   "GuiRenderState.panoramaRenderState"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
@@ -47,7 +25,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "immersivepanoramas-fabric-1.1-26.3.jar",
   "published": "2026-11-20"
  },
@@ -78,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes"
  },
- "lacks": 31
+ "lacks": 9
 }

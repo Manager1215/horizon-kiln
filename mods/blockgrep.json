@@ -2,19 +2,19 @@
  "id": "blockgrep",
  "name": "Block Grep",
  "version": "26.0.1-fabric",
- "status": "works",
- "statusLabel": "Works",
- "statusMeaning": "Tried in the game with Kiln.",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/blockgrep",
  "author": "_gid",
  "description": "Highlights every occurrence of a block pattern near you.",
  "needs": [],
  "roadmap": "",
- "evidence": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (76 classes, 191 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "blockgrep-fabric-26.0.1.jar",
   "published": "2026-09-20"
  },
@@ -47,14 +47,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 0,
- "works": "Client-side search for block patterns near you: /blockgrep pattern <spec> adds one, the mod scans the loaded chunks and outlines every match; /blockgrep status reports the match count.",
- "note": "Not yet: Its pattern screen doesn't open under Kiln, its two keys have no default, and the outlines in the world aren't checked here.",
- "checked": {
-  "kiln": "0.4.6",
-  "commit": "f0aef231b0dbb0ca77ccf2470ac6875586f83377",
-  "date": "2026-11-16",
-  "horizon": "Nightly 2026-11-04 · 3fb4c31",
-  "by": "kiln/proof.py on the Linux PC"
- }
+ "lacks": 0
 }

@@ -9,18 +9,14 @@
  "author": "Traben",
  "description": "A mod allowing the exploration & exporting of all the resources & packs available to Minecraft, as it sees them.",
  "needs": [
-  "Mixin: 4 points inside the game's methods",
-  "net.minecraft.client.gui.components.MultiLineLabel",
-  "NativeImage.copyFrom()",
-  "NativeImage.writeToFile()",
-  "ToastManager.clear()"
+  "Mixin: 4 points inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "resource_explorer_fabric_26.3-1.4.jar",
   "published": "2026-12-02"
  },
@@ -51,5 +47,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 4
+ "lacks": 0
 }

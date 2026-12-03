@@ -9,25 +9,14 @@
  "author": "lalis.jan",
  "description": "Shared core library for AdvancedLootInfo (ALI) and AdvancedWorldgenInfo (AWI)",
  "needs": [
-  "an access widener",
-  "com.mojang.math.Divisor",
-  "net.minecraft.util.valueproviders.ClampedInt",
-  "net.minecraft.util.valueproviders.ClampedNormalFloat",
-  "net.minecraft.util.valueproviders.TrapezoidInt",
-  "BuiltInRegistries.FLOAT_PROVIDER_TYPE",
-  "BuiltInRegistries.INT_PROVIDER_TYPE",
-  "FriendlyByteBuf.readNullable()",
-  "FriendlyByteBuf.writeNullable()",
-  "WeightedListInt.distribution",
-  "MobSpawnSettings.getMobSpawnCost()",
-  "MobSpawnSettings.getMobsToSpawn()"
+  "an access widener"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "AdvancedCoreInfo-fabric-26.3-1.6.0.jar",
   "published": "2026-11-25"
  },
@@ -51,5 +40,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 11
+ "lacks": 0
 }

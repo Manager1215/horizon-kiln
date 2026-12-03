@@ -18,7 +18,6 @@
   "com.mojang.authlib.exceptions.UserBannedException",
   "com.mojang.authlib.minecraft.client.ObjectMapper",
   "com.mojang.authlib.services.MinecraftServicesKeyInfo",
-  "com.mojang.authlib.services.MinecraftServicesSessionService",
   "com.mojang.authlib.services.MinecraftServicesUserApiService",
   "com.mojang.authlib.services.response.MinecraftProfilePropertiesResponse",
   "com.mojang.authlib.services.response.ProfileSearchResultsResponse",
@@ -26,8 +25,6 @@
   "com.mojang.util.ByteBufferTypeAdapter",
   "net.minecraft.client.PresenceSharing",
   "net.minecraft.client.gui.screens.ConnectScreen.1",
-  "net.minecraft.client.gui.screens.options.OnlineOptionsScreen",
-  "net.minecraft.client.gui.screens.social.PlayerSocialManager",
   "net.minecraft.client.multiplayer.AccountProfileKeyPairManager",
   "net.minecraft.client.multiplayer.resolver.AddressCheck",
   "net.minecraft.server.players.ProfileResolver.Cached",
@@ -37,28 +34,24 @@
   "MinecraftServicesDiscoveryService.getProxy()",
   "MinecraftServicesDiscoveryService.getServicesKeySet()",
   "UndashedUuid.toString()",
-  "Minecraft.getPlayerSocialManager()",
   "Minecraft.isFriendOnlyRestricted()",
   "Options.allowServerListing()",
   "Options.darkMojangStudiosBackground()",
   "Options.sharePresence()",
   "Options.telemetryOptInExtra()",
-  "Gui.setOverlay()",
-  "ChatComponent.addServerSystemMessage()",
-  "CycleButton.Builder.withTooltip()",
-  "OptionsList.addSmall()",
   "OptionsList.screen",
   "OptionsList.Entry.<init>()",
-  "ClientConfigurationPacketListenerImpl.send()",
+  "OnlineOptionsScreen.applyFriendSettings()",
   "ChatAbilities.canReceiveSystemMessages()",
-  "and 2 more"
+  "NameAndId.<init>()",
+  "NameAndId.createOffline()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "authback-1.9.2.jar",
   "published": "2026-11-18"
  },
@@ -88,5 +81,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 42
+ "lacks": 34
 }

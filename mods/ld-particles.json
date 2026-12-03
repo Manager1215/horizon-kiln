@@ -10,17 +10,14 @@
  "description": "Nearby particle opacity controller",
  "needs": [
   "an access widener",
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.particle.QuadParticleGroup",
-  "GameRenderer.mainCamera()",
-  "RenderPipelines.TRANSLUCENT_PARTICLE"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "ld-particles-26.3-1.0.0.jar",
   "published": "2026-11-20"
  },
@@ -53,5 +50,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes"
  },
- "lacks": 3
+ "lacks": 0
 }

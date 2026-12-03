@@ -10,10 +10,6 @@
  "description": "Reload dialogs added in Minecraft 1.21.6 without restarting server,",
  "needs": [
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.server.dialog.NoticeDialog",
-  "net.minecraft.server.dialog.body.PlainMessage",
-  "LayeredRegistryAccess.getAccessForLoading()",
-  "FileToIdConverter.registry()",
   "Dialog.DIRECT_CODEC",
   "TagLoader.build()",
   "TagLoader.load()",
@@ -24,7 +20,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "unobfuscated.jar",
   "published": "2026-09-29"
  },
@@ -43,5 +39,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 8
+ "lacks": 4
 }

@@ -9,15 +9,15 @@
  "author": "TeaJ4y",
  "description": "This client-side mod displays the statistics (health, speed, jump height) of horses in their inventory.",
  "needs": [
-  "net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen",
-  "net.minecraft.client.gui.screens.inventory.HorseInventoryScreen"
+  "AbstractMountInventoryScreen.<init>()",
+  "AbstractMountInventoryScreen.mount"
  ],
  "roadmap": "Machines (0.4)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "horse-stats-vanilla-fabric-4.8.0+26.3.jar",
   "published": "2026-10-21"
  },

@@ -11,15 +11,10 @@
  "needs": [
   "an access widener",
   "Mixin: 3 points inside the game's methods",
-  "net.minecraft.world.entity.ai.behavior.GiveGiftToHero",
-  "PackResources.getMetadataSection()",
-  "PackResources.getRootResource()",
-  "PackResources.location()",
   "VillagerData.withType()",
   "MapDecorations.EMPTY",
   "TradeSet.calculateNumberOfTrades()",
   "VillagerTrade.CODEC",
-  "StructureSet.entry()",
   "LootContextParamSets.VILLAGER_TRADE",
   "LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED"
  ],
@@ -28,7 +23,7 @@
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "Villager-API-26.3-fabric-1.26.11.3.jar",
   "published": "2026-11-26"
  },
@@ -61,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 11
+ "lacks": 6
 }

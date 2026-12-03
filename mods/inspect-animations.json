@@ -11,25 +11,16 @@
  "needs": [
   "an access widener",
   "Mixin: 2 points inside the game's methods",
-  "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.IntegerRuleBuilder",
-  "PoseStack.mulPose()",
-  "GameRuleBuilder.forInteger()",
-  "ConfirmLinkScreen.confirmLinkNow()",
   "AvatarRenderState.getMainHandItemStack()",
-  "AvatarRenderState.mainArm",
   "ItemStackRenderState.layers",
-  "ItemStackRenderState.LayerRenderState.itemTransform",
-  "FirstPersonHandsAndItemsRenderState.mainHandItem",
-  "PlayerRenderState.avatarRenderState",
-  "PlayerRenderState.firstPersonHandsAndItems",
-  "GameRuleCategory.PLAYER"
+  "ItemStackRenderState.LayerRenderState.itemTransform"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "inspectanimations-0.2.7-fabric+26.3.jar",
   "published": "2026-10-29"
  },
@@ -66,5 +57,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; has network channels"
  },
- "lacks": 12
+ "lacks": 3
 }

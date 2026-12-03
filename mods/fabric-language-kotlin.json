@@ -10,11 +10,11 @@
  "description": "This is a mod that enables usage of the Kotlin programming language for Fabric mods.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (7 classes, 7 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (7 classes, 7 members). Not run yet.",
  "library": true,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
   "published": "2026-12-02"
  },

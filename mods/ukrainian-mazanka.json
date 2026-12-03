@@ -10,11 +10,11 @@
  "description": "The mod adds blocks and some items to build ukraine's mazanka",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (59 classes, 102 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (59 classes, 106 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "mazanka-1.0.2-[26.3]-fabric.jar",
   "published": "2026-10-24"
  },

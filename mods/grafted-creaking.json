@@ -11,13 +11,10 @@
  "needs": [
   "Mixin: 12 points inside the game's methods",
   "net.minecraft.client.renderer.entity.CreakingRenderer",
-  "net.minecraft.client.renderer.entity.state.CreakingRenderState",
   "net.minecraft.util.SpawnUtil",
   "net.minecraft.util.SpawnUtil.Strategy",
   "net.minecraft.world.entity.monster.creaking.CreakingAi",
   "net.minecraft.world.level.block.entity.CreakingHeartBlockEntity",
-  "EntityRendererProvider.Context.getModelSet()",
-  "Direction.Axis.getPositive()",
   "BlockItemTags.ACACIA_LOGS",
   "BlockItemTags.BAMBOO_BLOCKS",
   "BlockItemTags.BIRCH_LOGS",
@@ -31,8 +28,8 @@
   "BlockItemTags.WARPED_STEMS",
   "BlockTags.PALE_OAK_LOGS",
   "MobEffectUtil.addEffectToPlayersAround()",
-  "EntityTypes.CREAKING",
   "Sensor.isEntityTargetable()",
+  "Monster.isLookingAtMe()",
   "Monster.isPreventingPlayerRest()",
   "Creaking.isActive()",
   "Creaking.isHeartBound()",
@@ -43,7 +40,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "grafted_creaking-fabric-1.0.4-26.3.jar",
   "published": "2026-09-16"
  },
@@ -75,5 +72,5 @@
   "class": "restart",
   "why": "@overwrite and @redirect and @wrap-operation into the game's classes"
  },
- "lacks": 27
+ "lacks": 24
 }

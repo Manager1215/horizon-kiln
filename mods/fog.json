@@ -9,18 +9,14 @@
  "author": "IMB11",
  "description": "Enhances fog rendering with dynamic, customizable effects - improving atmosphere and depth while preserving the vanilla experience and maintaining compatibility with other mods.",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.renderer.fog.FogData",
-  "Hud.getBossOverlay()",
-  "BossHealthOverlay.shouldCreateWorldFog()",
-  "GameRenderer.mainCamera()"
+  "Mixin: 1 point inside the game's methods"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "roadmap": "Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "fog-1.12.1+26.3-fabric.jar",
   "published": "2026-10-17"
  },
@@ -56,5 +52,5 @@
   "class": "safe",
   "why": "only events, HUD, keys, commands and guarded mixin handlers"
  },
- "lacks": 4
+ "lacks": 0
 }

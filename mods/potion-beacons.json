@@ -9,16 +9,11 @@
  "author": "Uiuiuiui0815",
  "description": "Adds a Beacon block you can use with any Potion Effects",
  "needs": [
-  "net.minecraft.client.renderer.blockentity.BeaconRenderer",
-  "net.minecraft.client.renderer.blockentity.state.BeaconRenderState",
   "org.apache.commons.compress.utils.Lists",
-  "VertexConsumer.addVertex()",
-  "VertexConsumer.setLight()",
-  "VertexConsumer.setOverlay()",
   "ConstructBeaconTrigger.trigger()",
-  "BlockEntityRenderer.extractRenderState()",
-  "RenderTypes.entityTranslucentEmissive()",
-  "ARGB.average()",
+  "BeaconRenderer.extract()",
+  "BeaconRenderer.getViewDistance()",
+  "BeaconRenderer.shouldRender()",
   "Level.getHeight()",
   "BeaconBeamOwner.Section.increaseHeight()",
   "BeaconBlockEntity.playSound()"
@@ -28,7 +23,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "potionbeacons-26.3-1.0.jar",
   "published": "2026-09-16"
  },
@@ -63,5 +58,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
  },
- "lacks": 13
+ "lacks": 8
 }

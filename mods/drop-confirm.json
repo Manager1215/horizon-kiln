@@ -10,11 +10,11 @@
  "description": "Think twice before you drop. Adds a confirmation to dropping items in order to save them from dangerous situations.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.4.9 (60 classes, 105 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (60 classes, 118 members). Not run yet.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "drop_confirm-6.2.0.jar",
   "published": "2026-09-19"
  },

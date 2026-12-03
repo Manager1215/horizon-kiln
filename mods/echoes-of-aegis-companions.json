@@ -9,17 +9,13 @@
  "author": "Echo220",
  "description": "Server-side friendly little companions that can be tamed, equipped, leveled, recalled, healed, commanded, and revived.",
  "needs": [
-  "net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor",
   "ServerLevel.getEntityInAnyDimension()",
   "Display.BlockDisplay.setShadowRadius()",
   "Display.BlockDisplay.setShadowStrength()",
   "Display.BlockDisplay.setViewRange()",
   "Mob.removeAllGoals()",
   "Mob.swingForAttack()",
-  "NeutralMob.stopBeingAngry()",
   "Zombie.setCanBreakDoors()",
-  "ItemStack.hurtEnemy()",
-  "ItemStack.postHurtEnemy()",
   "CustomData.set()",
   "Level.getEntityInAnyDimension()"
  ],
@@ -28,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "echoescompanions-1.0.35.jar",
   "published": "2026-09-16"
  },
@@ -60,5 +56,5 @@
   "class": "partial",
   "why": "data pack files (recipes, loot, tags) stay"
  },
- "lacks": 13
+ "lacks": 9
 }

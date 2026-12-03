@@ -14,15 +14,14 @@
   "MovingPistonBlock.FACING",
   "PistonBaseBlock.getNeighborSignal()",
   "PistonMovingBlockEntity.getCollisionShape()",
-  "PistonMovingBlockEntity.isExtending()",
-  "GameRule.getIdentifierWithFallback()"
+  "PistonMovingBlockEntity.isExtending()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "java_soft_inversion-fabric-1.0.0+mc26.3.jar",
   "published": "2026-10-10"
  },
@@ -54,5 +53,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert)"
  },
- "lacks": 5
+ "lacks": 4
 }

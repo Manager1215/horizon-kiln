@@ -10,40 +10,18 @@
  "description": "Pixelated Twemoji emojis in chat,  with a picker, shortcodes, animated emojis, and datapack support.",
  "needs": [
   "Mixin: 1 point inside the game's methods",
-  "net.minecraft.client.gui.components.MultilineTextField.StringView",
-  "net.minecraft.client.gui.components.Whence",
   "net.minecraft.client.gui.font.FontSet.Source",
   "net.minecraft.client.gui.font.glyphs.SpecialGlyphs",
-  "NativeImage.copyFrom()",
-  "NativeImage.copyRect()",
-  "VertexConsumer.setLight()",
-  "Font.bidirectionalShaping()",
-  "GuiGraphicsExtractor.blit()",
   "CommandSuggestions.showSuggestions()",
-  "EditBox.getScreenX()",
-  "MultiLineEditBox.getValue()",
   "MultiLineEditBox.setValue()",
-  "MultilineTextField.cursor()",
-  "MultilineTextField.iterateLines()",
-  "MultilineTextField.seekCursor()",
-  "MultilineTextField.setSelecting()",
-  "TextFieldHelper.getCursorPos()",
-  "TextFieldHelper.insertText()",
-  "TextFieldHelper.setSelectionRange()",
-  "ChatScreen.handleChatInput()",
-  "RenderPipelines.GUI_TEXT",
-  "RenderTypes.text()",
-  "RenderTypes.textPolygonOffset()",
-  "RenderTypes.textSeeThrough()",
-  "AbstractTexture.getTextureView()",
-  "ByteBufCodecs.byteArray()"
+  "TextFieldHelper.setSelectionRange()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "twemoji-26.3-Fabric-1.1.0.jar",
   "published": "2026-09-28"
  },
@@ -78,5 +56,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 27
+ "lacks": 5
 }

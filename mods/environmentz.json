@@ -10,37 +10,13 @@
  "description": "Harder environmentz",
  "needs": [
   "Mixin: 4 points inside the game's methods",
-  "net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder",
-  "net.minecraft.client.model.geom.builders.CubeListBuilder",
   "net.minecraft.client.renderer.ScreenEffectRenderer",
-  "net.minecraft.client.renderer.state.level.CameraEntityRenderState",
-  "PoseStack.Pose.pose()",
-  "GuiGraphicsExtractor.fill()",
-  "EntityModel.root()",
   "HeadedModel.translateToHead()",
   "HumanoidModel.createArmorMeshSet()",
-  "PartPose.offset()",
-  "PartPose.offsetAndRotation()",
-  "LayerDefinition.bakeRoot()",
-  "LayerDefinition.create()",
-  "MeshDefinition.getRoot()",
-  "PartDefinition.addOrReplaceChild()",
   "GameRenderer.getRequestedPostEffects()",
-  "Lightmap.getBrightness()",
-  "RenderPipelines.GUI",
-  "ArmorModelSet.bake()",
-  "ArmorModelSet.get()",
-  "ArmorModelSet.map()",
   "LivingEntityRenderer.isShaking()",
-  "HumanoidRenderState.chestEquipment",
-  "HumanoidRenderState.feetEquipment",
-  "HumanoidRenderState.headEquipment",
-  "RenderTypes.armorCutoutNoCull()",
-  "RenderTypes.armorCutoutNoCullGlint()",
-  "RenderTypes.blockScreenEffect()",
-  "CameraRenderState.entityRenderState",
+  "CameraEntityRenderState.isSleeping",
   "CameraRenderState.isFirstPerson",
-  "PlayerRenderState.hasPlayer",
   "GsonHelper.convertToInt()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
@@ -48,7 +24,7 @@
  "library": false,
  "scanned": {
   "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "kiln": "0.5.0",
   "file": "environmentz-fabric-2.4.0+26.3.jar",
   "published": "2026-11-19"
  },
@@ -85,5 +61,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 32
+ "lacks": 8
 }
