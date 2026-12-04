@@ -7,13 +7,13 @@
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/genesis-world-previewer-pregenerator",
  "author": "Alkeari",
- "description": "See the world before you make it. Genesis puts a live biome map, seed tools and world pre-generation on the Create New World screen, so you can compare seeds and pre-build the terrain before you ever spawn in.",
+ "description": "See the world before you make it. Genesis adds a live biome map, seed tools and world pre-generation to the Create New World screen. Compare seeds and build the terrain before you ever spawn in.",
  "needs": [],
  "roadmap": "",
  "evidence": "No classes at the top level of the file (only nested jars); not scanned.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
   "file": "Genesis-2.4.1-FABRIC.jar",
   "published": "2026-11-12"

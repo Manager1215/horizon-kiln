@@ -1,7 +1,7 @@
 {
  "id": "polyplus",
  "name": "Poly+ (PolyPlus)",
- "version": "v2.5.3",
+ "version": "v2.5.4",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "The best world hosting and friends mod. By Polyfrost, best with OneClient.",
  "needs": [],
  "roadmap": "",
- "evidence": "file too big to scan (90267243 bytes)",
+ "evidence": "file too big to scan (90281780 bytes)",
  "library": false,
  "scanned": {
   "date": "2026-11-11",
   "kiln": "0.5.0",
-  "file": "polyplus-2.5.3+26.3.jar",
-  "published": "2026-12-02"
+  "file": "polyplus-2.5.4+26.3.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,

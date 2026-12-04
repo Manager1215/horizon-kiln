@@ -1,7 +1,7 @@
 {
  "id": "keepsneak",
  "name": "KeepSneak",
- "version": "2.0.0",
+ "version": "2.0.1",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Keeps the player sneaking when opening a GUI or menu",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (56 classes, 134 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (56 classes, 129 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "keepsneak-2.0.0.jar",
-  "published": "2026-11-30"
+  "file": "keepsneak-2.0.1.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,
@@ -26,8 +26,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-12-01",
-  "kiln": "0.4.9",
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

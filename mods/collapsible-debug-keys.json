@@ -1,0 +1,39 @@
+{
+ "id": "collapsible-debug-keys",
+ "name": "Collapsible Debug Keybinds",
+ "version": "1.0.0",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/collapsible-debug-keys",
+ "author": "Malenya",
+ "description": "Collapses the Debug category in the key binds screen - click the heading to expand it.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (20 classes, 32 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "collapsible-debug-keys-1.0.0.jar",
+  "published": "2026-09-26"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

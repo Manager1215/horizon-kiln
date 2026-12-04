@@ -1,7 +1,7 @@
 {
  "id": "tcdcommons",
  "name": "TCDCommons API",
- "version": "5.9.1+fn-26.3",
+ "version": "5.10.0+fn-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -11,16 +11,17 @@
  "needs": [
   "Mixin: 5 points inside the game's methods",
   "org.lwjgl.sdl.SDLKeycode",
-  "org.lwjgl.sdl.SDLScancode"
+  "org.lwjgl.sdl.SDLScancode",
+  "SDLKeyboard.SDL_ClearComposition()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "tcdcommons-5.9.1+fn-26.3.jar",
-  "published": "2026-11-21"
+  "file": "tcdcommons-5.10.0+fn-26.3.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -30,8 +31,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-22",
-  "kiln": "0.4.8",
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -52,5 +53,5 @@
   "class": "partial",
   "why": "registers blocks, items or entities (they stay, inert); runs threads of its own"
  },
- "lacks": 2
+ "lacks": 3
 }

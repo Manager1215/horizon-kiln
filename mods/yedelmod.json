@@ -1,7 +1,7 @@
 {
  "id": "yedelmod",
  "name": "YedelMod",
- "version": "3.2.0",
+ "version": "3.3.0",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,17 +9,17 @@
  "author": "Yedel",
  "description": "Expansive features for Hypixel and Minecraft QOL",
  "needs": [
-  "Mixin: 1 point inside the game's methods",
+  "Mixin: 2 points inside the game's methods",
   "DustColorTransitionOptions.SCULK_TO_REDSTONE"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "YedelMod-3.2.0+26.2-26.3-fabric.jar",
-  "published": "2026-11-21"
+  "file": "YedelMod-3.3.0+26.2-26.3-fabric.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -29,8 +29,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-22",
-  "kiln": "0.4.8",
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -47,8 +47,8 @@
   "oneconfigv1"
  ],
  "softOff": {
-  "class": "partial",
-  "why": "runs threads of its own"
+  "class": "restart",
+  "why": "@wrap-operation into the game's classes; runs threads of its own"
  },
  "lacks": 1
 }

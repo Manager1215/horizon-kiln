@@ -18,7 +18,7 @@
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
   "file": "backstube-26.3-0.1.4-fabric.jar",
   "published": "2026-09-18"

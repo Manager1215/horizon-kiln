@@ -1,0 +1,84 @@
+{
+ "id": "cubeatlas",
+ "name": "CubeAtlas 3D Map",
+ "version": "1.0.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/cubeatlas",
+ "author": "EroZeq",
+ "description": "Shows the world you've explored as a 3D map built from its real blocks, full-screen or as a minimap in the corner of your screen. Displays mobs and other players, and lets you set waypoints to find your places again.",
+ "needs": [
+  "an access widener",
+  "Mixin: 3 points inside the game's methods",
+  "net.minecraft.server.dialog.Dialogs",
+  "net.minecraft.tags.DialogTags",
+  "org.lwjgl.sdl.SDLScancode",
+  "org.lwjgl.stb.STBImage",
+  "org.lwjgl.system.MemoryUtil",
+  "VertexConsumer.putBakedQuadWithGlint()",
+  "Minecraft.isOfflineDeveloperMode()",
+  "Options.debugKeys",
+  "GuiGraphicsExtractor.fill()",
+  "OnlineOptionsScreen.confirmFriendsListEnabled()",
+  "ClientPacketListener.getSeenPlayers()",
+  "ClientPacketListener.serverLinks()",
+  "ReportingContext.hasDraftReport()",
+  "EndCrystalRenderer.getY()",
+  "EnderDragonRenderer.CRYSTAL_BEAM_LOCATION",
+  "EnderDragonRenderer.submitCrystalBeams()",
+  "EndCrystalRenderState.beamOffset",
+  "EnderDragonRenderState.beamOffset",
+  "FeatureRenderDispatcher.PreparedFrame.isEmpty()",
+  "SpriteContents.getOriginalImage()",
+  "CommonComponents.disconnectButtonLabel()",
+  "ServerLinks.isEmpty()",
+  "CommonDialogData.computeExternalTitle()",
+  "BlockItemTags.COPPER_ORES",
+  "BlockItemTags.GOLD_ORES",
+  "BlockItemTags.IRON_ORES",
+  "BlockTags.PORTALS",
+  "EndCrystal.getBeamTarget()",
+  "EnderDragon.nearestCrystal",
+  "DataVersion.isSideSeries()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "cubeatlas-fabric-26.3-1.0.0.jar",
+  "published": "2026-11-26"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own; has network channels"
+ },
+ "lacks": 30
+}

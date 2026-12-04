@@ -1,7 +1,7 @@
 {
  "id": "rrv",
  "name": "Reliable Recipe Viewer (RRV)",
- "version": "8.11.3+26.3-fabric",
+ "version": "9.0.0+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -44,10 +44,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "reliable-recipe-viewer-8.11.3+26.3-fabric.jar",
-  "published": "2026-11-03"
+  "file": "reliable-recipe-viewer-9.0.0+26.3-fabric.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,
@@ -57,8 +57,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-05",
-  "kiln": "0.3.0",
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

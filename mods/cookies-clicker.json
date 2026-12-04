@@ -1,7 +1,7 @@
 {
  "id": "cookies-clicker",
  "name": "Cookie Clicker",
- "version": "1.0.0snapshot-40+mod",
+ "version": "1.0.0snapshot-41+mod",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -13,10 +13,10 @@
  "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "cookies-clicker-1.0.0snapshot-40.jar",
-  "published": "2026-11-17"
+  "file": "cookies-clicker-1.0.0snapshot-41.jar",
+  "published": "2026-12-03"
  },
  "reports": {
   "works": 0,

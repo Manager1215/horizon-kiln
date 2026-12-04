@@ -1,0 +1,54 @@
+{
+ "id": "talking-mobs",
+ "name": "Talking mobs",
+ "version": "0.3.0+fabric.26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/talking-mobs",
+ "author": "LegendarySpy",
+ "description": "Talk to mobs using ASR models and LLMs",
+ "needs": [
+  "Screenshot.takeScreenshot()",
+  "GoalSelector.disableControlFlag()",
+  "GoalSelector.enableControlFlag()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "talkingmobs-fabric-26.3-0.3.0.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 3
+}

@@ -1,0 +1,37 @@
+{
+ "id": "chems-guns",
+ "name": "Chems' Guns",
+ "version": "V1.1.7-mod",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/chems-guns",
+ "author": "Gamingbarn",
+ "description": "A large, expansive gun mod/datapack with over 65+ brand new weapons to blow stuff up with!",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "chems-guns-V1.1.7-data.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "fabric-resource-loader-v0"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "data pack files (recipes, loot, tags) stay; resource pack files stay"
+ },
+ "lacks": 0
+}

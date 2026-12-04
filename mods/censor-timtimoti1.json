@@ -1,0 +1,53 @@
+{
+ "id": "censor-timtimoti1",
+ "name": "[CENSOR]",
+ "version": "1.1",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/censor-timtimoti1",
+ "author": "timtimoti1",
+ "description": "Censors player and mob faces with a mosaic, solid color, or your own image — Bodycam style",
+ "needs": [
+  "Mixin: 1 point inside the game's methods"
+ ],
+ "roadmap": "Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "censor-mod-26.3-1.1.jar",
+  "published": "2026-10-27"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 0
+}

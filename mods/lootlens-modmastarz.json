@@ -1,0 +1,39 @@
+{
+ "id": "lootlens-modmastarz",
+ "name": "LootLens",
+ "version": "1.0.6+mc26.3",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/lootlens-modmastarz",
+ "author": "ModMastarZ",
+ "description": "Find items instantly. LootLens adds a fast chest search bar, smart item filtering, and a clean Chest",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (14 classes, 30 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "LootLens-Fabric_v1.0.5-26.3.jar",
+  "published": "2026-10-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

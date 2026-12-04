@@ -1,7 +1,7 @@
 {
  "id": "grimac",
  "name": "Grim Anticheat",
- "version": "2.3.75-f319e16",
+ "version": "2.3.75-e42fa43",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -13,10 +13,10 @@
  "evidence": "No classes at the top level of the file (only nested jars); not scanned.",
  "library": true,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "grimac-fabric-2.3.75-f319e16.jar",
-  "published": "2026-11-25"
+  "file": "grimac-fabric-2.3.75-e42fa43.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,

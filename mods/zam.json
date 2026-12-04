@@ -1,22 +1,22 @@
 {
  "id": "zam",
  "name": "ZAM's Mod",
- "version": "1.5.1",
+ "version": "2.0.0",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/zam",
  "author": "zzamz34",
- "description": "This mod adds cases inspired from counter strike.",
+ "description": "This mod adds cases inspired from counter strike and other small additions!",
  "needs": [],
  "roadmap": "",
- "evidence": "file too big to scan (378680998 bytes)",
+ "evidence": "file too big to scan (378701565 bytes)",
  "library": false,
  "scanned": {
   "date": "",
   "kiln": "0.5.0",
-  "file": "zam-1.5.1.jar",
-  "published": "2026-11-27"
+  "file": "zam-fabric-2.0.0-26.3.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,

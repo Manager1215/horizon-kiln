@@ -7,7 +7,7 @@
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/omwh",
  "author": "OGMoo-cow",
- "description": "Use /home to return to your bed or respawn anchor, or /spawn for world spawn. Bring your ride and its passengers along; no client mod needed.",
+ "description": "Use /home to teleport back to your bed or respawn anchor, or /spawn for world spawn, and bring your ride and its passengers along, with no /sethome and no client mod needed on Fabric and NeoForge.",
  "needs": [
   "Direction.isFacingAngle()",
   "ServerChunkCache.addEntity()",
@@ -17,7 +17,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
   "file": "omwh-1.3.0.jar",
   "published": "2026-12-03"

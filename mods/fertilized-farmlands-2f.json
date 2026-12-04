@@ -1,0 +1,41 @@
+{
+ "id": "fertilized-farmlands-2f",
+ "name": "Fertilized Farmlands [2F]",
+ "version": "1.0.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/fertilized-farmlands-2f",
+ "author": "gingermat",
+ "description": "Permanently hydrated farmland without nearby water",
+ "needs": [
+  "Mixin: 1 point inside the game's methods"
+ ],
+ "roadmap": "Mixin (0.5)",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "fertilized-farmland-26.x-1.0.0.jar",
+  "published": "2026-10-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

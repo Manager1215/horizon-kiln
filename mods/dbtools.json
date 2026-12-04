@@ -17,7 +17,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
   "file": "DBTools-2.4.4+MC26.3-AX6.1.5.jar",
   "published": "2026-11-22"

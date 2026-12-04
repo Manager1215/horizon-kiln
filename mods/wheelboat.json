@@ -1,0 +1,60 @@
+{
+ "id": "wheelboat",
+ "name": "Wheelboat",
+ "version": "1.0.1",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/wheelboat",
+ "author": "ArikSquad",
+ "description": "Adds steering wheel support for boats",
+ "needs": [
+  "Mixin: 1 point inside the game's methods",
+  "org.lwjgl.glfw.GLFW",
+  "org.lwjgl.glfw.GLFWNativeWin32",
+  "org.lwjgl.sdl.SDLError",
+  "org.lwjgl.sdl.SDLJoystick",
+  "org.lwjgl.sdl.SDLProperties",
+  "org.lwjgl.sdl.SDLStdinc",
+  "SDLVideo.SDL_GetWindowProperties()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "wheelboat-1.0.1.jar",
+  "published": "2026-12-03"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "cloth-config",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 7
+}

@@ -26,7 +26,7 @@
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
   "file": "kirin-1.22.2+26.3.jar",
   "published": "2026-09-15"

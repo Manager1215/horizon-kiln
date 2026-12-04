@@ -1,22 +1,22 @@
 {
  "id": "tiertests",
  "name": "Tier Tagger",
- "version": "2.0.0",
+ "version": "3.0.0",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/tiertests",
  "author": "Flxme",
- "description": "See every player's PvP tier in their nametag. Supports Tier Tests, MCTiers, PvPTiers, SubTiers and MCPVP",
+ "description": "Shows every player's PvP tier in their nametag and tab list. Tier Tests, MCTiers, PvPTiers, SubTiers and MCPVP",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (73 classes, 150 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (81 classes, 190 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "kiln": "0.5.0",
-  "file": "tiertag-2.0.0+26.3.jar",
-  "published": "2026-11-20"
+  "file": "tiertag-3.0.0+26.3.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -26,8 +26,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-20",
-  "kiln": "0.4.6",
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

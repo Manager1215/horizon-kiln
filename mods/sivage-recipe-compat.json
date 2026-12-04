@@ -1,0 +1,37 @@
+{
+ "id": "sivage-recipe-compat",
+ "name": "Sivage Recipe Compat",
+ "version": "0.1+mod",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/sivage-recipe-compat",
+ "author": "robrecorder",
+ "description": "For Sivage map art mod, fixes many recipe compatibility issues with the \"Custom Image\" item. Replaces its ID as a \"Knowledge Book\" instead of an \"Enchanted Book\".",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Data only, no Java code: Horizon's mod browser imports its data; nothing for Kiln to run.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-04",
+  "kiln": "0.5.0",
+  "file": "sivage-recipe-compat-0.1.jar",
+  "published": "2026-11-26"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "fabric-resource-loader-v0"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 0
+}
