@@ -1,7 +1,7 @@
 {
  "id": "evenbettervoicegroups",
  "name": "EvenBetterVoiceGroups",
- "version": "0.2.1-SNAPSHOT",
+ "version": "0.3.0-SNAPSHOT",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "A mod to allow edits of existing simple voice chat groups without recreating them.",
  "needs": [],
  "roadmap": "",
- "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.5.0 (37 classes, 46 members). Not run yet.",
+ "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers. Everything its code calls is covered by Kiln 0.5.0 (55 classes, 73 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "EvenBetterVoiceGroups-0.2.1-SNAPSHOT.jar",
-  "published": "2026-12-03"
+  "file": "EvenBetterVoiceGroups-0.3.0-SNAPSHOT.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -26,7 +26,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,

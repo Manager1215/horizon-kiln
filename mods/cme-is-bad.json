@@ -1,0 +1,48 @@
+{
+ "id": "cme-is-bad",
+ "name": "CME is Bad",
+ "version": "1.2.0",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/cme-is-bad",
+ "author": "Viola-Siemens",
+ "description": "A mod for debugging Concurrent Modification Exceptions and Index Out of Bounds Exceptions.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (1 classes, 0 members). Not run yet.",
+ "library": true,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "CMESuckMyDuck-1.2.0.jar",
+  "published": "2026-08-07"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 0
+}

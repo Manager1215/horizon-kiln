@@ -1,7 +1,7 @@
 {
  "id": "viaversion",
  "name": "ViaVersion",
- "version": "5.12.4-SNAPSHOT+1140",
+ "version": "5.12.4-SNAPSHOT+1145",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Allow newer Java Edition clients to connect to older servers.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (46 classes, 196 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (47 classes, 200 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "ViaVersion-5.12.4-SNAPSHOT.jar",
-  "published": "2026-12-01"
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,

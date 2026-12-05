@@ -1,0 +1,60 @@
+{
+ "id": "play-protect",
+ "name": "Play Protect",
+ "version": "1.3.0+fabric-mc26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/play-protect",
+ "author": "Tubbo",
+ "description": "Securely let your friends join your Minecraft world or server with low ping and hassle",
+ "needs": [
+  "Mixin: 1 point inside the game's methods",
+  "org.apache.commons.codec.digest.DigestUtils",
+  "org.lwjgl.BufferUtils",
+  "org.lwjgl.opengl.ARBShaderObjects",
+  "org.lwjgl.opengl.GL",
+  "org.lwjgl.opengl.GL11",
+  "org.lwjgl.opengl.GL15",
+  "org.lwjgl.opengl.GL20",
+  "org.lwjgl.opengl.GL30",
+  "org.lwjgl.opengl.GLCapabilities",
+  "ChannelFutureListener.CLOSE",
+  "ChannelFutureListener.CLOSE_ON_FAILURE",
+  "IntegratedServer.isUsingWhitelist()",
+  "PlayerList.deop()",
+  "PlayerList.op()",
+  "StoredUserList.getEntries()",
+  "StoredUserList.remove()",
+  "SDLKeyboard.SDL_GetKeyFromScancode()",
+  "SDLKeyboard.SDL_GetKeyName()",
+  "SDLKeyboard.SDL_GetScancodeFromKey()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "playhosting-fabric-1.3.0+mc26.3.jar",
+  "published": "2026-12-05"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": true,
+ "depends": [
+  "fabric-resource-loader-v1",
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 19
+}

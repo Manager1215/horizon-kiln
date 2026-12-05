@@ -13,7 +13,7 @@
  "evidence": "Everything its code calls is covered by Kiln 0.5.0 (30 classes, 37 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "rotationlocker-1.0.1-26.3.0.jar",
   "published": "2026-09-28"

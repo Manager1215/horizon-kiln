@@ -1,0 +1,71 @@
+{
+ "id": "talkbox",
+ "name": "Talkbox",
+ "version": "1.0.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/talkbox",
+ "author": "craisinlord",
+ "description": "Create custom Talking NPCS, branching dialogue, quests, trades, relationships, and cutscenes",
+ "needs": [
+  "Mixin: 2 points inside the game's methods",
+  "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.BeforeSave",
+  "net.minecraft.world.level.storage.loot.LootContext.VisitedEntry",
+  "ServerLifecycleEvents.BEFORE_SAVE",
+  "PermissionNode.of()",
+  "PlayerModel.setupAnim()",
+  "EntityRenderer.getShadowRadius()",
+  "EntityRendererProvider.Context.getFont()",
+  "HumanoidMobRenderer.<init>()",
+  "AbstractSoundInstance.soundEvent",
+  "TickableSoundInstance.volume",
+  "WalkAnimationState.setSpeed()",
+  "LootContext.createVisitedEntry()",
+  "LootContext.pushVisitedElement()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": true,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "talkbox-fabric-26.3-1.0.0.jar",
+  "published": "2026-11-30"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1,
+  "jade": 1,
+  "jei_mod_plugin": 1,
+  "modmenu": 1,
+  "controlify": 1,
+  "journeymap": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
+ },
+ "lacks": 13
+}

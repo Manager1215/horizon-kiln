@@ -1,0 +1,55 @@
+{
+ "id": "natures-catalysis",
+ "name": "Nature's Catalysis",
+ "version": "1.2.1",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/natures-catalysis",
+ "author": "kleiders3010",
+ "description": "Combine pieces into powerful weapons, mix and match special abilities based on Nature and Mobs!",
+ "needs": [
+  "Vex.setIsCharging()",
+  "Item.hurtEnemy()",
+  "BlockEntity.getMaxStackSize()"
+ ],
+ "roadmap": "Code next to data (0.3), Machines (0.4)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "natures_catalysis-1.2.1+26.3-fabric.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 3
+}

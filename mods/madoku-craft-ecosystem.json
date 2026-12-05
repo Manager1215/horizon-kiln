@@ -1,7 +1,7 @@
 {
  "id": "madoku-craft-ecosystem",
  "name": "Madoku Craft: Ecosystem",
- "version": "26.3-1.0.8-V1",
+ "version": "26.3-1.0.9-V1",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -16,18 +16,21 @@
   "TreeFeatures.DARK_OAK",
   "TreeFeatures.JUNGLE_TREE",
   "TreeFeatures.MANGROVE",
+  "TreeFeatures.ORANGE_POPLAR",
   "TreeFeatures.PALE_OAK",
+  "TreeFeatures.RED_POPLAR",
   "TreeFeatures.SPRUCE",
+  "TreeFeatures.YELLOW_POPLAR",
   "ChunkMap.forEachReadyToSendChunk()"
  ],
  "roadmap": "Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "madoku-craft-ecosystem-26.3-1.0.8-V1.jar",
-  "published": "2026-11-27"
+  "file": "madoku-craft-ecosystem-26.3-1.0.9-V1.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -37,8 +40,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-27",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -58,5 +61,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes"
  },
- "lacks": 9
+ "lacks": 12
 }

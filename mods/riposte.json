@@ -1,7 +1,7 @@
 {
  "id": "riposte",
  "name": "Riposte",
- "version": "3.0.1+26.3-fabric",
+ "version": "3.0.3+26.3-fabric",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Yet another parry mod. Parry incoming attacks, counter with a kick, and finish weakened enemies with cinematic takedowns.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (153 classes, 322 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (153 classes, 324 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "riposte-3.0.1+26.3-fabric.jar",
-  "published": "2026-12-03"
+  "file": "riposte-3.0.3+26.3-fabric.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -26,7 +26,7 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,

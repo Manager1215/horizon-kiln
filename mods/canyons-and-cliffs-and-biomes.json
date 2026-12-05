@@ -1,7 +1,7 @@
 {
  "id": "canyons-and-cliffs-and-biomes",
  "name": "Canyons_and_Cliffs_and_Biomes",
- "version": "1.5.0.14978.0",
+ "version": "1.5.0.14978.1.be_prerelease",
  "status": "may-work",
  "statusLabel": "Should work",
  "statusMeaning": "Its content is data; Kiln 0.2.0 generates its structures in Horizon's worlds. Not tried in the game.",
@@ -13,10 +13,10 @@
  "evidence": "Data only, with 52 structure files: Kiln 0.2.0 generates structures from data in Horizon's worlds. Not tried in the game.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "Canyons_and_Cliffs_and_Biomes-1.5.0.14978.0.be_prerelease.261126-1025.jar",
-  "published": "2026-11-26"
+  "file": "Canyons_and_Cliffs_and_Biomes-1.5.0.14978.1.be_prerelease.261130-1905.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,

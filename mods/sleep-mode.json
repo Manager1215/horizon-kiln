@@ -1,0 +1,50 @@
+{
+ "id": "sleep-mode",
+ "name": "Sleep Mode",
+ "version": "1.0.1",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/sleep-mode",
+ "author": "Aqural",
+ "description": "This mod adds sleep mode for AFK in Minecraft.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (22 classes, 24 members). Not run yet.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "sleep-mode-1.0.1.jar",
+  "published": "2026-10-02"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 0
+}

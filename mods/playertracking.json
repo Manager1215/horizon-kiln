@@ -1,0 +1,53 @@
+{
+ "id": "playertracking",
+ "name": "Player Tracking",
+ "version": "1.17",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/playertracking",
+ "author": "lukebrace10",
+ "description": "Player Tracking is a mod currently in early development, designed to keep track of online time across multiple servers. As development progresses, additional statistics may be added based on user suggestions.",
+ "needs": [
+  "org.lwjgl.sdl.SDLScancode",
+  "OptionInstance.createBoolean()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "lhb_stats-1.17.0.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+ },
+ "lacks": 2
+}

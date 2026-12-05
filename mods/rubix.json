@@ -1,22 +1,22 @@
 {
- "id": "basefinder-donutsmp",
- "name": "DonutSMP Base Finder",
- "version": "1.0.0",
+ "id": "rubix",
+ "name": "Rubix",
+ "version": "0.0.6-BETA",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
- "url": "https://modrinth.com/mod/basefinder-donutsmp",
- "author": "Paisema",
- "description": "A powerful DonutSMP Base Finder that uses ESP to detect underground bases and hidden structures, making it easier to locate player bases beneath the terrain.",
+ "url": "https://modrinth.com/mod/rubix",
+ "author": "RubixCubixx",
+ "description": "QoL Mod for Hypixel Skyblock - Primarily made for Bestiary Features with additional QoL features I personally find useful.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (15 classes, 11 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (89 classes, 189 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "dsmpbasefindr.jar",
-  "published": "2026-12-03"
+  "file": "rubixmod-0.0.6-BETA.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -26,14 +26,13 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
  },
  "entrypoints": {
-  "main": 1,
   "client": 1
  },
  "mixins": true,

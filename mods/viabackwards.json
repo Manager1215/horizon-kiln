@@ -1,7 +1,7 @@
 {
  "id": "viabackwards",
  "name": "ViaBackwards",
- "version": "5.12.4-SNAPSHOT+679",
+ "version": "5.12.4-SNAPSHOT+683",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -13,10 +13,10 @@
  "evidence": "Everything its code calls is covered by Kiln 0.5.0 (14 classes, 37 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "ViaBackwards-5.12.4-SNAPSHOT.jar",
-  "published": "2026-12-03"
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,

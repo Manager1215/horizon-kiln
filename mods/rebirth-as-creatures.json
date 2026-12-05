@@ -1,7 +1,7 @@
 {
  "id": "rebirth-as-creatures",
  "name": "RebirthAsCreatures",
- "version": "1.13+mc26.3-fabric",
+ "version": "2.14+mc26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,22 +10,35 @@
  "description": "You will randomly transform into various creatures within the game, inheriting new abilities, size, and habits.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
+  "net.minecraft.client.renderer.entity.TurtleRenderer",
   "GuiGraphicsExtractor.textWithBackdrop()",
   "ClientPacketListener.setActionBarText()",
+  "PandaRenderState.isEating",
+  "PandaRenderState.isScared",
+  "PandaRenderState.isUnhappy",
+  "RabbitRenderState.hopAnimationState",
   "ServerLevel.explode()",
+  "ServerPlayer.pushFromExplosion()",
+  "SoundEvents.BREEZE_WIND_CHARGE_BURST",
   "LivingEntity.attackable()",
+  "LivingEntity.pushFromExplosion()",
   "Chicken.flapSpeed",
   "Chicken.oFlapSpeed",
+  "Panda.eat()",
+  "Panda.roll()",
+  "Panda.rollCounter",
+  "Panda.sit()",
+  "Arrow.setCritArrow()",
   "Level.explode()"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "rebirthascreatures-1.13+mc26.3-fabric.jar",
-  "published": "2026-11-23"
+  "file": "rebirthascreatures-2.14+mc26.3-fabric.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -35,8 +48,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-23",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -57,5 +70,5 @@
   "class": "restart",
   "why": "@redirect into the game's classes; registers blocks, items or entities (they stay, inert); has network channels"
  },
- "lacks": 7
+ "lacks": 20
 }

@@ -13,7 +13,7 @@
  "evidence": "Everything its code calls is covered by Kiln 0.5.0 (76 classes, 191 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "blockgrep-fabric-26.0.1.jar",
   "published": "2026-09-20"

@@ -1,0 +1,38 @@
+{
+ "id": "tweak-click",
+ "name": "Tweak Click",
+ "version": "v0.7.1",
+ "status": "not-checked",
+ "statusLabel": "Not checked",
+ "statusMeaning": "In the catalogue, not checked yet.",
+ "url": "https://modrinth.com/mod/tweak-click",
+ "author": "shane0411",
+ "description": "This mod is created for dig_peri. It will add some features in tweakeroo.",
+ "needs": [],
+ "roadmap": "",
+ "evidence": "No classes at the top level of the file (only nested jars); not scanned.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "tweakclick-all-v0.7.1.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "entrypoints": {},
+ "mixins": false,
+ "depends": [
+  "malilib",
+  "tweakeroo"
+ ],
+ "softOff": {
+  "class": "safe",
+  "why": "no code"
+ },
+ "lacks": 0
+}

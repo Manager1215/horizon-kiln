@@ -1,7 +1,7 @@
 {
  "id": "allium-essentials",
  "name": "Allium",
- "version": "1.0.4+mc1.14-26.3-fabric",
+ "version": "1.0.5+mc1.14-26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -11,11 +11,18 @@
  "needs": [
   "net.fabricmc.fabric.api.event.server.ServerTickCallback",
   "net.fabricmc.fabric.api.registry.CommandRegistry",
+  "net.minecraft.class_124",
   "net.minecraft.class_1268",
   "net.minecraft.class_1270",
   "net.minecraft.class_1277",
+  "net.minecraft.class_1282",
   "net.minecraft.class_1293",
+  "net.minecraft.class_1297",
+  "net.minecraft.class_1299",
   "net.minecraft.class_1304",
+  "net.minecraft.class_1309",
+  "net.minecraft.class_1538",
+  "net.minecraft.class_1541",
   "net.minecraft.class_1656",
   "net.minecraft.class_1661",
   "net.minecraft.class_1702",
@@ -25,9 +32,13 @@
   "net.minecraft.class_1714",
   "net.minecraft.class_1726",
   "net.minecraft.class_1730",
+  "net.minecraft.class_1735",
+  "net.minecraft.class_1792",
   "net.minecraft.class_1799",
   "net.minecraft.class_1934",
   "net.minecraft.class_1937",
+  "net.minecraft.class_1937.class_7867",
+  "net.minecraft.class_2165",
   "net.minecraft.class_2168",
   "net.minecraft.class_2170",
   "net.minecraft.class_2170.class_5364",
@@ -38,27 +49,16 @@
   "net.minecraft.class_2338.class_2339",
   "net.minecraft.class_2348",
   "net.minecraft.class_2350",
-  "net.minecraft.class_2378",
-  "net.minecraft.class_239",
-  "net.minecraft.class_239.class_240",
-  "net.minecraft.class_243",
-  "net.minecraft.class_2556",
-  "net.minecraft.class_2556.class_7602",
-  "net.minecraft.class_2558",
-  "net.minecraft.class_2558.class_10609",
-  "net.minecraft.class_2558.class_10610",
-  "net.minecraft.class_2558.class_2559",
-  "net.minecraft.class_2561",
-  "and 36 more"
+  "and 44 more"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4)",
  "evidence": "Server-side mod: Kiln runs mods' code on Horizon's single-player server, not on dedicated servers.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "Allium-Fabric-1.0.4.jar",
-  "published": "2026-11-30"
+  "file": "Allium-Fabric-1.0.5.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -79,5 +79,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 101
+ "lacks": 146
 }

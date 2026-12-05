@@ -1,0 +1,57 @@
+{
+ "id": "juris-fun-stuff",
+ "name": "Juris Fun Stuff",
+ "version": "1.3.4",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/juris-fun-stuff",
+ "author": "kleiders3010",
+ "description": "Fun items to toy around with, including a Pogo Stick, a Skateboard and a Tennis Racket!",
+ "needs": [
+  "ArmorRenderer.submitTransformCopyingModel()",
+  "SoundEvents.RESPAWN_ANCHOR_DEPLETE",
+  "PathfinderMob.setDiscardFriction()",
+  "PathfinderMob.tickRidden()",
+  "Item.hurtEnemy()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "juris_fun_stuff-1.3.4+26.3-fabric.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 5
+}

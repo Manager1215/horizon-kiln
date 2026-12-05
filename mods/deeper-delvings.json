@@ -1,22 +1,25 @@
 {
  "id": "deeper-delvings",
  "name": "Deeper Delvings",
- "version": "1.0.0+26.3",
+ "version": "2.0.0+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/deeper-delvings",
  "author": "pajic",
- "description": "Vanilla themed underground content and worldgen tweaks",
+ "description": "Vanilla-themed structures, underground content and worldgen tweaks",
  "needs": [
-  "Mixin: 9 points inside the game's methods",
+  "Mixin: 12 points inside the game's methods",
   "net.minecraft.client.renderer.entity.layers.SpiderEyesLayer",
   "net.minecraft.world.level.levelgen.feature.MonsterRoomFeature",
-  "net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionStructure",
+  "net.minecraft.world.level.levelgen.placement.FeaturePlacer",
   "ModelLayers.CAVE_SPIDER",
+  "MultiblockChestResources.map()",
+  "MultiblockChestResources.select()",
   "SpiderRenderer.<init>()",
   "AmbientMoodSettings.LEGACY_CAVE_SETTINGS",
   "CaveSpider.createCaveSpider()",
+  "ContainerOpenersCounter.getEntitiesWithContainerOpen()",
   "OreFeature.size()",
   "OreFeature.targetStates()",
   "StructurePiece.getMirror()",
@@ -25,14 +28,14 @@
   "MineshaftStructure.findGenerationPoint()",
   "MineshaftStructure.Type.getWoodState()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "deeper_delvings-fabric-1.0.0+26.3.jar",
-  "published": "2026-11-22"
+  "file": "deeper_delvings-fabric-2.0.0+26.3.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -42,8 +45,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-26",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -64,5 +67,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 14
+ "lacks": 17
 }

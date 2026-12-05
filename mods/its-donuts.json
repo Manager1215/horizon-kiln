@@ -1,0 +1,55 @@
+{
+ "id": "its-donuts",
+ "name": "It's Donuts!",
+ "version": "1.0",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/its-donuts",
+ "author": "spacefrog1984",
+ "description": "Adds donuts (or doughnuts if you're fancy) & recipes for vanilla, Create, & Farmer's Delight plus a special Wandering Donut Trader who distributes donuts to those in need.",
+ "needs": [
+  "MerchantOffer.assemble()",
+  "MerchantOffers.getRecipeFor()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "its-donuts_26.2-26.3_fabric_v1.0.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 2
+}

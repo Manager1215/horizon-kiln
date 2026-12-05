@@ -1,7 +1,7 @@
 {
  "id": "shared-lootr",
  "name": "Shared Lootr",
- "version": "2.0.2+26.3-fabric",
+ "version": "2.0.3+26.3-fabric",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Share Lootr container inventories globally or per team (FTB Teams / vanilla teams) while keeping Lootr protections, visuals, advancements, and refresh.",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (13 classes, 13 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (33 classes, 39 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "shared_lootr-fabric-2.0.2+26.3.jar",
-  "published": "2026-11-21"
+  "file": "shared_lootr-fabric-2.0.3+26.3.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -26,14 +26,15 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-21",
-  "kiln": "0.4.8",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
  },
  "entrypoints": {
   "main": 1,
+  "client": 1,
   "modmenu": 1
  },
  "mixins": true,
@@ -44,8 +45,8 @@
   "minecraft"
  ],
  "softOff": {
-  "class": "safe",
-  "why": "only events, HUD, keys, commands and guarded mixin handlers"
+  "class": "partial",
+  "why": "has network channels"
  },
  "lacks": 0
 }

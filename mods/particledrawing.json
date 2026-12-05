@@ -1,7 +1,7 @@
 {
  "id": "particledrawing",
  "name": "ParticleDrawing",
- "version": "1.0.30-ALPHA+mc26.3-fabric",
+ "version": "1.0.31-ALPHA+mc26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -9,7 +9,7 @@
  "author": "NekoWs",
  "description": "A high-performance particle animation library.",
  "needs": [
-  "Mixin: 2 points inside the game's methods",
+  "Mixin: 3 points inside the game's methods",
   "net.fabricmc.fabric.impl.client.indigo.renderer.render.AltModelBlockRendererImpl",
   "org.lwjgl.openal.AL",
   "org.lwjgl.openal.AL10",
@@ -17,11 +17,16 @@
   "org.lwjgl.openal.ALC10",
   "org.lwjgl.openal.ALCapabilities",
   "org.lwjgl.openal.SOFTSourceResampler",
+  "org.lwjgl.opengl.ARBDirectStateAccess",
+  "org.lwjgl.opengl.GL",
+  "org.lwjgl.opengl.GL11C",
+  "org.lwjgl.opengl.GL45C",
+  "org.lwjgl.opengl.GLCapabilities",
   "org.lwjgl.stb.STBVorbis",
   "org.lwjgl.stb.STBVorbisInfo",
   "org.lwjgl.system.MemoryUtil",
-  "TextureTarget.copyColorFrom()",
   "TransientMemory.uploadGpu()",
+  "FrameBufferCache.destroyFbo()",
   "Frustum.pointInFrustum()",
   "ParticlesRenderState.add()",
   "QuadParticleRenderState.buildLayer()",
@@ -38,10 +43,10 @@
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "particledrawing-26.3-fabric-1.0.30-ALPHA.jar",
-  "published": "2026-12-02"
+  "file": "particledrawing-26.3-fabric-1.0.31-ALPHA.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -51,8 +56,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-12-03",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -72,5 +77,5 @@
   "class": "restart",
   "why": "@wrap-method into the game's classes; runs threads of its own; has network channels"
  },
- "lacks": 23
+ "lacks": 28
 }

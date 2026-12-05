@@ -1,7 +1,7 @@
 {
  "id": "howling-werewolf",
  "name": "Howling Werewolf",
- "version": "1.6.0",
+ "version": "1.6.5",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,11 +10,13 @@
  "description": "Become a werewolf, master multiple forms and skills, survive Hunters armed with Silver, and conquer the Alpha Trial.",
  "needs": [
   "an access widener",
-  "Mixin: 8 points inside the game's methods",
+  "Mixin: 11 points inside the game's methods",
   "net.minecraft.client.model.AnimationUtils",
   "net.minecraft.client.model.effects.SpearAnimations",
   "net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal",
   "net.minecraft.world.entity.animal.wolf.WolfSoundVariants.SoundSet",
+  "net.minecraft.world.entity.monster.Enderman.EndermanLeaveBlockGoal",
+  "net.minecraft.world.entity.monster.Enderman.EndermanTakeBlockGoal",
   "net.minecraft.world.entity.monster.piglin.PiglinArmPose",
   "HumanoidModel.getArm()",
   "ModelLayers.ELYTRA_BABY",
@@ -22,6 +24,8 @@
   "ElytraModel.setupAnim()",
   "RemotePlayer.setMainArm()",
   "SubmitNodeCollector.submitModelPart()",
+  "ItemInHandLayer.submitArmWithItem()",
+  "WingsLayer.submit()",
   "AvatarRenderState.fallFlyingScale()",
   "AvatarRenderState.flyingYRot",
   "AvatarRenderState.shouldApplyFlyingYRot",
@@ -33,34 +37,30 @@
   "ServerLevel.isVillage()",
   "ServerPlayer.isWithinEntityInteractionRange()",
   "ServerPlayer.setIgnoreFallDamageFromCurrentImpulse()",
+  "SoundEvents.CROSSBOW_LOADING_START",
   "SoundEvents.WOLF_SOUNDS",
   "GsonHelper.getAsFloat()",
+  "GsonHelper.isNumberValue()",
   "CompoundContainer.contains()",
   "PathfinderMob.dropFromLootTable()",
   "Wolf.setComponent()",
   "Monster.dropFromLootTable()",
+  "MagmaCube.setSize()",
+  "Hoglin.setImmuneToZombification()",
+  "AbstractPiglin.setImmuneToZombification()",
   "Piglin.getArmPose()",
   "AbstractVillager.getAmbientSound()",
   "AbstractVillager.getDeathSound()",
-  "AbstractVillager.getHurtSound()",
-  "AbstractVillager.isWithinHome()",
-  "AbstractVillager.playCelebrateSound()",
-  "CrossbowItem.performShooting()",
-  "MerchantOffer.copy()",
-  "TradeSet.calculateNumberOfTrades()",
-  "ChestBlockEntity.getOpenCount()",
-  "StructurePiecesBuilder.findCollisionPiece()",
-  "LootTable.getRandomItems()",
-  "and 2 more"
+  "and 11 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "howlingwerewolf-1.6.0-fabric-26.3.jar",
-  "published": "2026-11-28"
+  "file": "howlingwerewolf-1.6.5-fabric-26.3.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -70,8 +70,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-29",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -91,5 +91,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); has network channels; generates in the world"
  },
- "lacks": 42
+ "lacks": 51
 }

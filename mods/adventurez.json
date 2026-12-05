@@ -1,7 +1,7 @@
 {
  "id": "adventurez",
  "name": "AdventureZ",
- "version": "1.6.0+26.3-fabric",
+ "version": "1.6.1+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -56,10 +56,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "adventurez-fabric-1.6.0+26.3.jar",
-  "published": "2026-11-20"
+  "file": "adventurez-fabric-1.6.1+26.3.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -69,8 +69,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-20",
-  "kiln": "0.4.8",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

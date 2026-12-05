@@ -7,13 +7,13 @@
  "statusMeaning": "In the catalogue, not checked yet.",
  "url": "https://modrinth.com/mod/amethyst-alonydvir",
  "author": "witherhack6278",
- "description": "adds more uses to amethyst as well as a new crystal cave biome.",
+ "description": "adds more uses to amethyst (tools and such) as well as a new crystal cave biome.",
  "needs": [],
  "roadmap": "",
  "evidence": "Everything its code calls is covered by Kiln 0.5.0 (85 classes, 147 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "firstmod263-1.0-SNAPSHOT.jar",
   "published": "2026-10-02"

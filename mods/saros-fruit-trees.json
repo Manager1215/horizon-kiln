@@ -13,7 +13,7 @@
  "evidence": "Everything its code calls is covered by Kiln 0.5.0 (138 classes, 292 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "Saros-Fruit-Trees-Fabric-26.3-3.2.6.jar",
   "published": "2026-10-18"

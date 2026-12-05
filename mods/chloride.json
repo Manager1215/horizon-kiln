@@ -1,0 +1,77 @@
+{
+ "id": "chloride",
+ "name": "(Sodium) Chloride",
+ "version": "FABRIC-mc26.3-v2.0.1",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/chloride",
+ "author": "SrRapero720",
+ "description": "Gives Sodium additional Performance and Quality features for a tasteful experience",
+ "needs": [
+  "an access widener",
+  "Mixin: 22 points inside the game's methods",
+  "com.mojang.renderpearl.backend.opengl.GlSurface",
+  "net.minecraft.client.gui.components.debugchart.ProfilerPieChart",
+  "net.minecraft.client.renderer.LightmapRenderStateExtractor",
+  "net.minecraft.client.renderer.blockentity.PistonHeadRenderer",
+  "net.minecraft.world.attribute.WeatherAttributes.WeatherAccess",
+  "Window.dirty",
+  "Options.debugGuiScale()",
+  "DebugScreenOverlay.frameTimeLogger",
+  "Screen.getLimitX()",
+  "Screen.getLimitY()",
+  "Screen.getWidth()",
+  "Screen.getX()",
+  "Screen.getY()",
+  "ClientLevel.getSkyFlashTime()",
+  "LightmapRenderState.blockFactor",
+  "LightmapRenderState.blockLightTint",
+  "LightmapRenderState.bossOverlayWorldDarkening",
+  "LightmapRenderState.brightness",
+  "LightmapRenderState.nightVisionColor",
+  "LightmapRenderState.skyFactor",
+  "LightmapRenderState.skyLightColor",
+  "ItemFrame.getFramedMapId()",
+  "SDLVideo.SDL_GL_SetSwapInterval()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "chloride-FABRIC-mc26.3-v2.0.1.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "client": 1,
+  "sodium:config_api_user": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "minecraft",
+  "sodium"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@redirect and @wrap-operation into the game's classes; @modify-arg Kiln doesn't guard; runs threads of its own"
+ },
+ "lacks": 23
+}

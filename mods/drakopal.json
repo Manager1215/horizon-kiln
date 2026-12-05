@@ -1,0 +1,68 @@
+{
+ "id": "drakopal",
+ "name": "Drakopal",
+ "version": "0.3.1+mc26.3",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/drakopal",
+ "author": "degregar",
+ "description": "Find a mysterious egg, keep it warm, and watch your own dragon hatch, grow up and take you flying. A gentle Minecraft adventure made by a dad for his kids.",
+ "needs": [
+  "UUIDUtil.LENIENT_CODEC",
+  "ByteBufCodecs.fromCodecWithRegistriesTrusted()",
+  "ServerLevel.explode()",
+  "SoundEvents.CAT_PURR_BABY",
+  "SoundEvents.NOTE_BLOCK_FLUTE",
+  "SoundEvents.TRIDENT_THUNDER",
+  "DamageSources.lightningBolt()",
+  "EntityType.Builder.passengerAttachments()",
+  "LightningBolt.setCause()",
+  "TamableAnimal.canUseSlot()",
+  "TamableAnimal.removePassenger()",
+  "TamableAnimal.tickRidden()",
+  "Player.isJumping()",
+  "ItemStack.listMatches()",
+  "Equippable.Builder.setAllowedEntities()",
+  "Equippable.Builder.setEquipOnInteract()"
+ ],
+ "roadmap": "Code next to data (0.3)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "drakopal-0.3.1+mc26.3.jar",
+  "published": "2026-10-01"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "client": 1
+ },
+ "mixins": false,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "registers blocks, items or entities (they stay, inert); has network channels; data pack files (recipes, loot, tags) stay"
+ },
+ "lacks": 16
+}

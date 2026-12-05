@@ -1,0 +1,75 @@
+{
+ "id": "zjs",
+ "name": "ZJS",
+ "version": "1.0.5",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/zjs.",
+ "author": "Zephy1",
+ "description": "Modern fork of ChatTriggers, enabling live scripting and client modification using JavaScript. Supports 26.1.2-26.2.",
+ "needs": [
+  "Mixin: 9 points inside the game's methods",
+  "net.fabricmc.fabric.impl.command.client.ClientCommandInternals",
+  "net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweaker",
+  "net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor",
+  "net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor.AccessType",
+  "net.minecraft.world.scores.Scoreboard.1",
+  "FabricLoaderImpl.getClassTweaker()",
+  "Options.chatColors()",
+  "Options.chatOpacity()",
+  "Options.setModelPart()",
+  "SoundEngine.playDelayed()",
+  "SoundEngine.stop()",
+  "Commands.createValidationContext()",
+  "AngleArgument.SingleAngle.getAngle()",
+  "NbtPathArgument.NbtPath.insert()",
+  "TimeArgument.time()",
+  "BlockInput.test()",
+  "Vec2Argument.vec2()",
+  "EntitySelector.ORDER_ARBITRARY",
+  "ListTag.getIntArray()",
+  "Resource.<init>()",
+  "StringDecomposer.iterateFormatted()",
+  "Scoreboard.getTrackedPlayers()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": true,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "ZJS-1.0.5+26.3.jar",
+  "published": "2026-12-05"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "preLaunch": 1,
+  "client": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabric-language-kotlin",
+  "fabricloader",
+  "minecraft"
+ ],
+ "softOff": {
+  "class": "partial",
+  "why": "runs threads of its own"
+ },
+ "lacks": 22
+}

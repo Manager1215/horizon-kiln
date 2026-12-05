@@ -1,7 +1,7 @@
 {
  "id": "waystones-item-cost-extended",
  "name": "Waystones Item Cost Extended",
- "version": "2.1.4+26.3-fabric",
+ "version": "2.1.5+26.3-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -15,10 +15,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "waystones-item-cost-extended-2.1.4+26.3-fabric.jar",
-  "published": "2026-11-24"
+  "file": "waystones-item-cost-extended-2.1.5+26.3-fabric.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -28,8 +28,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-25",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"

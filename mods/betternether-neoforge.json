@@ -1,7 +1,7 @@
 {
  "id": "betternether-neoforge",
  "name": "BetterNether: New Dawn",
- "version": "26.3.7-fabric",
+ "version": "26.3.8-fabric",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -12,6 +12,7 @@
   "an access widener",
   "Mixin: 4 points inside the game's methods",
   "net.minecraft.world.entity.animal.golem.CopperGolemAi",
+  "net.minecraft.world.inventory.BrewingStandMenu.IngredientsSlot",
   "net.minecraft.world.level.levelgen.feature.DeltaFeature",
   "net.minecraft.world.level.levelgen.structure.templatesystem.BlockAgeProcessor",
   "AbstractSkeletonRenderer.<init>()",
@@ -34,14 +35,14 @@
   "RedStoneOreBlock.getBlockModel()",
   "MaterialRuleContext.stoneDepthAbove()"
  ],
- "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "better-nether-26.3.7-fabric.jar",
-  "published": "2026-11-22"
+  "file": "better-nether-26.3.8-fabric.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -51,8 +52,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-23",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -77,5 +78,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 22
+ "lacks": 23
 }

@@ -6,7 +6,7 @@
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
  "url": "https://modrinth.com/mod/xtremeutilities",
- "author": "no1qq",
+ "author": "bzpass",
  "description": "a mod that adds toggle sprint, fullbright, freelook, nohurtcam, a dark loading screen and the fadeless reloading animation to your Minecraft.",
  "needs": [
   "Mixin: 3 points inside the game's methods",
@@ -23,7 +23,7 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "xtremeutilities-1.0.5.jar",
   "published": "2026-09-19"

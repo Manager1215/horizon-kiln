@@ -1,0 +1,72 @@
+{
+ "id": "simpleriding",
+ "name": "Simple Riding",
+ "version": "0.9.0-beta.1",
+ "status": "planned",
+ "statusLabel": "Planned",
+ "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
+ "url": "https://modrinth.com/mod/simpleriding",
+ "author": "oussamaazarfane",
+ "description": "Faster saddles, higher horse jumps, nautilus dashes, mount armor utilities, loot and trades.",
+ "needs": [
+  "Mixin: 13 points inside the game's methods",
+  "net.minecraft.client.renderer.entity.DonkeyRenderer",
+  "net.minecraft.client.renderer.entity.DonkeyRenderer.Type",
+  "InventoryChangeTrigger.trigger()",
+  "AbstractEquineModel.body",
+  "AbstractEquineModel.createBodyMesh()",
+  "AbstractEquineModel.headParts",
+  "AbstractEquineModel.leftFrontLeg",
+  "AbstractEquineModel.leftHindLeg",
+  "AbstractEquineModel.rightFrontLeg",
+  "AbstractEquineModel.rightHindLeg",
+  "ServerboundPlayerCommandPacket.getAction()",
+  "ServerboundPlayerCommandPacket.getData()",
+  "ServerboundPlayerCommandPacket.getId()",
+  "PlayerRideableJumping.getJumpCooldown()",
+  "PlayerRideableJumping.getPlayerJumpPendingScale()",
+  "AbstractNautilus.getPlayerJumpPendingScale()",
+  "Enchantment.CODEC",
+  "EnchantmentHelper.updateEnchantments()"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
+ "library": false,
+ "scanned": {
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "file": "simpleriding-26.3-fabric-0.9.0-beta.1.jar",
+  "published": "2026-12-04"
+ },
+ "reports": {
+  "works": 0,
+  "partly": 0,
+  "broken": 0,
+  "latest": []
+ },
+ "run": {
+  "passed": false,
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
+  "ticks": 0,
+  "hud": false,
+  "why": "Java did not start"
+ },
+ "entrypoints": {
+  "main": 1,
+  "modmenu": 1
+ },
+ "mixins": true,
+ "depends": [
+  "fabric-api",
+  "fabricloader",
+  "java",
+  "minecraft",
+  "simplelib"
+ ],
+ "softOff": {
+  "class": "restart",
+  "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels; generates in the world"
+ },
+ "lacks": 18
+}

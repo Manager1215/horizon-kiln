@@ -1,7 +1,7 @@
 {
  "id": "seed-scout",
  "name": "SeedScout",
- "version": "0.6.0+26.3",
+ "version": "0.7.0+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -23,6 +23,7 @@
   "WorldDataConfiguration.DEFAULT",
   "BiomeResolver.getBiomesWithin()",
   "ChunkGeneratorStructureState.possibleStructureSets()",
+  "ProtoChunk.getHighestSectionPosition()",
   "NoiseBasedChunkGenerator.createState()",
   "WorldgenRandom.setDecorationSeed()",
   "WorldgenRandom.setFeatureSeed()",
@@ -33,10 +34,10 @@
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "seedscout-fabric-0.6.0+26.3.jar",
-  "published": "2026-11-28"
+  "file": "seedscout-fabric-0.7.0+26.3.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -46,8 +47,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-29",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -68,5 +69,5 @@
   "class": "partial",
   "why": "runs threads of its own"
  },
- "lacks": 19
+ "lacks": 20
 }

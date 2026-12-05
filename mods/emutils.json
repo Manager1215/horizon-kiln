@@ -1,7 +1,7 @@
 {
  "id": "emutils",
  "name": "EMUtils",
- "version": "1.0.0+26.3",
+ "version": "1.1.0+26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -10,7 +10,7 @@
  "description": "A lightweight client-side utilities mod for Minecraft on Fabric.",
  "needs": [
   "an access widener",
-  "Mixin: 22 points inside the game's methods",
+  "Mixin: 27 points inside the game's methods",
   "com.mojang.blaze3d.platform.FramerateLimitTracker.FramerateThrottleReason",
   "net.minecraft.client.gui.components.FriendsButton",
   "net.minecraft.client.renderer.LightmapRenderStateExtractor",
@@ -37,6 +37,7 @@
   "ConventionalBlockTags.GLASS_PANES",
   "KeyMapping.get()",
   "Screenshot.grab()",
+  "Hud.onDisconnected()",
   "PlayerFaceExtractor.extractRenderState()",
   "WorldCreationUiState.setSeed()",
   "FogRenderer.FOG_UBO_SIZE",
@@ -50,17 +51,16 @@
   "BeaconMenu.getLevels()",
   "ChunkGenerator.getTypeNameForDataFixer()",
   "PlayerScoreEntry.formatValue()",
-  "TeamColor.displaySlot()",
-  "and 2 more"
+  "and 3 more"
  ],
  "roadmap": "Minecraft's libraries and client API (0.2), Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": true,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "EMUtils-26.3.jar",
-  "published": "2026-11-22"
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -70,8 +70,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-23",
-  "kiln": "0.4.9",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -91,5 +91,5 @@
   "class": "restart",
   "why": "@redirect and @wrap-method and @wrap-operation into the game's classes; @modify-arg Kiln doesn't guard; runs threads of its own; has network channels"
  },
- "lacks": 42
+ "lacks": 43
 }

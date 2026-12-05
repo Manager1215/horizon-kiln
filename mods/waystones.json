@@ -1,7 +1,7 @@
 {
  "id": "waystones",
  "name": "Waystones",
- "version": "26.3.0.3+fabric-26.3",
+ "version": "26.3.0.4+fabric-26.3",
  "status": "planned",
  "statusLabel": "Planned",
  "statusMeaning": "Calls something that is on Kiln's roadmap. Parts of it may already run.",
@@ -11,16 +11,17 @@
  "needs": [
   "Mixin: 2 points inside the game's methods",
   "net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement.Placer",
+  "ServerChunkCache.addTicketAndLoadWithRadius()",
   "BlockEntity.dropItems()"
  ],
  "roadmap": "Code next to data (0.3), Machines (0.4), Mixin (0.5)",
  "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "waystones-fabric-26.3-26.3.0.3.jar",
-  "published": "2026-11-15"
+  "file": "waystones-fabric-26.3-26.3.0.4.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -30,8 +31,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-15",
-  "kiln": "0.4.1",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -55,5 +56,5 @@
   "class": "restart",
   "why": "@wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); generates in the world"
  },
- "lacks": 2
+ "lacks": 3
 }

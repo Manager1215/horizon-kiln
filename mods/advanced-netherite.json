@@ -13,7 +13,7 @@
  "evidence": "Everything its code calls is covered by Kiln 0.5.0 (107 classes, 172 members). Not run yet.",
  "library": true,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
   "file": "advancednetherite-fabric-2.4.4-26.3.jar",
   "published": "2026-10-03"

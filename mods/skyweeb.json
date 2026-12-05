@@ -1,22 +1,27 @@
 {
  "id": "skyweeb",
  "name": "SkyWeeb",
- "version": "3.0.1",
- "status": "not-checked",
- "statusLabel": "Not checked",
- "statusMeaning": "In the catalogue, not checked yet.",
+ "version": "3.0.2",
+ "status": "no-plans",
+ "statusLabel": "No plans yet",
+ "statusMeaning": "Calls something that is not on Kiln's roadmap yet. Parts of it may already run.",
  "url": "https://modrinth.com/mod/skyweeb",
  "author": "wespur",
  "description": "a weebified skyblock rpc mod! with custom anime icons!",
- "needs": [],
- "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (41 classes, 127 members). Not run yet.",
+ "needs": [
+  "Mixin: 60 points inside the game's methods",
+  "com.mojang.authlib.services.MinecraftServicesKeyInfo",
+  "com.mojang.text2speech.Narrator",
+  "net.minecraft.client.renderer.ScreenEffectRenderer"
+ ],
+ "roadmap": "Minecraft's libraries and client API (0.2), Mixin (0.5)",
+ "evidence": "Not run: Java did not start.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "SkyWeeb-3.0.1-26.3-dev.jar",
-  "published": "2026-11-14"
+  "file": "SkyWeeb-3.0.2-26.3.jar",
+  "published": "2026-12-05"
  },
  "reports": {
   "works": 0,
@@ -26,8 +31,8 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-15",
-  "kiln": "0.4.1",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
@@ -36,7 +41,7 @@
   "client": 1,
   "modmenu": 1
  },
- "mixins": false,
+ "mixins": true,
  "depends": [
   "fabric-api",
   "fabric-language-kotlin",
@@ -53,5 +58,5 @@
   "class": "restart",
   "why": "@wrap-method and @wrap-operation into the game's classes; registers blocks, items or entities (they stay, inert); runs threads of its own; has network channels"
  },
- "lacks": 0
+ "lacks": 3
 }

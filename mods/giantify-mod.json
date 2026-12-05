@@ -1,7 +1,7 @@
 {
  "id": "giantify-mod",
  "name": "Giantify Mod",
- "version": "0.5.0",
+ "version": "0.6.0",
  "status": "not-checked",
  "statusLabel": "Not checked",
  "statusMeaning": "In the catalogue, not checked yet.",
@@ -10,13 +10,13 @@
  "description": "Adds the ability to be giant and pickup, throw, or eat mobs!",
  "needs": [],
  "roadmap": "",
- "evidence": "Everything its code calls is covered by Kiln 0.5.0 (78 classes, 135 members). Not run yet.",
+ "evidence": "Everything its code calls is covered by Kiln 0.5.0 (103 classes, 163 members). Not run yet.",
  "library": false,
  "scanned": {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "kiln": "0.5.0",
-  "file": "GiantifyMod-0.5.0.jar",
-  "published": "2026-11-13"
+  "file": "GiantifyMod-0.6.0.jar",
+  "published": "2026-12-04"
  },
  "reports": {
   "works": 0,
@@ -26,15 +26,16 @@
  },
  "run": {
   "passed": false,
-  "date": "2026-11-14",
-  "kiln": "0.4.1",
+  "date": "2026-12-05",
+  "kiln": "0.5.0",
   "ticks": 0,
   "hud": false,
   "why": "Java did not start"
  },
  "entrypoints": {
   "main": 1,
-  "client": 1
+  "client": 1,
+  "fabric-datagen": 1
  },
  "mixins": true,
  "depends": [
@@ -45,7 +46,7 @@
  ],
  "softOff": {
   "class": "partial",
-  "why": "registers blocks, items or entities (they stay, inert)"
+  "why": "registers blocks, items or entities (they stay, inert); generates in the world"
  },
  "lacks": 0
 }
